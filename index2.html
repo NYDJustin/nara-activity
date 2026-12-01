@@ -569,7 +569,7 @@ async function init(){
   let DiscordSDK;
   try{
     ({DiscordSDK} = await import("https://cdn.jsdelivr.net/npm/@discord/embedded-app-sdk/+esm"));
-  }catch(e){ setNote("note", "", tx("preview_note")); return; }
+  }catch(e){ dbg("sdk-import", e); return; }
   let sdk;
   try{
     sdk = new DiscordSDK(CLIENT_ID);
@@ -577,7 +577,7 @@ async function init(){
       sdk.ready(),
       new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 6000))
     ]);
-  }catch(e){ setNote("note", "", tx("preview_note")); return; }
+  }catch(e){ dbg("sdk-ready", e); return; }
   inDiscord = true;
   try{
     const {code} = await sdk.commands.authorize({
@@ -588,7 +588,10 @@ async function init(){
       method: "POST", headers: {"Content-Type": "application/json"},
       body: JSON.stringify({code})
     });
-    if(!resp.ok) throw new Error("auth " + resp.status);
+    if(!resp.ok){
+      const t = await resp.text();
+      throw new Error("auth " + resp.status + " " + t.slice(0, 160));
+    }
     const data = await resp.json();
     accessToken = data.access_token;
     const auth = await sdk.commands.authenticate({access_token: accessToken});
@@ -601,8 +604,15 @@ async function init(){
   }catch(e){
     // Auth backend not reachable yet: stay usable as a showcase page.
     inDiscord = false;
-    setNote("note", "", tx("preview_note"));
+    dbg("auth", e);
   }
+}
+
+function dbg(stage, e){
+  let msg = "";
+  try{ msg = (e && e.message) ? e.message : String(e); }catch(_){ }
+  const el = document.getElementById("note");
+  if(el){ el.textContent = tx("preview_note") + " [debug " + stage + ": " + msg.slice(0, 220) + "]"; }
 }
 init();
 </script>
