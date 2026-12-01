@@ -274,9 +274,13 @@ async function runJob(kind, payload, keepGoing){
     if(keepGoing && !keepGoing()) throw new Error("superseded");
     await sleep(2000);
     if(keepGoing && !keepGoing()) throw new Error("superseded");
-    const r = await fetch(API_BASE + "/api/jobstatus?id=" + encodeURIComponent(jobId), {
-      headers: {"Authorization": "Bearer " + accessToken}
-    });
+    let r;
+    try{
+      r = await fetch(API_BASE + "/api/jobstatus?id=" + encodeURIComponent(jobId), {
+        headers: {"Authorization": "Bearer " + accessToken}
+      });
+    }catch(netErr){ continue; }
+    if(r.status === 404) continue; // KV replication lag: not visible yet
     if(!r.ok) throw new Error("status " + r.status);
     const s = await r.json();
     if(s.error) throw new Error(String(s.error));
@@ -588,7 +592,7 @@ async function init(){
         document.getElementById("mename").textContent = p.name;
       }
       if(p && p.lang){ lang = pickLang(p.lang); applyStrings(); }
-    }catch(e){ }
+    }catch(e){ setNote("note", "err", "dev: " + ((e && e.message) || e)); }
     return;
   }
   // Try the Discord Embedded App SDK. Outside Discord this import or ready() fails,
