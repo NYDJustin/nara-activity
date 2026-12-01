@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nara</title>
+<style>
+  :root{
+    --bg:#17122b; --card:#221a3f; --card2:#2a2050; --text:#f2eefc; --muted:#b9aede;
+    --accent:#8b6ff0; --accent2:#c9a7ff; --ok:#7be3a8; --err:#ff9c9c;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:radial-gradient(1200px 600px at 50% -10%, #33245f 0%, var(--bg) 55%) fixed, var(--bg);
+    color:var(--text);
+    font-family:"Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+    min-height:100vh; display:flex; justify-content:center;
+  }
+  main{width:100%; max-width:560px; padding:20px 18px 40px}
+  .hero{
+    border-radius:20px; overflow:hidden; border:1px solid #3a2c6b;
+    background:#241a47 url('https://nydjustin.github.io/nara/og-banner.jpg') center/cover no-repeat;
+    min-height:150px;
+  }
+  .card{
+    background:linear-gradient(180deg, var(--card2), var(--card));
+    border:1px solid #3a2c6b; border-radius:20px; padding:22px 20px; margin-top:16px;
+    box-shadow:0 10px 30px rgba(0,0,0,.35);
+  }
+  h1{font-size:28px; margin:0 0 8px; letter-spacing:.2px}
+  .who{color:var(--accent2); font-weight:600}
+  p.tag{color:var(--muted); font-size:16px; line-height:1.55; margin:0}
+  h2{font-size:15px; text-transform:uppercase; letter-spacing:1.4px; color:var(--accent2); margin:24px 0 10px}
+  ul.feats{list-style:none; margin:0; padding:0}
+  ul.feats li{
+    background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.07);
+    border-radius:12px; padding:11px 14px; margin:8px 0; font-size:15.5px;
+  }
+  button#hi{
+    width:100%; margin-top:22px; padding:15px 18px; font-size:17px; font-weight:700;
+    color:#fff; background:linear-gradient(180deg, #9a7bff, var(--accent));
+    border:none; border-radius:14px; cursor:pointer;
+  }
+  button#hi:disabled{opacity:.55; cursor:default}
+  .note{margin-top:14px; font-size:14px; line-height:1.5; color:var(--muted); min-height:20px; text-align:center}
+  .note.ok{color:var(--ok)} .note.err{color:var(--err)}
+  [dir="rtl"] p.tag, [dir="rtl"] ul.feats li{text-align:right}
+</style>
+</head>
+<body>
+<main>
+  <div class="hero" role="img" aria-label="Nara"></div>
+  <section class="card">
+    <h1><span id="greeting">Hi, I'm Nara</span><span class="who" id="who"></span></h1>
+    <p class="tag" id="tagline"></p>
+    <h2 id="showcase_title"></h2>
+    <ul class="feats">
+      <li id="feat_chat"></li>
+      <li id="feat_create"></li>
+      <li id="feat_play"></li>
+      <li id="feat_memory"></li>
+    </ul>
+    <button id="hi" type="button"></button>
+    <div class="note" id="note"></div>
+  </section>
+</main>
+<script>
+"use strict";
+const CLIENT_ID = "1561503616794099822";
+const API_BASE = "https://nara-activity-api.vercel.app";
+const SUPPORTED = ["id","en","es","pt","fr","de","it","nl","vi","tr","pl","ja","ko","zh","ar","ru","uk","hi","th"];
+let S = null, lang = "en", accessToken = null, inDiscord = false;
+
+function pickLang(raw){
+  if(!raw) return "en";
+  const p = String(raw).toLowerCase().split("-")[0];
+  return SUPPORTED.includes(p) ? p : "en";
+}
+function applyStrings(){
+  const t = S[lang] || S.en;
+  document.documentElement.lang = lang;
+  document.documentElement.dir = (lang === "ar") ? "rtl" : "ltr";
+  for(const k of ["tagline","showcase_title","feat_chat","feat_create","feat_play","feat_memory"])
+    document.getElementById(k).textContent = t[k];
+  document.getElementById("greeting").textContent = t.greeting;
+  document.getElementById("hi").textContent = t.say_hi;
+}
+async function loadStrings(){
+  const r = await fetch("strings.json", {cache:"no-cache"});
+  S = await r.json();
+  lang = pickLang(navigator.language);
+  applyStrings();
+}
+function note(kind, text){
+  const n = document.getElementById("note");
+  n.className = "note" + (kind ? " " + kind : "");
+  n.textContent = text || "";
+}
+async function init(){
+  await loadStrings();
+  const btn = document.getElementById("hi");
+  btn.addEventListener("click", onHi);
+  // Try the Discord Embedded App SDK. Outside Discord this import or ready() fails,
+  // and the page simply stays in preview mode.
+  let DiscordSDK;
+  try{
+    ({DiscordSDK} = await import("https://cdn.jsdelivr.net/npm/@discord/embedded-app-sdk/+esm"));
+  }catch(e){ note("", S[lang].preview_note); return; }
+  let sdk;
+  try{
+    sdk = new DiscordSDK(CLIENT_ID);
+    await Promise.race([
+      sdk.ready(),
+      new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 6000))
+    ]);
+  }catch(e){ note("", S[lang].preview_note); return; }
+  inDiscord = true;
+  try{
+    const {code} = await sdk.commands.authorize({
+      client_id: CLIENT_ID, response_type: "code", state: "", prompt: "none",
+      scope: ["identify"]
+    });
+    const resp = await fetch(API_BASE + "/api/auth", {
+      method: "POST", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({code})
+    });
+    if(!resp.ok) throw new Error("auth " + resp.status);
+    const data = await resp.json();
+    accessToken = data.access_token;
+    const auth = await sdk.commands.authenticate({access_token: accessToken});
+    if(auth && auth.user){
+      document.getElementById("who").textContent = ", " + (auth.user.global_name || auth.user.username);
+    }
+    if(auth && auth.locale){ lang = pickLang(auth.locale); applyStrings(); }
+    note("", "");
+  }catch(e){
+    // Auth backend not reachable yet: stay usable as a showcase page.
+    note("", S[lang].preview_note);
+  }
+}
+async function onHi(){
+  const t = S[lang], btn = document.getElementById("hi");
+  if(!inDiscord || !accessToken){ note("", t.preview_note); return; }
+  btn.disabled = true; btn.textContent = t.sending; note("", "");
+  try{
+    const resp = await fetch(API_BASE + "/api/hi", {
+      method: "POST", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({access_token: accessToken})
+    });
+    if(!resp.ok) throw new Error("hi " + resp.status);
+    btn.textContent = t.say_hi;
+    note("ok", t.sent);
+  }catch(e){
+    btn.disabled = false; btn.textContent = t.say_hi;
+    note("err", t.error_note);
+  }
+}
+init();
+</script>
+</body>
+</html>
