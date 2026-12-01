@@ -121,6 +121,13 @@
     border-radius:12px; padding:10px 14px; margin:7px 0; font-size:15px;
   }
   [dir="rtl"] p.tag, [dir="rtl"] ul.feats li{text-align:right}
+  #lightbox{position:fixed; inset:0; background:rgba(5,6,9,.74); display:flex; align-items:center; justify-content:center; padding:18px; z-index:50}
+  #lightbox[hidden]{display:none}
+  .lbcard{background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:18px; width:100%; max-width:520px; max-height:88vh; overflow-y:auto}
+  #lbtitle{font-weight:700; font-size:17px; margin-bottom:10px}
+  #lbbody img{width:100%; border-radius:12px; border:1px solid var(--border)}
+  #lbbody audio{width:100%}
+  ul.lib li{cursor:pointer}
 </style>
 </head>
 <body>
@@ -181,9 +188,22 @@
           <div class="muted" id="meusage"></div>
         </div>
       </div>
+      <div class="muted" id="mecoins"></div>
+      <div class="muted" id="memoon"></div>
+      <div class="muted" id="mepremium"></div>
+      <button class="primary wide" id="claimbtn" type="button" hidden></button>
+      <div class="note" id="claimnote"></div>
       <ul class="lib" id="liblist"></ul>
       <button class="hibtn" id="hi2" type="button"></button>
       <div class="note" id="note2"></div>
+    </div>
+    <div id="lightbox" hidden>
+      <div class="lbcard">
+        <div id="lbtitle"></div>
+        <div id="lbbody"></div>
+        <div class="note" id="lbnote"></div>
+        <button class="primary wide" id="lbclose" type="button"></button>
+      </div>
     </div>
   </section>
 </main>
@@ -209,7 +229,12 @@ const FALLBACK_EN = {
   create_generate:"Create", create_working:"Working on it...",
   create_error:"That did not work. Try again.",
   me_language:"Language", me_usage:"Chats today",
-  download:"Download", view3d_hint:"Drag to spin, scroll to zoom."
+  download:"Download", view3d_hint:"Drag to spin, scroll to zoom.",
+  me_coins:"Coins", me_moonstones:"Moonstones",
+  me_premium:"Nara Premium member", claim:"Claim daily coins",
+  claim_done:"Daily coins claimed", claim_got:"You got",
+  loading:"Loading...", close:"Close",
+  view_error:"That file could not be opened."
 };
 let S = null, lang = "en", accessToken = null, inDiscord = false, meUser = null;
 
@@ -244,6 +269,7 @@ function applyStrings(){
   document.getElementById("kind-model3d").textContent = tx("create_3d");
   document.getElementById("kind-audio").textContent = tx("create_audio");
   document.getElementById("generate").textContent = tx("create_generate");
+  document.getElementById("lbclose").textContent = tx("close");
 }
 async function loadStrings(){
   const r = await fetch("strings.json", {cache:"no-cache"});
@@ -477,6 +503,7 @@ async function onGenerate(){
     setNote("createstatus", "", "");
     document.getElementById("createbar").hidden = true;
     renderCreateResult(createKind, result);
+    meLoaded = false;
   }catch(e){
     if(seq !== createSeq) return;
     if(String(e && e.message) !== "superseded")
@@ -507,6 +534,13 @@ async function loadMe(){
       document.getElementById("melang").textContent = tx("me_language") + ": " + (LANG_NAMES[l] || l);
       if(p.usage_today !== undefined && p.usage_today !== null)
         document.getElementById("meusage").textContent = tx("me_usage") + ": " + p.usage_today;
+      if(p.coins !== undefined && p.coins !== null)
+        document.getElementById("mecoins").textContent = tx("me_coins") + ": " + p.coins;
+      if(p.moonstones !== undefined && p.moonstones !== null)
+        document.getElementById("memoon").textContent = tx("me_moonstones") + ": " + p.moonstones;
+      if(p.premium)
+        document.getElementById("mepremium").textContent = tx("me_premium");
+      updateClaim(p);
     }
   }catch(e){ /* profile lines stay as they are */ }
   try{
@@ -517,11 +551,94 @@ async function loadMe(){
     for(const f of files){
       const li = document.createElement("li");
       li.textContent = f.kind ? (f.title + " · " + f.kind) : String(f.title || "");
+      li.addEventListener("click", () => openView(f));
       ul.appendChild(li);
     }
   }catch(e){ /* library list stays empty */ }
   meLoading = false;
   meLoaded = true;
+}
+
+/* ---------- daily claim + library viewer ---------- */
+let claimState = null;
+function updateClaim(p){
+  const btn = document.getElementById("claimbtn");
+  if(!p || p.claim_amount === undefined || p.claim_amount === null){
+    btn.hidden = true; return;
+  }
+  claimState = p;
+  btn.hidden = false;
+  if(p.claimed){ btn.disabled = true; btn.textContent = tx("claim_done"); }
+  else { btn.disabled = false; btn.textContent = tx("claim") + " · " + p.claim_amount; }
+}
+async function doClaim(){
+  const btn = document.getElementById("claimbtn");
+  btn.disabled = true;
+  setNote("claimnote", "working", tx("create_working"));
+  try{
+    const r = await runJob("claim", {});
+    if(r && r.claimed_now){
+      setNote("claimnote", "ok", tx("claim_got") + " " + r.amount);
+      if(r.coins !== undefined && r.coins !== null)
+        document.getElementById("mecoins").textContent = tx("me_coins") + ": " + r.coins;
+      if(claimState) claimState.claimed = true;
+    }else if(r && r.reason === "claimed"){
+      setNote("claimnote", "", tx("claim_done"));
+      if(claimState) claimState.claimed = true;
+    }else{
+      setNote("claimnote", "err", tx("create_error"));
+    }
+  }catch(e){ setNote("claimnote", "err", tx("create_error")); }
+  updateClaim(claimState);
+}
+function addLbDownload(box, url, name){
+  const a = document.createElement("a");
+  a.className = "dllink"; a.href = url; a.download = name;
+  a.textContent = tx("download"); box.appendChild(a);
+}
+function renderViewMedia(kind, r){
+  const box = document.getElementById("lbbody");
+  box.innerHTML = "";
+  if(kind === "image"){
+    const url = URL.createObjectURL(b64ToBlob(r.b64, r.mime || "image/png"));
+    const img = document.createElement("img");
+    img.src = url; img.alt = "";
+    box.appendChild(img);
+    addLbDownload(box, url, r.filename || "nara-image.png");
+  }else if(kind === "audio"){
+    const url = URL.createObjectURL(b64ToBlob(r.b64, r.mime || "audio/mpeg"));
+    const au = document.createElement("audio");
+    au.controls = true; au.src = url;
+    box.appendChild(au);
+    addLbDownload(box, url, r.filename || "nara-audio.mp3");
+  }else if(kind === "model3d"){
+    const url = URL.createObjectURL(b64ToBlob(r.b64, "model/gltf-binary"));
+    const view = document.createElement("div");
+    view.className = "viewer";
+    box.appendChild(view);
+    const hint = document.createElement("div");
+    hint.className = "hint";
+    hint.textContent = tx("view3d_hint");
+    box.appendChild(hint);
+    show3D(view, url);
+    addLbDownload(box, url, r.filename || "nara-model.glb");
+  }
+}
+async function openView(f){
+  const lb = document.getElementById("lightbox");
+  document.getElementById("lbtitle").textContent = f.title || "";
+  document.getElementById("lbbody").innerHTML = "";
+  setNote("lbnote", "working", tx("loading"));
+  lb.hidden = false;
+  try{
+    const r = await runJob("view", {id: f.id});
+    setNote("lbnote", "", "");
+    renderViewMedia((r && r.kind) || f.kind, r);
+  }catch(e){ setNote("lbnote", "err", tx("view_error")); }
+}
+function closeView(){
+  document.getElementById("lightbox").hidden = true;
+  document.getElementById("lbbody").innerHTML = "";
 }
 
 /* ---------- say hi ---------- */
@@ -564,6 +681,9 @@ async function init(){
   await loadStrings();
   document.getElementById("hi").addEventListener("click", (e) => doHi(e.currentTarget, "note"));
   document.getElementById("hi2").addEventListener("click", (e) => doHi(e.currentTarget, "note2"));
+  document.getElementById("claimbtn").addEventListener("click", doClaim);
+  document.getElementById("lbclose").addEventListener("click", closeView);
+  document.getElementById("lightbox").addEventListener("click", (e) => { if(e.target.id === "lightbox") closeView(); });
   for(const b of ["chat","create","me"])
     document.getElementById("tabbtn-" + b).addEventListener("click", () => showTab(b));
   document.getElementById("chatsend").addEventListener("click", sendChat);
