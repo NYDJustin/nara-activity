@@ -38,7 +38,17 @@
   "claim_got": "حصلت على",
   "loading": "جارٍ التحميل...",
   "close": "إغلاق",
-  "view_error": "تعذر فتح ذلك الملف."
+  "view_error": "تعذر فتح ذلك الملف.",
+  "tab_home": "الرئيسية",
+  "hub_enter": "دخول",
+  "hub_chat_sub": "تحدث مع نارا، فهي تتذكرك",
+  "hub_create_sub": "صور ونماذج ثلاثية الأبعاد وصوت",
+  "hub_library": "المكتبة",
+  "hub_library_sub": "{n} عمل محفوظ",
+  "hub_adventure": "مغامرات الأحلام",
+  "hub_adventure_sub": "رحلات قصصية ترويها نارا لك وحدك",
+  "hub_soon": "قريبًا",
+  "lang_auto": "تلقائي"
  },
  "de": {
   "chat_error": "Das wurde nicht gesendet. Versuch es noch einmal.",
@@ -79,7 +89,17 @@
   "claim_got": "Du hast bekommen",
   "loading": "Lädt...",
   "close": "Schließen",
-  "view_error": "Diese Datei konnte nicht geöffnet werden."
+  "view_error": "Diese Datei konnte nicht geöffnet werden.",
+  "tab_home": "Start",
+  "hub_enter": "Öffnen",
+  "hub_chat_sub": "Sprich mit Nara, sie erinnert sich an dich",
+  "hub_create_sub": "Bilder, 3D-Modelle und Stimme",
+  "hub_library": "Bibliothek",
+  "hub_library_sub": "{n} Werke gespeichert",
+  "hub_adventure": "Traumabenteuer",
+  "hub_adventure_sub": "Geschichtenreisen, die Nara nur für dich erzählt",
+  "hub_soon": "Bald verfügbar",
+  "lang_auto": "Automatisch"
  },
  "en": {
   "chat_error": "That did not go through. Try again.",
@@ -120,7 +140,17 @@
   "claim_got": "You got",
   "loading": "Loading...",
   "close": "Close",
-  "view_error": "That file could not be opened."
+  "view_error": "That file could not be opened.",
+  "tab_home": "Home",
+  "hub_enter": "Enter",
+  "hub_chat_sub": "Talk with Nara, she remembers you",
+  "hub_create_sub": "Images, 3D models and voice",
+  "hub_library": "Library",
+  "hub_library_sub": "{n} creations saved",
+  "hub_adventure": "Dream Adventures",
+  "hub_adventure_sub": "Story journeys Nara tells just for you",
+  "hub_soon": "Coming soon",
+  "lang_auto": "Auto"
  },
  "es": {
   "chat_error": "Eso no se envió. Inténtalo de nuevo.",
@@ -161,7 +191,17 @@
   "claim_got": "Recibiste",
   "loading": "Cargando...",
   "close": "Cerrar",
-  "view_error": "Ese archivo no se pudo abrir."
+  "view_error": "Ese archivo no se pudo abrir.",
+  "tab_home": "Inicio",
+  "hub_enter": "Entrar",
+  "hub_chat_sub": "Habla con Nara, ella te recuerda",
+  "hub_create_sub": "Imágenes, modelos 3D y voz",
+  "hub_library": "Biblioteca",
+  "hub_library_sub": "{n} creaciones guardadas",
+  "hub_adventure": "Aventuras de ensueño",
+  "hub_adventure_sub": "Viajes de cuento que Nara narra solo para ti",
+  "hub_soon": "Muy pronto",
+  "lang_auto": "Automático"
  },
  "fr": {
   "chat_error": "Ça n'a pas été envoyé. Réessaie.",
@@ -202,7 +242,17 @@
   "claim_got": "Tu as reçu",
   "loading": "Chargement...",
   "close": "Fermer",
-  "view_error": "Impossible d'ouvrir ce fichier."
+  "view_error": "Impossible d'ouvrir ce fichier.",
+  "tab_home": "Accueil",
+  "hub_enter": "Entrer",
+  "hub_chat_sub": "Discute avec Nara, elle se souvient de toi",
+  "hub_create_sub": "Images, modèles 3D et voix",
+  "hub_library": "Bibliothèque",
+  "hub_library_sub": "{n} créations enregistrées",
+  "hub_adventure": "Aventures oniriques",
+  "hub_adventure_sub": "Des voyages contés par Nara rien que pour toi",
+  "hub_soon": "Bientôt",
+  "lang_auto": "Automatique"
  },
  "hi": {
   "chat_error": "यह नहीं भेजा गया। फिर से कोशिश कीजिए।",
@@ -243,7 +293,17 @@
   "claim_got": "आपको मिले",
   "loading": "लोड हो रहा है...",
   "close": "बंद करें",
-  "view_error": "वह फ़ाइल नहीं खुल सकी।"
+  "view_error": "वह फ़ाइल नहीं खुल सकी।",
+  "tab_home": "होम",
+  "hub_enter": "प्रवेश करें",
+  "hub_chat_sub": "नारा से बात करो, वह तुम्हें याद रखती है",
+  "hub_create_sub": "तस्वीरें, 3D मॉडल और आवाज़",
+  "hub_library": "लाइब्रेरी",
+  "hub_library_sub": "{n} रचनाएँ सहेजी गईं",
+  "hub_adventure": "सपनों के रोमांच",
+  "hub_adventure_sub": "कहानी यात्राएँ जो नारा सिर्फ़ तुम्हारे लिए सुनाती है",
+  "hub_soon": "जल्द आ रहा है",
+  "lang_auto": "ऑटो"
  },
  "id": {
   "chat_error": "Pesanmu tidak terkirim. Coba lagi ya.",
@@ -284,7 +344,17 @@
   "claim_got": "Kamu dapat",
   "loading": "Memuat...",
   "close": "Tutup",
-  "view_error": "Berkas itu tidak bisa dibuka."
+  "view_error": "Berkas itu tidak bisa dibuka.",
+  "tab_home": "Beranda",
+  "hub_enter": "Masuk",
+  "hub_chat_sub": "Ngobrol dengan Nara, dia mengingatmu",
+  "hub_create_sub": "Gambar, model 3D, dan suara",
+  "hub_library": "Perpustakaan",
+  "hub_library_sub": "{n} karya tersimpan",
+  "hub_adventure": "Petualangan Mimpi",
+  "hub_adventure_sub": "Kisah perjalanan yang diceritakan Nara khusus untukmu",
+  "hub_soon": "Segera hadir",
+  "lang_auto": "Otomatis"
  },
  "it": {
   "chat_error": "Non è stato inviato. Riprova.",
@@ -325,7 +395,17 @@
   "claim_got": "Hai ricevuto",
   "loading": "Caricamento...",
   "close": "Chiudi",
-  "view_error": "Impossibile aprire quel file."
+  "view_error": "Impossibile aprire quel file.",
+  "tab_home": "Home",
+  "hub_enter": "Entra",
+  "hub_chat_sub": "Parla con Nara, lei si ricorda di te",
+  "hub_create_sub": "Immagini, modelli 3D e voce",
+  "hub_library": "Libreria",
+  "hub_library_sub": "{n} creazioni salvate",
+  "hub_adventure": "Avventure da sogno",
+  "hub_adventure_sub": "Viaggi di storie che Nara racconta solo per te",
+  "hub_soon": "In arrivo",
+  "lang_auto": "Automatico"
  },
  "ja": {
   "chat_error": "送れなかったみたい。もう一度試してね。",
@@ -366,7 +446,17 @@
   "claim_got": "受け取ったコイン",
   "loading": "読み込み中...",
   "close": "閉じる",
-  "view_error": "そのファイルを開けませんでした。"
+  "view_error": "そのファイルを開けませんでした。",
+  "tab_home": "ホーム",
+  "hub_enter": "入る",
+  "hub_chat_sub": "ナラとおしゃべり、彼女はあなたを覚えています",
+  "hub_create_sub": "画像、3Dモデル、音声",
+  "hub_library": "ライブラリ",
+  "hub_library_sub": "{n}件の作品を保存中",
+  "hub_adventure": "夢の冒険",
+  "hub_adventure_sub": "ナラがあなただけに語る物語の旅",
+  "hub_soon": "近日公開",
+  "lang_auto": "自動"
  },
  "ko": {
   "chat_error": "전송되지 않았어요. 다시 시도해주세요.",
@@ -407,7 +497,17 @@
   "claim_got": "받은 코인",
   "loading": "불러오는 중...",
   "close": "닫기",
-  "view_error": "그 파일을 열 수 없었어요."
+  "view_error": "그 파일을 열 수 없었어요.",
+  "tab_home": "홈",
+  "hub_enter": "입장",
+  "hub_chat_sub": "나라와 대화하세요, 그녀는 당신을 기억해요",
+  "hub_create_sub": "이미지, 3D 모델, 음성",
+  "hub_library": "라이브러리",
+  "hub_library_sub": "작품 {n}개 저장됨",
+  "hub_adventure": "꿈의 모험",
+  "hub_adventure_sub": "나라가 당신만을 위해 들려주는 이야기 여행",
+  "hub_soon": "곧 출시",
+  "lang_auto": "자동"
  },
  "nl": {
   "chat_error": "Dat is niet verzonden. Probeer het opnieuw.",
@@ -448,7 +548,17 @@
   "claim_got": "Je kreeg",
   "loading": "Laden...",
   "close": "Sluiten",
-  "view_error": "Dat bestand kon niet worden geopend."
+  "view_error": "Dat bestand kon niet worden geopend.",
+  "tab_home": "Home",
+  "hub_enter": "Openen",
+  "hub_chat_sub": "Praat met Nara, ze onthoudt je",
+  "hub_create_sub": "Afbeeldingen, 3D-modellen en stem",
+  "hub_library": "Bibliotheek",
+  "hub_library_sub": "{n} creaties opgeslagen",
+  "hub_adventure": "Droomavonturen",
+  "hub_adventure_sub": "Verhalenreizen die Nara alleen voor jou vertelt",
+  "hub_soon": "Binnenkort",
+  "lang_auto": "Automatisch"
  },
  "pl": {
   "chat_error": "To się nie wysłało. Spróbuj ponownie.",
@@ -489,7 +599,17 @@
   "claim_got": "Dostałeś",
   "loading": "Ładowanie...",
   "close": "Zamknij",
-  "view_error": "Nie udało się otworzyć tego pliku."
+  "view_error": "Nie udało się otworzyć tego pliku.",
+  "tab_home": "Start",
+  "hub_enter": "Wejdź",
+  "hub_chat_sub": "Porozmawiaj z Narą, ona cię pamięta",
+  "hub_create_sub": "Obrazy, modele 3D i głos",
+  "hub_library": "Biblioteka",
+  "hub_library_sub": "{n} zapisanych prac",
+  "hub_adventure": "Senna przygoda",
+  "hub_adventure_sub": "Podróże z opowieściami, które Nara snuje tylko dla ciebie",
+  "hub_soon": "Wkrótce",
+  "lang_auto": "Automatycznie"
  },
  "pt": {
   "chat_error": "Isso não foi enviado. Tente de novo.",
@@ -530,7 +650,17 @@
   "claim_got": "Você ganhou",
   "loading": "Carregando...",
   "close": "Fechar",
-  "view_error": "Não foi possível abrir esse arquivo."
+  "view_error": "Não foi possível abrir esse arquivo.",
+  "tab_home": "Início",
+  "hub_enter": "Entrar",
+  "hub_chat_sub": "Converse com a Nara, ela se lembra de você",
+  "hub_create_sub": "Imagens, modelos 3D e voz",
+  "hub_library": "Biblioteca",
+  "hub_library_sub": "{n} criações salvas",
+  "hub_adventure": "Aventuras dos Sonhos",
+  "hub_adventure_sub": "Jornadas de história que a Nara conta só para você",
+  "hub_soon": "Em breve",
+  "lang_auto": "Automático"
  },
  "ru": {
   "chat_error": "Не отправилось. Попробуй ещё раз.",
@@ -571,7 +701,17 @@
   "claim_got": "Вы получили",
   "loading": "Загрузка...",
   "close": "Закрыть",
-  "view_error": "Не удалось открыть этот файл."
+  "view_error": "Не удалось открыть этот файл.",
+  "tab_home": "Главная",
+  "hub_enter": "Войти",
+  "hub_chat_sub": "Общайся с Нарой, она тебя помнит",
+  "hub_create_sub": "Картинки, 3D-модели и голос",
+  "hub_library": "Библиотека",
+  "hub_library_sub": "Сохранено работ: {n}",
+  "hub_adventure": "Приключения во сне",
+  "hub_adventure_sub": "Сказочные путешествия, которые Нара рассказывает только тебе",
+  "hub_soon": "Скоро",
+  "lang_auto": "Авто"
  },
  "th": {
   "chat_error": "ส่งไม่สำเร็จ ลองอีกครั้งนะ",
@@ -612,7 +752,17 @@
   "claim_got": "คุณได้รับ",
   "loading": "กำลังโหลด...",
   "close": "ปิด",
-  "view_error": "เปิดไฟล์นั้นไม่ได้"
+  "view_error": "เปิดไฟล์นั้นไม่ได้",
+  "tab_home": "หน้าแรก",
+  "hub_enter": "เข้าสู่",
+  "hub_chat_sub": "คุยกับนาระ เธอจำคุณได้",
+  "hub_create_sub": "รูปภาพ โมเดล 3D และเสียง",
+  "hub_library": "ห้องสมุด",
+  "hub_library_sub": "บันทึกผลงานแล้ว {n} ชิ้น",
+  "hub_adventure": "ผจญภัยในฝัน",
+  "hub_adventure_sub": "การเดินทางในนิทานที่นาระเล่าให้คุณฟังคนเดียว",
+  "hub_soon": "เร็ว ๆ นี้",
+  "lang_auto": "อัตโนมัติ"
  },
  "tr": {
   "chat_error": "Bu gönderilemedi. Tekrar dene.",
@@ -653,7 +803,17 @@
   "claim_got": "Kazandın",
   "loading": "Yükleniyor...",
   "close": "Kapat",
-  "view_error": "O dosya açılamadı."
+  "view_error": "O dosya açılamadı.",
+  "tab_home": "Ana sayfa",
+  "hub_enter": "Gir",
+  "hub_chat_sub": "Nara ile konuş, seni hatırlar",
+  "hub_create_sub": "Görseller, 3D modeller ve ses",
+  "hub_library": "Kütüphane",
+  "hub_library_sub": "{n} eser kaydedildi",
+  "hub_adventure": "Rüya Maceraları",
+  "hub_adventure_sub": "Nara'nın sadece senin için anlattığı hikaye yolculukları",
+  "hub_soon": "Çok yakında",
+  "lang_auto": "Otomatik"
  },
  "uk": {
   "chat_error": "Не надіслалося. Спробуй ще раз.",
@@ -694,7 +854,17 @@
   "claim_got": "Ви отримали",
   "loading": "Завантаження...",
   "close": "Закрити",
-  "view_error": "Не вдалося відкрити цей файл."
+  "view_error": "Не вдалося відкрити цей файл.",
+  "tab_home": "Головна",
+  "hub_enter": "Увійти",
+  "hub_chat_sub": "Спілкуйся з Нарою, вона тебе пам'ятає",
+  "hub_create_sub": "Зображення, 3D-моделі та голос",
+  "hub_library": "Бібліотека",
+  "hub_library_sub": "Збережено робіт: {n}",
+  "hub_adventure": "Пригоди уві сні",
+  "hub_adventure_sub": "Казкові подорожі, які Нара розповідає лише тобі",
+  "hub_soon": "Незабаром",
+  "lang_auto": "Авто"
  },
  "vi": {
   "chat_error": "Chưa gửi được. Hãy thử lại.",
@@ -735,7 +905,17 @@
   "claim_got": "Bạn nhận được",
   "loading": "Đang tải...",
   "close": "Đóng",
-  "view_error": "Không mở được tệp đó."
+  "view_error": "Không mở được tệp đó.",
+  "tab_home": "Trang chủ",
+  "hub_enter": "Vào",
+  "hub_chat_sub": "Trò chuyện với Nara, cô ấy nhớ bạn",
+  "hub_create_sub": "Hình ảnh, mô hình 3D và giọng nói",
+  "hub_library": "Thư viện",
+  "hub_library_sub": "{n} tác phẩm đã lưu",
+  "hub_adventure": "Phiêu lưu trong mơ",
+  "hub_adventure_sub": "Những chuyến đi kể chuyện Nara dành riêng cho bạn",
+  "hub_soon": "Sắp ra mắt",
+  "lang_auto": "Tự động"
  },
  "zh": {
   "chat_error": "没有发送成功。再试一次吧。",
@@ -776,6 +956,16 @@
   "claim_got": "获得金币",
   "loading": "加载中...",
   "close": "关闭",
-  "view_error": "无法打开那个文件。"
+  "view_error": "无法打开那个文件。",
+  "tab_home": "主页",
+  "hub_enter": "进入",
+  "hub_chat_sub": "和娜拉聊天，她记得你",
+  "hub_create_sub": "图片、3D模型和语音",
+  "hub_library": "图书馆",
+  "hub_library_sub": "已保存 {n} 件作品",
+  "hub_adventure": "梦境冒险",
+  "hub_adventure_sub": "娜拉只为你讲述的故事之旅",
+  "hub_soon": "即将推出",
+  "lang_auto": "自动"
  }
 }

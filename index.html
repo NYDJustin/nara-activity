@@ -128,6 +128,25 @@
   #lbbody img{width:100%; border-radius:12px; border:1px solid var(--border)}
   #lbbody audio{width:100%}
   ul.lib li{cursor:pointer}
+  .chips{display:flex; gap:8px; flex-wrap:wrap; margin:2px 0 14px}
+  .chip{background:rgba(255,255,255,.04); border:1px solid var(--border); border-radius:99px; padding:6px 12px; font-size:13.5px; color:var(--muted)}
+  .chip b{color:var(--accent2); font-weight:700}
+  .modecards{display:flex; flex-direction:column; gap:12px; margin-top:6px}
+  .modecard{position:relative; border-radius:14px; overflow:hidden; border:1px solid var(--border); min-height:118px; display:block; text-align:left; width:100%; padding:0; background-size:cover; background-position:center; cursor:pointer; font:inherit; color:var(--text)}
+  .modecard .shade{position:absolute; inset:0; background:linear-gradient(90deg, rgba(7,8,12,.84) 32%, rgba(7,8,12,.22) 78%)}
+  [dir="rtl"] .modecard .shade{background:linear-gradient(270deg, rgba(7,8,12,.84) 32%, rgba(7,8,12,.22) 78%)}
+  .modecard .mc{position:relative; display:block; padding:14px 16px}
+  .modecard .num{display:block; color:var(--accent); font-weight:800; font-size:12.5px; letter-spacing:.14em}
+  .modecard .ttl{display:block; font-size:19px; font-weight:800; margin:2px 0}
+  .modecard .sub{display:block; color:#cfd8e6; font-size:13.5px}
+  .modecard .enter{position:absolute; top:12px; inset-inline-end:12px; background:var(--accent); color:var(--accent-ink); border-radius:99px; padding:5px 13px; font-size:12.5px; font-weight:800; letter-spacing:.08em}
+  .modecard .soonpill{position:absolute; top:12px; inset-inline-end:12px; background:rgba(10,11,16,.72); color:var(--accent2); border:1px solid var(--accent); border-radius:99px; padding:5px 13px; font-size:12.5px; font-weight:700}
+  .modecard.soon{cursor:default}
+  .claimcard{background:rgba(201,164,92,.08); border:1px solid rgba(201,164,92,.45); border-radius:14px; padding:14px 16px; margin:0 0 14px}
+  .claimcard .ct{font-weight:700; font-size:15.5px}
+  .langrow{display:flex; align-items:center; gap:10px; margin-top:16px}
+  .langrow label{color:var(--muted); font-size:14.5px}
+  select.langsel{flex:1; background:var(--surface-alt); color:var(--text); border:1px solid var(--border); border-radius:10px; padding:9px 10px; font:inherit; font-size:14.5px}
 </style>
 </head>
 <body>
@@ -138,10 +157,59 @@
     <p class="tag" id="tagline"></p>
 
     <nav class="tabs" id="tabs">
+      <button class="tabbtn" id="tabbtn-home" type="button" data-tab="home" disabled></button>
       <button class="tabbtn" id="tabbtn-chat" type="button" data-tab="chat" disabled></button>
       <button class="tabbtn" id="tabbtn-create" type="button" data-tab="create" disabled></button>
       <button class="tabbtn" id="tabbtn-me" type="button" data-tab="me" disabled></button>
     </nav>
+
+    <div id="panel-home" class="panel" hidden>
+      <div class="chips" id="chipsrow" style="display:none">
+        <span class="chip" id="chipcoins"></span>
+        <span class="chip" id="chipmoon"></span>
+        <span class="chip" id="chipusage"></span>
+      </div>
+      <div class="claimcard" id="claimcard" hidden>
+        <div class="ct" id="claimtitle"></div>
+        <button class="primary wide" id="homeclaim" type="button" style="margin-top:10px"></button>
+        <div class="note" id="homenote"></div>
+      </div>
+      <div class="modecards">
+        <button class="modecard" id="card-chat" type="button" style="background-image:url('card-chat.jpg')">
+          <span class="shade"></span><span class="mc">
+            <span class="num">01</span>
+            <span class="ttl" id="cardchat-t"></span>
+            <span class="sub" id="cardchat-s"></span>
+          </span><span class="enter" id="cardchat-e"></span>
+        </button>
+        <button class="modecard" id="card-create" type="button" style="background-image:url('card-create.jpg')">
+          <span class="shade"></span><span class="mc">
+            <span class="num">02</span>
+            <span class="ttl" id="cardcreate-t"></span>
+            <span class="sub" id="cardcreate-s"></span>
+          </span><span class="enter" id="cardcreate-e"></span>
+        </button>
+        <button class="modecard" id="card-lib" type="button" style="background-image:url('card-library.jpg')">
+          <span class="shade"></span><span class="mc">
+            <span class="num">03</span>
+            <span class="ttl" id="cardlib-t"></span>
+            <span class="sub" id="cardlib-s"></span>
+          </span><span class="enter" id="cardlib-e"></span>
+        </button>
+        <div class="modecard soon" style="background-image:url('card-adventure.jpg')">
+          <span class="shade"></span><span class="mc">
+            <span class="num">04</span>
+            <span class="ttl" id="cardadv-t"></span>
+            <span class="sub" id="cardadv-s"></span>
+          </span><span class="soonpill" id="cardadv-p"></span>
+        </div>
+      </div>
+      <div class="langrow">
+        <label for="langsel" id="langlabel"></label>
+        <select class="langsel" id="langsel"></select>
+      </div>
+      <div class="note" id="langnote"></div>
+    </div>
 
     <div id="panel-showcase">
       <h2 id="showcase_title"></h2>
@@ -234,7 +302,14 @@ const FALLBACK_EN = {
   me_premium:"Nara Premium member", claim:"Claim daily coins",
   claim_done:"Daily coins claimed", claim_got:"You got",
   loading:"Loading...", close:"Close",
-  view_error:"That file could not be opened."
+  view_error:"That file could not be opened.",
+  tab_home:"Home", hub_enter:"Enter",
+  hub_chat_sub:"Talk with Nara, she remembers you",
+  hub_create_sub:"Images, 3D models and voice",
+  hub_library:"Library", hub_library_sub:"{n} creations saved",
+  hub_adventure:"Dream Adventures",
+  hub_adventure_sub:"Story journeys Nara tells just for you",
+  hub_soon:"Coming soon", lang_auto:"Auto"
 };
 let S = null, lang = "en", accessToken = null, inDiscord = false, meUser = null;
 
@@ -262,6 +337,21 @@ function applyStrings(){
   document.getElementById("tabbtn-chat").textContent = tx("tab_chat");
   document.getElementById("tabbtn-create").textContent = tx("tab_create");
   document.getElementById("tabbtn-me").textContent = tx("tab_me");
+  document.getElementById("tabbtn-home").textContent = tx("tab_home");
+  document.getElementById("cardchat-t").textContent = tx("tab_chat");
+  document.getElementById("cardchat-s").textContent = tx("hub_chat_sub");
+  document.getElementById("cardchat-e").textContent = tx("hub_enter");
+  document.getElementById("cardcreate-t").textContent = tx("tab_create");
+  document.getElementById("cardcreate-s").textContent = tx("hub_create_sub");
+  document.getElementById("cardcreate-e").textContent = tx("hub_enter");
+  document.getElementById("cardlib-t").textContent = tx("hub_library");
+  document.getElementById("cardlib-e").textContent = tx("hub_enter");
+  document.getElementById("cardadv-t").textContent = tx("hub_adventure");
+  document.getElementById("cardadv-s").textContent = tx("hub_adventure_sub");
+  document.getElementById("cardadv-p").textContent = tx("hub_soon");
+  document.getElementById("langlabel").textContent = tx("me_language");
+  document.getElementById("claimtitle").textContent = tx("claim");
+  renderLibCount();
   document.getElementById("chatinput").placeholder = tx("chat_placeholder");
   document.getElementById("chatsend").textContent = tx("chat_send");
   document.getElementById("prompt").placeholder = tx("create_prompt_placeholder");
@@ -288,11 +378,12 @@ function sleep(ms){ return new Promise(res => setTimeout(res, ms)); }
 let currentTab = "showcase";
 function showTab(name){
   currentTab = name;
-  for(const p of ["showcase","chat","create","me"])
+  for(const p of ["showcase","home","chat","create","me"])
     document.getElementById("panel-" + p).hidden = (p !== name);
-  for(const b of ["chat","create","me"])
+  for(const b of ["home","chat","create","me"])
     document.getElementById("tabbtn-" + b).classList.toggle("active", b === name);
   if(name === "me") loadMe();
+  if(name === "home") loadHome();
 }
 
 /* ---------- generic job runner ---------- */
@@ -503,7 +594,7 @@ async function onGenerate(){
     setNote("createstatus", "", "");
     document.getElementById("createbar").hidden = true;
     renderCreateResult(createKind, result);
-    meLoaded = false;
+    meLoaded = false; homeLoaded = false; profileCache = null; libCache = null;
   }catch(e){
     if(seq !== createSeq) return;
     if(String(e && e.message) !== "superseded")
@@ -527,8 +618,9 @@ async function loadMe(){
   if(meLoading || meLoaded || !accessToken) return;
   meLoading = true;
   try{
-    const p = await runJob("profile", {});
+    const p = await getProfile();
     if(p){
+      syncLangFromProfile(p);
       if(p.name) document.getElementById("mename").textContent = p.name;
       const l = pickLang(p.lang || lang);
       document.getElementById("melang").textContent = tx("me_language") + ": " + (LANG_NAMES[l] || l);
@@ -545,7 +637,7 @@ async function loadMe(){
   }catch(e){ /* profile lines stay as they are */ }
   document.getElementById("liblist").innerHTML = "";
   try{
-    const lib = await runJob("library", {});
+    const lib = await getLibrary();
     const ul = document.getElementById("liblist");
     ul.innerHTML = "";
     const files = (lib && lib.files) || [];
@@ -560,36 +652,136 @@ async function loadMe(){
   meLoaded = true;
 }
 
+/* ---------- shared profile / library fetchers ---------- */
+let profileCache = null, profileAt = 0, libCache = null, libAt = 0, libCount = null;
+let langSelValue = null;
+async function getProfile(){
+  if(profileCache && Date.now() - profileAt < 60000) return profileCache;
+  const p = await runJob("profile", {});
+  if(p){ profileCache = p; profileAt = Date.now(); }
+  return p;
+}
+async function getLibrary(){
+  if(libCache && Date.now() - libAt < 60000) return libCache;
+  const lib = await runJob("library", {});
+  if(lib){ libCache = lib; libAt = Date.now(); libCount = ((lib && lib.files) || []).length; }
+  return lib;
+}
+function renderLibCount(){
+  const el = document.getElementById("cardlib-s");
+  if(el) el.textContent = (libCount === null) ? "" : tx("hub_library_sub").replace("{n}", libCount);
+}
+function syncLangFromProfile(p){
+  if(!p || !p.lang) return;
+  const l = pickLang(p.lang);
+  langSelValue = p.lang_manual ? l : "auto";
+  if(l !== lang){ lang = l; applyStrings(); }
+  buildLangOptions();
+}
+
+/* ---------- home hub ---------- */
+let homeLoading = false, homeLoaded = false;
+async function loadHome(){
+  if(homeLoading || homeLoaded || !accessToken) return;
+  homeLoading = true;
+  try{
+    const p = await getProfile();
+    if(p){
+      syncLangFromProfile(p);
+      let any = false;
+      if(p.coins !== undefined && p.coins !== null){
+        document.getElementById("chipcoins").innerHTML = tx("me_coins") + ": <b>" + p.coins + "</b>"; any = true;
+      }
+      if(p.moonstones !== undefined && p.moonstones !== null){
+        document.getElementById("chipmoon").innerHTML = tx("me_moonstones") + ": <b>" + p.moonstones + "</b>"; any = true;
+      }
+      if(p.usage_today !== undefined && p.usage_today !== null){
+        document.getElementById("chipusage").innerHTML = tx("me_usage") + ": <b>" + p.usage_today + "</b>"; any = true;
+      }
+      if(any) document.getElementById("chipsrow").style.display = "";
+      updateClaim(p);
+    }
+  }catch(e){ /* chips stay hidden */ }
+  try{ await getLibrary(); renderLibCount(); }catch(e){ /* count stays blank */ }
+  homeLoading = false;
+  homeLoaded = true;
+}
+function buildLangOptions(){
+  const sel = document.getElementById("langsel");
+  if(!sel) return;
+  sel.innerHTML = "";
+  const o0 = document.createElement("option");
+  o0.value = "auto"; o0.textContent = tx("lang_auto");
+  sel.appendChild(o0);
+  for(const c of SUPPORTED){
+    const o = document.createElement("option");
+    o.value = c; o.textContent = LANG_NAMES[c];
+    sel.appendChild(o);
+  }
+  sel.value = langSelValue || lang;
+}
+async function onLangPick(){
+  const sel = document.getElementById("langsel");
+  const v = sel.value;
+  if(!accessToken) return;
+  sel.disabled = true;
+  setNote("langnote", "working", tx("create_working"));
+  try{
+    await runJob("setlang", {choice: v});
+    profileCache = null;
+    langSelValue = v;
+    if(v !== "auto") lang = v;
+    applyStrings(); buildLangOptions();
+    setNote("langnote", "ok", tx("me_language") + ": " + (v === "auto" ? tx("lang_auto") : (LANG_NAMES[v] || v)));
+    homeLoaded = false; meLoaded = false;
+  }catch(e){ setNote("langnote", "err", tx("create_error")); }
+  sel.disabled = false;
+}
+
 /* ---------- daily claim + library viewer ---------- */
 let claimState = null;
 function updateClaim(p){
   const btn = document.getElementById("claimbtn");
+  const hbtn = document.getElementById("homeclaim");
+  const card = document.getElementById("claimcard");
   if(!p || p.claim_amount === undefined || p.claim_amount === null){
-    btn.hidden = true; return;
+    btn.hidden = true; card.hidden = true; return;
   }
   claimState = p;
-  btn.hidden = false;
-  if(p.claimed){ btn.disabled = true; btn.textContent = tx("claim_done"); }
-  else { btn.disabled = false; btn.textContent = tx("claim") + " · " + p.claim_amount; }
+  btn.hidden = false; card.hidden = false;
+  const label = p.claimed ? tx("claim_done") : tx("claim") + " · " + p.claim_amount;
+  for(const b of [btn, hbtn]){ b.disabled = !!p.claimed; b.textContent = label; }
+  document.getElementById("claimtitle").textContent = tx("claim");
 }
 async function doClaim(){
   const btn = document.getElementById("claimbtn");
-  btn.disabled = true;
+  const hbtn = document.getElementById("homeclaim");
+  btn.disabled = true; hbtn.disabled = true;
   setNote("claimnote", "working", tx("create_working"));
+  setNote("homenote", "working", tx("create_working"));
   try{
     const r = await runJob("claim", {});
     if(r && r.claimed_now){
       setNote("claimnote", "ok", tx("claim_got") + " " + r.amount);
-      if(r.coins !== undefined && r.coins !== null)
+      setNote("homenote", "ok", tx("claim_got") + " " + r.amount);
+      if(r.coins !== undefined && r.coins !== null){
         document.getElementById("mecoins").textContent = tx("me_coins") + ": " + r.coins;
+        document.getElementById("chipcoins").innerHTML = tx("me_coins") + ": <b>" + r.coins + "</b>";
+        if(profileCache) profileCache.coins = r.coins;
+      }
       if(claimState) claimState.claimed = true;
     }else if(r && r.reason === "claimed"){
       setNote("claimnote", "", tx("claim_done"));
+      setNote("homenote", "", tx("claim_done"));
       if(claimState) claimState.claimed = true;
     }else{
       setNote("claimnote", "err", tx("create_error"));
+      setNote("homenote", "err", tx("create_error"));
     }
-  }catch(e){ setNote("claimnote", "err", tx("create_error")); }
+  }catch(e){
+    setNote("claimnote", "err", tx("create_error"));
+    setNote("homenote", "err", tx("create_error"));
+  }
   updateClaim(claimState);
 }
 function addLbDownload(box, url, name){
@@ -665,7 +857,7 @@ async function doHi(btn, noteId){
 
 /* ---------- app entry ---------- */
 function enterApp(auth){
-  for(const b of ["chat","create","me"])
+  for(const b of ["home","chat","create","me"])
     document.getElementById("tabbtn-" + b).disabled = false;
   if(auth && auth.user){
     meUser = auth.user;
@@ -676,16 +868,22 @@ function enterApp(auth){
     document.getElementById("melang").textContent =
       tx("me_language") + ": " + (LANG_NAMES[lang] || lang);
   }
-  showTab("chat");
+  showTab("home");
 }
 async function init(){
   await loadStrings();
   document.getElementById("hi").addEventListener("click", (e) => doHi(e.currentTarget, "note"));
   document.getElementById("hi2").addEventListener("click", (e) => doHi(e.currentTarget, "note2"));
   document.getElementById("claimbtn").addEventListener("click", doClaim);
+  document.getElementById("homeclaim").addEventListener("click", doClaim);
+  document.getElementById("card-chat").addEventListener("click", () => showTab("chat"));
+  document.getElementById("card-create").addEventListener("click", () => showTab("create"));
+  document.getElementById("card-lib").addEventListener("click", () => showTab("me"));
+  document.getElementById("langsel").addEventListener("change", onLangPick);
+  buildLangOptions();
   document.getElementById("lbclose").addEventListener("click", closeView);
   document.getElementById("lightbox").addEventListener("click", (e) => { if(e.target.id === "lightbox") closeView(); });
-  for(const b of ["chat","create","me"])
+  for(const b of ["home","chat","create","me"])
     document.getElementById("tabbtn-" + b).addEventListener("click", () => showTab(b));
   document.getElementById("chatsend").addEventListener("click", sendChat);
   document.getElementById("chatinput").addEventListener("keydown", (e) => {
