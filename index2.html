@@ -157,6 +157,20 @@
   .playerchip img{width:40px; height:40px; border-radius:50%; border:2px solid var(--accent); background:var(--surface-alt)}
   .playerchip .pn{font-weight:700; font-size:16px}
   .playerchip .pp{color:var(--accent2); font-size:12.5px; font-weight:700}
+  h3{margin:20px 0 4px; font-size:17px}
+  .bigcoins{font-size:21px; font-weight:800; color:var(--accent2); margin-top:4px}
+  .reels{display:flex; gap:10px; justify-content:center; margin:14px 0 8px}
+  .reel{width:74px; height:74px; border-radius:14px; background:var(--surface-alt); border:1px solid var(--border); display:flex; align-items:center; justify-content:center; font-size:38px}
+  .reel.spinning{animation:reelshake .12s infinite}
+  @keyframes reelshake{0%{transform:translateY(0)}50%{transform:translateY(-3px)}100%{transform:translateY(0)}}
+  .chipsel{display:flex; gap:8px; flex-wrap:wrap; margin:10px 0}
+  .chipbtn{padding:8px 14px; border-radius:999px; border:1px solid var(--border); background:var(--surface-alt); color:var(--text); font:inherit; font-weight:700; cursor:pointer}
+  .chipbtn.sel{background:var(--accent); color:var(--accent-ink); border-color:transparent}
+  .pickrow{display:flex; gap:8px; margin:10px 0}
+  .pickbtn{flex:1; padding:12px 0; border-radius:12px; border:1px solid var(--border); background:var(--surface-alt); color:var(--text); font:inherit; font-size:18px; font-weight:800; cursor:pointer}
+  .pickbtn.sel{background:var(--accent); color:var(--accent-ink); border-color:transparent}
+  .plist{margin:8px 0; font-size:14.5px}
+  .plist div{display:flex; justify-content:space-between; padding:5px 0; border-bottom:1px solid var(--border)}
   .chip.skel{min-width:92px; min-height:30px}
   .skel{position:relative; overflow:hidden; color:transparent !important; pointer-events:none}
   .skel *{visibility:hidden}
@@ -181,6 +195,7 @@
       <button class="tabbtn" id="tabbtn-home" type="button" data-tab="home" disabled></button>
       <button class="tabbtn" id="tabbtn-chat" type="button" data-tab="chat" disabled></button>
       <button class="tabbtn" id="tabbtn-create" type="button" data-tab="create" disabled></button>
+      <button class="tabbtn" id="tabbtn-casino" type="button" data-tab="casino" disabled></button>
       <button class="tabbtn" id="tabbtn-me" type="button" data-tab="me" disabled></button>
     </nav>
 
@@ -217,16 +232,23 @@
             <span class="sub" id="cardcreate-s"></span>
           </span><span class="enter" id="cardcreate-e"></span>
         </button>
-        <button class="modecard" id="card-lib" type="button" style="background-image:url('card-library.jpg')">
+        <button class="modecard" id="card-casino" type="button" style="background-image:url('card-casino.jpg')">
           <span class="shade"></span><span class="mc">
             <span class="num">03</span>
+            <span class="ttl" id="cardcasino-t"></span>
+            <span class="sub" id="cardcasino-s"></span>
+          </span><span class="enter" id="cardcasino-e"></span>
+        </button>
+        <button class="modecard" id="card-lib" type="button" style="background-image:url('card-library.jpg')">
+          <span class="shade"></span><span class="mc">
+            <span class="num">04</span>
             <span class="ttl" id="cardlib-t"></span>
             <span class="sub" id="cardlib-s"></span>
           </span><span class="enter" id="cardlib-e"></span>
         </button>
         <div class="modecard soon" style="background-image:url('card-adventure.jpg')">
           <span class="shade"></span><span class="mc">
-            <span class="num">04</span>
+            <span class="num">05</span>
             <span class="ttl" id="cardadv-t"></span>
             <span class="sub" id="cardadv-s"></span>
           </span><span class="soonpill" id="cardadv-p"></span>
@@ -275,6 +297,26 @@
       <div id="result"></div>
     </div>
 
+    <div id="panel-casino" class="panel" hidden>
+      <div class="bigcoins"><span id="cacoinslabel"></span>: <span id="cacoins">...</span></div>
+      <p class="note" id="castats"></p>
+      <h3 id="caslotstitle"></h3>
+      <div class="reels"><div class="reel" id="reel0">🍒</div><div class="reel" id="reel1">🍋</div><div class="reel" id="reel2">🔔</div></div>
+      <div class="chipsel" id="slotbets"></div>
+      <button class="primary" id="spinbtn" type="button"></button>
+      <p class="note" id="slotsnote"></p>
+      <p class="note" id="paytable"></p>
+      <h3 id="arenatitle"></h3>
+      <p class="note" id="arenasub"></p>
+      <p class="note" id="arenaround"></p>
+      <div class="plist" id="arenaplayers"></div>
+      <p class="note" id="arenapot"></p>
+      <div class="pickrow" id="pickrow"></div>
+      <div class="chipsel" id="arenastakes"></div>
+      <button class="primary" id="joinbtn" type="button"></button>
+      <p class="note" id="arenanote"></p>
+      <p class="note" id="arenalast"></p>
+    </div>
     <div id="panel-me" class="panel" hidden>
       <div class="mehead">
         <img id="avatar" alt="">
@@ -337,7 +379,7 @@ const FALLBACK_EN = {
   hub_library:"Library", hub_library_sub:"{n} creations saved",
   hub_adventure:"Dream Adventures",
   hub_adventure_sub:"Story journeys Nara tells just for you",
-  hub_soon:"Coming soon", lang_auto:"Auto"
+  hub_soon:"Coming soon", lang_auto:"Auto", tab_casino:"Casino", hub_casino:"Casino", hub_casino_sub:"Slots and the shared dice arena", casino_slots:"Slots", casino_spin:"Spin", casino_bet:"Bet", casino_payout:"Payout", casino_win:"You won {n} coins!", casino_loss:"No win this time.", casino_push:"Your stake is back.", casino_jackpot:"JACKPOT! Three gems!", casino_paytable:"Three of a kind: 🍒 4x · 🍋 6x · 🔔 12x · ⭐ 30x · 💎 150x. Two cherries or two lemons return your stake.", casino_funds:"Not enough coins for that bet.", casino_stats:"Wins {w} · Losses {l} · Biggest win {b}", arena_title:"Dice Arena", arena_sub:"Everyone guesses the same die. Guess right and split the pot.", arena_pot:"Pot", arena_round:"Round {n} ends in {s}s", arena_join:"Join round", arena_joined:"You are in: {pick} with {stake} coins.", arena_last:"Last round: rolled {d}", arena_refunded:"Last round: not enough players or no winner, all stakes returned.", arena_winners:"Winners: {list}", arena_players:"Players"
 };
 let S = null, lang = "en", accessToken = null, inDiscord = false, meUser = null;
 
@@ -372,6 +414,17 @@ function applyStrings(){
   document.getElementById("cardcreate-t").textContent = tx("tab_create");
   document.getElementById("cardcreate-s").textContent = tx("hub_create_sub");
   document.getElementById("cardcreate-e").textContent = tx("hub_enter");
+  document.getElementById("tabbtn-casino").textContent = tx("tab_casino");
+  document.getElementById("cardcasino-t").textContent = tx("hub_casino");
+  document.getElementById("cardcasino-s").textContent = tx("hub_casino_sub");
+  document.getElementById("cardcasino-e").textContent = tx("hub_enter");
+  document.getElementById("cacoinslabel").textContent = tx("me_coins");
+  document.getElementById("caslotstitle").textContent = tx("casino_slots");
+  document.getElementById("spinbtn").textContent = tx("casino_spin");
+  document.getElementById("paytable").textContent = tx("casino_paytable");
+  document.getElementById("arenatitle").textContent = tx("arena_title");
+  document.getElementById("arenasub").textContent = tx("arena_sub");
+  document.getElementById("joinbtn").textContent = tx("arena_join");
   document.getElementById("cardlib-t").textContent = tx("hub_library");
   document.getElementById("cardlib-e").textContent = tx("hub_enter");
   document.getElementById("cardadv-t").textContent = tx("hub_adventure");
@@ -406,12 +459,14 @@ function sleep(ms){ return new Promise(res => setTimeout(res, ms)); }
 let currentTab = "showcase";
 function showTab(name){
   currentTab = name;
-  for(const p of ["showcase","home","chat","create","me"])
+  for(const p of ["showcase","home","chat","create","casino","me"])
     document.getElementById("panel-" + p).hidden = (p !== name);
-  for(const b of ["home","chat","create","me"])
+  for(const b of ["home","chat","create","casino","me"])
     document.getElementById("tabbtn-" + b).classList.toggle("active", b === name);
   if(name === "me") loadMe();
   if(name === "home"){ primeHomeSkeleton(); loadHome(); }
+  if(name === "casino"){ loadCasino(); startArenaPoll(); }
+  else stopArenaPoll();
 }
 function primeHomeSkeleton(){
   if(homeLoaded || !accessToken) return;
@@ -910,9 +965,157 @@ async function doHi(btn, noteId){
   }
 }
 
+
+/* ---------- casino ---------- */
+let casinoLoaded = false, slotBet = 50, arenaPick = 4, arenaStake = 50;
+let arenaTimer = null, spinTimer = null;
+const SLOT_SYMS = ["🍒", "🍋", "🔔", "⭐", "💎"];
+function fmtNum(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+function chipRow(el, values, current, cb){
+  el.innerHTML = "";
+  for(const v of values){
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "chipbtn" + (v === current ? " sel" : "");
+    b.textContent = v;
+    b.addEventListener("click", () => { cb(v); chipRow(el, values, v, cb); });
+    el.appendChild(b);
+  }
+}
+async function loadCasino(){
+  if(casinoLoaded || !accessToken) return;
+  try{
+    const c = await runJob("casino", {});
+    casinoLoaded = true;
+    document.getElementById("cacoins").textContent = fmtNum(c.coins);
+    document.getElementById("castats").textContent =
+      tx("casino_stats").replace("{w}", c.wins).replace("{l}", c.losses)
+        .replace("{b}", fmtNum(c.biggest_win));
+    slotBet = c.slots_default;
+    chipRow(document.getElementById("slotbets"),
+      [10, 50, 100, 200].filter(v => v >= c.slots_min && v <= c.slots_max),
+      slotBet, v => { slotBet = v; });
+    arenaStake = 50;
+    chipRow(document.getElementById("arenastakes"),
+      [10, 50, 100, 500].filter(v => v >= c.bet_min && v <= c.bet_max),
+      arenaStake, v => { arenaStake = v; });
+    buildPickRow();
+    renderArena(c.arena);
+  }catch(e){ /* kunjungan berikutnya mencoba lagi */ }
+}
+function buildPickRow(){
+  const el = document.getElementById("pickrow");
+  el.innerHTML = "";
+  for(let n = 1; n <= 6; n++){
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "pickbtn" + (n === arenaPick ? " sel" : "");
+    b.textContent = n;
+    b.addEventListener("click", () => { arenaPick = n; buildPickRow(); });
+    el.appendChild(b);
+  }
+}
+function renderArena(a){
+  if(!a) return;
+  document.getElementById("arenaround").textContent =
+    tx("arena_round").replace("{n}", a.round_id).replace("{s}", a.ends_in);
+  document.getElementById("arenapot").textContent =
+    tx("arena_pot") + ": " + fmtNum(a.pot) + " · " +
+    tx("arena_players") + ": " + a.players.length;
+  const pl = document.getElementById("arenaplayers");
+  pl.innerHTML = "";
+  for(const p of a.players){
+    const row = document.createElement("div");
+    const nm = document.createElement("span");
+    nm.textContent = p.name + (p.you ? " ★" : "");
+    const vl = document.createElement("span");
+    vl.textContent = "🎲 " + p.pick + " · " + fmtNum(p.stake);
+    row.appendChild(nm); row.appendChild(vl); pl.appendChild(row);
+  }
+  const jb = document.getElementById("joinbtn");
+  jb.disabled = !!a.joined;
+  const note = document.getElementById("arenanote");
+  if(a.joined){
+    const mine = a.players.find(p => p.you);
+    if(mine) note.textContent = tx("arena_joined")
+      .replace("{pick}", mine.pick).replace("{stake}", fmtNum(mine.stake));
+  }
+  const last = document.getElementById("arenalast");
+  if(a.last){
+    if(a.last.refunded) last.textContent = tx("arena_refunded");
+    else{
+      let t = tx("arena_last").replace("{d}", a.last.rolled);
+      if(a.last.winners && a.last.winners.length)
+        t += " · " + tx("arena_winners").replace("{list}",
+          a.last.winners.map(w => w.name + " +" + fmtNum(w.share)).join(", "));
+      last.textContent = t;
+    }
+  } else last.textContent = "";
+}
+async function refreshArena(){
+  if(currentTab !== "casino" || !accessToken) return;
+  try{ renderArena(await runJob("arena", {})); }catch(e){}
+}
+function startArenaPoll(){
+  stopArenaPoll();
+  arenaTimer = setInterval(refreshArena, 4000);
+}
+function stopArenaPoll(){
+  if(arenaTimer){ clearInterval(arenaTimer); arenaTimer = null; }
+}
+async function doSpin(){
+  const btn = document.getElementById("spinbtn");
+  const note = document.getElementById("slotsnote");
+  btn.disabled = true; note.textContent = "";
+  const reels = [0, 1, 2].map(i => document.getElementById("reel" + i));
+  for(const r of reels) r.classList.add("spinning");
+  spinTimer = setInterval(() => {
+    for(const r of reels)
+      r.textContent = SLOT_SYMS[Math.floor(Math.random() * SLOT_SYMS.length)];
+  }, 90);
+  try{
+    const res = await runJob("slots", {bet: slotBet});
+    await new Promise(r => setTimeout(r, 700));
+    clearInterval(spinTimer);
+    for(let i = 0; i < 3; i++){
+      reels[i].textContent = res.symbols[i];
+      reels[i].classList.remove("spinning");
+    }
+    document.getElementById("cacoins").textContent = fmtNum(res.coins);
+    profileCache = null; homeLoaded = false; meLoaded = false;
+    if(res.jackpot)
+      note.textContent = tx("casino_jackpot") + " " +
+        tx("casino_win").replace("{n}", fmtNum(res.payout));
+    else if(res.outcome === "win")
+      note.textContent = tx("casino_win").replace("{n}", fmtNum(res.payout));
+    else if(res.outcome === "push") note.textContent = tx("casino_push");
+    else note.textContent = tx("casino_loss");
+  }catch(e){
+    clearInterval(spinTimer);
+    for(const r of reels) r.classList.remove("spinning");
+    note.textContent = (e && e.message === "funds") ?
+      tx("casino_funds") : tx("error");
+  }
+  btn.disabled = false;
+}
+async function doJoin(){
+  const btn = document.getElementById("joinbtn");
+  const note = document.getElementById("arenanote");
+  btn.disabled = true;
+  try{
+    renderArena(await runJob("arena_join",
+      {pick: arenaPick, stake: arenaStake}));
+    profileCache = null;
+  }catch(e){
+    note.textContent = (e && e.message === "funds") ?
+      tx("casino_funds") : tx("error");
+    btn.disabled = false;
+  }
+}
+
 /* ---------- app entry ---------- */
 function enterApp(auth){
-  for(const b of ["home","chat","create","me"])
+  for(const b of ["home","chat","create","casino","me"])
     document.getElementById("tabbtn-" + b).disabled = false;
   if(auth && auth.user){
     meUser = auth.user;
@@ -939,11 +1142,14 @@ async function init(){
   document.getElementById("card-chat").addEventListener("click", () => showTab("chat"));
   document.getElementById("card-create").addEventListener("click", () => showTab("create"));
   document.getElementById("card-lib").addEventListener("click", () => showTab("me"));
+  document.getElementById("card-casino").addEventListener("click", () => showTab("casino"));
+  document.getElementById("spinbtn").addEventListener("click", doSpin);
+  document.getElementById("joinbtn").addEventListener("click", doJoin);
   document.getElementById("langsel").addEventListener("change", onLangPick);
   buildLangOptions();
   document.getElementById("lbclose").addEventListener("click", closeView);
   document.getElementById("lightbox").addEventListener("click", (e) => { if(e.target.id === "lightbox") closeView(); });
-  for(const b of ["home","chat","create","me"])
+  for(const b of ["home","chat","create","casino","me"])
     document.getElementById("tabbtn-" + b).addEventListener("click", () => showTab(b));
   document.getElementById("chatsend").addEventListener("click", sendChat);
   document.getElementById("chatinput").addEventListener("keydown", (e) => {
