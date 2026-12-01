@@ -543,6 +543,7 @@ async function loadMe(){
       updateClaim(p);
     }
   }catch(e){ /* profile lines stay as they are */ }
+  document.getElementById("liblist").innerHTML = "";
   try{
     const lib = await runJob("library", {});
     const ul = document.getElementById("liblist");
