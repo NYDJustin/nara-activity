@@ -310,12 +310,7 @@ async function sendChat(){
   inp.value = "";
   const think = addMsg("nara thinking", tx("chat_thinking"));
   try{
-    const resp = await fetch(API_BASE + "/api/chat", {
-      method: "POST", headers: {"Content-Type": "application/json"},
-      body: JSON.stringify({access_token: accessToken, text})
-    });
-    if(!resp.ok) throw new Error("chat " + resp.status);
-    const data = await resp.json();
+    const data = await runJob("chat", {text});
     think.remove();
     if(data && data.reply) addMsg("nara", data.reply);
     else setNote("chatstatus", "err", tx("chat_error"));
@@ -503,7 +498,7 @@ async function loadMe(){
     const files = (lib && lib.files) || [];
     for(const f of files){
       const li = document.createElement("li");
-      li.textContent = f.kind ? (f.name + " · " + f.kind) : String(f.name || "");
+      li.textContent = f.kind ? (f.title + " · " + f.kind) : String(f.title || "");
       ul.appendChild(li);
     }
   }catch(e){ /* library list stays empty */ }
