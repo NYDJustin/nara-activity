@@ -15,6 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
+  [hidden]{display:none !important}
   :root{
     --bg:#0b0e13; --surface:#14181f; --surface-alt:#1c212b; --panel2:#10131a;
     --border:rgba(255,255,255,.09); --text:#edf0f5; --muted:#a9b5c6;
@@ -471,8 +472,9 @@ function showTab(name){
 function primeHomeSkeleton(){
   if(homeLoaded || !accessToken) return;
   document.getElementById("chipsrow").style.display = "";
-  for(const id of ["chipcoins","chipmoon","chipusage"])
-    document.getElementById(id).classList.add("skel");
+  if(!document.getElementById("chipcoins").textContent)
+    for(const id of ["chipcoins","chipmoon","chipusage"])
+      document.getElementById(id).classList.add("skel");
   const card = document.getElementById("claimcard");
   card.hidden = false;
   const hb = document.getElementById("homeclaim");
@@ -484,7 +486,7 @@ const DONE_STATES = ["done","complete","completed","succeeded","success","finish
 const FAIL_STATES = ["error","failed","failure","cancelled","canceled"];
 async function runJob(kind, payload, keepGoing){
   let resp = null;
-  for(let attempt = 0; attempt < 3; attempt++){
+  for(let attempt = 0; attempt < 5; attempt++){
     try{
       resp = await fetch(API_BASE + "/api/job", {
         method: "POST", headers: {"Content-Type": "application/json"},
@@ -494,7 +496,7 @@ async function runJob(kind, payload, keepGoing){
     if(resp && resp.ok) break;
     if(resp && resp.status !== 502 && resp.status !== 503) break;
     resp = null;
-    await sleep(1500);
+    await sleep(1200 * (attempt + 1));
   }
   if(!resp) throw new Error("job network");
   if(!resp.ok) throw new Error("job " + resp.status);
@@ -807,6 +809,17 @@ async function loadHome(){
       }
       if(any) document.getElementById("chipsrow").style.display = "";
       if(p.premium) document.getElementById("homepremium").textContent = tx("me_premium");
+      if(p.name && !document.getElementById("homename").textContent)
+        document.getElementById("homename").textContent = p.name;
+      if(p.avatar_url){
+        const hav = document.getElementById("homeavatar");
+        if(!hav.getAttribute("src")){
+          hav.src = p.avatar_url;
+          hav.onerror = () => { hav.style.visibility = "hidden"; };
+        }
+      }
+      if(document.getElementById("homename").textContent)
+        document.getElementById("playerchip").hidden = false;
       updateClaim(p);
       for(const el of document.querySelectorAll("#panel-home .skel"))
         el.classList.remove("skel");
@@ -967,7 +980,7 @@ async function doHi(btn, noteId){
 
 
 /* ---------- casino ---------- */
-let casinoLoaded = false, slotBet = 50, arenaPick = 4, arenaStake = 50;
+let casinoLoaded = false, casinoLoading = false, slotBet = 50, arenaPick = 4, arenaStake = 50;
 let arenaTimer = null, spinTimer = null;
 const SLOT_SYMS = ["🍒", "🍋", "🔔", "⭐", "💎"];
 function fmtNum(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
@@ -983,25 +996,41 @@ function chipRow(el, values, current, cb){
   }
 }
 async function loadCasino(){
-  if(casinoLoaded || !accessToken) return;
+  if(casinoLoaded || casinoLoading || !accessToken) return;
+  casinoLoading = true;
+  const statsEl = document.getElementById("castats");
+  if(profileCache && profileCache.coins !== undefined && profileCache.coins !== null
+     && document.getElementById("cacoins").textContent === "...")
+    document.getElementById("cacoins").textContent = fmtNum(profileCache.coins);
+  if(!statsEl.textContent) statsEl.textContent = tx("loading");
+  let c = null;
+  for(let attempt = 0; attempt < 3 && !c; attempt++){
+    try{ c = await runJob("casino", {}); }
+    catch(e){ if(attempt < 2) await sleep(4000); }
+  }
+  casinoLoading = false;
+  if(!c){ statsEl.textContent = tx("error"); return; }
+  casinoLoaded = true;
+  try{ document.getElementById("cacoins").textContent = fmtNum(c.coins); }catch(e){}
   try{
-    const c = await runJob("casino", {});
-    casinoLoaded = true;
-    document.getElementById("cacoins").textContent = fmtNum(c.coins);
-    document.getElementById("castats").textContent =
+    statsEl.textContent =
       tx("casino_stats").replace("{w}", c.wins).replace("{l}", c.losses)
         .replace("{b}", fmtNum(c.biggest_win));
+  }catch(e){}
+  try{
     slotBet = c.slots_default;
     chipRow(document.getElementById("slotbets"),
       [10, 50, 100, 200].filter(v => v >= c.slots_min && v <= c.slots_max),
       slotBet, v => { slotBet = v; });
+  }catch(e){}
+  try{
     arenaStake = 50;
     chipRow(document.getElementById("arenastakes"),
       [10, 50, 100, 500].filter(v => v >= c.bet_min && v <= c.bet_max),
       arenaStake, v => { arenaStake = v; });
     buildPickRow();
-    renderArena(c.arena);
-  }catch(e){ /* kunjungan berikutnya mencoba lagi */ }
+  }catch(e){}
+  try{ renderArena(c.arena); }catch(e){}
 }
 function buildPickRow(){
   const el = document.getElementById("pickrow");
