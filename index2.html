@@ -147,6 +147,27 @@
   .langrow{display:flex; align-items:center; gap:10px; margin-top:16px}
   .langrow label{color:var(--muted); font-size:14.5px}
   select.langsel{flex:1; background:var(--surface-alt); color:var(--text); border:1px solid var(--border); border-radius:10px; padding:9px 10px; font:inherit; font-size:14.5px}
+  .panel{animation:panelIn .28s ease both}
+  @keyframes panelIn{from{opacity:0; transform:translateY(6px)}to{opacity:1; transform:none}}
+  .modecard{transition:transform .15s ease, border-color .15s ease, box-shadow .15s ease}
+  .modecard:hover{transform:translateY(-2px); border-color:rgba(201,164,92,.55); box-shadow:0 8px 24px rgba(0,0,0,.35)}
+  .modecard:active{transform:scale(.985)}
+  .modecard.soon:hover{transform:none; box-shadow:none; border-color:var(--border)}
+  .playerchip{display:flex; align-items:center; gap:10px; margin:0 0 14px}
+  .playerchip img{width:40px; height:40px; border-radius:50%; border:2px solid var(--accent); background:var(--surface-alt)}
+  .playerchip .pn{font-weight:700; font-size:16px}
+  .playerchip .pp{color:var(--accent2); font-size:12.5px; font-weight:700}
+  .chip.skel{min-width:92px; min-height:30px}
+  .skel{position:relative; overflow:hidden; color:transparent !important; pointer-events:none}
+  .skel *{visibility:hidden}
+  .skel::after{content:""; position:absolute; inset:0; background:linear-gradient(100deg, rgba(255,255,255,.03) 30%, rgba(255,255,255,.10) 50%, rgba(255,255,255,.03) 70%); animation:shimmer 1.2s infinite}
+  @keyframes shimmer{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+  @media (min-width:920px){
+    main{max-width:1080px}
+    .modecards{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+    .modecard{min-height:178px}
+    .modecard .ttl{font-size:22px}
+  }
 </style>
 </head>
 <body>
@@ -164,6 +185,13 @@
     </nav>
 
     <div id="panel-home" class="panel" hidden>
+      <div class="playerchip" id="playerchip" hidden>
+        <img id="homeavatar" alt="">
+        <div>
+          <div class="pn" id="homename"></div>
+          <div class="pp" id="homepremium"></div>
+        </div>
+      </div>
       <div class="chips" id="chipsrow" style="display:none">
         <span class="chip" id="chipcoins"></span>
         <span class="chip" id="chipmoon"></span>
@@ -383,7 +411,17 @@ function showTab(name){
   for(const b of ["home","chat","create","me"])
     document.getElementById("tabbtn-" + b).classList.toggle("active", b === name);
   if(name === "me") loadMe();
-  if(name === "home") loadHome();
+  if(name === "home"){ primeHomeSkeleton(); loadHome(); }
+}
+function primeHomeSkeleton(){
+  if(homeLoaded || !accessToken) return;
+  document.getElementById("chipsrow").style.display = "";
+  for(const id of ["chipcoins","chipmoon","chipusage"])
+    document.getElementById(id).classList.add("skel");
+  const card = document.getElementById("claimcard");
+  card.hidden = false;
+  const hb = document.getElementById("homeclaim");
+  hb.disabled = true; hb.classList.add("skel"); hb.textContent = tx("loading");
 }
 
 /* ---------- generic job runner ---------- */
@@ -713,7 +751,10 @@ async function loadHome(){
         document.getElementById("chipusage").innerHTML = tx("me_usage") + ": <b>" + p.usage_today + "</b>"; any = true;
       }
       if(any) document.getElementById("chipsrow").style.display = "";
+      if(p.premium) document.getElementById("homepremium").textContent = tx("me_premium");
       updateClaim(p);
+      for(const el of document.querySelectorAll("#panel-home .skel"))
+        el.classList.remove("skel");
     }
   }catch(e){ /* chips stay hidden */ }
   try{ await getLibrary(); renderLibCount(); }catch(e){ /* count stays blank */ }
@@ -876,6 +917,11 @@ function enterApp(auth){
   if(auth && auth.user){
     meUser = auth.user;
     document.getElementById("mename").textContent = meUser.global_name || meUser.username || "";
+    document.getElementById("homename").textContent = meUser.global_name || meUser.username || "";
+    const hav = document.getElementById("homeavatar");
+    hav.src = avatarUrl(meUser);
+    hav.onerror = () => { hav.style.visibility = "hidden"; };
+    document.getElementById("playerchip").hidden = false;
     const av = document.getElementById("avatar");
     av.src = avatarUrl(meUser);
     av.onerror = () => { av.style.visibility = "hidden"; };
