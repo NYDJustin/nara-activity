@@ -571,10 +571,11 @@ async function init(){
     else devKey = sessionStorage.getItem("nara_dev_key");
   }catch(e){ }
   if(devKey){
-    // On the plain Pages origin there is no /api proxy mapping, so
-    // dev mode talks to the Worker directly (its origin allowlist
-    // includes this site, and a top-level page sends a real Origin).
-    API_BASE = "https://nara-activity-api.nyd-nara.workers.dev";
+    // Inside the Discord proxy origin the relative /api mapping is
+    // the right road; anywhere else dev mode talks to the Worker
+    // directly (its origin allowlist includes this site).
+    if(!location.hostname.includes("discordsays.com"))
+      API_BASE = "https://nara-activity-api.nyd-nara.workers.dev";
     accessToken = "dev:" + devKey;
     inDiscord = true;
     setNote("note", "", "");
