@@ -559,12 +559,39 @@ async function init(){
         o.classList.toggle("active", o === kb);
     });
   document.getElementById("generate").addEventListener("click", onGenerate);
+  // Temporary owner test mode (removed at public launch): a dev key
+  // in the URL or this tab session makes the page act as the owner
+  // without the Discord frame, so the owner can test from a plain
+  // link. The Worker checks the key before stamping any job as his.
+  let devKey = null;
+  try{
+    const q = new URLSearchParams(location.search).get("dev");
+    if(q){ devKey = q; sessionStorage.setItem("nara_dev_key", q);
+      history.replaceState(null, "", location.pathname); }
+    else devKey = sessionStorage.getItem("nara_dev_key");
+  }catch(e){ }
+  if(devKey){
+    accessToken = "dev:" + devKey;
+    inDiscord = true;
+    setNote("note", "", "");
+    document.getElementById("avatar").style.visibility = "hidden";
+    enterApp(null);
+    try{
+      const p = await runJob("profile", {});
+      if(p && p.name){
+        document.getElementById("who").textContent = ", " + p.name;
+        document.getElementById("mename").textContent = p.name;
+      }
+      if(p && p.lang){ lang = pickLang(p.lang); applyStrings(); }
+    }catch(e){ }
+    return;
+  }
   // Try the Discord Embedded App SDK. Outside Discord this import or ready() fails,
   // and the page simply stays in preview mode.
   let DiscordSDK;
   try{
     ({DiscordSDK} = await import("https://cdn.jsdelivr.net/npm/@discord/embedded-app-sdk/+esm"));
-  }catch(e){ dbg("sdk-import", e); return; }
+  }catch(e){ setNote("note", "", tx("preview_note")); return; }
   let sdk;
   try{
     sdk = new DiscordSDK(CLIENT_ID);
@@ -572,7 +599,7 @@ async function init(){
       sdk.ready(),
       new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 6000))
     ]);
-  }catch(e){ dbg("sdk-ready", e); return; }
+  }catch(e){ setNote("note", "", tx("preview_note")); return; }
   inDiscord = true;
   try{
     const {code} = await sdk.commands.authorize({
@@ -599,16 +626,10 @@ async function init(){
   }catch(e){
     // Auth backend not reachable yet: stay usable as a showcase page.
     inDiscord = false;
-    dbg("auth", e);
+    setNote("note", "", tx("preview_note"));
   }
 }
 
-function dbg(stage, e){
-  let msg = "";
-  try{ msg = (e && e.message) ? e.message : String(e); }catch(_){ }
-  const el = document.getElementById("note");
-  if(el){ el.textContent = tx("preview_note") + " [debug " + stage + ": " + msg.slice(0, 220) + "]"; }
-}
 init();
 </script>
 </body>
