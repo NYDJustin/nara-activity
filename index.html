@@ -390,10 +390,20 @@ function showTab(name){
 const DONE_STATES = ["done","complete","completed","succeeded","success","finished"];
 const FAIL_STATES = ["error","failed","failure","cancelled","canceled"];
 async function runJob(kind, payload, keepGoing){
-  const resp = await fetch(API_BASE + "/api/job", {
-    method: "POST", headers: {"Content-Type": "application/json"},
-    body: JSON.stringify({access_token: accessToken, kind, payload: payload || {}})
-  });
+  let resp = null;
+  for(let attempt = 0; attempt < 3; attempt++){
+    try{
+      resp = await fetch(API_BASE + "/api/job", {
+        method: "POST", headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({access_token: accessToken, kind, payload: payload || {}})
+      });
+    }catch(netErr){ resp = null; }
+    if(resp && resp.ok) break;
+    if(resp && resp.status !== 502 && resp.status !== 503) break;
+    resp = null;
+    await sleep(1500);
+  }
+  if(!resp) throw new Error("job network");
   if(!resp.ok) throw new Error("job " + resp.status);
   const started = await resp.json();
   const jobId = started.job_id;
@@ -617,9 +627,11 @@ function avatarUrl(u){
 async function loadMe(){
   if(meLoading || meLoaded || !accessToken) return;
   meLoading = true;
+  let meOk = false;
   try{
     const p = await getProfile();
     if(p){
+      meOk = true;
       syncLangFromProfile(p);
       if(p.name) document.getElementById("mename").textContent = p.name;
       const l = pickLang(p.lang || lang);
@@ -649,7 +661,7 @@ async function loadMe(){
     }
   }catch(e){ /* library list stays empty */ }
   meLoading = false;
-  meLoaded = true;
+  meLoaded = meOk;
 }
 
 /* ---------- shared profile / library fetchers ---------- */
@@ -684,9 +696,11 @@ let homeLoading = false, homeLoaded = false;
 async function loadHome(){
   if(homeLoading || homeLoaded || !accessToken) return;
   homeLoading = true;
+  let okProfile = false;
   try{
     const p = await getProfile();
     if(p){
+      okProfile = true;
       syncLangFromProfile(p);
       let any = false;
       if(p.coins !== undefined && p.coins !== null){
@@ -704,7 +718,7 @@ async function loadHome(){
   }catch(e){ /* chips stay hidden */ }
   try{ await getLibrary(); renderLibCount(); }catch(e){ /* count stays blank */ }
   homeLoading = false;
-  homeLoaded = true;
+  homeLoaded = okProfile;
 }
 function buildLangOptions(){
   const sel = document.getElementById("langsel");
