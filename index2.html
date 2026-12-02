@@ -13,7 +13,7 @@
 }
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
   [hidden]{display:none !important}
   :root{
@@ -21,6 +21,7 @@
     --border:rgba(255,255,255,.09); --text:#edf0f5; --muted:#a9b5c6;
     --accent:#c9a45c; --accent-ink:#171106; --accent2:#e3c98a;
     --ok:#7be3a8; --err:#e06c5b;
+    --font-disp:"Oswald","Plus Jakarta Sans","Segoe UI",sans-serif;
   }
   *{box-sizing:border-box}
   html,body{margin:0;padding:0}
@@ -30,14 +31,28 @@
     font-family:"Plus Jakarta Sans","Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
     min-height:100vh; display:flex; justify-content:center;
   }
-  main{width:100%; max-width:560px; padding:20px 18px 40px}
+  main{width:100%; max-width:560px; padding:0 18px 40px}
   .hero{
-    border-radius:14px; overflow:hidden; border:1px solid var(--border);
+    position:relative; overflow:hidden;
+    margin:0 -18px; border-bottom:1px solid rgba(201,164,92,.35);
     background-color:var(--surface-alt);
-    background-image:linear-gradient(180deg, rgba(11,14,19,.02) 40%, rgba(11,14,19,.38) 100%), url('og-banner.jpg');
-    background-position:center; background-size:cover; background-repeat:no-repeat;
-    min-height:150px;
+    background-image:linear-gradient(180deg, rgba(11,14,19,.06) 45%, rgba(11,14,19,.55) 100%);
+    background-position:center 30%; background-size:cover; background-repeat:no-repeat;
+    min-height:372px;
   }
+  .hero::after{content:""; position:absolute; left:0; right:0; bottom:0; height:90px; background:linear-gradient(180deg, rgba(11,14,19,0), var(--bg)); pointer-events:none; z-index:1}
+  .hero::before{content:""; position:absolute; inset:0; background:url('hero-nara.jpg') center 30%/cover no-repeat; animation:heroDrift 26s ease-in-out infinite alternate; z-index:0}
+  @keyframes heroDrift{from{transform:scale(1) translateY(0)}to{transform:scale(1.09) translateY(-8px)}}
+  .hero .spark{position:absolute; width:5px; height:5px; border-radius:50%; background:#ffe9a8; box-shadow:0 0 8px 2px rgba(255,220,140,.75); opacity:0; animation:twinkle var(--d,3s) ease-in-out var(--dl,0s) infinite; z-index:1; pointer-events:none}
+  @keyframes twinkle{0%,100%{opacity:0; transform:translateY(0) scale(.7)}50%{opacity:.95; transform:translateY(-10px) scale(1.1)}}
+  .heroword{
+    position:absolute; left:18px; bottom:18px; z-index:2;
+    font-family:var(--font-disp); font-weight:700; font-size:56px; line-height:.95;
+    letter-spacing:.05em; color:#fff; text-transform:uppercase;
+    text-shadow:0 3px 22px rgba(0,0,0,.65), 0 1px 3px rgba(0,0,0,.8);
+  }
+  .heroword span{color:var(--accent)}
+  [dir="rtl"] .heroword{left:auto; right:18px}
   .card{
     background:var(--surface);
     border:1px solid var(--border); border-radius:14px; padding:22px 20px; margin-top:16px;
@@ -55,20 +70,20 @@
   button.hibtn{
     width:100%; margin-top:22px; padding:15px 18px; font-size:17px; font-weight:700;
     color:var(--accent-ink); background:var(--accent);
-    border:none; border-radius:12px; cursor:pointer;
+    border:none; border-radius:0; clip-path:polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px); cursor:pointer;
   }
   button.hibtn:disabled{opacity:.55; cursor:default}
   .note{margin-top:14px; font-size:14px; line-height:1.5; color:var(--muted); min-height:20px; text-align:center}
   .note.ok{color:var(--ok)} .note.err{color:var(--err)}
   .note.working{animation:notePulse 1.2s ease-in-out infinite}
   @keyframes notePulse{0%,100%{opacity:.5}50%{opacity:1}}
-  .tabs{display:flex; gap:8px; margin-top:18px}
+  .tabs{display:flex; gap:2px; margin-top:18px; border-bottom:1px solid var(--border)}
   .tabbtn{
-    flex:1; padding:11px 6px; font-size:15px; font-weight:600; color:var(--muted);
-    background:rgba(255,255,255,.04); border:1px solid var(--border);
-    border-radius:12px; cursor:pointer;
+    flex:1; padding:11px 4px 9px; font-family:var(--font-disp); font-size:14.5px; font-weight:600; letter-spacing:.09em; text-transform:uppercase; color:var(--muted);
+    background:transparent; border:none; border-bottom:2px solid transparent;
+    border-radius:0; cursor:pointer;
   }
-  .tabbtn.active{color:var(--accent-ink); background:var(--accent); border-color:transparent}
+  .tabbtn.active{color:var(--accent2); background:rgba(201,164,92,.07); border-bottom-color:var(--accent)}
   .tabbtn:disabled{opacity:.45; cursor:default}
   .panel{margin-top:16px}
   #chatlist{display:flex; flex-direction:column; gap:8px; max-height:46vh; overflow-y:auto; padding:4px 2px}
@@ -89,7 +104,7 @@
   button.primary{
     padding:12px 18px; font-size:15.5px; font-weight:700; color:var(--accent-ink);
     background:var(--accent);
-    border:none; border-radius:12px; cursor:pointer;
+    border:none; border-radius:0; clip-path:polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px); cursor:pointer;
   }
   button.primary:disabled{opacity:.55; cursor:default}
   button.primary.wide{width:100%; margin-top:12px}
@@ -130,36 +145,42 @@
   #lbbody audio{width:100%}
   ul.lib li{cursor:pointer}
   .chips{display:flex; gap:8px; flex-wrap:wrap; margin:2px 0 14px}
-  .chip{background:rgba(255,255,255,.04); border:1px solid var(--border); border-radius:99px; padding:6px 12px; font-size:13.5px; color:var(--muted)}
+  .chip{background:rgba(16,18,26,.72); border:1px solid rgba(201,164,92,.35); border-radius:99px; padding:6px 12px; font-size:13.5px; color:var(--muted); backdrop-filter:blur(6px)}
   .chip b{color:var(--accent2); font-weight:700}
-  .modecards{display:flex; flex-direction:column; gap:12px; margin-top:6px}
-  .modecard{position:relative; border-radius:14px; overflow:hidden; border:1px solid var(--border); min-height:118px; display:block; text-align:left; width:100%; padding:0; background-size:cover; background-position:center; cursor:pointer; font:inherit; color:var(--text)}
-  .modecard .shade{position:absolute; inset:0; background:linear-gradient(90deg, rgba(7,8,12,.84) 32%, rgba(7,8,12,.22) 78%)}
-  [dir="rtl"] .modecard .shade{background:linear-gradient(270deg, rgba(7,8,12,.84) 32%, rgba(7,8,12,.22) 78%)}
-  .modecard .mc{position:relative; display:block; padding:14px 16px}
-  .modecard .num{display:block; color:var(--accent); font-weight:800; font-size:12.5px; letter-spacing:.14em}
-  .modecard .ttl{display:block; font-size:19px; font-weight:800; margin:2px 0}
-  .modecard .sub{display:block; color:#cfd8e6; font-size:13.5px}
-  .modecard .enter{position:absolute; top:12px; inset-inline-end:12px; background:var(--accent); color:var(--accent-ink); border-radius:99px; padding:5px 13px; font-size:12.5px; font-weight:800; letter-spacing:.08em}
-  .modecard .soonpill{position:absolute; top:12px; inset-inline-end:12px; background:rgba(10,11,16,.72); color:var(--accent2); border:1px solid var(--accent); border-radius:99px; padding:5px 13px; font-size:12.5px; font-weight:700}
+  .modecards{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:6px}
+  .modecard{position:relative; overflow:hidden; min-height:158px; display:block; text-align:left; width:100%; padding:0; background-size:cover; background-position:center; cursor:pointer; font:inherit; color:var(--text); border:none; clip-path:polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px); box-shadow:inset 0 0 0 1px rgba(201,164,92,.40)}
+  .modecard.wide{grid-column:1/-1}
+  #card-chat{min-height:224px}
+  #card-create{min-height:176px}
+  .modecard .shade{position:absolute; inset:0; background:linear-gradient(0deg, rgba(6,6,10,.90) 6%, rgba(6,6,10,.38) 52%, rgba(6,6,10,.04) 82%)}
+  .modecard .mc{position:absolute; left:0; right:0; bottom:0; display:block; padding:14px 16px}
+  .modecard .num{display:block; color:var(--accent); font-family:var(--font-disp); font-weight:600; font-size:13px; letter-spacing:.34em}
+  .modecard .ttl{display:block; font-family:var(--font-disp); text-transform:uppercase; font-size:25px; font-weight:600; letter-spacing:.03em; margin:2px 0 1px; text-shadow:0 2px 10px rgba(0,0,0,.6)}
+  #card-chat .ttl{font-size:31px}
+  .modecard .sub{display:block; color:#d7dee9; font-size:13px; line-height:1.35}
+  .modecard:not(.wide) .sub{display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+  .modecard .enter{position:absolute; bottom:14px; inset-inline-end:14px; background:var(--accent); color:var(--accent-ink); padding:7px 17px 7px 12px; font-family:var(--font-disp); font-size:13px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; clip-path:polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%)}
+  .modecard:not(.wide) .enter{bottom:auto; top:12px}
+  .modecard .soonpill{position:absolute; bottom:14px; inset-inline-end:14px; background:rgba(10,11,16,.78); color:var(--accent2); border:1px solid var(--accent); padding:6px 12px; font-size:12.5px; font-weight:700; clip-path:polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%)}
   .modecard.soon{cursor:default}
-  .claimcard{background:rgba(201,164,92,.08); border:1px solid rgba(201,164,92,.45); border-radius:14px; padding:14px 16px; margin:0 0 14px}
-  .claimcard .ct{font-weight:700; font-size:15.5px}
+  .claimcard{background:linear-gradient(120deg, rgba(201,164,92,.16), rgba(201,164,92,.05) 60%); border:1px solid rgba(201,164,92,.5); padding:15px 16px; margin:0 0 14px; clip-path:polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px)}
+  .claimcard .ct{font-family:var(--font-disp); font-weight:600; letter-spacing:.06em; text-transform:uppercase; font-size:16px}
   .langrow{display:flex; align-items:center; gap:10px; margin-top:16px}
   .langrow label{color:var(--muted); font-size:14.5px}
   select.langsel{flex:1; background:var(--surface-alt); color:var(--text); border:1px solid var(--border); border-radius:10px; padding:9px 10px; font:inherit; font-size:14.5px}
   .panel{animation:panelIn .28s ease both}
   @keyframes panelIn{from{opacity:0; transform:translateY(6px)}to{opacity:1; transform:none}}
-  .modecard{transition:transform .15s ease, border-color .15s ease, box-shadow .15s ease}
-  .modecard:hover{transform:translateY(-2px); border-color:rgba(201,164,92,.55); box-shadow:0 8px 24px rgba(0,0,0,.35)}
+  .modecard{transition:transform .15s ease, box-shadow .15s ease}
+  .modecard:hover{transform:translateY(-2px); box-shadow:inset 0 0 0 1px rgba(201,164,92,.75), 0 10px 26px rgba(0,0,0,.4)}
   .modecard:active{transform:scale(.985)}
-  .modecard.soon:hover{transform:none; box-shadow:none; border-color:var(--border)}
-  .playerchip{display:flex; align-items:center; gap:10px; margin:0 0 14px}
-  .playerchip img{width:40px; height:40px; border-radius:50%; border:2px solid var(--accent); background:var(--surface-alt)}
+  .modecard.soon:hover{transform:none; box-shadow:inset 0 0 0 1px rgba(201,164,92,.40)}
+  .playerchip{position:absolute; top:14px; inset-inline-end:14px; z-index:2; display:flex; align-items:center; gap:9px; margin:0; background:rgba(9,10,15,.58); border:1px solid rgba(201,164,92,.45); padding:5px 12px 5px 5px; backdrop-filter:blur(6px); clip-path:polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px)}
+  [dir="rtl"] .playerchip{padding:5px 5px 5px 12px}
+  .playerchip img{width:30px; height:30px; border-radius:50%; border:2px solid var(--accent); background:var(--surface-alt)}
   .playerchip .pn{font-weight:700; font-size:16px}
   .playerchip .pp{color:var(--accent2); font-size:12.5px; font-weight:700}
-  h3{margin:20px 0 4px; font-size:17px}
-  .bigcoins{font-size:21px; font-weight:800; color:var(--accent2); margin-top:4px}
+  h3{margin:20px 0 4px; font-size:18px; font-family:var(--font-disp); font-weight:600; letter-spacing:.07em; text-transform:uppercase}
+  .bigcoins{font-size:23px; font-weight:600; font-family:var(--font-disp); letter-spacing:.04em; color:var(--accent2); margin-top:4px}
   .reels{display:flex; gap:10px; justify-content:center; margin:14px 0 8px}
   .reel{width:74px; height:74px; border-radius:14px; background:var(--surface-alt); border:1px solid var(--border); display:flex; align-items:center; justify-content:center; font-size:38px}
   .reel.spinning{animation:reelshake .12s infinite}
@@ -177,17 +198,49 @@
   .skel *{visibility:hidden}
   .skel::after{content:""; position:absolute; inset:0; background:linear-gradient(100deg, rgba(255,255,255,.03) 30%, rgba(255,255,255,.10) 50%, rgba(255,255,255,.03) 70%); animation:shimmer 1.2s infinite}
   @keyframes shimmer{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+  .modecard{animation:cardIn .55s cubic-bezier(.2,.7,.3,1) backwards}
+  .modecards .modecard:nth-child(1){animation-delay:.05s}
+  .modecards .modecard:nth-child(2){animation-delay:.13s}
+  .modecards .modecard:nth-child(3){animation-delay:.21s}
+  .modecards .modecard:nth-child(4){animation-delay:.29s}
+  .modecards .modecard:nth-child(5){animation-delay:.37s}
+  @keyframes cardIn{from{opacity:0; transform:translateY(14px)}to{opacity:1; transform:none}}
+  .msg{animation:msgIn .3s ease both}
+  @keyframes msgIn{from{opacity:0; transform:translateY(6px)}to{opacity:1; transform:none}}
+  .tabbtn{transition:color .15s ease, background .15s ease}
+  #homeclaim:not(:disabled), #claimbtn:not(:disabled){animation:claimPulse 2.1s ease-in-out infinite}
+  @keyframes claimPulse{0%,100%{filter:brightness(1)}50%{filter:brightness(1.14)}}
+  .reel.win{border-color:var(--accent); box-shadow:0 0 16px rgba(201,164,92,.5)}
+  .heroword{animation:wordIn .8s cubic-bezier(.2,.7,.3,1) .1s backwards}
+  @keyframes wordIn{from{opacity:0; transform:translateY(16px)}to{opacity:1; transform:none}}
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important}
+  }
   @media (min-width:920px){
     main{max-width:1080px}
-    .modecards{display:grid; grid-template-columns:1fr 1fr; gap:14px}
-    .modecard{min-height:178px}
-    .modecard .ttl{font-size:22px}
+    .hero{min-height:460px}
+    .heroword{font-size:84px; left:26px; bottom:24px}
+    .modecards{gap:14px}
+    #card-chat{min-height:300px}
+    #card-create{min-height:220px}
+    .modecard{min-height:200px}
+    .modecard .ttl{font-size:30px}
+    #card-chat .ttl{font-size:38px}
   }
 </style>
 </head>
 <body>
 <main>
-  <div class="hero" role="img" aria-label="Nara"></div>
+  <div class="hero" role="img" aria-label="Nara">
+    <div class="playerchip" id="playerchip" hidden>
+      <img id="homeavatar" alt="">
+      <div>
+        <div class="pn" id="homename"></div>
+        <div class="pp" id="homepremium"></div>
+      </div>
+    </div>
+    <div class="heroword">NARA<span>.</span></div>
+  </div>
   <section class="card">
     <h1><span id="greeting">Hi, I'm Nara</span><span class="who" id="who"></span></h1>
     <p class="tag" id="tagline"></p>
@@ -201,13 +254,6 @@
     </nav>
 
     <div id="panel-home" class="panel" hidden>
-      <div class="playerchip" id="playerchip" hidden>
-        <img id="homeavatar" alt="">
-        <div>
-          <div class="pn" id="homename"></div>
-          <div class="pp" id="homepremium"></div>
-        </div>
-      </div>
       <div class="chips" id="chipsrow" style="display:none">
         <span class="chip" id="chipcoins"></span>
         <span class="chip" id="chipmoon"></span>
@@ -219,14 +265,14 @@
         <div class="note" id="homenote"></div>
       </div>
       <div class="modecards">
-        <button class="modecard" id="card-chat" type="button" style="background-image:url('card-chat.jpg')">
+        <button class="modecard wide" id="card-chat" type="button" style="background-image:url('card-chat.jpg')">
           <span class="shade"></span><span class="mc">
             <span class="num">01</span>
             <span class="ttl" id="cardchat-t"></span>
             <span class="sub" id="cardchat-s"></span>
           </span><span class="enter" id="cardchat-e"></span>
         </button>
-        <button class="modecard" id="card-create" type="button" style="background-image:url('card-create.jpg')">
+        <button class="modecard wide" id="card-create" type="button" style="background-image:url('card-create.jpg')">
           <span class="shade"></span><span class="mc">
             <span class="num">02</span>
             <span class="ttl" id="cardcreate-t"></span>
@@ -247,7 +293,7 @@
             <span class="sub" id="cardlib-s"></span>
           </span><span class="enter" id="cardlib-e"></span>
         </button>
-        <div class="modecard soon" style="background-image:url('card-adventure.jpg')">
+        <div class="modecard soon wide" style="background-image:url('card-adventure.jpg')">
           <span class="shade"></span><span class="mc">
             <span class="num">05</span>
             <span class="ttl" id="cardadv-t"></span>
@@ -885,6 +931,7 @@ async function doClaim(){
   try{
     const r = await runJob("claim", {});
     if(r && r.claimed_now){
+      sfx("coin");
       setNote("claimnote", "ok", tx("claim_got") + " " + r.amount);
       setNote("homenote", "ok", tx("claim_got") + " " + r.amount);
       if(r.coins !== undefined && r.coins !== null){
@@ -1097,10 +1144,11 @@ async function doSpin(){
   const note = document.getElementById("slotsnote");
   btn.disabled = true; note.textContent = "";
   const reels = [0, 1, 2].map(i => document.getElementById("reel" + i));
-  for(const r of reels) r.classList.add("spinning");
+  for(const r of reels){ r.classList.add("spinning"); r.classList.remove("win"); }
   spinTimer = setInterval(() => {
     for(const r of reels)
       r.textContent = SLOT_SYMS[Math.floor(Math.random() * SLOT_SYMS.length)];
+    sfx("tick");
   }, 90);
   try{
     const res = await runJob("slots", {bet: slotBet});
@@ -1119,9 +1167,14 @@ async function doSpin(){
       note.textContent = tx("casino_win").replace("{n}", fmtNum(res.payout));
     else if(res.outcome === "push") note.textContent = tx("casino_push");
     else note.textContent = tx("casino_loss");
+    if(res.jackpot || res.outcome === "win"){
+      for(const r of reels) r.classList.add("win");
+      sfx(res.jackpot ? "win" : "coin");
+    }else if(res.outcome === "push") sfx("coin");
   }catch(e){
     clearInterval(spinTimer);
     for(const r of reels) r.classList.remove("spinning");
+    sfx("err");
     note.textContent = (e && e.message === "funds") ?
       tx("casino_funds") : tx("error");
   }
@@ -1266,6 +1319,55 @@ async function init(){
     setNote("note", "", tx("preview_note"));
   }
 }
+
+/* ---------- motion + sound (reskin v3) ---------- */
+let _ac = null;
+function _tone(f0, f1, dur, type, vol, when){
+  if(!_ac) return;
+  const t = _ac.currentTime + (when || 0);
+  const o = _ac.createOscillator(), g = _ac.createGain();
+  o.type = type || "sine";
+  o.frequency.setValueAtTime(f0, t);
+  o.frequency.exponentialRampToValueAtTime(Math.max(f1, 1), t + dur);
+  g.gain.setValueAtTime(vol, t);
+  g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+  o.connect(g); g.connect(_ac.destination);
+  o.start(t); o.stop(t + dur + .02);
+}
+function sfx(kind){
+  try{
+    if(!window.AudioContext && !window.webkitAudioContext) return;
+    if(!_ac) _ac = new (window.AudioContext || window.webkitAudioContext)();
+    if(_ac.state === "suspended") _ac.resume();
+    if(kind === "tap") _tone(640, 420, .07, "sine", .05);
+    else if(kind === "open"){ _tone(520, 780, .09, "sine", .05); _tone(780, 1040, .08, "sine", .035, .05); }
+    else if(kind === "coin"){ _tone(988, 988, .07, "triangle", .06); _tone(1319, 1319, .12, "triangle", .06, .06); }
+    else if(kind === "win"){ _tone(659, 659, .09, "triangle", .055); _tone(880, 880, .09, "triangle", .055, .08); _tone(1175, 1175, .16, "triangle", .06, .16); }
+    else if(kind === "err") _tone(196, 147, .12, "square", .03);
+    else if(kind === "tick") _tone(1250, 900, .03, "square", .018);
+  }catch(e){ }
+}
+document.addEventListener("click", (e) => {
+  const b = e.target && e.target.closest ? e.target.closest("button") : null;
+  if(!b || b.disabled) return;
+  if(b.classList.contains("modecard")) sfx("open");
+  else if(b.id === "spinbtn" || b.id === "joinbtn") sfx("open");
+  else sfx("tap");
+});
+(function(){
+  const hero = document.querySelector(".hero");
+  if(hero){
+    for(let i = 0; i < 14; i++){
+      const sp = document.createElement("i");
+      sp.className = "spark";
+      sp.style.left = (4 + Math.random() * 92) + "%";
+      sp.style.top = (6 + Math.random() * 62) + "%";
+      sp.style.setProperty("--d", (2.4 + Math.random() * 2.2).toFixed(2) + "s");
+      sp.style.setProperty("--dl", (Math.random() * 4).toFixed(2) + "s");
+      hero.appendChild(sp);
+    }
+  }
+})();
 
 init();
 </script>
