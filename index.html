@@ -76,6 +76,7 @@
   .note{margin-top:14px; font-size:14px; line-height:1.5; color:var(--muted); min-height:20px; text-align:center}
   .note.ok{color:var(--ok)} .note.err{color:var(--err)}
   .note.working{animation:notePulse 1.2s ease-in-out infinite}
+  .retrybtn{margin-left:10px; padding:4px 14px; border-radius:999px; border:1px solid var(--err); background:transparent; color:var(--err); font-size:13px; cursor:pointer}
   @keyframes notePulse{0%,100%{opacity:.5}50%{opacity:1}}
   .tabs{display:flex; gap:2px; margin-top:18px; border-bottom:1px solid var(--border)}
   .tabbtn{
@@ -499,6 +500,8 @@ const FALLBACK_EN = {
   chat_placeholder:"Message Nara...", chat_send:"Send",
   chat_thinking:"Nara is thinking...",
   chat_error:"That message did not go through. Try again.",
+  retry:"Try again",
+  job_timeout:"This is taking too long.",
   create_prompt_placeholder:"Describe what to make...",
   create_image:"Image", create_3d:"3D model", create_audio:"Audio",
   create_generate:"Create", create_working:"Working on it...",
@@ -643,7 +646,7 @@ function primeHomeSkeleton(){
 /* ---------- generic job runner ---------- */
 const DONE_STATES = ["done","complete","completed","succeeded","success","finished"];
 const FAIL_STATES = ["error","failed","failure","cancelled","canceled"];
-async function runJob(kind, payload, keepGoing){
+async function runJob(kind, payload, keepGoing, onStuck){
   let resp = null;
   for(let attempt = 0; attempt < 5; attempt++){
     try{
@@ -662,27 +665,78 @@ async function runJob(kind, payload, keepGoing){
   const started = await resp.json();
   const jobId = started.job_id;
   if(!jobId) throw new Error("no job id");
-  const deadline = Date.now() + 5 * 60 * 1000;
-  while(Date.now() < deadline){
+  return pollJob(jobId, keepGoing, onStuck);
+}
+
+/* Poll one job in honest 60 second windows. When a window lapses
+   the wait never spins on silently: with an onStuck handler the
+   user sees a failure note plus a Retry button, and Retry keeps
+   polling the SAME job id (no resubmission, so no duplicated side
+   effects). Without a handler the wait ends with a timeout error
+   after the first window instead of hanging for minutes. */
+async function pollJob(jobId, keepGoing, onStuck){
+  let windowStart = Date.now();
+  while(true){
     if(keepGoing && !keepGoing()) throw new Error("superseded");
     await sleep(1000);
     if(keepGoing && !keepGoing()) throw new Error("superseded");
-    let r;
+    let s = null, fatal = null;
     try{
-      r = await fetch(API_BASE + "/api/jobstatus?id=" + encodeURIComponent(jobId), {
+      const r = await fetch(API_BASE + "/api/jobstatus?id=" + encodeURIComponent(jobId), {
         headers: {"Authorization": "Bearer " + accessToken}
       });
-    }catch(netErr){ continue; }
-    if(r.status === 404) continue; // KV replication lag: not visible yet
-    if(!r.ok) throw new Error("status " + r.status);
-    const s = await r.json();
-    if(s.error) throw new Error(String(s.error));
-    if(s.result) return s.result;
-    const st = String(s.state || "").toLowerCase();
-    if(FAIL_STATES.includes(st)) throw new Error("job " + st);
-    if(DONE_STATES.includes(st)) throw new Error("job done without result");
+      if(r.status === 404){ /* job not visible yet: keep waiting */ }
+      else if(!r.ok) fatal = new Error("status " + r.status);
+      else s = await r.json();
+    }catch(netErr){ /* network blip: counts toward the window */ }
+    if(fatal) throw fatal;
+    if(s){
+      if(s.error) throw new Error(String(s.error));
+      if(s.result) return s.result;
+      const st = String(s.state || "").toLowerCase();
+      if(FAIL_STATES.includes(st)) throw new Error("job " + st);
+      if(DONE_STATES.includes(st)) throw new Error("job done without result");
+    }
+    if(Date.now() - windowStart >= 60000){
+      if(onStuck){
+        let decision = null;
+        onStuck().then((v) => { decision = v; });
+        while(decision === null){
+          if(keepGoing && !keepGoing()) throw new Error("superseded");
+          await sleep(500);
+        }
+        if(decision){ windowStart = Date.now(); continue; }
+      }
+      const err = new Error("job timeout");
+      err.code = "timeout";
+      throw err;
+    }
   }
-  throw new Error("job timeout");
+}
+
+/* Failure note with a Retry button in a note element. Resolves
+   true when the user taps Retry; the caller then resumes waiting
+   on the same job instead of starting a new one. */
+function stuckNote(noteId, msg){
+  return new Promise((resolve) => {
+    const n = document.getElementById(noteId);
+    if(!n){ resolve(false); return; }
+    n.className = "note err";
+    n.textContent = "";
+    const span = document.createElement("span");
+    span.textContent = msg;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "retrybtn";
+    btn.textContent = tx("retry");
+    btn.addEventListener("click", () => {
+      setNote(noteId, "working", tx("loading"));
+      resolve(true);
+    });
+    n.appendChild(span);
+    n.appendChild(document.createTextNode(" "));
+    n.appendChild(btn);
+  });
 }
 
 /* ---------- chat ---------- */
@@ -773,8 +827,12 @@ async function sendChat(){
       payload.image_b64 = img.split(",")[1];
       payload.image_mime = "image/jpeg";
     }
-    const data = await runJob("chat", payload);
+    const data = await runJob("chat", payload, null, async () => {
+      think.textContent = tx("job_timeout");
+      return stuckNote("chatstatus", tx("job_timeout"));
+    });
     think.remove();
+    setNote("chatstatus", "", "");
     if(data && data.reply) addMsg("nara", data.reply);
     else setNote("chatstatus", "err", tx("chat_error"));
   }catch(e){
@@ -919,7 +977,10 @@ async function onGenerate(){
   setNote("createstatus", "working", tx("create_working")); document.getElementById("createbar").hidden = false;
   const payload = (createKind === "audio") ? {text: prompt} : {prompt};
   try{
-    const result = await runJob(createKind, payload, () => seq === createSeq);
+    const result = await runJob(createKind, payload, () => seq === createSeq, async () => {
+      if(seq !== createSeq) return false;
+      return stuckNote("createstatus", tx("job_timeout"));
+    });
     if(seq !== createSeq) return;
     setNote("createstatus", "", "");
     document.getElementById("createbar").hidden = true;
