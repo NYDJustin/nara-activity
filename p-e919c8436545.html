@@ -9,7 +9,13 @@ const __ofetch = window.fetch.bind(window);
 window.fetch = function(url, opts){
   const u = String(url);
   if(u.includes('/api/job') && !u.includes('jobstatus')){
-    try{ __lastKind = JSON.parse(opts.body).kind; }catch(e){}
+    try{ const b = JSON.parse(opts.body); __lastKind = b.kind;
+      if(b.kind === 'setlang' && b.payload){
+        __RESULTS.profile.lang =
+          b.payload.choice === 'auto' ? 'en' : b.payload.choice;
+        __RESULTS.profile.lang_manual =
+          b.payload.choice !== 'auto';
+      } }catch(e){}
     return Promise.resolve(new Response(
       JSON.stringify({job_id: 'stub1'}), {status: 200,
       headers: {'Content-Type': 'application/json'}}));
@@ -613,6 +619,19 @@ function applyStrings(){
   document.getElementById("kind-audio").textContent = tx("create_audio");
   document.getElementById("generate").textContent = tx("create_generate");
   document.getElementById("lbclose").textContent = tx("close");
+  try{ if(claimState) updateClaim(claimState); }catch(e){ }
+  try{
+    if(window._caStats){
+      const c = window._caStats;
+      document.getElementById("castats").textContent =
+        tx("casino_stats").replace("{w}", c.wins).replace("{l}", c.losses)
+          .replace("{b}", fmtNum(c.biggest_win));
+    }
+  }catch(e){ }
+  for(const nid of ["langnote", "langnote2", "claimnote", "homenote"]){
+    const n = document.getElementById(nid);
+    if(n) n.textContent = "";
+  }
 }
 async function loadStrings(){
   const r = await fetch("strings.json", {cache:"no-cache"});
@@ -1288,6 +1307,7 @@ async function loadCasino(){
   if(!c){ statsEl.textContent = tx("error"); return; }
   casinoLoaded = true;
   try{ document.getElementById("cacoins").textContent = fmtNum(c.coins); }catch(e){}
+  window._caStats = c;
   try{
     statsEl.textContent =
       tx("casino_stats").replace("{w}", c.wins).replace("{l}", c.losses)
@@ -1403,6 +1423,17 @@ async function doSpin(){
       for(const r of reels) r.classList.add("win");
       sfx(res.jackpot ? "win" : "coin");
     }else if(res.outcome === "push") sfx("coin");
+    if(window._caStats){
+      const c = window._caStats;
+      c.coins = res.coins;
+      if(res.jackpot || res.outcome === "win"){
+        c.wins = (c.wins || 0) + 1;
+        c.biggest_win = Math.max(c.biggest_win || 0, res.payout || 0);
+      }else if(res.outcome !== "push") c.losses = (c.losses || 0) + 1;
+      document.getElementById("castats").textContent =
+        tx("casino_stats").replace("{w}", c.wins).replace("{l}", c.losses)
+          .replace("{b}", fmtNum(c.biggest_win));
+    }
   }catch(e){
     clearInterval(spinTimer);
     for(const r of reels) r.classList.remove("spinning");
