@@ -282,6 +282,24 @@ window.fetch = function(url, opts){
   #attachprev{position:relative; margin:10px 0 2px; width:94px}
   #attachprev img{width:94px; height:94px; object-fit:cover; display:block; clip-path:polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px)}
   #attachx{position:absolute; top:-9px; right:-9px; width:25px; height:25px; border-radius:50%; background:var(--accent); color:#171208; border:none; font-size:15px; line-height:1; cursor:pointer; z-index:2}
+  .sb-set{background-image:url('hero-nara.jpg')}
+  .setrow{display:flex; align-items:center; justify-content:space-between; gap:14px; background:var(--surface); box-shadow:inset 0 0 0 1px var(--border); padding:14px 16px; margin-top:10px; clip-path:polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); font-weight:600}
+  .switch{width:54px; height:30px; flex:none; background:rgba(255,255,255,.1); border:1px solid var(--border); border-radius:999px; position:relative; cursor:pointer; padding:0}
+  .switch i{position:absolute; top:3px; left:3px; width:22px; height:22px; border-radius:50%; background:#8b93a5; transition:left .18s ease, background .18s ease}
+  .switch.on{background:rgba(201,164,92,.35); border-color:var(--accent)}
+  .switch.on i{left:27px; background:var(--accent)}
+  body.nomotion *, body.nomotion *::before, body.nomotion *::after{animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important}
+  .mestrip{background-image:linear-gradient(90deg, rgba(9,10,15,.9) 25%, rgba(9,10,15,.45)), url('card-library.jpg'); background-size:cover; background-position:center; min-height:98px}
+  .libtile::after{position:absolute; top:8px; right:11px; font-size:29px; opacity:.26; z-index:0}
+  .libtile.k-image::after{content:"\1F5BC"}
+  .libtile.k-model3d::after{content:"\1F9CA"}
+  .libtile.k-audio::after{content:"\1F50A"}
+  .libtile.hasthumb::after{display:none}
+  .lbcard{border-radius:0; clip-path:polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px); box-shadow:inset 0 0 0 1px rgba(201,164,92,.4)}
+  #lbtitle{font-family:var(--font-disp); text-transform:uppercase; letter-spacing:.05em; font-size:20px; margin-bottom:10px}
+  #chatlist{background:rgba(255,255,255,.02); box-shadow:inset 0 0 0 1px var(--border); padding:12px 10px; min-height:180px}
+  #arenaplayers>div{display:flex; justify-content:space-between; gap:10px; background:var(--surface); box-shadow:inset 0 0 0 1px var(--border); padding:8px 12px; margin-top:6px}
+  select.langsel{border-radius:0; clip-path:polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px)}
   @media (min-width:920px){
     main{max-width:1080px}
     .hero{min-height:460px}
@@ -369,6 +387,12 @@ window.fetch = function(url, opts){
             <span class="sub" id="cardadv-s"></span>
           </span><span class="soonpill" id="cardadv-p"></span>
         </div>
+        <button class="modecard wide" id="card-settings" type="button" style="background-image:url('hero-nara.jpg')">
+          <span class="shade"></span><span class="mc">
+            <span class="num">06</span>
+            <span class="ttl" id="cardset-t"></span>
+          </span><span class="enter" id="cardset-e"></span>
+        </button>
       </div>
       <div class="langrow">
         <label for="langsel" id="langlabel"></label>
@@ -405,6 +429,7 @@ window.fetch = function(url, opts){
 
     <div id="panel-create" class="panel" hidden>
       <div class="secbanner sb-create"><div class="secbar"><button class="backbtn" type="button" data-back aria-label="Back">&#8249;</button><span class="sectitle" id="sectitle-create"></span></div></div>
+      <div class="machine" style="margin-top:0">
       <div class="row" style="margin-top:0">
         <input id="prompt" type="text" autocomplete="off">
       </div>
@@ -417,6 +442,7 @@ window.fetch = function(url, opts){
       <div class="note" id="createstatus"></div>
       <div id="createbar" hidden><i></i></div>
       <div id="result"></div>
+      </div>
     </div>
 
     <div id="panel-casino" class="panel" hidden>
@@ -464,6 +490,13 @@ window.fetch = function(url, opts){
       <button class="hibtn" id="hi2" type="button"></button>
       <div class="note" id="note2"></div>
     </div>
+    <div id="panel-settings" class="panel" hidden>
+      <div class="secbanner sb-set"><div class="secbar"><button class="backbtn" type="button" data-back aria-label="Back">&#8249;</button><span class="sectitle" id="sectitle-set"></span></div></div>
+      <div class="setrow"><span id="setlanglabel"></span><select class="langsel" id="langsel2"></select></div>
+      <div class="note" id="langnote2"></div>
+      <div class="setrow"><span id="setsoundlabel"></span><button class="switch" id="sw-sound" type="button" role="switch" aria-checked="true"><i></i></button></div>
+      <div class="setrow"><span id="setmotionlabel"></span><button class="switch" id="sw-motion" type="button" role="switch" aria-checked="true"><i></i></button></div>
+    </div>
     <div id="lightbox" hidden>
       <div class="lbcard">
         <div id="lbtitle"></div>
@@ -505,7 +538,7 @@ const FALLBACK_EN = {
   tab_home:"Home", hub_enter:"Enter",
   hub_chat_sub:"Talk with Nara, she remembers you",
   hub_create_sub:"Images, 3D models and voice",
-  hub_library:"Library", hub_library_sub:"{n} creations saved",
+  hub_library:"Library", hub_library_sub:"{n} creations saved", hub_settings:"Settings", set_sound:"Sound effects", set_motion:"Animations",
   hub_adventure:"Dream Adventures",
   hub_adventure_sub:"Story journeys Nara tells just for you",
   hub_soon:"Coming soon", lang_auto:"Auto", tab_casino:"Casino", hub_casino:"Casino", hub_casino_sub:"Slots and the shared dice arena", casino_slots:"Slots", casino_spin:"Spin", casino_bet:"Bet", casino_payout:"Payout", casino_win:"You won {n} coins!", casino_loss:"No win this time.", casino_push:"Your stake is back.", casino_jackpot:"JACKPOT! Three gems!", casino_paytable:"Three of a kind: 🍒 4x · 🍋 6x · 🔔 12x · ⭐ 30x · 💎 150x. Two cherries or two lemons return your stake.", casino_funds:"Not enough coins for that bet.", casino_stats:"Wins {w} · Losses {l} · Biggest win {b}", arena_title:"Dice Arena", arena_sub:"Everyone guesses the same die. Guess right and split the pot.", arena_pot:"Pot", arena_round:"Round {n} ends in {s}s", arena_join:"Join round", arena_joined:"You are in: {pick} with {stake} coins.", arena_last:"Last round: rolled {d}", arena_refunded:"Last round: not enough players or no winner, all stakes returned.", arena_winners:"Winners: {list}", arena_players:"Players"
@@ -559,6 +592,12 @@ function applyStrings(){
   document.getElementById("sectitle-create").textContent = tx("tab_create");
   document.getElementById("sectitle-casino").textContent = tx("tab_casino");
   document.getElementById("sectitle-lib").textContent = tx("hub_library");
+  document.getElementById("cardset-t").textContent = tx("hub_settings");
+  document.getElementById("cardset-e").textContent = tx("hub_enter");
+  document.getElementById("sectitle-set").textContent = tx("hub_settings");
+  document.getElementById("setlanglabel").textContent = tx("me_language");
+  document.getElementById("setsoundlabel").textContent = tx("set_sound");
+  document.getElementById("setmotionlabel").textContent = tx("set_motion");
   document.getElementById("cardlib-e").textContent = tx("hub_enter");
   document.getElementById("cardadv-t").textContent = tx("hub_adventure");
   document.getElementById("cardadv-s").textContent = tx("hub_adventure_sub");
@@ -592,7 +631,7 @@ function sleep(ms){ return new Promise(res => setTimeout(res, ms)); }
 let currentTab = "showcase";
 function showTab(name){
   currentTab = name;
-  for(const p of ["showcase","home","chat","create","casino","me"])
+  for(const p of ["showcase","home","chat","create","casino","me","settings"])
     document.getElementById("panel-" + p).hidden = (p !== name);
   for(const b of ["home","chat","create","casino","me"])
     document.getElementById("tabbtn-" + b).classList.toggle("active", b === name);
@@ -949,7 +988,7 @@ async function loadMe(){
     for(const f of files){
       const tile = document.createElement("button");
       tile.type = "button";
-      tile.className = "libtile";
+      tile.className = "libtile k-" + (f.kind || "file");
       const lk = document.createElement("span");
       lk.className = "lk"; lk.textContent = f.kind || "";
       const lt = document.createElement("span");
@@ -976,6 +1015,7 @@ function _lazyThumb(tile, f){
       const scrim = document.createElement("span");
       scrim.className = "scrim";
       tile.prepend(scrim); tile.prepend(img);
+      tile.classList.add("hasthumb");
     }catch(e){ /* tile stays a kind tile */ }
   };
   if(!("IntersectionObserver" in window)){ load(); return; }
@@ -1064,34 +1104,35 @@ async function loadHome(){
   homeLoaded = okProfile;
 }
 function buildLangOptions(){
-  const sel = document.getElementById("langsel");
-  if(!sel) return;
-  sel.innerHTML = "";
-  const o0 = document.createElement("option");
-  o0.value = "auto"; o0.textContent = tx("lang_auto");
-  sel.appendChild(o0);
-  for(const c of SUPPORTED){
-    const o = document.createElement("option");
-    o.value = c; o.textContent = LANG_NAMES[c];
-    sel.appendChild(o);
+  for(const id of ["langsel", "langsel2"]){
+    const sel = document.getElementById(id);
+    if(!sel) continue;
+    sel.innerHTML = "";
+    const o0 = document.createElement("option");
+    o0.value = "auto"; o0.textContent = tx("lang_auto");
+    sel.appendChild(o0);
+    for(const c of SUPPORTED){
+      const o = document.createElement("option");
+      o.value = c; o.textContent = LANG_NAMES[c];
+      sel.appendChild(o);
+    }
+    sel.value = langSelValue || lang;
   }
-  sel.value = langSelValue || lang;
 }
-async function onLangPick(){
-  const sel = document.getElementById("langsel");
+async function onLangPick(sel, noteId){
   const v = sel.value;
   if(!accessToken) return;
   sel.disabled = true;
-  setNote("langnote", "working", tx("create_working"));
+  setNote(noteId, "working", tx("create_working"));
   try{
     await runJob("setlang", {choice: v});
     profileCache = null;
     langSelValue = v;
     if(v !== "auto") lang = v;
     applyStrings(); buildLangOptions();
-    setNote("langnote", "ok", tx("me_language") + ": " + (v === "auto" ? tx("lang_auto") : (LANG_NAMES[v] || v)));
+    setNote(noteId, "ok", tx("me_language") + ": " + (v === "auto" ? tx("lang_auto") : (LANG_NAMES[v] || v)));
     homeLoaded = false; meLoaded = false;
-  }catch(e){ setNote("langnote", "err", tx("create_error")); }
+  }catch(e){ setNote(noteId, "err", tx("create_error")); }
   sel.disabled = false;
 }
 
@@ -1416,12 +1457,14 @@ async function init(){
   document.getElementById("card-chat").addEventListener("click", () => showTab("chat"));
   document.getElementById("card-create").addEventListener("click", () => showTab("create"));
   document.getElementById("card-lib").addEventListener("click", () => showTab("me"));
+  document.getElementById("card-settings").addEventListener("click", () => showTab("settings"));
   document.getElementById("card-casino").addEventListener("click", () => showTab("casino"));
   for(const bb of document.querySelectorAll("[data-back]"))
     bb.addEventListener("click", () => showTab("home"));
   document.getElementById("spinbtn").addEventListener("click", doSpin);
   document.getElementById("joinbtn").addEventListener("click", doJoin);
-  document.getElementById("langsel").addEventListener("change", onLangPick);
+  document.getElementById("langsel").addEventListener("change", (e) => onLangPick(e.currentTarget, "langnote"));
+  document.getElementById("langsel2").addEventListener("change", (e) => onLangPick(e.currentTarget, "langnote2"));
   buildLangOptions();
   document.getElementById("lbclose").addEventListener("click", closeView);
   document.getElementById("lightbox").addEventListener("click", (e) => { if(e.target.id === "lightbox") closeView(); });
@@ -1442,6 +1485,14 @@ async function init(){
     }catch(err){ /* file unreadable: no attachment */ }
   });
   initMic();
+  applyPrefs();
+  document.getElementById("sw-sound").addEventListener("click", () => {
+    PREFS.sound = !PREFS.sound; savePrefs(); applyPrefs();
+    if(PREFS.sound) sfx("coin");
+  });
+  document.getElementById("sw-motion").addEventListener("click", () => {
+    PREFS.motion = !PREFS.motion; savePrefs(); applyPrefs(); sfx("tap");
+  });
   document.getElementById("chatinput").addEventListener("keydown", (e) => {
     if(e.key === "Enter" && !e.shiftKey){ e.preventDefault(); sendChat(); }
   });
@@ -1529,6 +1580,28 @@ async function init(){
 }
 
 /* ---------- motion + sound (reskin v3) ---------- */
+const PREFS = {sound: true, motion: true};
+try{
+  const raw = localStorage.getItem("nara_prefs");
+  if(raw){
+    const j = JSON.parse(raw);
+    if(typeof j.sound === "boolean") PREFS.sound = j.sound;
+    if(typeof j.motion === "boolean") PREFS.motion = j.motion;
+  }
+}catch(e){ }
+function savePrefs(){
+  try{ localStorage.setItem("nara_prefs", JSON.stringify(PREFS)); }
+  catch(e){ }
+}
+function applyPrefs(){
+  document.body.classList.toggle("nomotion", !PREFS.motion);
+  const sw1 = document.getElementById("sw-sound");
+  if(sw1){ sw1.classList.toggle("on", PREFS.sound);
+    sw1.setAttribute("aria-checked", String(PREFS.sound)); }
+  const sw2 = document.getElementById("sw-motion");
+  if(sw2){ sw2.classList.toggle("on", PREFS.motion);
+    sw2.setAttribute("aria-checked", String(PREFS.motion)); }
+}
 let _ac = null;
 function _tone(f0, f1, dur, type, vol, when){
   if(!_ac) return;
@@ -1543,6 +1616,7 @@ function _tone(f0, f1, dur, type, vol, when){
   o.start(t); o.stop(t + dur + .02);
 }
 function sfx(kind){
+  if(!PREFS.sound) return;
   try{
     if(!window.AudioContext && !window.webkitAudioContext) return;
     if(!_ac) _ac = new (window.AudioContext || window.webkitAudioContext)();
@@ -1564,7 +1638,7 @@ document.addEventListener("click", (e) => {
 });
 (function(){
   const hero = document.querySelector(".hero");
-  if(hero){
+  if(hero && PREFS.motion){
     for(let i = 0; i < 14; i++){
       const sp = document.createElement("i");
       sp.className = "spark";

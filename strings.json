@@ -72,7 +72,10 @@
   "arena_refunded": "الجولة الماضية: لاعبون غير كافين أو لا فائز، أعيدت كل الرهانات.",
   "arena_winners": "الفائزون: {list}",
   "arena_players": "اللاعبون",
-  "hub_casino": "كازينو"
+  "hub_casino": "كازينو",
+  "hub_settings": "الإعدادات",
+  "set_sound": "المؤثرات الصوتية",
+  "set_motion": "الرسوم المتحركة"
  },
  "de": {
   "chat_error": "Das wurde nicht gesendet. Versuch es noch einmal.",
@@ -147,7 +150,10 @@
   "arena_refunded": "Letzte Runde: zu wenige Spieler oder kein Gewinner, alle Einsätze zurück.",
   "arena_winners": "Gewinner: {list}",
   "arena_players": "Spieler",
-  "hub_casino": "Casino"
+  "hub_casino": "Casino",
+  "hub_settings": "Einstellungen",
+  "set_sound": "Soundeffekte",
+  "set_motion": "Animationen"
  },
  "en": {
   "chat_error": "That did not go through. Try again.",
@@ -222,7 +228,10 @@
   "arena_refunded": "Last round: not enough players or no winner, all stakes returned.",
   "arena_winners": "Winners: {list}",
   "arena_players": "Players",
-  "hub_casino": "Casino"
+  "hub_casino": "Casino",
+  "hub_settings": "Settings",
+  "set_sound": "Sound effects",
+  "set_motion": "Animations"
  },
  "es": {
   "chat_error": "Eso no se envió. Inténtalo de nuevo.",
@@ -297,7 +306,10 @@
   "arena_refunded": "Ronda anterior: pocos jugadores o sin ganador, todas las apuestas devueltas.",
   "arena_winners": "Ganadores: {list}",
   "arena_players": "Jugadores",
-  "hub_casino": "Casino"
+  "hub_casino": "Casino",
+  "hub_settings": "Ajustes",
+  "set_sound": "Efectos de sonido",
+  "set_motion": "Animaciones"
  },
  "fr": {
   "chat_error": "Ça n'a pas été envoyé. Réessaie.",
@@ -372,7 +384,10 @@
   "arena_refunded": "Manche précédente : pas assez de joueurs ou aucun gagnant, toutes les mises remboursées.",
   "arena_winners": "Gagnants : {list}",
   "arena_players": "Joueurs",
-  "hub_casino": "Casino"
+  "hub_casino": "Casino",
+  "hub_settings": "Paramètres",
+  "set_sound": "Effets sonores",
+  "set_motion": "Animations"
  },
  "hi": {
   "chat_error": "यह नहीं भेजा गया। फिर से कोशिश कीजिए।",
@@ -447,7 +462,10 @@
   "arena_refunded": "पिछला राउंड: खिलाड़ी कम या कोई विजेता नहीं, सभी दांव वापस।",
   "arena_winners": "विजेता: {list}",
   "arena_players": "खिलाड़ी",
-  "hub_casino": "कैसीनो"
+  "hub_casino": "कैसीनो",
+  "hub_settings": "सेटिंग्स",
+  "set_sound": "ध्वनि प्रभाव",
+  "set_motion": "एनिमेशन"
  },
  "id": {
   "chat_error": "Pesanmu tidak terkirim. Coba lagi ya.",
@@ -522,7 +540,10 @@
   "arena_refunded": "Ronde lalu: pemain kurang atau tidak ada pemenang, semua taruhan kembali.",
   "arena_winners": "Pemenang: {list}",
   "arena_players": "Pemain",
-  "hub_casino": "Kasino"
+  "hub_casino": "Kasino",
+  "hub_settings": "Pengaturan",
+  "set_sound": "Efek suara",
+  "set_motion": "Animasi"
  },
  "it": {
   "chat_error": "Non è stato inviato. Riprova.",
@@ -597,7 +618,10 @@
   "arena_refunded": "Round scorso: giocatori insufficienti o nessun vincitore, tutte le puntate restituite.",
   "arena_winners": "Vincitori: {list}",
   "arena_players": "Giocatori",
-  "hub_casino": "Casinò"
+  "hub_casino": "Casinò",
+  "hub_settings": "Impostazioni",
+  "set_sound": "Effetti sonori",
+  "set_motion": "Animazioni"
  },
  "ja": {
   "chat_error": "送れなかったみたい。もう一度試してね。",
@@ -672,7 +696,10 @@
   "arena_refunded": "前ラウンド: 人数不足または勝者なし、全額返金。",
   "arena_winners": "勝者: {list}",
   "arena_players": "プレイヤー",
-  "hub_casino": "カジノ"
+  "hub_casino": "カジノ",
+  "hub_settings": "設定",
+  "set_sound": "サウンド効果",
+  "set_motion": "アニメーション"
  },
  "ko": {
   "chat_error": "전송되지 않았어요. 다시 시도해주세요.",
@@ -747,7 +774,10 @@
   "arena_refunded": "지난 라운드: 플레이어 부족 또는 승자 없음, 전액 환불.",
   "arena_winners": "승자: {list}",
   "arena_players": "플레이어",
-  "hub_casino": "카지노"
+  "hub_casino": "카지노",
+  "hub_settings": "설정",
+  "set_sound": "사운드 효과",
+  "set_motion": "애니메이션"
  },
  "nl": {
   "chat_error": "Dat is niet verzonden. Probeer het opnieuw.",
@@ -822,7 +852,10 @@
   "arena_refunded": "Vorige ronde: te weinig spelers of geen winnaar, alle inzetten terug.",
   "arena_winners": "Winnaars: {list}",
   "arena_players": "Spelers",
-  "hub_casino": "Casino"
+  "hub_casino": "Casino",
+  "hub_settings": "Instellingen",
+  "set_sound": "Geluidseffecten",
+  "set_motion": "Animaties"
  },
  "pl": {
   "chat_error": "To się nie wysłało. Spróbuj ponownie.",
@@ -897,7 +930,10 @@
   "arena_refunded": "Poprzednia runda: za mało graczy lub brak zwycięzcy, wszystkie zakłady zwrócone.",
   "arena_winners": "Zwycięzcy: {list}",
   "arena_players": "Gracze",
-  "hub_casino": "Kasyno"
+  "hub_casino": "Kasyno",
+  "hub_settings": "Ustawienia",
+  "set_sound": "Efekty dźwiękowe",
+  "set_motion": "Animacje"
  },
  "pt": {
   "chat_error": "Isso não foi enviado. Tente de novo.",
@@ -972,7 +1008,10 @@
   "arena_refunded": "Rodada anterior: poucos jogadores ou sem vencedor, todas as apostas devolvidas.",
   "arena_winners": "Vencedores: {list}",
   "arena_players": "Jogadores",
-  "hub_casino": "Cassino"
+  "hub_casino": "Cassino",
+  "hub_settings": "Configurações",
+  "set_sound": "Efeitos sonoros",
+  "set_motion": "Animações"
  },
  "ru": {
   "chat_error": "Не отправилось. Попробуй ещё раз.",
@@ -1047,7 +1086,10 @@
   "arena_refunded": "Прошлый раунд: мало игроков или нет победителя, все ставки возвращены.",
   "arena_winners": "Победители: {list}",
   "arena_players": "Игроки",
-  "hub_casino": "Казино"
+  "hub_casino": "Казино",
+  "hub_settings": "Настройки",
+  "set_sound": "Звуковые эффекты",
+  "set_motion": "Анимации"
  },
  "th": {
   "chat_error": "ส่งไม่สำเร็จ ลองอีกครั้งนะ",
@@ -1122,7 +1164,10 @@
   "arena_refunded": "รอบที่แล้ว: ผู้เล่นไม่พอหรือไม่มีผู้ชนะ คืนเงินเดิมพันทั้งหมด",
   "arena_winners": "ผู้ชนะ: {list}",
   "arena_players": "ผู้เล่น",
-  "hub_casino": "คาสิโน"
+  "hub_casino": "คาสิโน",
+  "hub_settings": "การตั้งค่า",
+  "set_sound": "เอฟเฟกต์เสียง",
+  "set_motion": "แอนิเมชัน"
  },
  "tr": {
   "chat_error": "Bu gönderilemedi. Tekrar dene.",
@@ -1197,7 +1242,10 @@
   "arena_refunded": "Geçen tur: yetersiz oyuncu veya kazanan yok, tüm bahisler iade edildi.",
   "arena_winners": "Kazananlar: {list}",
   "arena_players": "Oyuncular",
-  "hub_casino": "Kumarhane"
+  "hub_casino": "Kumarhane",
+  "hub_settings": "Ayarlar",
+  "set_sound": "Ses efektleri",
+  "set_motion": "Animasyonlar"
  },
  "uk": {
   "chat_error": "Не надіслалося. Спробуй ще раз.",
@@ -1272,7 +1320,10 @@
   "arena_refunded": "Минулий раунд: замало гравців або немає переможця, усі ставки повернено.",
   "arena_winners": "Переможці: {list}",
   "arena_players": "Гравці",
-  "hub_casino": "Казино"
+  "hub_casino": "Казино",
+  "hub_settings": "Налаштування",
+  "set_sound": "Звукові ефекти",
+  "set_motion": "Анімації"
  },
  "vi": {
   "chat_error": "Chưa gửi được. Hãy thử lại.",
@@ -1347,7 +1398,10 @@
   "arena_refunded": "Vòng trước: không đủ người chơi hoặc không có người thắng, tất cả tiền cược được trả lại.",
   "arena_winners": "Người thắng: {list}",
   "arena_players": "Người chơi",
-  "hub_casino": "Sòng bạc"
+  "hub_casino": "Sòng bạc",
+  "hub_settings": "Cài đặt",
+  "set_sound": "Hiệu ứng âm thanh",
+  "set_motion": "Hoạt ảnh"
  },
  "zh": {
   "chat_error": "没有发送成功。再试一次吧。",
@@ -1422,6 +1476,9 @@
   "arena_refunded": "上一轮: 玩家不足或无人猜中，所有注金退回。",
   "arena_winners": "赢家: {list}",
   "arena_players": "玩家",
-  "hub_casino": "赌场"
+  "hub_casino": "赌场",
+  "hub_settings": "设置",
+  "set_sound": "音效",
+  "set_motion": "动画"
  }
 }
