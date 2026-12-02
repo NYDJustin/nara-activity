@@ -41,7 +41,7 @@
     min-height:372px;
   }
   .hero::after{content:""; position:absolute; left:0; right:0; bottom:0; height:90px; background:linear-gradient(180deg, rgba(11,14,19,0), var(--bg)); pointer-events:none; z-index:1}
-  .hero::before{content:""; position:absolute; inset:0; background:url('hero-nara.jpg') center 30%/cover no-repeat; animation:heroDrift 26s ease-in-out infinite alternate; z-index:0}
+  .hero::before{content:""; position:absolute; inset:0; background:url('hero-nara.jpg') 72% 30%/cover no-repeat; animation:heroDrift 26s ease-in-out infinite alternate; z-index:0}
   @keyframes heroDrift{from{transform:scale(1) translateY(0)}to{transform:scale(1.09) translateY(-8px)}}
   .hero .spark{position:absolute; width:5px; height:5px; border-radius:50%; background:#ffe9a8; box-shadow:0 0 8px 2px rgba(255,220,140,.75); opacity:0; animation:twinkle var(--d,3s) ease-in-out var(--dl,0s) infinite; z-index:1; pointer-events:none}
   @keyframes twinkle{0%,100%{opacity:0; transform:translateY(0) scale(.7)}50%{opacity:.95; transform:translateY(-10px) scale(1.1)}}
@@ -216,9 +216,24 @@
   @media (prefers-reduced-motion: reduce){
     *{animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important}
   }
+  body.app #tabs{display:none}
+  body.app #headblock{display:none}
+  body.app section.card{background:transparent; border:none; box-shadow:none; padding:0; margin-top:14px}
+  .secbar{display:flex; align-items:center; gap:12px; margin:2px 0 14px}
+  .backbtn{width:40px; height:40px; flex:none; display:flex; align-items:center; justify-content:center; font-size:27px; line-height:1; color:var(--accent2); background:rgba(16,18,26,.72); border:1px solid rgba(201,164,92,.4); cursor:pointer; clip-path:polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px)}
+  .sectitle{font-family:var(--font-disp); font-size:23px; font-weight:600; letter-spacing:.06em; text-transform:uppercase}
+  .mestrip{display:flex; gap:14px; align-items:center; background:var(--surface); border:1px solid rgba(201,164,92,.3); padding:14px 16px; margin-bottom:6px; clip-path:polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px)}
+  .mestrip img{width:56px; height:56px; border-radius:50%; border:2px solid var(--accent); background:var(--surface-alt); flex:none}
+  .libgrid{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:14px}
+  .libtile{position:relative; min-height:104px; padding:12px; text-align:left; color:var(--text); font:inherit; cursor:pointer; background:linear-gradient(150deg, var(--surface-alt), var(--panel2)); border:none; box-shadow:inset 0 0 0 1px rgba(201,164,92,.3); clip-path:polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px); overflow:hidden; display:flex; flex-direction:column; justify-content:flex-end; gap:2px}
+  .libtile .lt{font-weight:700; font-size:14.5px; line-height:1.3; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; position:relative; z-index:1}
+  .libtile .lk{font-family:var(--font-disp); font-size:11px; letter-spacing:.22em; text-transform:uppercase; color:var(--accent2); position:relative; z-index:1}
+  .libtile img.thumb{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:.9}
+  .libtile .scrim{position:absolute; inset:0; background:linear-gradient(0deg, rgba(6,6,10,.88) 18%, rgba(6,6,10,.12) 60%)}
   @media (min-width:920px){
     main{max-width:1080px}
     .hero{min-height:460px}
+    .hero::before{background-position:center 30%}
     .heroword{font-size:84px; left:26px; bottom:24px}
     .modecards{gap:14px}
     #card-chat{min-height:300px}
@@ -242,8 +257,10 @@
     <div class="heroword">NARA<span>.</span></div>
   </div>
   <section class="card">
+    <div id="headblock">
     <h1><span id="greeting">Hi, I'm Nara</span><span class="who" id="who"></span></h1>
     <p class="tag" id="tagline"></p>
+    </div>
 
     <nav class="tabs" id="tabs">
       <button class="tabbtn" id="tabbtn-home" type="button" data-tab="home" disabled></button>
@@ -321,6 +338,7 @@
     </div>
 
     <div id="panel-chat" class="panel" hidden>
+      <div class="secbar"><button class="backbtn" type="button" data-back aria-label="Back">&#8249;</button><span class="sectitle" id="sectitle-chat"></span></div>
       <div id="chatlist"></div>
       <div class="note" id="chatstatus"></div>
       <div class="row">
@@ -330,6 +348,7 @@
     </div>
 
     <div id="panel-create" class="panel" hidden>
+      <div class="secbar"><button class="backbtn" type="button" data-back aria-label="Back">&#8249;</button><span class="sectitle" id="sectitle-create"></span></div>
       <div class="row" style="margin-top:0">
         <input id="prompt" type="text" autocomplete="off">
       </div>
@@ -345,6 +364,7 @@
     </div>
 
     <div id="panel-casino" class="panel" hidden>
+      <div class="secbar"><button class="backbtn" type="button" data-back aria-label="Back">&#8249;</button><span class="sectitle" id="sectitle-casino"></span></div>
       <div class="bigcoins"><span id="cacoinslabel"></span>: <span id="cacoins">...</span></div>
       <p class="note" id="castats"></p>
       <h3 id="caslotstitle"></h3>
@@ -365,20 +385,21 @@
       <p class="note" id="arenalast"></p>
     </div>
     <div id="panel-me" class="panel" hidden>
-      <div class="mehead">
+      <div class="secbar"><button class="backbtn" type="button" data-back aria-label="Back">&#8249;</button><span class="sectitle" id="sectitle-lib"></span></div>
+      <div class="mestrip">
         <img id="avatar" alt="">
         <div>
           <div id="mename"></div>
           <div class="muted" id="melang"></div>
           <div class="muted" id="meusage"></div>
+          <div class="muted" id="mecoins"></div>
+          <div class="muted" id="memoon"></div>
+          <div class="muted" id="mepremium"></div>
         </div>
       </div>
-      <div class="muted" id="mecoins"></div>
-      <div class="muted" id="memoon"></div>
-      <div class="muted" id="mepremium"></div>
       <button class="primary wide" id="claimbtn" type="button" hidden></button>
       <div class="note" id="claimnote"></div>
-      <ul class="lib" id="liblist"></ul>
+      <div class="libgrid" id="liblist"></div>
       <button class="hibtn" id="hi2" type="button"></button>
       <div class="note" id="note2"></div>
     </div>
@@ -473,6 +494,10 @@ function applyStrings(){
   document.getElementById("arenasub").textContent = tx("arena_sub");
   document.getElementById("joinbtn").textContent = tx("arena_join");
   document.getElementById("cardlib-t").textContent = tx("hub_library");
+  document.getElementById("sectitle-chat").textContent = tx("tab_chat");
+  document.getElementById("sectitle-create").textContent = tx("tab_create");
+  document.getElementById("sectitle-casino").textContent = tx("tab_casino");
+  document.getElementById("sectitle-lib").textContent = tx("hub_library");
   document.getElementById("cardlib-e").textContent = tx("hub_enter");
   document.getElementById("cardadv-t").textContent = tx("hub_adventure");
   document.getElementById("cardadv-s").textContent = tx("hub_adventure_sub");
@@ -795,14 +820,50 @@ async function loadMe(){
     ul.innerHTML = "";
     const files = (lib && lib.files) || [];
     for(const f of files){
-      const li = document.createElement("li");
-      li.textContent = f.kind ? (f.title + " · " + f.kind) : String(f.title || "");
-      li.addEventListener("click", () => openView(f));
-      ul.appendChild(li);
+      const tile = document.createElement("button");
+      tile.type = "button";
+      tile.className = "libtile";
+      const lk = document.createElement("span");
+      lk.className = "lk"; lk.textContent = f.kind || "";
+      const lt = document.createElement("span");
+      lt.className = "lt"; lt.textContent = f.title || "";
+      tile.appendChild(lk); tile.appendChild(lt);
+      tile.addEventListener("click", () => openView(f));
+      ul.appendChild(tile);
+      if(f.kind === "image") _lazyThumb(tile, f);
     }
   }catch(e){ /* library list stays empty */ }
   meLoading = false;
   meLoaded = meOk;
+}
+
+let _thumbObs = null;
+function _lazyThumb(tile, f){
+  const load = async () => {
+    try{
+      const r = await runJob("view", {id: f.id});
+      if(!r || !r.b64) return;
+      const url = URL.createObjectURL(b64ToBlob(r.b64, r.mime || "image/png"));
+      const img = document.createElement("img");
+      img.className = "thumb"; img.src = url; img.alt = "";
+      const scrim = document.createElement("span");
+      scrim.className = "scrim";
+      tile.prepend(scrim); tile.prepend(img);
+    }catch(e){ /* tile stays a kind tile */ }
+  };
+  if(!("IntersectionObserver" in window)){ load(); return; }
+  if(!_thumbObs){
+    _thumbObs = new IntersectionObserver((es) => {
+      for(const en of es){
+        if(en.isIntersecting){
+          _thumbObs.unobserve(en.target);
+          if(en.target._thumbLoad) en.target._thumbLoad();
+        }
+      }
+    }, {rootMargin: "120px"});
+  }
+  tile._thumbLoad = load;
+  _thumbObs.observe(tile);
 }
 
 /* ---------- shared profile / library fetchers ---------- */
@@ -1197,6 +1258,7 @@ async function doJoin(){
 
 /* ---------- app entry ---------- */
 function enterApp(auth){
+  document.body.classList.add("app");
   for(const b of ["home","chat","create","casino","me"])
     document.getElementById("tabbtn-" + b).disabled = false;
   if(auth && auth.user){
@@ -1225,6 +1287,8 @@ async function init(){
   document.getElementById("card-create").addEventListener("click", () => showTab("create"));
   document.getElementById("card-lib").addEventListener("click", () => showTab("me"));
   document.getElementById("card-casino").addEventListener("click", () => showTab("casino"));
+  for(const bb of document.querySelectorAll("[data-back]"))
+    bb.addEventListener("click", () => showTab("home"));
   document.getElementById("spinbtn").addEventListener("click", doSpin);
   document.getElementById("joinbtn").addEventListener("click", doJoin);
   document.getElementById("langsel").addEventListener("change", onLangPick);
