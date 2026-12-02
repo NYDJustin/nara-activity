@@ -506,7 +506,7 @@ async function runJob(kind, payload, keepGoing){
   const deadline = Date.now() + 5 * 60 * 1000;
   while(Date.now() < deadline){
     if(keepGoing && !keepGoing()) throw new Error("superseded");
-    await sleep(2000);
+    await sleep(1000);
     if(keepGoing && !keepGoing()) throw new Error("superseded");
     let r;
     try{
