@@ -75,7 +75,9 @@
   "hub_casino": "كازينو",
   "hub_settings": "الإعدادات",
   "set_sound": "المؤثرات الصوتية",
-  "set_motion": "الرسوم المتحركة"
+  "set_motion": "الرسوم المتحركة",
+  "retry": "حاول مرة أخرى",
+  "job_timeout": "هذا يستغرق وقتًا طويلاً."
  },
  "de": {
   "chat_error": "Das wurde nicht gesendet. Versuch es noch einmal.",
@@ -153,7 +155,9 @@
   "hub_casino": "Casino",
   "hub_settings": "Einstellungen",
   "set_sound": "Soundeffekte",
-  "set_motion": "Animationen"
+  "set_motion": "Animationen",
+  "retry": "Erneut versuchen",
+  "job_timeout": "Das dauert zu lange."
  },
  "en": {
   "chat_error": "That did not go through. Try again.",
@@ -231,7 +235,9 @@
   "hub_casino": "Casino",
   "hub_settings": "Settings",
   "set_sound": "Sound effects",
-  "set_motion": "Animations"
+  "set_motion": "Animations",
+  "retry": "Try again",
+  "job_timeout": "This is taking too long."
  },
  "es": {
   "chat_error": "Eso no se envió. Inténtalo de nuevo.",
@@ -309,7 +315,9 @@
   "hub_casino": "Casino",
   "hub_settings": "Ajustes",
   "set_sound": "Efectos de sonido",
-  "set_motion": "Animaciones"
+  "set_motion": "Animaciones",
+  "retry": "Intentar de nuevo",
+  "job_timeout": "Esto está tardando demasiado."
  },
  "fr": {
   "chat_error": "Ça n'a pas été envoyé. Réessaie.",
@@ -387,7 +395,9 @@
   "hub_casino": "Casino",
   "hub_settings": "Paramètres",
   "set_sound": "Effets sonores",
-  "set_motion": "Animations"
+  "set_motion": "Animations",
+  "retry": "Réessayer",
+  "job_timeout": "Cela prend trop de temps."
  },
  "hi": {
   "chat_error": "यह नहीं भेजा गया। फिर से कोशिश कीजिए।",
@@ -465,7 +475,9 @@
   "hub_casino": "कैसीनो",
   "hub_settings": "सेटिंग्स",
   "set_sound": "ध्वनि प्रभाव",
-  "set_motion": "एनिमेशन"
+  "set_motion": "एनिमेशन",
+  "retry": "फिर से कोशिश करें",
+  "job_timeout": "इसमें बहुत समय लग रहा है."
  },
  "id": {
   "chat_error": "Pesanmu tidak terkirim. Coba lagi ya.",
@@ -543,7 +555,9 @@
   "hub_casino": "Kasino",
   "hub_settings": "Pengaturan",
   "set_sound": "Efek suara",
-  "set_motion": "Animasi"
+  "set_motion": "Animasi",
+  "retry": "Coba lagi",
+  "job_timeout": "Ini terlalu lama."
  },
  "it": {
   "chat_error": "Non è stato inviato. Riprova.",
@@ -621,7 +635,9 @@
   "hub_casino": "Casinò",
   "hub_settings": "Impostazioni",
   "set_sound": "Effetti sonori",
-  "set_motion": "Animazioni"
+  "set_motion": "Animazioni",
+  "retry": "Riprova",
+  "job_timeout": "Ci sta mettendo troppo tempo."
  },
  "ja": {
   "chat_error": "送れなかったみたい。もう一度試してね。",
@@ -699,7 +715,9 @@
   "hub_casino": "カジノ",
   "hub_settings": "設定",
   "set_sound": "サウンド効果",
-  "set_motion": "アニメーション"
+  "set_motion": "アニメーション",
+  "retry": "もう一度試す",
+  "job_timeout": "時間がかかりすぎています。"
  },
  "ko": {
   "chat_error": "전송되지 않았어요. 다시 시도해주세요.",
@@ -777,7 +795,9 @@
   "hub_casino": "카지노",
   "hub_settings": "설정",
   "set_sound": "사운드 효과",
-  "set_motion": "애니메이션"
+  "set_motion": "애니메이션",
+  "retry": "다시 시도",
+  "job_timeout": "너무 오래 걸리고 있어요."
  },
  "nl": {
   "chat_error": "Dat is niet verzonden. Probeer het opnieuw.",
@@ -855,7 +875,9 @@
   "hub_casino": "Casino",
   "hub_settings": "Instellingen",
   "set_sound": "Geluidseffecten",
-  "set_motion": "Animaties"
+  "set_motion": "Animaties",
+  "retry": "Opnieuw proberen",
+  "job_timeout": "Dit duurt te lang."
  },
  "pl": {
   "chat_error": "To się nie wysłało. Spróbuj ponownie.",
@@ -933,7 +955,9 @@
   "hub_casino": "Kasyno",
   "hub_settings": "Ustawienia",
   "set_sound": "Efekty dźwiękowe",
-  "set_motion": "Animacje"
+  "set_motion": "Animacje",
+  "retry": "Spróbuj ponownie",
+  "job_timeout": "To trwa zbyt długo."
  },
  "pt": {
   "chat_error": "Isso não foi enviado. Tente de novo.",
@@ -1011,7 +1035,9 @@
   "hub_casino": "Cassino",
   "hub_settings": "Configurações",
   "set_sound": "Efeitos sonoros",
-  "set_motion": "Animações"
+  "set_motion": "Animações",
+  "retry": "Tentar de novo",
+  "job_timeout": "Isso está demorando demais."
  },
  "ru": {
   "chat_error": "Не отправилось. Попробуй ещё раз.",
@@ -1089,7 +1115,9 @@
   "hub_casino": "Казино",
   "hub_settings": "Настройки",
   "set_sound": "Звуковые эффекты",
-  "set_motion": "Анимации"
+  "set_motion": "Анимации",
+  "retry": "Попробовать снова",
+  "job_timeout": "Это занимает слишком много времени."
  },
  "th": {
   "chat_error": "ส่งไม่สำเร็จ ลองอีกครั้งนะ",
@@ -1167,7 +1195,9 @@
   "hub_casino": "คาสิโน",
   "hub_settings": "การตั้งค่า",
   "set_sound": "เอฟเฟกต์เสียง",
-  "set_motion": "แอนิเมชัน"
+  "set_motion": "แอนิเมชัน",
+  "retry": "ลองอีกครั้ง",
+  "job_timeout": "อันนี้ใช้เวลานานเกินไป"
  },
  "tr": {
   "chat_error": "Bu gönderilemedi. Tekrar dene.",
@@ -1245,7 +1275,9 @@
   "hub_casino": "Kumarhane",
   "hub_settings": "Ayarlar",
   "set_sound": "Ses efektleri",
-  "set_motion": "Animasyonlar"
+  "set_motion": "Animasyonlar",
+  "retry": "Tekrar dene",
+  "job_timeout": "Bu çok uzun sürüyor."
  },
  "uk": {
   "chat_error": "Не надіслалося. Спробуй ще раз.",
@@ -1323,7 +1355,9 @@
   "hub_casino": "Казино",
   "hub_settings": "Налаштування",
   "set_sound": "Звукові ефекти",
-  "set_motion": "Анімації"
+  "set_motion": "Анімації",
+  "retry": "Спробувати ще раз",
+  "job_timeout": "Це триває занадто довго."
  },
  "vi": {
   "chat_error": "Chưa gửi được. Hãy thử lại.",
@@ -1401,7 +1435,9 @@
   "hub_casino": "Sòng bạc",
   "hub_settings": "Cài đặt",
   "set_sound": "Hiệu ứng âm thanh",
-  "set_motion": "Hoạt ảnh"
+  "set_motion": "Hoạt ảnh",
+  "retry": "Thử lại",
+  "job_timeout": "Cái này đang mất quá nhiều thời gian."
  },
  "zh": {
   "chat_error": "没有发送成功。再试一次吧。",
@@ -1479,6 +1515,8 @@
   "hub_casino": "赌场",
   "hub_settings": "设置",
   "set_sound": "音效",
-  "set_motion": "动画"
+  "set_motion": "动画",
+  "retry": "重试",
+  "job_timeout": "这花的时间太长了。"
  }
 }
