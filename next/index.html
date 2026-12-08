@@ -39,7 +39,7 @@
     background-color:var(--surface-alt);
     background-image:linear-gradient(180deg, rgba(11,14,19,.06) 45%, rgba(11,14,19,.55) 100%);
     background-position:center 30%; background-size:cover; background-repeat:no-repeat;
-    min-height:260px;
+    min-height:216px;
   }
   .hero::after{content:""; position:absolute; left:0; right:0; bottom:0; height:90px; background:linear-gradient(180deg, rgba(11,14,19,0), var(--bg)); pointer-events:none; z-index:1}
   .hero::before{content:""; position:absolute; inset:0; background:url('hero-nara.jpg') 72% 30%/cover no-repeat; animation:heroDrift 26s ease-in-out infinite alternate; z-index:0}
@@ -63,10 +63,16 @@
   .who{color:var(--accent); font-weight:700}
   p.tag{color:var(--muted); font-size:16px; line-height:1.55; margin:0}
   h2{font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:1.6px; color:var(--accent2); margin:24px 0 10px}
-  ul.feats{list-style:none; margin:0; padding:0}
+  ul.feats{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:1fr 1fr; gap:8px; counter-reset:feat}
   ul.feats li{
     background:rgba(255,255,255,.03); border:1px solid var(--border);
-    border-radius:12px; padding:11px 14px; margin:8px 0; font-size:15.5px;
+    border-radius:12px; padding:11px 12px; margin:0; font-size:15.5px;
+    display:flex; align-items:center; gap:10px; min-height:66px;
+  }
+  ul.feats li::before{
+    counter-increment:feat; content:counter(feat, decimal-leading-zero);
+    font-family:var(--font-disp); font-weight:600; font-size:13px;
+    letter-spacing:.18em; color:var(--accent); flex:none;
   }
   button.hibtn{
     width:100%; margin-top:22px; padding:15px 18px; font-size:17px; font-weight:700;
@@ -282,7 +288,7 @@
   select.langsel{border-radius:0; clip-path:polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px)}
   @media (min-width:920px){
     main{max-width:1080px}
-    .hero{min-height:320px}
+    .hero{min-height:272px}
     .hero::before{background-position:center 30%}
     .heroword{font-size:84px; left:26px; bottom:24px}
     .modecards{gap:14px}
@@ -470,6 +476,7 @@
       </div>
       <button class="primary wide" id="claimbtn" type="button" hidden></button>
       <div class="note" id="claimnote"></div>
+      <div class="note" id="libnote" role="status" aria-live="polite"></div>
       <div class="libgrid" id="liblist"></div>
       <button class="hibtn" id="hi2" type="button"></button>
       <div class="note" id="note2"></div>
@@ -509,6 +516,7 @@ const FALLBACK_EN = {
   chat_thinking:"Nara is thinking...",
   chat_error:"That message did not go through. Try again.",
   retry:"Try again",
+  error_note:"Something went wrong. Try again in a moment.",
   job_timeout:"This is taking too long.",
   create_prompt_placeholder:"Describe what to make...",
   create_image:"Image", create_3d:"3D model", create_audio:"Audio",
@@ -1014,7 +1022,8 @@ function avatarUrl(u){
   return "https://cdn.discordapp.com/embed/avatars/" + idx + ".png";
 }
 async function loadMe(){
-  if(meLoading || meLoaded || !accessToken) return;
+  if(meLoading || !accessToken) return;
+  if(meLoaded){ if(!libLoaded) await loadLibraryList(); return; }
   meLoading = true;
   let meOk = false;
   try{
@@ -1036,11 +1045,31 @@ async function loadMe(){
       updateClaim(p);
     }
   }catch(e){ /* profile lines stay as they are */ }
-  document.getElementById("liblist").innerHTML = "";
+  await loadLibraryList();
+  meLoading = false;
+  meLoaded = meOk;
+}
+let libLoading = false, libLoaded = false;
+async function loadLibraryList(){
+  if(libLoading) return;
+  libLoading = true;
+  const noteEl = document.getElementById("libnote");
+  noteEl.setAttribute("role", "status"); noteEl.setAttribute("aria-live", "polite");
+  setNote("libnote", "working", tx("loading"));
+  const listEl = document.getElementById("liblist");
+  listEl.innerHTML = "";
+  listEl.setAttribute("aria-busy", "true");
+  for(let i = 0; i < 4; i++){
+    const sk = document.createElement("div");
+    sk.className = "libtile skel"; sk.setAttribute("aria-hidden", "true");
+    listEl.appendChild(sk);
+  }
   try{
     const lib = await getLibrary();
+    libLoaded = true;
     const ul = document.getElementById("liblist");
     ul.innerHTML = "";
+    ul.setAttribute("aria-busy", "false");
     const files = (lib && lib.files) || [];
     for(const f of files){
       const tile = document.createElement("button");
@@ -1055,9 +1084,26 @@ async function loadMe(){
       ul.appendChild(tile);
       if(f.kind === "image") _lazyThumb(tile, f);
     }
-  }catch(e){ /* library list stays empty */ }
-  meLoading = false;
-  meLoaded = meOk;
+    if(files.length) setNote("libnote", "", "");
+    else setNote("libnote", "", tx("hub_library_sub").replace("{n}", 0));
+  }catch(e){
+    const ul2 = document.getElementById("liblist");
+    ul2.innerHTML = ""; ul2.setAttribute("aria-busy", "false");
+    const n = document.getElementById("libnote");
+    n.setAttribute("role", "alert");
+    n.className = "note err withretry";
+    n.textContent = "";
+    const span = document.createElement("span");
+    span.textContent = tx("error_note");
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "retrybtn";
+    btn.textContent = tx("retry");
+    btn.addEventListener("click", () => { loadLibraryList(); });
+    n.appendChild(span);
+    n.appendChild(btn);
+  }
+  libLoading = false;
 }
 
 let _thumbObs = null;
@@ -1283,7 +1329,20 @@ async function openView(f){
     const r = await runJob("view", {id: f.id});
     setNote("lbnote", "", "");
     renderViewMedia((r && r.kind) || f.kind, r);
-  }catch(e){ setNote("lbnote", "err", tx("view_error")); }
+  }catch(e){
+    const n = document.getElementById("lbnote");
+    n.className = "note err withretry";
+    n.textContent = "";
+    const span = document.createElement("span");
+    span.textContent = tx("view_error");
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "retrybtn";
+    btn.textContent = tx("retry");
+    btn.addEventListener("click", () => { openView(f); });
+    n.appendChild(span);
+    n.appendChild(btn);
+  }
 }
 function closeView(){
   document.getElementById("lightbox").hidden = true;
