@@ -96,7 +96,14 @@
   "retry_create": "الإنشاء مرة أخرى",
   "chat_empty": "لا توجد رسائل بعد. قل مرحبًا لـ Nara للبدء.",
   "offline_error": "يبدو أنك غير متصل. ما كتبته ما زال هنا. اتصل مجددًا ثم حاول مرة أخرى.",
-  "session_error": "انتهت جلستك. أغلق هذا النشاط وافتحه مجددًا من Discord."
+  "session_error": "انتهت جلستك. أغلق هذا النشاط وافتحه مجددًا من Discord.",
+  "chat_empty_title": "بماذا يمكنني مساعدتك؟",
+  "chat_starter_1": "أخبرني بمعلومة قصيرة وممتعة عن القمر",
+  "chat_starter_2": "أنشئ صورة لليلة مليئة بالنجوم",
+  "chat_starter_3": "ابدأ معي لعبة سلسلة الكلمات: أنت تقول الكلمة الأولى، ثم أرد بكلمة تبدأ بالحرف الأخير منها",
+  "chat_not_sent": "لم يتم الإرسال",
+  "chat_cancel": "إيقاف الانتظار",
+  "chat_failed_twice": "ما زالت Nara غير قادرة على الرد بعد محاولة أخرى. رسالتك ما زالت في المحادثة أعلاه. تحقق من اتصالك أو حاول مرة أخرى لاحقًا."
  },
  "de": {
   "chat_error": "Nara konnte auf diese Nachricht nicht antworten. Deine Nachricht steht noch oben im Chat. Versuch es gleich noch einmal.",
@@ -195,7 +202,14 @@
   "retry_create": "Erneut erstellen",
   "chat_empty": "Noch keine Nachrichten. Sag Nara Hallo, um anzufangen.",
   "offline_error": "Du scheinst offline zu sein. Dein Text ist noch da. Stelle die Verbindung wieder her und versuch es dann noch einmal.",
-  "session_error": "Deine Sitzung ist abgelaufen. Schließe diese Aktivität und öffne sie erneut aus Discord."
+  "session_error": "Deine Sitzung ist abgelaufen. Schließe diese Aktivität und öffne sie erneut aus Discord.",
+  "chat_empty_title": "Wobei kann ich dir helfen?",
+  "chat_starter_1": "Erzähl mir eine kurze, überraschende Tatsache über den Mond",
+  "chat_starter_2": "Erstelle ein Bild von einer Sternennacht",
+  "chat_starter_3": "Starte ein Wortkettenspiel mit mir: Du sagst das erste Wort, dann antworte ich mit einem Wort, das mit seinem letzten Buchstaben beginnt",
+  "chat_not_sent": "Nicht gesendet",
+  "chat_cancel": "Warten abbrechen",
+  "chat_failed_twice": "Nara konnte auch nach einem weiteren Versuch nicht antworten. Deine Nachricht steht noch oben im Chat. Prüfe deine Verbindung oder versuche es später noch einmal."
  },
  "en": {
   "chat_error": "Nara could not reply to that message. Your message is still in the chat above. Try again in a moment.",
@@ -294,7 +308,14 @@
   "retry_create": "Create again",
   "chat_empty": "No messages yet. Say hi to Nara to start.",
   "offline_error": "You seem to be offline. What you wrote is still here. Reconnect, then try again.",
-  "session_error": "Your session has expired. Close this activity and open it again from Discord."
+  "session_error": "Your session has expired. Close this activity and open it again from Discord.",
+  "chat_empty_title": "What can I help you with?",
+  "chat_starter_1": "Tell me a short fun fact about the Moon",
+  "chat_starter_2": "Make an image of a starry night",
+  "chat_starter_3": "Start a word chain game with me: you say the first word, then I reply with a word that starts with its last letter",
+  "chat_not_sent": "Not sent",
+  "chat_cancel": "Stop waiting",
+  "chat_failed_twice": "Nara still could not reply after another try. Your message is still in the chat above. Check your connection, or try again later."
  },
  "es": {
   "chat_error": "Nara no pudo responder a ese mensaje. Tu mensaje sigue en el chat de arriba. Inténtalo de nuevo en un momento.",
@@ -393,7 +414,14 @@
   "retry_create": "Crear de nuevo",
   "chat_empty": "Aún no hay mensajes. Saluda a Nara para empezar.",
   "offline_error": "Parece que no tienes conexión. Lo que escribiste sigue aquí. Vuelve a conectarte y luego inténtalo de nuevo.",
-  "session_error": "Tu sesión caducó. Cierra esta actividad y vuelve a abrirla desde Discord."
+  "session_error": "Tu sesión caducó. Cierra esta actividad y vuelve a abrirla desde Discord.",
+  "chat_empty_title": "¿En qué puedo ayudarte?",
+  "chat_starter_1": "Cuéntame un dato curioso y corto sobre la Luna",
+  "chat_starter_2": "Crea una imagen de una noche estrellada",
+  "chat_starter_3": "Empieza un juego de palabras encadenadas conmigo: tú dices la primera palabra y luego respondo con una palabra que empiece con su última letra",
+  "chat_not_sent": "No enviado",
+  "chat_cancel": "Dejar de esperar",
+  "chat_failed_twice": "Nara sigue sin poder responder después de otro intento. Tu mensaje sigue en el chat de arriba. Revisa tu conexión o inténtalo de nuevo más tarde."
  },
  "fr": {
   "chat_error": "Nara n'a pas pu répondre à ce message. Ton message est toujours dans la discussion ci-dessus. Réessaie dans un instant.",
@@ -492,7 +520,14 @@
   "retry_create": "Recréer",
   "chat_empty": "Aucun message pour le moment. Dis bonjour à Nara pour commencer.",
   "offline_error": "Tu sembles être hors ligne. Ce que tu as écrit est toujours là. Reconnecte-toi, puis réessaie.",
-  "session_error": "Ta session a expiré. Ferme cette activité et rouvre-la depuis Discord."
+  "session_error": "Ta session a expiré. Ferme cette activité et rouvre-la depuis Discord.",
+  "chat_empty_title": "En quoi puis-je t'aider ?",
+  "chat_starter_1": "Raconte-moi un fait amusant et court sur la Lune",
+  "chat_starter_2": "Crée une image d'une nuit étoilée",
+  "chat_starter_3": "Commence une partie de mots en chaîne avec moi : tu dis le premier mot, puis je réponds avec un mot qui commence par sa dernière lettre",
+  "chat_not_sent": "Non envoyé",
+  "chat_cancel": "Arrêter d'attendre",
+  "chat_failed_twice": "Nara n'a toujours pas pu répondre après un nouvel essai. Ton message est toujours dans la discussion ci-dessus. Vérifie ta connexion ou réessaie plus tard."
  },
  "hi": {
   "chat_error": "Nara उस संदेश का जवाब नहीं दे सकी। आपका संदेश ऊपर चैट में अभी भी है। थोड़ी देर में फिर कोशिश कीजिए।",
@@ -591,7 +626,14 @@
   "retry_create": "फिर से बनाइए",
   "chat_empty": "अभी कोई संदेश नहीं है। शुरू करने के लिए Nara को नमस्ते कहिए।",
   "offline_error": "लगता है आप ऑफ़लाइन हैं। आपने जो लिखा है वह अभी भी यहाँ है। फिर से कनेक्ट करके फिर कोशिश कीजिए।",
-  "session_error": "आपका सत्र समाप्त हो गया है। इस गतिविधि को बंद करके Discord से फिर खोलिए।"
+  "session_error": "आपका सत्र समाप्त हो गया है। इस गतिविधि को बंद करके Discord से फिर खोलिए।",
+  "chat_empty_title": "मैं आपकी किस तरह मदद कर सकती हूँ?",
+  "chat_starter_1": "मुझे चंद्रमा के बारे में एक छोटा सा रोचक तथ्य बताइए",
+  "chat_starter_2": "तारों भरी रात की एक छवि बनाइए",
+  "chat_starter_3": "मेरे साथ शब्द-शृंखला का खेल शुरू कीजिए: आप पहला शब्द कहिए, फिर मैं उस शब्द के अंतिम अक्षर से शुरू होने वाला शब्द कहूँगी",
+  "chat_not_sent": "नहीं भेजा गया",
+  "chat_cancel": "प्रतीक्षा रोकिए",
+  "chat_failed_twice": "एक और प्रयास के बाद भी Nara उत्तर नहीं दे सकी। आपका संदेश ऊपर चैट में अभी भी है। अपना कनेक्शन जाँचिए या बाद में फिर प्रयास कीजिए।"
  },
  "id": {
   "chat_error": "Nara tidak bisa membalas pesan itu. Pesanmu masih ada di obrolan di atas. Coba lagi sebentar lagi ya.",
@@ -690,7 +732,14 @@
   "retry_create": "Buat lagi",
   "chat_empty": "Belum ada pesan. Sapa Nara untuk mulai.",
   "offline_error": "Kamu sepertinya offline. Tulisanmu masih ada di sini. Sambungkan lagi, lalu coba lagi.",
-  "session_error": "Sesimu sudah berakhir. Tutup aktivitas ini dan buka lagi dari Discord."
+  "session_error": "Sesimu sudah berakhir. Tutup aktivitas ini dan buka lagi dari Discord.",
+  "chat_empty_title": "Mau dibantu apa?",
+  "chat_starter_1": "Ceritakan fakta menarik singkat tentang Bulan",
+  "chat_starter_2": "Buat gambar malam berbintang",
+  "chat_starter_3": "Mulai permainan sambung kata denganku: kamu sebut kata pertama, lalu aku balas dengan kata yang diawali huruf terakhirnya",
+  "chat_not_sent": "Tidak terkirim",
+  "chat_cancel": "Berhenti menunggu",
+  "chat_failed_twice": "Nara masih belum bisa membalas setelah dicoba lagi. Pesanmu masih ada di obrolan di atas. Periksa koneksimu atau coba lagi nanti."
  },
  "it": {
   "chat_error": "Nara non ha potuto rispondere a quel messaggio. Il tuo messaggio è ancora nella chat qui sopra. Riprova tra un momento.",
@@ -789,7 +838,14 @@
   "retry_create": "Crea di nuovo",
   "chat_empty": "Ancora nessun messaggio. Saluta Nara per iniziare.",
   "offline_error": "Sembra che tu sia offline. Quello che hai scritto è ancora qui. Riconnettiti e riprova.",
-  "session_error": "La tua sessione è scaduta. Chiudi questa attività e riaprila da Discord."
+  "session_error": "La tua sessione è scaduta. Chiudi questa attività e riaprila da Discord.",
+  "chat_empty_title": "Come posso aiutarti?",
+  "chat_starter_1": "Raccontami una breve curiosità sulla Luna",
+  "chat_starter_2": "Crea un'immagine di una notte stellata",
+  "chat_starter_3": "Inizia una catena di parole con me: tu dici la prima parola, poi io rispondo con una parola che inizia con la sua ultima lettera",
+  "chat_not_sent": "Non inviato",
+  "chat_cancel": "Smetti di aspettare",
+  "chat_failed_twice": "Nara non è ancora riuscita a rispondere dopo un altro tentativo. Il tuo messaggio è ancora nella chat qui sopra. Controlla la connessione o riprova più tardi."
  },
  "ja": {
   "chat_error": "そのメッセージに返信できなかったよ。メッセージは上のチャットに残っているよ。少し待ってからもう一度試してね。",
@@ -888,7 +944,14 @@
   "retry_create": "もう一度作る",
   "chat_empty": "まだメッセージがないよ。Naraに挨拶して始めよう。",
   "offline_error": "オフラインみたい。書いたものは残っているよ。接続し直してからもう一度試してね。",
-  "session_error": "セッションの期限が切れたよ。このアクティビティを閉じて、Discordから開き直してね。"
+  "session_error": "セッションの期限が切れたよ。このアクティビティを閉じて、Discordから開き直してね。",
+  "chat_empty_title": "何をお手伝いしようか？",
+  "chat_starter_1": "月についての短い面白い話を教えて",
+  "chat_starter_2": "星空の画像を作って",
+  "chat_starter_3": "しりとりを始めよう。あなたが最初の言葉を言ってね、私はその最後の文字で始まる言葉を返すよ",
+  "chat_not_sent": "未送信",
+  "chat_cancel": "待つのをやめる",
+  "chat_failed_twice": "もう一度試してもNaraは返事できなかった。メッセージは上のチャットに残ってるよ。接続を確認するか、あとでもう一度試してね。"
  },
  "ko": {
   "chat_error": "그 메시지에 답할 수 없었어요. 메시지는 위쪽 대화에 그대로 있어요. 잠시 후 다시 시도해주세요.",
@@ -987,7 +1050,14 @@
   "retry_create": "다시 만들기",
   "chat_empty": "아직 메시지가 없어요. Nara에게 인사해서 시작해보세요.",
   "offline_error": "오프라인인 것 같아요. 쓴 내용은 그대로 있어요. 다시 연결한 뒤 다시 시도해주세요.",
-  "session_error": "세션이 만료되었어요. 이 활동을 닫고 Discord에서 다시 열어주세요."
+  "session_error": "세션이 만료되었어요. 이 활동을 닫고 Discord에서 다시 열어주세요.",
+  "chat_empty_title": "무엇을 도와드릴까요?",
+  "chat_starter_1": "달에 대한 짧고 재미있는 사실을 알려 주세요",
+  "chat_starter_2": "별이 빛나는 밤 이미지를 만들어 주세요",
+  "chat_starter_3": "끝말잇기를 시작해요: 먼저 첫 단어를 말해 주세요, 그러면 제가 마지막 글자로 시작하는 단어로 답할게요",
+  "chat_not_sent": "전송 안 됨",
+  "chat_cancel": "기다리기 중단",
+  "chat_failed_twice": "다시 시도해도 Nara가 아직 답하지 못했어요. 메시지는 위 채팅에 그대로 있어요. 연결을 확인하거나 나중에 다시 시도해 주세요."
  },
  "nl": {
   "chat_error": "Nara kon niet op dat bericht reageren. Je bericht staat nog in de chat hierboven. Probeer het zo nog eens.",
@@ -1086,7 +1156,14 @@
   "retry_create": "Opnieuw maken",
   "chat_empty": "Nog geen berichten. Zeg hallo tegen Nara om te beginnen.",
   "offline_error": "Je lijkt offline te zijn. Wat je schreef staat er nog. Maak opnieuw verbinding en probeer het dan nog eens.",
-  "session_error": "Je sessie is verlopen. Sluit deze activiteit en open hem opnieuw vanuit Discord."
+  "session_error": "Je sessie is verlopen. Sluit deze activiteit en open hem opnieuw vanuit Discord.",
+  "chat_empty_title": "Waarmee kan ik je helpen?",
+  "chat_starter_1": "Vertel me een kort, leuk feitje over de maan",
+  "chat_starter_2": "Maak een afbeelding van een sterrennacht",
+  "chat_starter_3": "Start een woordkettingspel met mij: jij zegt het eerste woord, daarna antwoord ik met een woord dat begint met de laatste letter ervan",
+  "chat_not_sent": "Niet verzonden",
+  "chat_cancel": "Stop met wachten",
+  "chat_failed_twice": "Nara kon na nog een poging nog steeds niet antwoorden. Je bericht staat nog in de chat hierboven. Controleer je verbinding of probeer het later opnieuw."
  },
  "pl": {
   "chat_error": "Nara nie mogła odpowiedzieć na tę wiadomość. Twoja wiadomość nadal jest w czacie powyżej. Spróbuj ponownie za chwilę.",
@@ -1185,7 +1262,14 @@
   "retry_create": "Utwórz ponownie",
   "chat_empty": "Nie ma jeszcze wiadomości. Przywitaj się z Narą, aby zacząć.",
   "offline_error": "Wygląda na to, że nie ma połączenia. Twój tekst nadal tu jest. Połącz się ponownie i spróbuj jeszcze raz.",
-  "session_error": "Twoja sesja wygasła. Zamknij tę aktywność i otwórz ją ponownie z Discorda."
+  "session_error": "Twoja sesja wygasła. Zamknij tę aktywność i otwórz ją ponownie z Discorda.",
+  "chat_empty_title": "W czym mogę ci pomóc?",
+  "chat_starter_1": "Opowiedz mi krótką ciekawostkę o Księżycu",
+  "chat_starter_2": "Stwórz obraz gwiaździstej nocy",
+  "chat_starter_3": "Zacznij ze mną grę w łańcuch słów: ty mówisz pierwsze słowo, a ja odpowiadam słowem, które zaczyna się na jego ostatnią literę",
+  "chat_not_sent": "Nie wysłano",
+  "chat_cancel": "Przestań czekać",
+  "chat_failed_twice": "Nara nadal nie mogła odpowiedzieć po kolejnej próbie. Twoja wiadomość nadal jest w czacie powyżej. Sprawdź połączenie lub spróbuj ponownie później."
  },
  "pt": {
   "chat_error": "A Nara não conseguiu responder àquela mensagem. Sua mensagem continua no chat acima. Tente de novo daqui a pouco.",
@@ -1284,7 +1368,14 @@
   "retry_create": "Criar de novo",
   "chat_empty": "Ainda não há mensagens. Diga oi para a Nara para começar.",
   "offline_error": "Parece que você está offline. O que você escreveu continua aqui. Reconecte e tente de novo.",
-  "session_error": "Sua sessão expirou. Feche esta atividade e abra de novo pelo Discord."
+  "session_error": "Sua sessão expirou. Feche esta atividade e abra de novo pelo Discord.",
+  "chat_empty_title": "Como posso ajudar você?",
+  "chat_starter_1": "Conte-me um fato curto e curioso sobre a Lua",
+  "chat_starter_2": "Crie uma imagem de uma noite estrelada",
+  "chat_starter_3": "Comece um jogo de palavras encadeadas comigo: você diz a primeira palavra e depois eu respondo com uma palavra que começa com a última letra dela",
+  "chat_not_sent": "Não enviado",
+  "chat_cancel": "Parar de esperar",
+  "chat_failed_twice": "A Nara ainda não conseguiu responder depois de outra tentativa. Sua mensagem continua no chat acima. Verifique sua conexão ou tente novamente mais tarde."
  },
  "ru": {
   "chat_error": "Nara не смогла ответить на это сообщение. Твоё сообщение осталось в чате выше. Попробуй ещё раз через минуту.",
@@ -1383,7 +1474,14 @@
   "retry_create": "Создать ещё раз",
   "chat_empty": "Пока нет сообщений. Поздоровайся с Nara, чтобы начать.",
   "offline_error": "Похоже, ты офлайн. Написанное тобой осталось на месте. Подключись снова и попробуй ещё раз.",
-  "session_error": "Твоя сессия истекла. Закрой эту активность и открой её снова из Discord."
+  "session_error": "Твоя сессия истекла. Закрой эту активность и открой её снова из Discord.",
+  "chat_empty_title": "Чем я могу тебе помочь?",
+  "chat_starter_1": "Расскажи мне короткий интересный факт о Луне",
+  "chat_starter_2": "Создай изображение звёздной ночи",
+  "chat_starter_3": "Начни со мной игру в слова: ты говоришь первое слово, а я отвечаю словом, которое начинается с его последней буквы",
+  "chat_not_sent": "Не отправлено",
+  "chat_cancel": "Отменить ожидание",
+  "chat_failed_twice": "Nara всё ещё не смогла ответить после ещё одной попытки. Твоё сообщение по-прежнему в чате выше. Проверь соединение или попробуй позже."
  },
  "th": {
   "chat_error": "Nara ตอบข้อความนั้นไม่ได้ ข้อความของเธอยังอยู่ในแชทด้านบน ลองอีกครั้งในอีกสักครู่นะ",
@@ -1480,9 +1578,16 @@
   "retry_send": "ส่งอีกครั้ง",
   "retry_load_library": "โหลดห้องสมุดอีกครั้ง",
   "retry_create": "สร้างอีกครั้ง",
-  "chat_empty": "ยังไม่มีข้อความเลย ทักทาย Nara เพื่อเริ่มกันนะ",
-  "offline_error": "ดูเหมือนเธอจะออฟไลน์อยู่ สิ่งที่เขียนไว้ยังอยู่ตรงนี้ เชื่อมต่อใหม่แล้วลองอีกครั้งนะ",
-  "session_error": "เซสชันหมดอายุแล้ว ปิดกิจกรรมนี้แล้วเปิดใหม่จาก Discord นะ"
+  "chat_empty": "ยังไม่มีข้อความเลย ทักทาย Nara เพื่อเริ่มต้นได้เลย",
+  "offline_error": "ดูเหมือนคุณจะออฟไลน์อยู่ สิ่งที่เขียนไว้ยังอยู่ตรงนี้ เชื่อมต่อใหม่แล้วลองอีกครั้งนะ",
+  "session_error": "เซสชันหมดอายุแล้ว ปิดกิจกรรมนี้แล้วเปิดใหม่จาก Discord นะ",
+  "chat_empty_title": "ให้ฉันช่วยอะไรคุณดี?",
+  "chat_starter_1": "เล่าเรื่องน่าสนใจสั้นๆ เกี่ยวกับดวงจันทร์ให้ฟังหน่อย",
+  "chat_starter_2": "สร้างภาพคืนที่เต็มไปด้วยดาวให้หน่อย",
+  "chat_starter_3": "เริ่มเกมต่อคำกับฉัน: คุณพูดคำแรกก่อน แล้วฉันจะตอบด้วยคำที่ขึ้นต้นด้วยตัวอักษรสุดท้ายของคำนั้น",
+  "chat_not_sent": "ยังไม่ได้ส่ง",
+  "chat_cancel": "หยุดรอ",
+  "chat_failed_twice": "Nara ยังตอบไม่ได้หลังจากลองอีกครั้ง ข้อความของคุณยังอยู่ในแชทด้านบน โปรดตรวจสอบการเชื่อมต่อของคุณ หรือลองอีกครั้งภายหลัง"
  },
  "tr": {
   "chat_error": "Nara o mesaja cevap veremedi. Mesajın yukarıdaki sohbette duruyor. Birazdan tekrar dene.",
@@ -1581,7 +1686,14 @@
   "retry_create": "Tekrar oluştur",
   "chat_empty": "Henüz mesaj yok. Başlamak için Nara'ya merhaba de.",
   "offline_error": "Çevrimdışı görünüyorsun. Yazdıkların hâlâ burada. Tekrar bağlanıp yeniden dene.",
-  "session_error": "Oturumunun süresi doldu. Bu aktiviteyi kapatıp Discord'dan tekrar aç."
+  "session_error": "Oturumunun süresi doldu. Bu aktiviteyi kapatıp Discord'dan tekrar aç.",
+  "chat_empty_title": "Sana nasıl yardımcı olabilirim?",
+  "chat_starter_1": "Bana Ay hakkında kısa ve ilginç bir bilgi anlat",
+  "chat_starter_2": "Yıldızlı bir gece resmi yap",
+  "chat_starter_3": "Benimle bir kelime zinciri oyunu başlat: ilk kelimeyi sen söyle, sonra ben onun son harfiyle başlayan bir kelimeyle cevap vereyim",
+  "chat_not_sent": "Gönderilmedi",
+  "chat_cancel": "Beklemeyi durdur",
+  "chat_failed_twice": "Nara bir denemeden sonra hâlâ yanıt veremedi. Mesajın yukarıdaki sohbette duruyor. Bağlantını kontrol et veya daha sonra tekrar dene."
  },
  "uk": {
   "chat_error": "Nara не змогла відповісти на це повідомлення. Твоє повідомлення залишилося в чаті вище. Спробуй ще раз за хвилину.",
@@ -1680,7 +1792,14 @@
   "retry_create": "Створити ще раз",
   "chat_empty": "Поки немає повідомлень. Привітайся з Nara, щоб почати.",
   "offline_error": "Схоже, ти офлайн. Написане тобою залишилося на місці. Підключися знову і спробуй ще раз.",
-  "session_error": "Твоя сесія завершилася. Закрий цю активність і відкрий її знову з Discord."
+  "session_error": "Твоя сесія завершилася. Закрий цю активність і відкрий її знову з Discord.",
+  "chat_empty_title": "Чим я можу тобі допомогти?",
+  "chat_starter_1": "Розкажи мені короткий цікавий факт про Місяць",
+  "chat_starter_2": "Створи зображення зоряної ночі",
+  "chat_starter_3": "Почни зі мною гру в ланцюжок слів: ти кажеш перше слово, а я відповідаю словом, яке починається з його останньої літери",
+  "chat_not_sent": "Не надіслано",
+  "chat_cancel": "Скасувати очікування",
+  "chat_failed_twice": "Nara все ще не змогла відповісти після ще однієї спроби. Твоє повідомлення досі в чаті вище. Перевір з'єднання або спробуй пізніше."
  },
  "vi": {
   "chat_error": "Nara không trả lời được tin nhắn đó. Tin nhắn của bạn vẫn ở trong cuộc trò chuyện phía trên. Hãy thử lại sau một lát.",
@@ -1779,7 +1898,14 @@
   "retry_create": "Tạo lại",
   "chat_empty": "Chưa có tin nhắn nào. Hãy chào Nara để bắt đầu.",
   "offline_error": "Có vẻ bạn đang ngoại tuyến. Nội dung bạn viết vẫn còn đây. Hãy kết nối lại rồi thử lại.",
-  "session_error": "Phiên của bạn đã hết hạn. Hãy đóng hoạt động này và mở lại từ Discord."
+  "session_error": "Phiên của bạn đã hết hạn. Hãy đóng hoạt động này và mở lại từ Discord.",
+  "chat_empty_title": "Tôi có thể giúp gì cho bạn?",
+  "chat_starter_1": "Kể cho tôi một sự thật ngắn thú vị về Mặt Trăng",
+  "chat_starter_2": "Tạo một hình ảnh bầu trời đêm đầy sao",
+  "chat_starter_3": "Bắt đầu trò nối chữ với tôi: bạn nói từ đầu tiên, rồi tôi sẽ trả lời bằng một từ bắt đầu bằng chữ cái cuối cùng của nó",
+  "chat_not_sent": "Chưa gửi",
+  "chat_cancel": "Dừng chờ",
+  "chat_failed_twice": "Nara vẫn chưa thể trả lời sau khi thử lại. Tin nhắn của bạn vẫn ở trong cuộc trò chuyện phía trên. Hãy kiểm tra kết nối của bạn hoặc thử lại sau."
  },
  "zh": {
   "chat_error": "Nara 没能回复那条消息。你的消息还在上面的聊天里。过一会儿再试试吧。",
@@ -1878,6 +2004,13 @@
   "retry_create": "重新创作",
   "chat_empty": "还没有消息。跟 Nara 打个招呼开始吧。",
   "offline_error": "你好像离线了。你写的内容还在。重新连接后再试试吧。",
-  "session_error": "你的会话已过期。关闭这个活动，再从 Discord 重新打开吧。"
+  "session_error": "你的会话已过期。关闭这个活动，再从 Discord 重新打开吧。",
+  "chat_empty_title": "我能帮你什么？",
+  "chat_starter_1": "告诉我一个关于月亮的简短有趣知识",
+  "chat_starter_2": "生成一张星空的图片",
+  "chat_starter_3": "和我开始文字接龙游戏：你先说第一个词，然后我用它最后一个字开头的词来回复",
+  "chat_not_sent": "未发送",
+  "chat_cancel": "停止等待",
+  "chat_failed_twice": "再次尝试后，Nara 仍无法回复。你的消息仍在上方的聊天中。请检查你的连接，或稍后再试。"
  }
 }
