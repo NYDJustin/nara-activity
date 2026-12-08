@@ -102,6 +102,14 @@
     line-height:1.45; white-space:pre-wrap; word-break:break-word;
   }
   .msg.me.failed{opacity:.55}
+  .msg .notsent{display:block; margin-top:4px; font-size:12px; font-weight:700; color:var(--err)}
+  .chatempty{display:flex; flex-direction:column; gap:10px; align-items:stretch}
+  .chatempty[hidden]{display:none}
+  #chatlist[hidden]{display:none}
+  .chatemptytitle{margin:0; font-size:16px; font-weight:700; color:var(--text)}
+  #chatemptycap{font-size:13px}
+  .starterbtn{text-align:center; line-height:1.4; white-space:normal}
+  #chatstarters{display:flex; flex-direction:column; gap:8px}
   .msg.me{align-self:flex-end; background:rgba(201,164,92,.16); border:1px solid rgba(201,164,92,.35); color:var(--text)}
   .msg.nara{align-self:flex-start; background:var(--surface-alt); border:1px solid var(--border)}
   .msg.thinking{color:var(--muted); animation:notePulse 1.2s ease-in-out infinite}
@@ -259,6 +267,10 @@
   .mestrip{display:flex; gap:14px; align-items:center; background:var(--surface); border:1px solid rgba(201,164,92,.3); padding:14px 16px; margin-bottom:6px; clip-path:polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px)}
   .mestrip img{width:56px; height:56px; border-radius:50%; border:2px solid var(--accent); background:var(--surface-alt); flex:none}
   .libgrid{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:14px}
+  .libempty{align-items:center; justify-content:center; text-align:center; min-height:300px; padding:40px 22px 44px; background:radial-gradient(320px 180px at 50% 28%, rgba(201,164,92,.13), rgba(201,164,92,0) 70%), linear-gradient(160deg, var(--surface-alt), var(--panel2)); box-shadow:inset 0 0 0 1px rgba(201,164,92,.35); clip-path:polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px)}
+  .libempty::before{content:"\1F5BC  \1F9CA  \1F50A"; display:block; width:148px; height:64px; border-radius:999px; background:rgba(201,164,92,.08); box-shadow:inset 0 0 0 1px rgba(201,164,92,.35); font-size:26px; line-height:64px; text-align:center; letter-spacing:.18em; text-indent:.18em; opacity:.9; filter:saturate(.55) sepia(.35)}
+  .libempty span{max-width:38ch; color:var(--text); font-size:16.5px; line-height:1.6; text-wrap:balance}
+  .libempty button.primary{flex:none; padding:14px 24px; font-size:16px; margin-top:6px}
   .libtile{position:relative; min-height:104px; padding:12px; text-align:start; color:var(--text); font:inherit; cursor:pointer; background:linear-gradient(150deg, var(--surface-alt), var(--panel2)); border:none; box-shadow:inset 0 0 0 1px rgba(201,164,92,.3); clip-path:polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px); overflow:hidden; display:flex; flex-direction:column; justify-content:flex-end; gap:2px}
   .libtile .lt{font-weight:700; font-size:14.5px; line-height:1.3; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; position:relative; z-index:1}
   .libtile .lk{font-family:var(--font-disp); font-size:11px; letter-spacing:.22em; text-transform:uppercase; color:var(--accent2); position:relative; z-index:1}
@@ -331,6 +343,8 @@
   @media (max-width:480px){
     .tabs{gap:4px}
     .tabbtn{font-size:11.5px; letter-spacing:0; padding-left:1px; padding-right:1px}
+    .hero{min-height:188px}
+    ul.feats li{min-height:58px; padding:9px 12px}
   }
   :focus-visible{outline:2px solid var(--accent2); outline-offset:2px}
   .modecard:focus-visible,.libtile:focus-visible,button.hibtn:focus-visible,button.primary:focus-visible,.backbtn:focus-visible,.toolbtn:focus-visible,.chipbtn:focus-visible,.pickbtn:focus-visible,.kindbtn:focus-visible,.switch:focus-visible{outline:none; box-shadow:inset 0 0 0 3px var(--accent2), inset 0 0 0 5px rgba(11,14,19,.85), 0 0 0 2px rgba(227,201,138,.55)}
@@ -468,7 +482,8 @@
 
     <div id="panel-chat" class="panel" role="tabpanel" aria-labelledby="tabbtn-chat" hidden>
       <div class="secbanner sb-chat"><div class="secbar"><button class="backbtn" type="button" data-back aria-label="Back">&#8249;</button><span class="sectitle" id="sectitle-chat"></span></div></div>
-      <div id="chatlist" role="log" aria-live="polite"><div id="chatempty" class="note">No messages yet. Say hi to Nara to start.</div></div>
+      <div id="chatempty" class="note chatempty"><h2 id="chatemptytitle" class="chatemptytitle">What can I help you with?</h2><div id="chatemptytext">No messages yet. Say hi to Nara to start.</div><div id="chatemptycap">Your AI companion for Discord. Chat with me in 19 languages, ask me to create images, audio and 3D models, play games, and I will remember what matters to you, privately in your DMs.</div><div id="chatstarters" role="group" aria-labelledby="chatemptytitle"><button type="button" class="chipbtn starterbtn" data-starter="chat_starter_1">Tell me a short fun fact about the Moon</button><button type="button" class="chipbtn starterbtn" data-starter="chat_starter_2">Make an image of a starry night</button><button type="button" class="chipbtn starterbtn" data-starter="chat_starter_3">Start a word chain game with me: you say the first word, then I reply with a word that starts with its last letter</button></div></div>
+      <div id="chatlist" role="log" aria-live="polite" hidden></div>
       <div class="note" id="chatstatus" role="status" aria-live="polite"></div>
       <div id="attachprev" hidden><img id="attachimg" alt=""><button id="attachx" type="button" aria-label="Remove attached image">&#215;</button></div>
       <div class="row">
@@ -602,6 +617,7 @@ const FALLBACK_EN = {
   a11y_voice_start:"Start voice input", a11y_voice_stop:"Stop voice input", tablist_label:"Main navigation",
   retry_load_library:"Load library again", library_create_first:"Create your first work",
   chat_empty:"No messages yet. Say hi to Nara to start.", retry_send:"Send again", session_error:"Your session has expired. Close this activity and open it again from Discord.", offline_error:"You seem to be offline. What you wrote is still here. Reconnect, then try again.",
+  chat_empty_title:"What can I help you with?", chat_starter_1:"Tell me a short fun fact about the Moon", chat_starter_2:"Make an image of a starry night", chat_starter_3:"Start a word chain game with me: you say the first word, then I reply with a word that starts with its last letter", chat_not_sent:"Not sent", chat_cancel:"Stop waiting", chat_failed_twice:"Nara still could not reply after another try. Your message is still in the chat above. Check your connection, or try again later.",
   tab_home:"Home", hub_enter:"Enter",
   hub_chat_sub:"Talk with Nara, she remembers you",
   hub_create_sub:"Images, 3D models and voice",
@@ -685,7 +701,10 @@ function applyStrings(){
   renderLibCount();
   document.getElementById("chatinput").placeholder = tx("chat_placeholder");
   document.getElementById("chatsend").textContent = tx("chat_send");
-  document.getElementById("chatempty").textContent = tx("chat_empty");
+  document.getElementById("chatemptytitle").textContent = tx("chat_empty_title");
+  document.getElementById("chatemptytext").textContent = tx("chat_empty");
+  document.getElementById("chatemptycap").textContent = tx("tagline");
+  for(const sb of document.querySelectorAll(".starterbtn")) sb.textContent = tx(sb.getAttribute("data-starter"));
   document.getElementById("prompt").placeholder = tx("create_prompt_placeholder");
   document.getElementById("kind-image").textContent = tx("create_image");
   document.getElementById("kind-model3d").textContent = tx("create_3d");
@@ -850,7 +869,7 @@ async function pollJob(jobId, keepGoing, onStuck){
 /* Failure note with a Retry button in a note element. Resolves
    true when the user taps Retry; the caller then resumes waiting
    on the same job instead of starting a new one. */
-function stuckNote(noteId, msg){
+function stuckNote(noteId, msg, cancelLabel){
   return new Promise((resolve) => {
     const n = document.getElementById(noteId);
     if(!n){ resolve(false); return; }
@@ -869,15 +888,35 @@ function stuckNote(noteId, msg){
     n.appendChild(span);
     n.appendChild(document.createTextNode(" "));
     n.appendChild(btn);
+    if(cancelLabel){
+      const cbtn = document.createElement("button");
+      cbtn.type = "button";
+      cbtn.className = "retrybtn";
+      cbtn.textContent = cancelLabel;
+      cbtn.addEventListener("click", () => { resolve(false); });
+      n.appendChild(document.createTextNode(" "));
+      n.appendChild(cbtn);
+    }
   });
 }
 
 /* ---------- chat ---------- */
 let chatBusy = false;
+/* Lock the whole chat input row while a send is in flight, not just
+   the Send button: a live input, attach and mic would otherwise take
+   taps and Enter presses that the busy guard then swallows silently. */
+function chatLock(v){
+  chatBusy = v;
+  for(const id of ["chatsend", "chatinput", "attachbtn", "micbtn"]){
+    const el = document.getElementById(id);
+    if(el) el.disabled = v;
+  }
+}
 function addMsg(cls, text, imgUrl){
   const list = document.getElementById("chatlist");
   const empty = document.getElementById("chatempty");
   if(empty) empty.hidden = true;
+  list.hidden = false;
   const d = document.createElement("div");
   d.className = "msg " + cls;
   d.textContent = text;
@@ -891,9 +930,19 @@ function addMsg(cls, text, imgUrl){
   return d;
 }
 let pendingImg = null;
-document.getElementById("chatempty").addEventListener("click", () => {
-  document.getElementById("chatinput").focus();
-});
+/* Starter chips send their full prompt through the normal send path,
+   so every guard applies unchanged: the busy flag is set synchronously
+   inside sendChat before any await, which makes a double tap on a chip
+   send exactly once, and a tap without a session surfaces the session
+   error instead of failing silently. */
+for(const sb of document.querySelectorAll(".starterbtn")){
+  sb.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const inp = document.getElementById("chatinput");
+    inp.value = tx(sb.getAttribute("data-starter"));
+    sendChat();
+  });
+}
 function clearPendingImg(){
   pendingImg = null;
   document.getElementById("attachprev").hidden = true;
@@ -963,8 +1012,7 @@ async function sendChat(){
     return;
   }
   if(chatBusy) return;
-  chatBusy = true;
-  document.getElementById("chatsend").disabled = true;
+  chatLock(true);
   setNote("chatstatus", "", "");
   const img = pendingImg;
   const bubble = addMsg("me", text, img || undefined);
@@ -976,8 +1024,7 @@ async function sendChat(){
     payload.image_mime = "image/jpeg";
   }
   await deliverChat(payload, bubble);
-  chatBusy = false;
-  document.getElementById("chatsend").disabled = false;
+  chatLock(false);
   inp.focus();
 }
 /* Deliver one already-posted chat message. On failure the status
@@ -985,25 +1032,42 @@ async function sendChat(){
    the user bubble is not duplicated and nothing is retyped. When
    the browser reports offline, the offline copy is used instead
    of the generic error. */
-async function deliverChat(payload, bubble){
+async function deliverChat(payload, bubble, failures){
+  failures = failures || 0;
   const think = addMsg("nara thinking", tx("chat_thinking"));
   try{
     const data = await runJob("chat", payload, null, async () => {
-      return stuckNote("chatstatus", tx("job_timeout"));
+      return stuckNote("chatstatus", tx("job_timeout"), tx("chat_cancel"));
     });
     think.remove();
     setNote("chatstatus", "", "");
-    if(data && data.reply){ if(bubble) bubble.classList.remove("failed"); addMsg("nara", data.reply); }
-    else chatFailNote(payload, bubble);
+    if(data && data.reply){
+      if(bubble){
+        bubble.classList.remove("failed");
+        const tag = bubble.querySelector(".notsent");
+        if(tag) tag.remove();
+      }
+      addMsg("nara", data.reply);
+    }
+    else chatFailNote(payload, bubble, failures + 1);
   }catch(e){
     think.remove();
-    chatFailNote(payload, bubble);
+    chatFailNote(payload, bubble, failures + 1);
   }
 }
-function chatFailNote(payload, bubble){
-  if(bubble) bubble.classList.add("failed");
+function chatFailNote(payload, bubble, failures){
+  failures = failures || 1;
+  if(bubble){
+    bubble.classList.add("failed");
+    if(!bubble.querySelector(".notsent")){
+      const tag = document.createElement("span");
+      tag.className = "notsent";
+      tag.textContent = tx("chat_not_sent");
+      bubble.appendChild(tag);
+    }
+  }
   const offline = (typeof navigator !== "undefined" && navigator.onLine === false);
-  const msg = offline ? tx("offline_error") : tx("chat_error");
+  const msg = offline ? tx("offline_error") : (failures >= 2 ? tx("chat_failed_twice") : tx("chat_error"));
   const n = document.getElementById("chatstatus");
   n.className = "note err withretry";
   n.setAttribute("role", "alert");
@@ -1016,13 +1080,11 @@ function chatFailNote(payload, bubble){
   btn.textContent = tx("retry_send");
   btn.addEventListener("click", async () => {
     if(chatBusy) return;
-    chatBusy = true;
-    document.getElementById("chatsend").disabled = true;
+    chatLock(true);
     n.setAttribute("role", "status");
     setNote("chatstatus", "working", tx("loading"));
-    await deliverChat(payload, bubble);
-    chatBusy = false;
-    document.getElementById("chatsend").disabled = false;
+    await deliverChat(payload, bubble, failures);
+    chatLock(false);
     document.getElementById("chatinput").focus();
   });
   n.appendChild(span);
