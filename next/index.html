@@ -262,7 +262,7 @@
   body.app #headblock{display:none}
   body.app section.card{background:transparent; border:none; box-shadow:none; padding:0; margin-top:14px}
   .secbar{display:flex; align-items:center; gap:12px; margin:2px 0 14px}
-  .backbtn{width:48px; height:48px; flex:none; display:flex; align-items:center; justify-content:center; font-size:27px; line-height:1; color:var(--accent2); background:rgba(16,18,26,.72); border:1px solid rgba(201,164,92,.4); cursor:pointer; clip-path:polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px)}
+  .backbtn{width:48px; height:48px; flex:none; display:flex; align-items:center; justify-content:center; font-size:27px; line-height:1; color:var(--accent2); background:rgba(16,18,26,.94); border:1px solid rgba(201,164,92,.55); cursor:pointer; clip-path:polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px)}
   .sectitle{font-family:var(--font-disp); font-size:23px; font-weight:600; letter-spacing:.06em; text-transform:uppercase}
   .mestrip{display:flex; gap:14px; align-items:center; background:var(--surface); border:1px solid rgba(201,164,92,.3); padding:14px 16px; margin-bottom:6px; clip-path:polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px)}
   .mestrip img{width:56px; height:56px; border-radius:50%; border:2px solid var(--accent); background:var(--surface-alt); flex:none}
@@ -276,8 +276,8 @@
   .libtile .lk{font-family:var(--font-disp); font-size:11px; letter-spacing:.22em; text-transform:uppercase; color:var(--accent2); position:relative; z-index:1}
   .libtile img.thumb{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:.9}
   .libtile .scrim{position:absolute; inset:0; background:linear-gradient(0deg, rgba(6,6,10,.88) 18%, rgba(6,6,10,.12) 60%)}
-  .secbanner{height:110px; margin:0 0 16px; background-size:cover; background-position:center 35%; position:relative; display:flex; align-items:flex-end; padding:12px 14px; box-shadow:inset 0 0 0 1px rgba(201,164,92,.35); clip-path:polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px)}
-  .secbanner::after{content:""; position:absolute; inset:0; background:linear-gradient(0deg, rgba(6,6,10,.82) 8%, rgba(6,6,10,0) 55%)}
+  .secbanner{height:110px; margin:0 0 16px; background-color:#0d1017; background-size:cover; background-position:center 35%; position:sticky; top:-48px; z-index:6; display:flex; align-items:flex-end; padding:12px 14px; box-shadow:inset 0 0 0 1px rgba(201,164,92,.35), inset 0 -16px 16px -16px rgba(0,0,0,.9); clip-path:polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px)}
+  .secbanner::after{content:""; position:absolute; inset:0; background:linear-gradient(0deg, rgba(6,6,10,.95) 0, rgba(6,6,10,.9) 34%, rgba(6,6,10,0) 64%)}
   .secbanner .secbar{margin:0; position:relative; z-index:1}
   .secbanner .sectitle{font-size:27px; text-shadow:0 2px 10px rgba(0,0,0,.7)}
   .sb-chat{background-image:url('card-chat.jpg')}
@@ -343,6 +343,7 @@
     .modecard{min-height:200px}
     .modecard .ttl{font-size:30px}
     #card-chat .ttl{font-size:38px}
+    ul.feats li{min-height:84px}
   }
   @media (max-height:760px){
     .hero{min-height:168px}
@@ -624,6 +625,8 @@ const FALLBACK_EN = {
   a11y_back:"Back", a11y_remove_attachment:"Remove attached image", a11y_attach_image:"Attach image",
   a11y_voice_start:"Start voice input", a11y_voice_stop:"Stop voice input", tablist_label:"Main navigation",
   retry_load_library:"Load library again", library_create_first:"Create your first work",
+  create_first_image:"Create an image", create_first_audio:"Create audio", create_first_model3d:"Create a 3D model",
+  library_example_prompt_1:"A cozy cabin under a starry night sky", library_example_prompt_2:"A short, calm melody for relaxing", library_example_prompt_3:"A small lighthouse on a rocky island",
   chat_empty:"No messages yet. Say hi to Nara to start.", retry_send:"Send again", session_error:"Your session has expired. Close this activity and open it again from Discord.", offline_error:"You seem to be offline. What you wrote is still here. Reconnect, then try again.",
   chat_empty_title:"What can I help you with?", chat_starter_1:"Tell me a short fun fact about the Moon", chat_starter_2:"Make an image of a starry night", chat_starter_3:"Start a word chain game with me: you say the first word, then I reply with a word that starts with its last letter", chat_not_sent:"Not sent", chat_cancel:"Stop waiting", chat_failed_twice:"Nara still could not reply after another try. Your message is still in the chat above. Check your connection, or try again later.",
   tab_home:"Home", hub_enter:"Enter",
@@ -1378,16 +1381,50 @@ async function loadLibraryList(){
       emptyBox.style.flexDirection = "column";
       emptyBox.style.gap = "12px";
       emptyBox.setAttribute("tabindex", "-1");
+      const title = document.createElement("h3");
+      title.textContent = tx("library_create_first");
+      title.style.cssText = "margin:0; font-size:20px; letter-spacing:.02em";
+      emptyBox.appendChild(title);
       const span = document.createElement("span");
       span.textContent = tx("library_empty");
-      const btn = document.createElement("button");
-      btn.type = "button"; btn.className = "primary"; btn.textContent = tx("library_create_first");
-      btn.addEventListener("click", () => {
-        showTab("create");
-        const promptEl = document.getElementById("prompt");
-        if(promptEl) promptEl.focus();
-      });
-      emptyBox.appendChild(span); emptyBox.appendChild(btn);
+      emptyBox.appendChild(span);
+      const kinds = [
+        ["image", "create_first_image", "library_example_prompt_1"],
+        ["audio", "create_first_audio", "library_example_prompt_2"],
+        ["model3d", "create_first_model3d", "library_example_prompt_3"]
+      ];
+      const makeBtn = ([kind, labelKey, promptKey], primary) => {
+        const btn = document.createElement("button");
+        btn.type = "button"; btn.className = primary ? "primary" : "chipbtn";
+        btn.style.display = "flex"; btn.style.flexDirection = "column"; btn.style.alignItems = "center"; btn.style.gap = "2px"; btn.style.padding = "10px 16px";
+        const lab = document.createElement("span");
+        lab.textContent = tx(labelKey);
+        lab.style.cssText = "max-width:none; font-size:inherit; line-height:1.25";
+        const ex = document.createElement("span");
+        ex.textContent = tx(promptKey);
+        ex.style.cssText = "max-width:26ch; font-size:12.5px; line-height:1.35; opacity:.78";
+        btn.appendChild(lab); btn.appendChild(ex);
+        btn.addEventListener("click", () => {
+          const kb = document.querySelector('.kindbtn[data-kind="' + kind + '"]');
+          if(kb) kb.click();
+          const promptEl = document.getElementById("prompt");
+          if(promptEl && !promptEl.value.trim()) promptEl.value = tx(promptKey);
+          showTab("create");
+          if(promptEl){ promptEl.focus(); promptEl.setSelectionRange(promptEl.value.length, promptEl.value.length); }
+        });
+        return btn;
+      };
+      emptyBox.appendChild(makeBtn(kinds[0], true));
+      const row = document.createElement("div");
+      row.style.display = "flex"; row.style.flexWrap = "wrap"; row.style.gap = "8px"; row.style.justifyContent = "center";
+      row.appendChild(makeBtn(kinds[1], false));
+      row.appendChild(makeBtn(kinds[2], false));
+      emptyBox.appendChild(row);
+      const chatBtn = document.createElement("button");
+      chatBtn.type = "button"; chatBtn.textContent = tx("tab_chat");
+      chatBtn.style.cssText = "background:none; border:none; color:var(--accent2); min-height:48px; padding:8px 16px; text-decoration:underline; cursor:pointer";
+      chatBtn.addEventListener("click", () => showTab("chat"));
+      emptyBox.appendChild(chatBtn);
       ul.appendChild(emptyBox);
     }
   }catch(e){
