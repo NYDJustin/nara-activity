@@ -101,6 +101,7 @@
     max-width:85%; padding:10px 13px; border-radius:14px; font-size:15.5px;
     line-height:1.45; white-space:pre-wrap; word-break:break-word;
   }
+  .msg.me.failed{opacity:.55}
   .msg.me{align-self:flex-end; background:rgba(201,164,92,.16); border:1px solid rgba(201,164,92,.35); color:var(--text)}
   .msg.nara{align-self:flex-start; background:var(--surface-alt); border:1px solid var(--border)}
   .msg.thinking{color:var(--muted); animation:notePulse 1.2s ease-in-out infinite}
@@ -147,7 +148,7 @@
     background:rgba(255,255,255,.03); border:1px solid var(--border);
     border-radius:12px; padding:10px 14px; margin:7px 0; font-size:15px;
   }
-  [dir="rtl"] p.tag, [dir="rtl"] ul.feats li{text-align:right}
+  p.tag, ul.feats li{text-align:start}
   #lightbox{position:fixed; inset:0; background:rgba(5,6,9,.74); display:flex; align-items:center; justify-content:center; padding:max(18px, env(safe-area-inset-top, 0px)) max(18px, env(safe-area-inset-right, 0px)) max(18px, env(safe-area-inset-bottom, 0px)) max(18px, env(safe-area-inset-left, 0px)); z-index:50}
   #lightbox[hidden]{display:none}
   .lbcard{background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:18px; width:100%; max-width:520px; max-height:88vh; overflow-y:auto}
@@ -159,7 +160,7 @@
   .chip{background:rgba(16,18,26,.72); border:1px solid rgba(201,164,92,.35); border-radius:99px; padding:6px 12px; font-size:13.5px; color:var(--muted); backdrop-filter:blur(6px)}
   .chip b{color:var(--accent2); font-weight:700}
   .modecards{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:6px}
-  .modecard{position:relative; overflow:hidden; min-height:158px; display:block; text-align:left; width:100%; padding:0; background-color:var(--surface-alt); background-size:cover; background-position:center; cursor:pointer; font:inherit; color:var(--text); border:none; clip-path:polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px); box-shadow:inset 0 0 0 1px rgba(201,164,92,.40)}
+  .modecard{position:relative; overflow:hidden; min-height:158px; display:block; text-align:start; width:100%; padding:0; background-color:var(--surface-alt); background-size:cover; background-position:center; cursor:pointer; font:inherit; color:var(--text); border:none; clip-path:polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px); box-shadow:inset 0 0 0 1px rgba(201,164,92,.40)}
   .modecard.wide{grid-column:1/-1}
   #card-chat{min-height:224px}
   #card-create{min-height:176px}
@@ -236,7 +237,7 @@
   .mestrip{display:flex; gap:14px; align-items:center; background:var(--surface); border:1px solid rgba(201,164,92,.3); padding:14px 16px; margin-bottom:6px; clip-path:polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px)}
   .mestrip img{width:56px; height:56px; border-radius:50%; border:2px solid var(--accent); background:var(--surface-alt); flex:none}
   .libgrid{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:14px}
-  .libtile{position:relative; min-height:104px; padding:12px; text-align:left; color:var(--text); font:inherit; cursor:pointer; background:linear-gradient(150deg, var(--surface-alt), var(--panel2)); border:none; box-shadow:inset 0 0 0 1px rgba(201,164,92,.3); clip-path:polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px); overflow:hidden; display:flex; flex-direction:column; justify-content:flex-end; gap:2px}
+  .libtile{position:relative; min-height:104px; padding:12px; text-align:start; color:var(--text); font:inherit; cursor:pointer; background:linear-gradient(150deg, var(--surface-alt), var(--panel2)); border:none; box-shadow:inset 0 0 0 1px rgba(201,164,92,.3); clip-path:polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px); overflow:hidden; display:flex; flex-direction:column; justify-content:flex-end; gap:2px}
   .libtile .lt{font-weight:700; font-size:14.5px; line-height:1.3; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; position:relative; z-index:1}
   .libtile .lk{font-family:var(--font-disp); font-size:11px; letter-spacing:.22em; text-transform:uppercase; color:var(--accent2); position:relative; z-index:1}
   .libtile img.thumb{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:.9}
@@ -308,12 +309,41 @@
   }
   @media (max-width:480px){
     .tabs{gap:4px}
-    .tabbtn{font-size:12.5px; letter-spacing:.04em; padding-left:2px; padding-right:2px}
+    .tabbtn{font-size:11.5px; letter-spacing:0; padding-left:1px; padding-right:1px}
   }
   :focus-visible{outline:2px solid var(--accent2); outline-offset:2px}
   .modecard:focus-visible,.libtile:focus-visible,button.hibtn:focus-visible,button.primary:focus-visible,.backbtn:focus-visible,.toolbtn:focus-visible,.chipbtn:focus-visible,.pickbtn:focus-visible,.kindbtn:focus-visible,.switch:focus-visible{outline:none; box-shadow:inset 0 0 0 3px var(--accent2), inset 0 0 0 5px rgba(11,14,19,.85), 0 0 0 2px rgba(227,201,138,.55)}
   .tabbtn:focus-visible{outline:none; box-shadow:inset 0 -3px 0 var(--accent2); color:var(--accent2)}
   .row input:focus-visible,select.langsel:focus-visible{outline:2px solid var(--accent2); outline-offset:1px; border-color:var(--accent2)}
+  [dir="rtl"] .hero::after{background:radial-gradient(440px 190px at 90% 100%, rgba(6,6,10,.78), rgba(6,6,10,0) 72%), linear-gradient(180deg, rgba(11,14,19,0), var(--bg))}
+  [dir="rtl"] .modecard,[dir="rtl"] .libtile{text-align:right}
+  [dir="rtl"] .libtile::after{right:auto; left:11px}
+  [dir="rtl"] .msg.nara{margin-left:0; margin-right:40px}
+  [dir="rtl"] .msg.nara::before{left:auto; right:-40px}
+  [dir="rtl"] .setrow{box-shadow:inset -3px 0 0 var(--accent), inset 0 0 0 1px var(--border)}
+  [dir="rtl"] .backbtn{transform:scaleX(-1)}
+  [dir="rtl"] .modecard .enter{clip-path:polygon(10px 0, 100% 0, 100% 100%, 10px 100%, 0 50%); padding:7px 12px 7px 17px}
+  [dir="rtl"] .modecard .soonpill{clip-path:polygon(10px 0, 100% 0, 100% 100%, 10px 100%, 0 50%)}
+  [dir="rtl"] #attachx{right:auto; left:-9px}
+  [dir="rtl"] .retrybtn{margin-left:0; margin-right:10px}
+  [dir="rtl"] .note.err.withretry .retrybtn{margin-right:0}
+  [dir="rtl"] button.hibtn,[dir="rtl"] button.primary,[dir="rtl"] .toolbtn{clip-path:polygon(0 0, calc(100% - 9px) 0, 100% 9px, 100% 100%, 9px 100%, 0 calc(100% - 9px))}
+  [dir="rtl"] .modecard,[dir="rtl"] .machine,[dir="rtl"] .lbcard{clip-path:polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px))}
+  [dir="rtl"] .claimcard,[dir="rtl"] .libtile,[dir="rtl"] .mestrip,[dir="rtl"] .kindbtn{clip-path:polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px))}
+  [dir="rtl"] .secbanner{clip-path:polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px))}
+  [dir="rtl"] .chipbtn,[dir="rtl"] select.langsel,[dir="rtl"] #castats,[dir="rtl"] .setrow,[dir="rtl"] .reel{clip-path:polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px))}
+  [dir="rtl"] .playerchip{clip-path:polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px))}
+  [dir="rtl"] h2,[dir="rtl"] .tabbtn,[dir="rtl"] .sectitle,[dir="rtl"] .modecard .ttl,[dir="rtl"] .modecard .num,[dir="rtl"] .libtile .lk,[dir="rtl"] .claimcard .ct,[dir="rtl"] h3{letter-spacing:0; text-transform:none}
+  [dir="rtl"] body{font-family:"Segoe UI", Tahoma, "Plus Jakarta Sans", Arial, sans-serif}
+  [dir="rtl"] .sectitle,[dir="rtl"] .modecard .ttl,[dir="rtl"] h3,[dir="rtl"] #lbtitle{font-family:"Segoe UI", Tahoma, Arial, sans-serif; font-weight:700}
+  [dir="rtl"] .switch i{left:auto; right:4px; transition:right .18s ease, background .18s ease}
+  [dir="rtl"] .switch.on i{left:auto; right:28px}
+  [dir="rtl"] #createbar i{animation-name:barSlideRtl}
+  @keyframes barSlideRtl{0%{transform:translateX(110%)}100%{transform:translateX(-280%)}}
+  [dir="rtl"] .skel::after{background:linear-gradient(260deg, rgba(255,255,255,.03) 30%, rgba(255,255,255,.10) 50%, rgba(255,255,255,.03) 70%)}
+  [dir="rtl"] .arenabar i{background:linear-gradient(270deg, var(--gold2, #e3c98a), var(--accent))}
+  [dir="rtl"] .claimcard{background:linear-gradient(240deg, rgba(201,164,92,.16), rgba(201,164,92,.05) 60%)}
+  [dir="rtl"] .mestrip{background-image:linear-gradient(270deg, rgba(9,10,15,.9) 25%, rgba(9,10,15,.45)), url('card-library.jpg')}
 </style>
 </head>
 <body>
@@ -417,8 +447,8 @@
 
     <div id="panel-chat" class="panel" role="tabpanel" aria-labelledby="tabbtn-chat" hidden>
       <div class="secbanner sb-chat"><div class="secbar"><button class="backbtn" type="button" data-back aria-label="Back">&#8249;</button><span class="sectitle" id="sectitle-chat"></span></div></div>
-      <div id="chatlist"></div>
-      <div class="note" id="chatstatus"></div>
+      <div id="chatlist" role="log" aria-live="polite"><div id="chatempty" class="note">No messages yet. Say hi to Nara to start.</div></div>
+      <div class="note" id="chatstatus" role="status" aria-live="polite"></div>
       <div id="attachprev" hidden><img id="attachimg" alt=""><button id="attachx" type="button" aria-label="Remove attached image">&#215;</button></div>
       <div class="row">
         <button class="toolbtn" id="attachbtn" type="button" aria-label="Attach image"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
@@ -550,6 +580,7 @@ const FALLBACK_EN = {
   a11y_back:"Back", a11y_remove_attachment:"Remove attached image", a11y_attach_image:"Attach image",
   a11y_voice_start:"Start voice input", a11y_voice_stop:"Stop voice input", tablist_label:"Main navigation",
   retry_load_library:"Load library again",
+  chat_empty:"No messages yet. Say hi to Nara to start.", retry_send:"Send again", session_error:"Your session has expired. Close this activity and open it again from Discord.", offline_error:"You seem to be offline. What you wrote is still here. Reconnect, then try again.",
   tab_home:"Home", hub_enter:"Enter",
   hub_chat_sub:"Talk with Nara, she remembers you",
   hub_create_sub:"Images, 3D models and voice",
@@ -633,6 +664,7 @@ function applyStrings(){
   renderLibCount();
   document.getElementById("chatinput").placeholder = tx("chat_placeholder");
   document.getElementById("chatsend").textContent = tx("chat_send");
+  document.getElementById("chatempty").textContent = tx("chat_empty");
   document.getElementById("prompt").placeholder = tx("create_prompt_placeholder");
   document.getElementById("kind-image").textContent = tx("create_image");
   document.getElementById("kind-model3d").textContent = tx("create_3d");
@@ -823,6 +855,8 @@ function stuckNote(noteId, msg){
 let chatBusy = false;
 function addMsg(cls, text, imgUrl){
   const list = document.getElementById("chatlist");
+  const empty = document.getElementById("chatempty");
+  if(empty) empty.hidden = true;
   const d = document.createElement("div");
   d.className = "msg " + cls;
   d.textContent = text;
@@ -836,6 +870,9 @@ function addMsg(cls, text, imgUrl){
   return d;
 }
 let pendingImg = null;
+document.getElementById("chatempty").addEventListener("click", () => {
+  document.getElementById("chatinput").focus();
+});
 function clearPendingImg(){
   pendingImg = null;
   document.getElementById("attachprev").hidden = true;
@@ -897,36 +934,79 @@ function initMic(){
 async function sendChat(){
   const inp = document.getElementById("chatinput");
   const text = inp.value.trim();
-  if((!text && !pendingImg) || chatBusy || !accessToken) return;
+  if(!text && !pendingImg) return;
+  if(!accessToken){
+    const n = document.getElementById("chatstatus");
+    n.setAttribute("role", "alert");
+    setNote("chatstatus", "err", tx("session_error"));
+    return;
+  }
+  if(chatBusy) return;
   chatBusy = true;
   document.getElementById("chatsend").disabled = true;
   setNote("chatstatus", "", "");
   const img = pendingImg;
-  addMsg("me", text, img || undefined);
+  const bubble = addMsg("me", text, img || undefined);
   clearPendingImg();
   inp.value = "";
+  const payload = {text};
+  if(img){
+    payload.image_b64 = img.split(",")[1];
+    payload.image_mime = "image/jpeg";
+  }
+  await deliverChat(payload, bubble);
+  chatBusy = false;
+  document.getElementById("chatsend").disabled = false;
+  inp.focus();
+}
+/* Deliver one already-posted chat message. On failure the status
+   note carries a Send again button that retries the SAME payload:
+   the user bubble is not duplicated and nothing is retyped. When
+   the browser reports offline, the offline copy is used instead
+   of the generic error. */
+async function deliverChat(payload, bubble){
   const think = addMsg("nara thinking", tx("chat_thinking"));
   try{
-    const payload = {text};
-    if(img){
-      payload.image_b64 = img.split(",")[1];
-      payload.image_mime = "image/jpeg";
-    }
     const data = await runJob("chat", payload, null, async () => {
-      think.textContent = tx("job_timeout");
       return stuckNote("chatstatus", tx("job_timeout"));
     });
     think.remove();
     setNote("chatstatus", "", "");
-    if(data && data.reply) addMsg("nara", data.reply);
-    else setNote("chatstatus", "err", tx("chat_error"));
+    if(data && data.reply){ if(bubble) bubble.classList.remove("failed"); addMsg("nara", data.reply); }
+    else chatFailNote(payload, bubble);
   }catch(e){
     think.remove();
-    setNote("chatstatus", "err", tx("chat_error"));
+    chatFailNote(payload, bubble);
   }
-  chatBusy = false;
-  document.getElementById("chatsend").disabled = false;
-  inp.focus();
+}
+function chatFailNote(payload, bubble){
+  if(bubble) bubble.classList.add("failed");
+  const offline = (typeof navigator !== "undefined" && navigator.onLine === false);
+  const msg = offline ? tx("offline_error") : tx("chat_error");
+  const n = document.getElementById("chatstatus");
+  n.className = "note err withretry";
+  n.setAttribute("role", "alert");
+  n.textContent = "";
+  const span = document.createElement("span");
+  span.textContent = msg;
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "retrybtn";
+  btn.textContent = tx("retry_send");
+  btn.addEventListener("click", async () => {
+    if(chatBusy) return;
+    chatBusy = true;
+    document.getElementById("chatsend").disabled = true;
+    n.setAttribute("role", "status");
+    setNote("chatstatus", "working", tx("loading"));
+    await deliverChat(payload, bubble);
+    chatBusy = false;
+    document.getElementById("chatsend").disabled = false;
+    document.getElementById("chatinput").focus();
+  });
+  n.appendChild(span);
+  n.appendChild(document.createTextNode(" "));
+  n.appendChild(btn);
 }
 
 /* ---------- create ---------- */
