@@ -110,6 +110,7 @@
   #chatemptycap{font-size:13px}
   .starterbtn{text-align:center; line-height:1.4; white-space:normal}
   #chatstarters{display:flex; flex-direction:column; gap:8px}
+  #chatstarterslabel{font-size:16px; font-weight:700; color:var(--text); margin:0}
   .msg.me{align-self:flex-end; background:rgba(201,164,92,.16); border:1px solid rgba(201,164,92,.35); color:var(--text)}
   .msg.nara{align-self:flex-start; background:var(--surface-alt); border:1px solid var(--border)}
   .msg.thinking{color:var(--muted); animation:notePulse 1.2s ease-in-out infinite}
@@ -388,6 +389,29 @@
   [dir="rtl"] .arenabar i{background:linear-gradient(270deg, var(--gold2, #e3c98a), var(--accent))}
   [dir="rtl"] .claimcard{background:linear-gradient(240deg, rgba(201,164,92,.16), rgba(201,164,92,.05) 60%)}
   [dir="rtl"] .mestrip{background-image:linear-gradient(270deg, rgba(9,10,15,.9) 25%, rgba(9,10,15,.45)), url('card-library.jpg')}
+  @media (forced-colors: active){
+    :focus-visible{outline:3px solid Highlight; outline-offset:2px}
+    .modecard:focus-visible,.libtile:focus-visible,button.hibtn:focus-visible,button.primary:focus-visible,.backbtn:focus-visible,.toolbtn:focus-visible,.chipbtn:focus-visible,.pickbtn:focus-visible,.kindbtn:focus-visible,.switch:focus-visible,.tabbtn:focus-visible{outline:3px solid Highlight; outline-offset:2px; box-shadow:none}
+    button.hibtn,button.primary,.modecard,.libtile,.backbtn,.toolbtn,.kindbtn,.setrow,.libempty,.lbcard,.claimcard,.modecard .enter,.modecard .soonpill{clip-path:none}
+    .modecard,.libempty,.lbcard,.setrow,#castats,#chatlist,.libtile,.machine,.secbanner{border:1px solid CanvasText}
+    button.primary,button.hibtn{border:2px solid ButtonText}
+    .modecard .enter,#attachx,.backbtn,.toolbtn{border:1px solid ButtonText}
+    .setrow{border-inline-start:3px solid Highlight}
+    .modecard .mc,.secbanner .secbar{background:Canvas}
+    .arenabar{border:1px solid CanvasText}
+    .arenabar i{background:Highlight}
+    .chipbtn.sel,.pickbtn.sel,.kindbtn.active{background:Highlight; color:HighlightText; border-color:Highlight}
+    .tabbtn.active{border-bottom:2px solid Highlight; color:Highlight}
+    .msg.me{border:2px solid Highlight}
+    .switch{border:2px solid ButtonText}
+    .switch i{background:ButtonText}
+    .switch.on{border-color:Highlight}
+    .switch.on i{background:Highlight}
+    .reel.win{border:2px solid Highlight}
+    .libempty::before{border:1px solid CanvasText}
+    .tabbtn:disabled,.chipbtn:disabled,.pickbtn:disabled,.kindbtn:disabled,.toolbtn:disabled,.backbtn:disabled,.libtile:disabled,button.hibtn:disabled,button.primary:disabled{opacity:1; color:GrayText}
+    a.dllink{color:LinkText; text-decoration:underline}
+  }
 </style>
 </head>
 <body>
@@ -491,7 +515,7 @@
 
     <div id="panel-chat" class="panel" role="tabpanel" aria-labelledby="tabbtn-chat" tabindex="-1" hidden>
       <div class="secbanner sb-chat"><div class="secbar"><button class="backbtn" type="button" data-back aria-label="Back">&#8249;</button><span class="sectitle" id="sectitle-chat"></span></div></div>
-      <div id="chatempty" class="note chatempty"><h2 id="chatemptytitle" class="chatemptytitle">What can I help you with?</h2><div id="chatemptytext">No messages yet. Say hi to Nara to start.</div><div id="chatemptycap">Your AI companion for Discord. Chat with me in 19 languages, ask me to create images, audio and 3D models, play games, and I will remember what matters to you, privately in your DMs.</div><div id="chatstarters" role="group" aria-labelledby="chatemptytitle"><button type="button" class="chipbtn starterbtn" data-starter="chat_starter_1">Tell me a short fun fact about the Moon</button><button type="button" class="chipbtn starterbtn" data-starter="chat_starter_2">Make an image of a starry night</button><button type="button" class="chipbtn starterbtn" data-starter="chat_starter_3">Start a word chain game with me: you say the first word, then I reply with a word that starts with its last letter</button></div></div>
+      <div id="chatempty" class="note chatempty"><h2 id="chatemptytitle" class="chatemptytitle">What can I help you with?</h2><div id="chatemptytext">No messages yet. Say hi to Nara to start.</div><div id="chatstarters" role="group" aria-labelledby="chatstarterslabel"><h3 id="chatstarterslabel">Tap to send one now:</h3><button type="button" class="chipbtn starterbtn" data-starter="chat_starter_1" aria-describedby="chatstarterslabel">Tell me a short fun fact about the Moon</button><button type="button" class="chipbtn starterbtn" data-starter="chat_starter_2" aria-describedby="chatstarterslabel">Make an image of a starry night</button><button type="button" class="chipbtn starterbtn" data-starter="chat_starter_3" aria-describedby="chatstarterslabel">Start a word chain game with me: you say the first word, then I reply with a word that starts with its last letter</button></div><div id="chatemptycap">Your AI companion for Discord. Chat with me in 19 languages, ask me to create images, audio and 3D models, play games, and I will remember what matters to you, privately in your DMs.</div></div>
       <div id="chatlist" role="log" aria-live="polite" hidden></div>
       <div class="note" id="chatstatus" role="status" aria-live="polite"></div>
       <div id="attachprev" hidden><img id="attachimg" alt=""><button id="attachx" type="button" aria-label="Remove attached image">&#215;</button></div>
@@ -628,7 +652,7 @@ const FALLBACK_EN = {
   create_first_image:"Create an image", create_first_audio:"Create audio", create_first_model3d:"Create a 3D model",
   library_example_prompt_1:"A cozy cabin under a starry night sky", library_example_prompt_2:"A short, calm melody for relaxing", library_example_prompt_3:"A small lighthouse on a rocky island",
   chat_empty:"No messages yet. Say hi to Nara to start.", retry_send:"Send again", session_error:"Your session has expired. Close this activity and open it again from Discord.", offline_error:"You seem to be offline. What you wrote is still here. Reconnect, then try again.",
-  chat_empty_title:"What can I help you with?", chat_starter_1:"Tell me a short fun fact about the Moon", chat_starter_2:"Make an image of a starry night", chat_starter_3:"Start a word chain game with me: you say the first word, then I reply with a word that starts with its last letter", chat_not_sent:"Not sent", chat_cancel:"Stop waiting", chat_failed_twice:"Nara still could not reply after another try. Your message is still in the chat above. Check your connection, or try again later.",
+  chat_empty_title:"What can I help you with?", chat_starters_label:"Tap to send one now:", chat_starter_1:"Tell me a short fun fact about the Moon", chat_starter_2:"Make an image of a starry night", chat_starter_3:"Start a word chain game with me: you say the first word, then I reply with a word that starts with its last letter", chat_not_sent:"Not sent", chat_cancel:"Stop waiting", chat_failed_twice:"Nara still could not reply after another try. Your message is still in the chat above. Check your connection, or try again later.",
   tab_home:"Home", hub_enter:"Enter",
   hub_chat_sub:"Talk with Nara, she remembers you",
   hub_create_sub:"Images, 3D models and voice",
@@ -715,6 +739,7 @@ function applyStrings(){
   document.getElementById("chatemptytitle").textContent = tx("chat_empty_title");
   document.getElementById("chatemptytext").textContent = tx("chat_empty");
   document.getElementById("chatemptycap").textContent = tx("tagline");
+  document.getElementById("chatstarterslabel").textContent = tx("chat_starters_label");
   for(const sb of document.querySelectorAll(".starterbtn")) sb.textContent = tx(sb.getAttribute("data-starter"));
   document.getElementById("prompt").placeholder = tx("create_prompt_placeholder");
   document.getElementById("kind-image").textContent = tx("create_image");
