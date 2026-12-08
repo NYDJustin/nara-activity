@@ -322,6 +322,14 @@
   .lbcard{border-radius:0; clip-path:polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px); box-shadow:inset 0 0 0 1px rgba(201,164,92,.4)}
   #lbtitle{font-family:var(--font-disp); text-transform:uppercase; letter-spacing:.05em; font-size:20px; margin-bottom:10px}
   #chatlist{background:rgba(255,255,255,.02); box-shadow:inset 0 0 0 1px var(--border); padding:12px 10px; min-height:180px}
+  #chatlist, .lbcard{background-image:linear-gradient(var(--surface) 30%, rgba(20,24,31,0)), linear-gradient(rgba(20,24,31,0), var(--surface) 70%), radial-gradient(farthest-side at 50% 0, rgba(0,0,0,.85), rgba(0,0,0,0)), radial-gradient(farthest-side at 50% 100%, rgba(0,0,0,.85), rgba(0,0,0,0)); background-repeat:no-repeat; background-position:50% 0, 50% 100%, 50% 0, 50% 100%; background-size:100% 40px, 100% 40px, 100% 16px, 100% 16px; background-attachment:local, local, scroll, scroll; overscroll-behavior:contain; scrollbar-width:auto; scrollbar-color:rgba(227,201,138,.85) rgba(255,255,255,.06)}
+  #chatlist{box-shadow:inset 0 0 0 1px var(--border), inset 0 -14px 14px -14px rgba(227,201,138,.45)}
+  .lbcard{box-shadow:inset 0 0 0 1px rgba(201,164,92,.4), inset 0 -14px 14px -14px rgba(227,201,138,.45)}
+  #chatlist::-webkit-scrollbar, .lbcard::-webkit-scrollbar{width:10px; height:10px}
+  #chatlist::-webkit-scrollbar-track, .lbcard::-webkit-scrollbar-track{background:rgba(255,255,255,.05); border-radius:99px}
+  #chatlist::-webkit-scrollbar-thumb, .lbcard::-webkit-scrollbar-thumb{background:rgba(227,201,138,.80); border-radius:99px; border:1px solid rgba(11,14,19,.9); background-clip:padding-box}
+  #chatlist::-webkit-scrollbar-thumb:hover, .lbcard::-webkit-scrollbar-thumb:hover{background:rgba(227,201,138,.95); border:1px solid rgba(11,14,19,.9); background-clip:padding-box}
+  #lbclose{position:sticky; bottom:0; box-shadow:0 -10px 18px rgba(5,6,9,.55)}
   #arenaplayers>div{display:flex; justify-content:space-between; gap:10px; background:var(--surface); box-shadow:inset 0 0 0 1px var(--border); padding:8px 12px; margin-top:6px}
   select.langsel{border-radius:0; clip-path:polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px)}
   @media (min-width:920px){
@@ -343,7 +351,7 @@
   @media (max-width:480px){
     .tabs{gap:4px}
     .tabbtn{font-size:11.5px; letter-spacing:0; padding-left:1px; padding-right:1px}
-    .hero{min-height:188px}
+    .hero{min-height:168px}
     ul.feats li{min-height:58px; padding:9px 12px}
   }
   :focus-visible{outline:2px solid var(--accent2); outline-offset:2px}
@@ -407,7 +415,7 @@
       <button class="tabbtn" id="tabbtn-me" type="button" data-tab="me" role="tab" aria-controls="panel-me" aria-selected="false" tabindex="-1" disabled>Me</button>
     </nav>
 
-    <div id="panel-home" class="panel" role="tabpanel" aria-labelledby="tabbtn-home" hidden>
+    <div id="panel-home" class="panel" role="tabpanel" aria-labelledby="tabbtn-home" tabindex="-1" hidden>
       <div class="chips" id="chipsrow" style="display:none">
         <span class="chip" id="chipcoins"></span>
         <span class="chip" id="chipmoon"></span>
@@ -480,7 +488,7 @@
       <div class="note" id="note"></div>
     </div>
 
-    <div id="panel-chat" class="panel" role="tabpanel" aria-labelledby="tabbtn-chat" hidden>
+    <div id="panel-chat" class="panel" role="tabpanel" aria-labelledby="tabbtn-chat" tabindex="-1" hidden>
       <div class="secbanner sb-chat"><div class="secbar"><button class="backbtn" type="button" data-back aria-label="Back">&#8249;</button><span class="sectitle" id="sectitle-chat"></span></div></div>
       <div id="chatempty" class="note chatempty"><h2 id="chatemptytitle" class="chatemptytitle">What can I help you with?</h2><div id="chatemptytext">No messages yet. Say hi to Nara to start.</div><div id="chatemptycap">Your AI companion for Discord. Chat with me in 19 languages, ask me to create images, audio and 3D models, play games, and I will remember what matters to you, privately in your DMs.</div><div id="chatstarters" role="group" aria-labelledby="chatemptytitle"><button type="button" class="chipbtn starterbtn" data-starter="chat_starter_1">Tell me a short fun fact about the Moon</button><button type="button" class="chipbtn starterbtn" data-starter="chat_starter_2">Make an image of a starry night</button><button type="button" class="chipbtn starterbtn" data-starter="chat_starter_3">Start a word chain game with me: you say the first word, then I reply with a word that starts with its last letter</button></div></div>
       <div id="chatlist" role="log" aria-live="polite" hidden></div>
@@ -495,7 +503,7 @@
       <input id="chatfile" type="file" accept="image/*" hidden>
     </div>
 
-    <div id="panel-create" class="panel" role="tabpanel" aria-labelledby="tabbtn-create" hidden>
+    <div id="panel-create" class="panel" role="tabpanel" aria-labelledby="tabbtn-create" tabindex="-1" hidden>
       <div class="secbanner sb-create"><div class="secbar"><button class="backbtn" type="button" data-back aria-label="Back">&#8249;</button><span class="sectitle" id="sectitle-create"></span></div></div>
       <div class="machine" style="margin-top:0">
       <div class="row" style="margin-top:0">
@@ -513,7 +521,7 @@
       </div>
     </div>
 
-    <div id="panel-casino" class="panel" role="tabpanel" aria-labelledby="tabbtn-casino" hidden>
+    <div id="panel-casino" class="panel" role="tabpanel" aria-labelledby="tabbtn-casino" tabindex="-1" hidden>
       <div class="secbanner sb-casino"><div class="secbar"><button class="backbtn" type="button" data-back aria-label="Back">&#8249;</button><span class="sectitle" id="sectitle-casino"></span></div></div>
       <div class="bigcoins"><span id="cacoinslabel"></span>: <span id="cacoins">...</span></div>
       <p class="note" id="castats"></p>
@@ -539,7 +547,7 @@
       <p class="note" id="arenalast"></p>
       </div>
     </div>
-    <div id="panel-me" class="panel" role="tabpanel" aria-labelledby="tabbtn-me" hidden>
+    <div id="panel-me" class="panel" role="tabpanel" aria-labelledby="tabbtn-me" tabindex="-1" hidden>
       <div class="secbanner sb-lib"><div class="secbar"><button class="backbtn" type="button" data-back aria-label="Back">&#8249;</button><span class="sectitle" id="sectitle-lib"></span></div></div>
       <div class="mestrip" id="mestrip">
         <img id="avatar" alt="">
@@ -688,7 +696,7 @@ function applyStrings(){
   document.getElementById("langlabel").textContent = tx("me_language");
   document.getElementById("claimtitle").textContent = tx("claim");
   document.getElementById("tabs").setAttribute("aria-label", tx("tablist_label"));
-  for(const bb of document.querySelectorAll("[data-back]")) bb.setAttribute("aria-label", tx("a11y_back"));
+  updateBackLabels();
   document.getElementById("attachx").setAttribute("aria-label", tx("a11y_remove_attachment"));
   document.getElementById("attachbtn").setAttribute("aria-label", tx("a11y_attach_image"));
   document.getElementById("micbtn").setAttribute("aria-label", tx("a11y_voice_start"));
@@ -741,7 +749,28 @@ function sleep(ms){ return new Promise(res => setTimeout(res, ms)); }
 /* ---------- tabs ---------- */
 let currentTab = "showcase";
 const TABNAMES = ["home","chat","create","casino","me"];
-function showTab(name){
+const navStack = [];
+const panelScroll = {};
+const BACK_TITLES = {home: "tab_home", chat: "tab_chat", create: "tab_create",
+  casino: "tab_casino", me: "hub_library", settings: "hub_settings"};
+function updateBackLabels(){
+  const target = navStack.length ? navStack[navStack.length - 1] : "home";
+  const label = tx("a11y_back") + ": " + tx(BACK_TITLES[target] || "tab_home");
+  for(const bb of document.querySelectorAll("[data-back]"))
+    bb.setAttribute("aria-label", label);
+}
+function showTab(name, isBack){
+  const prev = currentTab;
+  if(prev !== name){
+    panelScroll[prev] = window.scrollY || 0;
+    if(!isBack){
+      if(name === "home") navStack.length = 0;
+      else if(prev !== "showcase" && navStack[navStack.length - 1] !== prev){
+        navStack.push(prev);
+        if(navStack.length > 20) navStack.shift();
+      }
+    }
+  }
   currentTab = name;
   const ae = document.activeElement;
   const focusLost = !!(ae && ae !== document.body && ae.closest &&
@@ -755,9 +784,13 @@ function showTab(name){
     btn.tabIndex = (b === name) ? 0 : -1;
   }
   if(focusLost){
-    if(TABNAMES.includes(name)) document.getElementById("tabbtn-" + name).focus();
+    const inApp = !!(document.body && document.body.classList &&
+      document.body.classList.contains("app"));
+    if(!inApp && TABNAMES.includes(name)) document.getElementById("tabbtn-" + name).focus();
     else document.getElementById("panel-" + name).focus();
   }
+  if(prev !== name) window.scrollTo(0, isBack ? (panelScroll[name] || 0) : 0);
+  updateBackLabels();
   if(name === "me") loadMe();
   if(name === "home"){ primeHomeSkeleton(); loadHome(); }
   if(name === "casino"){ loadCasino(); startArenaPoll(); }
@@ -1891,7 +1924,10 @@ async function init(){
   document.getElementById("card-settings").addEventListener("click", () => showTab("settings"));
   document.getElementById("card-casino").addEventListener("click", () => showTab("casino"));
   for(const bb of document.querySelectorAll("[data-back]"))
-    bb.addEventListener("click", () => showTab("home"));
+    bb.addEventListener("click", () => {
+      const target = navStack.length ? navStack.pop() : "home";
+      showTab(target, true);
+    });
   document.getElementById("spinbtn").addEventListener("click", doSpin);
   document.getElementById("joinbtn").addEventListener("click", doJoin);
   document.getElementById("langsel").addEventListener("change", (e) => onLangPick(e.currentTarget, "langnote"));
