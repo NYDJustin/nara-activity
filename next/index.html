@@ -1,0 +1,1726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nara</title>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+<link rel="preload" as="image" href="hero-nara.jpg" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  [hidden]{display:none !important}
+  :root{
+    --bg:#0b0e13; --surface:#14181f; --surface-alt:#1c212b; --panel2:#10131a;
+    --border:rgba(255,255,255,.09); --text:#edf0f5; --muted:#a9b5c6;
+    --accent:#c9a45c; --accent-ink:#171106; --accent2:#e3c98a;
+    --ok:#7be3a8; --err:#e06c5b;
+    --font-disp:"Oswald","Plus Jakarta Sans","Segoe UI",sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:radial-gradient(900px 480px at 50% -10%, rgba(201,164,92,.07) 0%, rgba(11,14,19,0) 55%) fixed, var(--bg);
+    color:var(--text);
+    font-family:"Plus Jakarta Sans","Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+    min-height:100vh; display:flex; justify-content:center;
+  }
+  main{width:100%; max-width:560px; padding:0 18px 40px}
+  .hero{
+    position:relative; overflow:hidden;
+    margin:0 -18px; border-bottom:1px solid rgba(201,164,92,.35);
+    background-color:var(--surface-alt);
+    background-image:linear-gradient(180deg, rgba(11,14,19,.06) 45%, rgba(11,14,19,.55) 100%);
+    background-position:center 30%; background-size:cover; background-repeat:no-repeat;
+    min-height:260px;
+  }
+  .hero::after{content:""; position:absolute; left:0; right:0; bottom:0; height:90px; background:linear-gradient(180deg, rgba(11,14,19,0), var(--bg)); pointer-events:none; z-index:1}
+  .hero::before{content:""; position:absolute; inset:0; background:url('hero-nara.jpg') 72% 30%/cover no-repeat; animation:heroDrift 26s ease-in-out infinite alternate; z-index:0}
+  @keyframes heroDrift{from{transform:scale(1) translateY(0)}to{transform:scale(1.09) translateY(-8px)}}
+  .hero .spark{position:absolute; width:5px; height:5px; border-radius:50%; background:#ffe9a8; box-shadow:0 0 8px 2px rgba(255,220,140,.75); opacity:0; animation:twinkle var(--d,3s) ease-in-out var(--dl,0s) infinite; z-index:1; pointer-events:none}
+  @keyframes twinkle{0%,100%{opacity:0; transform:translateY(0) scale(.7)}50%{opacity:.95; transform:translateY(-10px) scale(1.1)}}
+  .heroword{
+    position:absolute; left:18px; bottom:18px; z-index:2;
+    font-family:var(--font-disp); font-weight:700; font-size:56px; line-height:.95;
+    letter-spacing:.05em; color:#fff; text-transform:uppercase;
+    text-shadow:0 3px 22px rgba(0,0,0,.65), 0 1px 3px rgba(0,0,0,.8);
+  }
+  .heroword span{color:var(--accent)}
+  [dir="rtl"] .heroword{left:auto; right:18px}
+  .card{
+    background:var(--surface);
+    border:1px solid var(--border); border-radius:14px; padding:22px 20px; margin-top:16px;
+    box-shadow:0 10px 30px rgba(0,0,0,.35);
+  }
+  h1{font-size:27px; font-weight:800; margin:0 0 8px; letter-spacing:.2px}
+  .who{color:var(--accent); font-weight:700}
+  p.tag{color:var(--muted); font-size:16px; line-height:1.55; margin:0}
+  h2{font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:1.6px; color:var(--accent2); margin:24px 0 10px}
+  ul.feats{list-style:none; margin:0; padding:0}
+  ul.feats li{
+    background:rgba(255,255,255,.03); border:1px solid var(--border);
+    border-radius:12px; padding:11px 14px; margin:8px 0; font-size:15.5px;
+  }
+  button.hibtn{
+    width:100%; margin-top:22px; padding:15px 18px; font-size:17px; font-weight:700;
+    color:var(--accent-ink); background:var(--accent);
+    border:none; border-radius:0; clip-path:polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px); cursor:pointer;
+  }
+  button.hibtn:disabled{opacity:.55; cursor:default}
+  .note{margin-top:14px; font-size:14px; line-height:1.5; color:var(--muted); min-height:20px; text-align:center}
+  .note.ok{color:var(--ok)} .note.err{color:var(--err)}
+  .note.working{animation:notePulse 1.2s ease-in-out infinite}
+  .retrybtn{margin-left:10px; min-width:48px; min-height:48px; padding:4px 14px; display:inline-flex; align-items:center; justify-content:center; box-sizing:border-box; border-radius:999px; border:1px solid var(--err); background:transparent; color:var(--err); font-size:13px; cursor:pointer}
+  .note.err.withretry{display:flex; flex-direction:column; align-items:center; gap:12px}
+  .note.err.withretry .retrybtn{margin-left:0}
+  @keyframes notePulse{0%,100%{opacity:.5}50%{opacity:1}}
+  .tabs{display:flex; gap:8px; margin-top:18px; border-bottom:1px solid var(--border)}
+  .tabbtn{
+    flex:1; min-height:48px; box-sizing:border-box; padding:11px 4px 9px; font-family:var(--font-disp); font-size:14.5px; font-weight:600; letter-spacing:.09em; text-transform:uppercase; color:var(--muted);
+    background:transparent; border:none; border-bottom:2px solid transparent;
+    border-radius:0; cursor:pointer;
+  }
+  .tabbtn.active{color:var(--accent2); background:rgba(201,164,92,.07); border-bottom-color:var(--accent)}
+  .tabbtn:disabled{opacity:.45; cursor:default}
+  .panel{margin-top:16px}
+  #chatlist{display:flex; flex-direction:column; gap:8px; max-height:46vh; overflow-y:auto; padding:4px 2px}
+  .msg{
+    max-width:85%; padding:10px 13px; border-radius:14px; font-size:15.5px;
+    line-height:1.45; white-space:pre-wrap; word-break:break-word;
+  }
+  .msg.me{align-self:flex-end; background:rgba(201,164,92,.16); border:1px solid rgba(201,164,92,.35); color:var(--text)}
+  .msg.nara{align-self:flex-start; background:var(--surface-alt); border:1px solid var(--border)}
+  .msg.thinking{color:var(--muted); animation:notePulse 1.2s ease-in-out infinite}
+  .row{display:flex; gap:8px; margin-top:12px}
+  .row input{
+    flex:1; padding:12px 14px; font-size:15.5px; color:var(--text);
+    background:var(--panel2); border:1px solid rgba(255,255,255,.12);
+    border-radius:12px; outline:none; min-width:0;
+  }
+  .row input:focus{border-color:var(--accent)}
+  button.primary{
+    min-height:48px; box-sizing:border-box; padding:12px 18px; font-size:15.5px; font-weight:700; color:var(--accent-ink);
+    background:var(--accent);
+    border:none; border-radius:0; clip-path:polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px); cursor:pointer;
+  }
+  button.primary:disabled{opacity:.55; cursor:default}
+  button.primary.wide{width:100%; margin-top:12px}
+  .kindbtn{
+    flex:1; padding:10px 6px; font-size:14.5px; font-weight:600; color:var(--muted);
+    background:rgba(255,255,255,.04); border:1px solid var(--border);
+    border-radius:12px; cursor:pointer;
+  }
+  .kindbtn.active{color:var(--text); border-color:var(--accent); background:rgba(201,164,92,.14)}
+  #result{margin-top:14px}
+  #result img{width:100%; border-radius:12px; border:1px solid var(--border)}
+  #result audio{width:100%}
+  #createbar{height:4px; border-radius:99px; background:rgba(255,255,255,.07); overflow:hidden; margin-top:12px}
+  #createbar i{display:block; height:100%; width:40%; border-radius:99px; background:var(--accent); animation:barSlide 1.1s ease-in-out infinite}
+  @keyframes barSlide{0%{transform:translateX(-110%)}100%{transform:translateX(280%)}}
+  .viewer{
+    width:100%; height:320px; border-radius:12px; overflow:hidden;
+    border:1px solid var(--border); background:var(--panel2);
+  }
+  .viewer canvas{display:block}
+  .hint{color:var(--muted); font-size:13.5px; text-align:center; margin-top:8px}
+  a.dllink{display:inline-block; margin-top:10px; color:var(--accent2); font-weight:600; font-size:15px}
+  .mehead{display:flex; gap:14px; align-items:center}
+  .mehead img{width:64px; height:64px; border-radius:50%; border:2px solid var(--accent); background:var(--surface-alt)}
+  #mename{font-size:19px; font-weight:700}
+  .muted{color:var(--muted); font-size:14.5px; margin-top:3px}
+  ul.lib{list-style:none; margin:14px 0 0; padding:0}
+  ul.lib li{
+    min-height:48px; box-sizing:border-box; display:flex; align-items:center;
+    background:rgba(255,255,255,.03); border:1px solid var(--border);
+    border-radius:12px; padding:10px 14px; margin:7px 0; font-size:15px;
+  }
+  [dir="rtl"] p.tag, [dir="rtl"] ul.feats li{text-align:right}
+  #lightbox{position:fixed; inset:0; background:rgba(5,6,9,.74); display:flex; align-items:center; justify-content:center; padding:18px; z-index:50}
+  #lightbox[hidden]{display:none}
+  .lbcard{background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:18px; width:100%; max-width:520px; max-height:88vh; overflow-y:auto}
+  #lbtitle{font-weight:700; font-size:17px; margin-bottom:10px}
+  #lbbody img{width:100%; border-radius:12px; border:1px solid var(--border)}
+  #lbbody audio{width:100%}
+  ul.lib li{cursor:pointer}
+  .chips{display:flex; gap:8px; flex-wrap:wrap; margin:2px 0 14px}
+  .chip{background:rgba(16,18,26,.72); border:1px solid rgba(201,164,92,.35); border-radius:99px; padding:6px 12px; font-size:13.5px; color:var(--muted); backdrop-filter:blur(6px)}
+  .chip b{color:var(--accent2); font-weight:700}
+  .modecards{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:6px}
+  .modecard{position:relative; overflow:hidden; min-height:158px; display:block; text-align:left; width:100%; padding:0; background-size:cover; background-position:center; cursor:pointer; font:inherit; color:var(--text); border:none; clip-path:polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px); box-shadow:inset 0 0 0 1px rgba(201,164,92,.40)}
+  .modecard.wide{grid-column:1/-1}
+  #card-chat{min-height:224px}
+  #card-create{min-height:176px}
+  .modecard .shade{position:absolute; inset:0; background:linear-gradient(0deg, rgba(6,6,10,.90) 6%, rgba(6,6,10,.38) 52%, rgba(6,6,10,.04) 82%)}
+  .modecard .mc{position:absolute; left:0; right:0; bottom:0; display:block; padding:14px 16px}
+  .modecard .num{display:block; color:var(--accent); font-family:var(--font-disp); font-weight:600; font-size:13px; letter-spacing:.34em}
+  .modecard .ttl{display:block; font-family:var(--font-disp); text-transform:uppercase; font-size:25px; font-weight:600; letter-spacing:.03em; margin:2px 0 1px; text-shadow:0 2px 10px rgba(0,0,0,.6)}
+  #card-chat .ttl{font-size:31px}
+  .modecard .sub{display:block; color:#d7dee9; font-size:13px; line-height:1.35}
+  .modecard:not(.wide) .sub{display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+  .modecard .enter{position:absolute; bottom:14px; inset-inline-end:14px; background:var(--accent); color:var(--accent-ink); padding:7px 17px 7px 12px; font-family:var(--font-disp); font-size:13px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; clip-path:polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%)}
+  .modecard:not(.wide) .enter{bottom:auto; top:12px}
+  .modecard .soonpill{position:absolute; bottom:14px; inset-inline-end:14px; background:rgba(10,11,16,.78); color:var(--accent2); border:1px solid var(--accent); padding:6px 12px; font-size:12.5px; font-weight:700; clip-path:polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%)}
+  .modecard.soon{cursor:default}
+  .claimcard{background:linear-gradient(120deg, rgba(201,164,92,.16), rgba(201,164,92,.05) 60%); border:1px solid rgba(201,164,92,.5); padding:15px 16px; margin:0 0 14px; clip-path:polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px)}
+  .claimcard .ct{font-family:var(--font-disp); font-weight:600; letter-spacing:.06em; text-transform:uppercase; font-size:16px}
+  .langrow{display:flex; align-items:center; gap:10px; margin-top:16px}
+  .langrow label{color:var(--muted); font-size:14.5px}
+  select.langsel{flex:1; min-height:48px; box-sizing:border-box; background:var(--surface-alt); color:var(--text); border:1px solid var(--border); border-radius:10px; padding:9px 10px; font:inherit; font-size:14.5px}
+  .panel{animation:panelIn .28s ease both}
+  @keyframes panelIn{from{opacity:0; transform:translateY(6px)}to{opacity:1; transform:none}}
+  .modecard{transition:transform .15s ease, box-shadow .15s ease}
+  .modecard:hover{transform:translateY(-2px); box-shadow:inset 0 0 0 1px rgba(201,164,92,.75), 0 10px 26px rgba(0,0,0,.4)}
+  .modecard:active{transform:scale(.985)}
+  .modecard.soon:hover{transform:none; box-shadow:inset 0 0 0 1px rgba(201,164,92,.40)}
+  .playerchip{position:absolute; top:14px; inset-inline-end:14px; z-index:2; display:flex; align-items:center; gap:9px; margin:0; background:rgba(9,10,15,.58); border:1px solid rgba(201,164,92,.45); padding:5px 12px 5px 5px; backdrop-filter:blur(6px); clip-path:polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px)}
+  [dir="rtl"] .playerchip{padding:5px 5px 5px 12px}
+  .playerchip img{width:30px; height:30px; border-radius:50%; border:2px solid var(--accent); background:var(--surface-alt)}
+  .playerchip .pn{font-weight:700; font-size:16px}
+  .playerchip .pp{color:var(--accent2); font-size:12.5px; font-weight:700}
+  h3{margin:20px 0 4px; font-size:18px; font-family:var(--font-disp); font-weight:600; letter-spacing:.07em; text-transform:uppercase}
+  .bigcoins{font-size:23px; font-weight:600; font-family:var(--font-disp); letter-spacing:.04em; color:var(--accent2); margin-top:4px}
+  .reels{display:flex; gap:10px; justify-content:center; margin:14px 0 8px}
+  .reel{width:74px; height:74px; border-radius:14px; background:var(--surface-alt); border:1px solid var(--border); display:flex; align-items:center; justify-content:center; font-size:38px}
+  .reel.spinning{animation:reelshake .12s infinite}
+  @keyframes reelshake{0%{transform:translateY(0)}50%{transform:translateY(-3px)}100%{transform:translateY(0)}}
+  .chipsel{display:flex; gap:8px; flex-wrap:wrap; margin:10px 0}
+  .chipbtn{min-height:48px; box-sizing:border-box; padding:8px 14px; border-radius:999px; border:1px solid var(--border); background:var(--surface-alt); color:var(--text); font:inherit; font-weight:700; cursor:pointer}
+  .chipbtn.sel{background:var(--accent); color:var(--accent-ink); border-color:transparent}
+  .pickrow{display:flex; gap:8px; margin:10px 0}
+  .pickbtn{flex:1; min-height:48px; box-sizing:border-box; padding:12px 0; border-radius:12px; border:1px solid var(--border); background:var(--surface-alt); color:var(--text); font:inherit; font-size:18px; font-weight:800; cursor:pointer}
+  .pickbtn.sel{background:var(--accent); color:var(--accent-ink); border-color:transparent}
+  .plist{margin:8px 0; font-size:14.5px}
+  .plist div{display:flex; justify-content:space-between; padding:5px 0; border-bottom:1px solid var(--border)}
+  .chip.skel{min-width:92px; min-height:30px}
+  .skel{position:relative; overflow:hidden; color:transparent !important; pointer-events:none}
+  .skel *{visibility:hidden}
+  .skel::after{content:""; position:absolute; inset:0; background:linear-gradient(100deg, rgba(255,255,255,.03) 30%, rgba(255,255,255,.10) 50%, rgba(255,255,255,.03) 70%); animation:shimmer 1.2s infinite}
+  @keyframes shimmer{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+  .modecard{animation:cardIn .55s cubic-bezier(.2,.7,.3,1) backwards}
+  .modecards .modecard:nth-child(1){animation-delay:.05s}
+  .modecards .modecard:nth-child(2){animation-delay:.13s}
+  .modecards .modecard:nth-child(3){animation-delay:.21s}
+  .modecards .modecard:nth-child(4){animation-delay:.29s}
+  .modecards .modecard:nth-child(5){animation-delay:.37s}
+  @keyframes cardIn{from{opacity:0; transform:translateY(14px)}to{opacity:1; transform:none}}
+  .msg{animation:msgIn .3s ease both}
+  @keyframes msgIn{from{opacity:0; transform:translateY(6px)}to{opacity:1; transform:none}}
+  .tabbtn{transition:color .15s ease, background .15s ease}
+  #homeclaim:not(:disabled), #claimbtn:not(:disabled){animation:claimPulse 2.1s ease-in-out infinite}
+  @keyframes claimPulse{0%,100%{filter:brightness(1)}50%{filter:brightness(1.14)}}
+  .reel.win{border-color:var(--accent); box-shadow:0 0 16px rgba(201,164,92,.5)}
+  .heroword{animation:wordIn .8s cubic-bezier(.2,.7,.3,1) .1s backwards}
+  @keyframes wordIn{from{opacity:0; transform:translateY(16px)}to{opacity:1; transform:none}}
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important}
+  }
+  body.app #tabs{display:none}
+  body.app #headblock{display:none}
+  body.app section.card{background:transparent; border:none; box-shadow:none; padding:0; margin-top:14px}
+  .secbar{display:flex; align-items:center; gap:12px; margin:2px 0 14px}
+  .backbtn{width:48px; height:48px; flex:none; display:flex; align-items:center; justify-content:center; font-size:27px; line-height:1; color:var(--accent2); background:rgba(16,18,26,.72); border:1px solid rgba(201,164,92,.4); cursor:pointer; clip-path:polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px)}
+  .sectitle{font-family:var(--font-disp); font-size:23px; font-weight:600; letter-spacing:.06em; text-transform:uppercase}
+  .mestrip{display:flex; gap:14px; align-items:center; background:var(--surface); border:1px solid rgba(201,164,92,.3); padding:14px 16px; margin-bottom:6px; clip-path:polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px)}
+  .mestrip img{width:56px; height:56px; border-radius:50%; border:2px solid var(--accent); background:var(--surface-alt); flex:none}
+  .libgrid{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:14px}
+  .libtile{position:relative; min-height:104px; padding:12px; text-align:left; color:var(--text); font:inherit; cursor:pointer; background:linear-gradient(150deg, var(--surface-alt), var(--panel2)); border:none; box-shadow:inset 0 0 0 1px rgba(201,164,92,.3); clip-path:polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px); overflow:hidden; display:flex; flex-direction:column; justify-content:flex-end; gap:2px}
+  .libtile .lt{font-weight:700; font-size:14.5px; line-height:1.3; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; position:relative; z-index:1}
+  .libtile .lk{font-family:var(--font-disp); font-size:11px; letter-spacing:.22em; text-transform:uppercase; color:var(--accent2); position:relative; z-index:1}
+  .libtile img.thumb{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:.9}
+  .libtile .scrim{position:absolute; inset:0; background:linear-gradient(0deg, rgba(6,6,10,.88) 18%, rgba(6,6,10,.12) 60%)}
+  .secbanner{height:110px; margin:0 0 16px; background-size:cover; background-position:center 35%; position:relative; display:flex; align-items:flex-end; padding:12px 14px; box-shadow:inset 0 0 0 1px rgba(201,164,92,.35); clip-path:polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px)}
+  .secbanner::after{content:""; position:absolute; inset:0; background:linear-gradient(0deg, rgba(6,6,10,.82) 8%, rgba(6,6,10,0) 55%)}
+  .secbanner .secbar{margin:0; position:relative; z-index:1}
+  .secbanner .sectitle{font-size:27px; text-shadow:0 2px 10px rgba(0,0,0,.7)}
+  .sb-chat{background-image:url('card-chat.jpg')}
+  .sb-create{background-image:url('card-create.jpg')}
+  .sb-casino{background-image:url('card-casino.jpg')}
+  .sb-lib{background-image:url('card-library.jpg')}
+  .machine{background:linear-gradient(180deg, #151927, #0c0f16); box-shadow:inset 0 0 0 1px rgba(201,164,92,.4); clip-path:polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px); padding:18px 16px; margin-top:16px}
+  .machine h3{margin-top:0}
+  .reel{border-radius:0; clip-path:polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); width:88px; height:88px; font-size:50px}
+  .chipbtn{border-radius:0; clip-path:polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px)}
+  #castats{display:flex; gap:0; flex-wrap:wrap; background:var(--surface); box-shadow:inset 0 0 0 1px var(--border); clip-path:polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); padding:10px 14px; font-size:14.5px; color:var(--text)}
+  .arenabar{height:6px; background:rgba(255,255,255,.08); margin:8px 0 4px; overflow:hidden}
+  .arenabar i{display:block; height:100%; background:linear-gradient(90deg, var(--gold2), var(--accent)); transition:width 1s linear}
+  .kindbtn{flex-direction:column; gap:5px; padding:13px 6px 11px; border-radius:0; clip-path:polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); font-size:14px}
+  #kind-image::before{content:"\1F5BC"; font-size:25px}
+  #kind-model3d::before{content:"\1F9CA"; font-size:25px}
+  #kind-audio::before{content:"\1F50A"; font-size:25px}
+  .msg.nara{margin-left:40px; position:relative}
+  .msg.nara::before{content:""; position:absolute; left:-40px; top:2px; width:31px; height:31px; border-radius:50%; background:url('card-chat.jpg') center/cover; border:1.5px solid var(--accent)}
+  .msg img.chatimg{display:block; max-width:230px; width:100%; border-radius:8px; margin-top:6px}
+  .toolbtn{width:48px; height:48px; flex:none; display:flex; align-items:center; justify-content:center; color:var(--accent2); background:var(--surface); border:1px solid var(--border); cursor:pointer; clip-path:polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px)}
+  .toolbtn.rec{color:#ff8585; border-color:#ff8585; animation:claimPulse 1.1s ease-in-out infinite}
+  #attachprev{position:relative; margin:10px 0 2px; width:94px}
+  #attachprev img{width:94px; height:94px; object-fit:cover; display:block; clip-path:polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px)}
+  #attachx{position:absolute; top:-9px; right:-9px; width:44px; height:44px; border-radius:50%; background:var(--accent); color:#171208; border:none; font-size:15px; line-height:1; cursor:pointer; z-index:2}
+  .sb-set{background-image:url('hero-nara.jpg')}
+  .setrow{display:flex; align-items:center; justify-content:space-between; gap:14px; background:var(--surface); box-shadow:inset 0 0 0 1px var(--border); padding:14px 16px; margin-top:10px; clip-path:polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); font-weight:600}
+  .switch{width:54px; height:30px; flex:none; background:rgba(255,255,255,.1); border:1px solid var(--border); border-radius:999px; position:relative; cursor:pointer; padding:0}
+  .switch i{position:absolute; top:3px; left:3px; width:22px; height:22px; border-radius:50%; background:#8b93a5; transition:left .18s ease, background .18s ease}
+  .switch.on{background:rgba(201,164,92,.35); border-color:var(--accent)}
+  .switch.on i{left:27px; background:var(--accent)}
+  body.nomotion *, body.nomotion *::before, body.nomotion *::after{animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important}
+  .mestrip{background-image:linear-gradient(90deg, rgba(9,10,15,.9) 25%, rgba(9,10,15,.45)), url('card-library.jpg'); background-size:cover; background-position:center; min-height:98px}
+  .libtile::after{position:absolute; top:8px; right:11px; font-size:29px; opacity:.26; z-index:0}
+  .libtile.k-image::after{content:"\1F5BC"}
+  .libtile.k-model3d::after{content:"\1F9CA"}
+  .libtile.k-audio::after{content:"\1F50A"}
+  .libtile.hasthumb::after{display:none}
+  .lbcard{border-radius:0; clip-path:polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px); box-shadow:inset 0 0 0 1px rgba(201,164,92,.4)}
+  #lbtitle{font-family:var(--font-disp); text-transform:uppercase; letter-spacing:.05em; font-size:20px; margin-bottom:10px}
+  #chatlist{background:rgba(255,255,255,.02); box-shadow:inset 0 0 0 1px var(--border); padding:12px 10px; min-height:180px}
+  #arenaplayers>div{display:flex; justify-content:space-between; gap:10px; background:var(--surface); box-shadow:inset 0 0 0 1px var(--border); padding:8px 12px; margin-top:6px}
+  select.langsel{border-radius:0; clip-path:polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px)}
+  @media (min-width:920px){
+    main{max-width:1080px}
+    .hero{min-height:320px}
+    .hero::before{background-position:center 30%}
+    .heroword{font-size:84px; left:26px; bottom:24px}
+    .modecards{gap:14px}
+    #card-chat{min-height:300px}
+    #card-create{min-height:220px}
+    .modecard{min-height:200px}
+    .modecard .ttl{font-size:30px}
+    #card-chat .ttl{font-size:38px}
+  }
+  :focus-visible{outline:2px solid var(--accent2); outline-offset:2px}
+  .modecard:focus-visible,.libtile:focus-visible,button.hibtn:focus-visible,button.primary:focus-visible,.backbtn:focus-visible,.toolbtn:focus-visible,.chipbtn:focus-visible,.pickbtn:focus-visible,.kindbtn:focus-visible,.switch:focus-visible{outline:none; box-shadow:inset 0 0 0 3px var(--accent2), inset 0 0 0 5px rgba(11,14,19,.85), 0 0 0 2px rgba(227,201,138,.55)}
+  .tabbtn:focus-visible{outline:none; box-shadow:inset 0 -3px 0 var(--accent2); color:var(--accent2)}
+  .row input:focus-visible,select.langsel:focus-visible{outline:2px solid var(--accent2); outline-offset:1px; border-color:var(--accent2)}
+</style>
+</head>
+<body>
+<main>
+  <div class="hero" role="img" aria-label="Nara">
+    <div class="playerchip" id="playerchip" hidden>
+      <img id="homeavatar" alt="">
+      <div>
+        <div class="pn" id="homename"></div>
+        <div class="pp" id="homepremium"></div>
+      </div>
+    </div>
+    <div class="heroword">NARA<span>.</span></div>
+  </div>
+  <section class="card">
+    <div id="headblock">
+    <h1><span id="greeting">Hi, I'm Nara</span><span class="who" id="who"></span></h1>
+    <p class="tag" id="tagline">Your AI companion for Discord. Chat with me in 19 languages, ask me to create images, audio and 3D models, play games, and I will remember what matters to you, privately in your DMs.</p>
+    </div>
+
+    <nav class="tabs" id="tabs">
+      <button class="tabbtn" id="tabbtn-home" type="button" data-tab="home" disabled>Home</button>
+      <button class="tabbtn" id="tabbtn-chat" type="button" data-tab="chat" disabled>Chat</button>
+      <button class="tabbtn" id="tabbtn-create" type="button" data-tab="create" disabled>Create</button>
+      <button class="tabbtn" id="tabbtn-casino" type="button" data-tab="casino" disabled>Casino</button>
+      <button class="tabbtn" id="tabbtn-me" type="button" data-tab="me" disabled>Me</button>
+    </nav>
+
+    <div id="panel-home" class="panel" hidden>
+      <div class="chips" id="chipsrow" style="display:none">
+        <span class="chip" id="chipcoins"></span>
+        <span class="chip" id="chipmoon"></span>
+        <span class="chip" id="chipusage"></span>
+      </div>
+      <div class="claimcard" id="claimcard" hidden>
+        <div class="ct" id="claimtitle"></div>
+        <button class="primary wide" id="homeclaim" type="button" style="margin-top:10px"></button>
+        <div class="note" id="homenote"></div>
+      </div>
+      <div class="modecards">
+        <button class="modecard wide" id="card-chat" type="button" style="background-image:url('card-chat.jpg')">
+          <span class="shade"></span><span class="mc">
+            <span class="num">01</span>
+            <span class="ttl" id="cardchat-t"></span>
+            <span class="sub" id="cardchat-s"></span>
+          </span><span class="enter" id="cardchat-e"></span>
+        </button>
+        <button class="modecard wide" id="card-create" type="button" style="background-image:url('card-create.jpg')">
+          <span class="shade"></span><span class="mc">
+            <span class="num">02</span>
+            <span class="ttl" id="cardcreate-t"></span>
+            <span class="sub" id="cardcreate-s"></span>
+          </span><span class="enter" id="cardcreate-e"></span>
+        </button>
+        <button class="modecard" id="card-casino" type="button" style="background-image:url('card-casino.jpg')">
+          <span class="shade"></span><span class="mc">
+            <span class="num">03</span>
+            <span class="ttl" id="cardcasino-t"></span>
+            <span class="sub" id="cardcasino-s"></span>
+          </span><span class="enter" id="cardcasino-e"></span>
+        </button>
+        <button class="modecard" id="card-lib" type="button" style="background-image:url('card-library.jpg')">
+          <span class="shade"></span><span class="mc">
+            <span class="num">04</span>
+            <span class="ttl" id="cardlib-t"></span>
+            <span class="sub" id="cardlib-s"></span>
+          </span><span class="enter" id="cardlib-e"></span>
+        </button>
+        <div class="modecard soon wide" style="background-image:url('card-adventure.jpg')">
+          <span class="shade"></span><span class="mc">
+            <span class="num">05</span>
+            <span class="ttl" id="cardadv-t"></span>
+            <span class="sub" id="cardadv-s"></span>
+          </span><span class="soonpill" id="cardadv-p"></span>
+        </div>
+        <button class="modecard wide" id="card-settings" type="button" style="background-image:url('hero-nara.jpg')">
+          <span class="shade"></span><span class="mc">
+            <span class="num">06</span>
+            <span class="ttl" id="cardset-t"></span>
+          </span><span class="enter" id="cardset-e"></span>
+        </button>
+      </div>
+      <div class="langrow">
+        <label for="langsel" id="langlabel"></label>
+        <select class="langsel" id="langsel"></select>
+      </div>
+      <div class="note" id="langnote"></div>
+    </div>
+
+    <div id="panel-showcase">
+      <h2 id="showcase_title">What I can do</h2>
+      <ul class="feats">
+        <li id="feat_chat">Chat in 19 languages</li>
+        <li id="feat_create">Create images, audio and 3D</li>
+        <li id="feat_play">Play games and casino</li>
+        <li id="feat_memory">Private memory in your DMs</li>
+      </ul>
+      <button class="hibtn" id="hi" type="button">Say hi to Nara</button>
+      <div class="note" id="note"></div>
+    </div>
+
+    <div id="panel-chat" class="panel" hidden>
+      <div class="secbanner sb-chat"><div class="secbar"><button class="backbtn" type="button" data-back aria-label="Back">&#8249;</button><span class="sectitle" id="sectitle-chat"></span></div></div>
+      <div id="chatlist"></div>
+      <div class="note" id="chatstatus"></div>
+      <div id="attachprev" hidden><img id="attachimg" alt=""><button id="attachx" type="button" aria-label="Remove">&#215;</button></div>
+      <div class="row">
+        <button class="toolbtn" id="attachbtn" type="button" aria-label="Attach image"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+        <button class="toolbtn" id="micbtn" type="button" aria-label="Voice input"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+        <input id="chatinput" type="text" autocomplete="off">
+        <button class="primary" id="chatsend" type="button"></button>
+      </div>
+      <input id="chatfile" type="file" accept="image/*" hidden>
+    </div>
+
+    <div id="panel-create" class="panel" hidden>
+      <div class="secbanner sb-create"><div class="secbar"><button class="backbtn" type="button" data-back aria-label="Back">&#8249;</button><span class="sectitle" id="sectitle-create"></span></div></div>
+      <div class="machine" style="margin-top:0">
+      <div class="row" style="margin-top:0">
+        <input id="prompt" type="text" autocomplete="off">
+      </div>
+      <div class="row kinds">
+        <button class="kindbtn active" id="kind-image" type="button" data-kind="image"></button>
+        <button class="kindbtn" id="kind-model3d" type="button" data-kind="model3d"></button>
+        <button class="kindbtn" id="kind-audio" type="button" data-kind="audio"></button>
+      </div>
+      <button class="primary wide" id="generate" type="button"></button>
+      <div class="note" id="createstatus"></div>
+      <div id="createbar" hidden><i></i></div>
+      <div id="result"></div>
+      </div>
+    </div>
+
+    <div id="panel-casino" class="panel" hidden>
+      <div class="secbanner sb-casino"><div class="secbar"><button class="backbtn" type="button" data-back aria-label="Back">&#8249;</button><span class="sectitle" id="sectitle-casino"></span></div></div>
+      <div class="bigcoins"><span id="cacoinslabel"></span>: <span id="cacoins">...</span></div>
+      <p class="note" id="castats"></p>
+      <div class="machine">
+      <h3 id="caslotstitle"></h3>
+      <div class="reels"><div class="reel" id="reel0">🍒</div><div class="reel" id="reel1">🍋</div><div class="reel" id="reel2">🔔</div></div>
+      <div class="chipsel" id="slotbets"></div>
+      <button class="primary" id="spinbtn" type="button"></button>
+      <p class="note" id="slotsnote"></p>
+      <p class="note" id="paytable"></p>
+      </div>
+      <div class="machine">
+      <h3 id="arenatitle"></h3>
+      <p class="note" id="arenasub"></p>
+      <p class="note" id="arenaround"></p>
+      <div class="arenabar"><i id="arenabarfill"></i></div>
+      <div class="plist" id="arenaplayers"></div>
+      <p class="note" id="arenapot"></p>
+      <div class="pickrow" id="pickrow"></div>
+      <div class="chipsel" id="arenastakes"></div>
+      <button class="primary" id="joinbtn" type="button"></button>
+      <p class="note" id="arenanote"></p>
+      <p class="note" id="arenalast"></p>
+      </div>
+    </div>
+    <div id="panel-me" class="panel" hidden>
+      <div class="secbanner sb-lib"><div class="secbar"><button class="backbtn" type="button" data-back aria-label="Back">&#8249;</button><span class="sectitle" id="sectitle-lib"></span></div></div>
+      <div class="mestrip">
+        <img id="avatar" alt="">
+        <div>
+          <div id="mename"></div>
+          <div class="muted" id="melang"></div>
+          <div class="muted" id="meusage"></div>
+          <div class="muted" id="mecoins"></div>
+          <div class="muted" id="memoon"></div>
+          <div class="muted" id="mepremium"></div>
+        </div>
+      </div>
+      <button class="primary wide" id="claimbtn" type="button" hidden></button>
+      <div class="note" id="claimnote"></div>
+      <div class="libgrid" id="liblist"></div>
+      <button class="hibtn" id="hi2" type="button"></button>
+      <div class="note" id="note2"></div>
+    </div>
+    <div id="panel-settings" class="panel" hidden>
+      <div class="secbanner sb-set"><div class="secbar"><button class="backbtn" type="button" data-back aria-label="Back">&#8249;</button><span class="sectitle" id="sectitle-set"></span></div></div>
+      <div class="setrow"><span id="setlanglabel"></span><select class="langsel" id="langsel2"></select></div>
+      <div class="note" id="langnote2"></div>
+      <div class="setrow"><span id="setsoundlabel"></span><button class="switch" id="sw-sound" type="button" role="switch" aria-checked="true"><i></i></button></div>
+      <div class="setrow"><span id="setmotionlabel"></span><button class="switch" id="sw-motion" type="button" role="switch" aria-checked="true"><i></i></button></div>
+    </div>
+    <div id="lightbox" hidden>
+      <div class="lbcard">
+        <div id="lbtitle"></div>
+        <div id="lbbody"></div>
+        <div class="note" id="lbnote"></div>
+        <button class="primary wide" id="lbclose" type="button"></button>
+      </div>
+    </div>
+  </section>
+</main>
+<script>
+"use strict";
+const CLIENT_ID = "1561503616794099822";
+let API_BASE = ""; // same-origin via the /api URL mapping (Discord proxy), no CORS
+const SUPPORTED = ["id","en","es","pt","fr","de","it","nl","vi","tr","pl","ja","ko","zh","ar","ru","uk","hi","th"];
+const LANG_NAMES = {
+  id:"Bahasa Indonesia", en:"English", es:"Español", pt:"Português", fr:"Français",
+  de:"Deutsch", it:"Italiano", nl:"Nederlands", vi:"Tiếng Việt", tr:"Türkçe",
+  pl:"Polski", ja:"日本語", ko:"한국어", zh:"中文", ar:"العربية", ru:"Русский",
+  uk:"Українська", hi:"हिन्दी", th:"ไทย"
+};
+// English fallback copy for the v2 keys, used only if strings.json does not carry them yet.
+const FALLBACK_EN = {
+  tab_chat:"Chat", tab_create:"Create", tab_me:"Me",
+  chat_placeholder:"Message Nara...", chat_send:"Send",
+  chat_thinking:"Nara is thinking...",
+  chat_error:"That message did not go through. Try again.",
+  retry:"Try again",
+  job_timeout:"This is taking too long.",
+  create_prompt_placeholder:"Describe what to make...",
+  create_image:"Image", create_3d:"3D model", create_audio:"Audio",
+  create_generate:"Create", create_working:"Working on it...",
+  create_error:"That did not work. Try again.",
+  me_language:"Language", me_usage:"Chats today",
+  download:"Download", view3d_hint:"Drag to spin, scroll to zoom.",
+  me_coins:"Coins", me_moonstones:"Moonstones",
+  me_premium:"Nara Premium member", claim:"Claim daily coins",
+  claim_done:"Daily coins claimed", claim_got:"You got",
+  loading:"Loading...", close:"Close",
+  view_error:"That file could not be opened.",
+  tab_home:"Home", hub_enter:"Enter",
+  hub_chat_sub:"Talk with Nara, she remembers you",
+  hub_create_sub:"Images, 3D models and voice",
+  hub_library:"Library", hub_library_sub:"{n} creations saved", hub_settings:"Settings", set_sound:"Sound effects", set_motion:"Animations",
+  hub_adventure:"Dream Adventures",
+  hub_adventure_sub:"Story journeys Nara tells just for you",
+  hub_soon:"Coming soon", lang_auto:"Auto", tab_casino:"Casino", hub_casino:"Casino", hub_casino_sub:"Slots and the shared dice arena", casino_slots:"Slots", casino_spin:"Spin", casino_bet:"Bet", casino_payout:"Payout", casino_win:"You won {n} coins!", casino_loss:"No win this time.", casino_push:"Your stake is back.", casino_jackpot:"JACKPOT! Three gems!", casino_paytable:"Three of a kind: 🍒 4x · 🍋 6x · 🔔 12x · ⭐ 30x · 💎 150x. Two cherries or two lemons return your stake.", casino_funds:"Not enough coins for that bet.", casino_stats:"Wins {w} · Losses {l} · Biggest win {b}", arena_title:"Dice Arena", arena_sub:"Everyone guesses the same die. Guess right and split the pot.", arena_pot:"Pot", arena_round:"Round {n} ends in {s}s", arena_join:"Join round", arena_joined:"You are in: {pick} with {stake} coins.", arena_last:"Last round: rolled {d}", arena_refunded:"Last round: not enough players or no winner, all stakes returned.", arena_winners:"Winners: {list}", arena_players:"Players"
+};
+let S = null, lang = "en", accessToken = null, inDiscord = false, meUser = null;
+
+function pickLang(raw){
+  if(!raw) return "en";
+  const p = String(raw).toLowerCase().split("-")[0];
+  return SUPPORTED.includes(p) ? p : "en";
+}
+function tx(k){
+  if(S){
+    const t = S[lang] || {};
+    if(t[k]) return t[k];
+    if(S.en && S.en[k]) return S.en[k];
+  }
+  return FALLBACK_EN[k] || k;
+}
+function applyStrings(){
+  document.documentElement.lang = lang;
+  document.documentElement.dir = (lang === "ar") ? "rtl" : "ltr";
+  for(const k of ["tagline","showcase_title","feat_chat","feat_create","feat_play","feat_memory"])
+    document.getElementById(k).textContent = tx(k);
+  document.getElementById("greeting").textContent = tx("greeting");
+  document.getElementById("hi").textContent = tx("say_hi");
+  document.getElementById("hi2").textContent = tx("say_hi");
+  document.getElementById("tabbtn-chat").textContent = tx("tab_chat");
+  document.getElementById("tabbtn-create").textContent = tx("tab_create");
+  document.getElementById("tabbtn-me").textContent = tx("tab_me");
+  document.getElementById("tabbtn-home").textContent = tx("tab_home");
+  document.getElementById("cardchat-t").textContent = tx("tab_chat");
+  document.getElementById("cardchat-s").textContent = tx("hub_chat_sub");
+  document.getElementById("cardchat-e").textContent = tx("hub_enter");
+  document.getElementById("cardcreate-t").textContent = tx("tab_create");
+  document.getElementById("cardcreate-s").textContent = tx("hub_create_sub");
+  document.getElementById("cardcreate-e").textContent = tx("hub_enter");
+  document.getElementById("tabbtn-casino").textContent = tx("tab_casino");
+  document.getElementById("cardcasino-t").textContent = tx("hub_casino");
+  document.getElementById("cardcasino-s").textContent = tx("hub_casino_sub");
+  document.getElementById("cardcasino-e").textContent = tx("hub_enter");
+  document.getElementById("cacoinslabel").textContent = tx("me_coins");
+  document.getElementById("caslotstitle").textContent = tx("casino_slots");
+  document.getElementById("spinbtn").textContent = tx("casino_spin");
+  document.getElementById("paytable").textContent = tx("casino_paytable");
+  document.getElementById("arenatitle").textContent = tx("arena_title");
+  document.getElementById("arenasub").textContent = tx("arena_sub");
+  document.getElementById("joinbtn").textContent = tx("arena_join");
+  document.getElementById("cardlib-t").textContent = tx("hub_library");
+  document.getElementById("sectitle-chat").textContent = tx("tab_chat");
+  document.getElementById("sectitle-create").textContent = tx("tab_create");
+  document.getElementById("sectitle-casino").textContent = tx("tab_casino");
+  document.getElementById("sectitle-lib").textContent = tx("hub_library");
+  document.getElementById("cardset-t").textContent = tx("hub_settings");
+  document.getElementById("cardset-e").textContent = tx("hub_enter");
+  document.getElementById("sectitle-set").textContent = tx("hub_settings");
+  document.getElementById("setlanglabel").textContent = tx("me_language");
+  document.getElementById("setsoundlabel").textContent = tx("set_sound");
+  document.getElementById("setmotionlabel").textContent = tx("set_motion");
+  document.getElementById("cardlib-e").textContent = tx("hub_enter");
+  document.getElementById("cardadv-t").textContent = tx("hub_adventure");
+  document.getElementById("cardadv-s").textContent = tx("hub_adventure_sub");
+  document.getElementById("cardadv-p").textContent = tx("hub_soon");
+  document.getElementById("langlabel").textContent = tx("me_language");
+  document.getElementById("claimtitle").textContent = tx("claim");
+  renderLibCount();
+  document.getElementById("chatinput").placeholder = tx("chat_placeholder");
+  document.getElementById("chatsend").textContent = tx("chat_send");
+  document.getElementById("prompt").placeholder = tx("create_prompt_placeholder");
+  document.getElementById("kind-image").textContent = tx("create_image");
+  document.getElementById("kind-model3d").textContent = tx("create_3d");
+  document.getElementById("kind-audio").textContent = tx("create_audio");
+  document.getElementById("generate").textContent = tx("create_generate");
+  document.getElementById("lbclose").textContent = tx("close");
+  try{ if(claimState) updateClaim(claimState); }catch(e){ }
+  try{
+    if(window._caStats){
+      const c = window._caStats;
+      document.getElementById("castats").textContent =
+        tx("casino_stats").replace("{w}", c.wins).replace("{l}", c.losses)
+          .replace("{b}", fmtNum(c.biggest_win));
+    }
+  }catch(e){ }
+  for(const nid of ["langnote", "langnote2", "claimnote", "homenote"]){
+    const n = document.getElementById(nid);
+    if(n) n.textContent = "";
+  }
+}
+async function loadStrings(){
+  const r = await fetch("strings.json", {cache:"no-cache"});
+  S = await r.json();
+  lang = pickLang(navigator.language);
+  applyStrings();
+}
+function setNote(id, kind, text){
+  const n = document.getElementById(id);
+  n.className = "note" + (kind ? " " + kind : "");
+  n.textContent = text || "";
+}
+function sleep(ms){ return new Promise(res => setTimeout(res, ms)); }
+
+/* ---------- tabs ---------- */
+let currentTab = "showcase";
+function showTab(name){
+  currentTab = name;
+  for(const p of ["showcase","home","chat","create","casino","me","settings"])
+    document.getElementById("panel-" + p).hidden = (p !== name);
+  for(const b of ["home","chat","create","casino","me"])
+    document.getElementById("tabbtn-" + b).classList.toggle("active", b === name);
+  if(name === "me") loadMe();
+  if(name === "home"){ primeHomeSkeleton(); loadHome(); }
+  if(name === "casino"){ loadCasino(); startArenaPoll(); }
+  else stopArenaPoll();
+}
+function primeHomeSkeleton(){
+  if(homeLoaded || !accessToken) return;
+  document.getElementById("chipsrow").style.display = "";
+  if(!document.getElementById("chipcoins").textContent)
+    for(const id of ["chipcoins","chipmoon","chipusage"])
+      document.getElementById(id).classList.add("skel");
+  const card = document.getElementById("claimcard");
+  card.hidden = false;
+  const hb = document.getElementById("homeclaim");
+  hb.disabled = true; hb.classList.add("skel"); hb.textContent = tx("loading");
+}
+
+/* ---------- generic job runner ---------- */
+const DONE_STATES = ["done","complete","completed","succeeded","success","finished"];
+const FAIL_STATES = ["error","failed","failure","cancelled","canceled"];
+async function runJob(kind, payload, keepGoing, onStuck){
+  let resp = null;
+  for(let attempt = 0; attempt < 5; attempt++){
+    try{
+      resp = await fetch(API_BASE + "/api/job", {
+        method: "POST", headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({access_token: accessToken, kind, payload: payload || {}})
+      });
+    }catch(netErr){ resp = null; }
+    if(resp && resp.ok) break;
+    if(resp && resp.status !== 502 && resp.status !== 503) break;
+    resp = null;
+    await sleep(1200 * (attempt + 1));
+  }
+  if(!resp) throw new Error("job network");
+  if(!resp.ok) throw new Error("job " + resp.status);
+  const started = await resp.json();
+  const jobId = started.job_id;
+  if(!jobId) throw new Error("no job id");
+  return pollJob(jobId, keepGoing, onStuck);
+}
+
+/* Poll one job in honest 60 second windows. When a window lapses
+   the wait never spins on silently: with an onStuck handler the
+   user sees a failure note plus a Retry button, and Retry keeps
+   polling the SAME job id (no resubmission, so no duplicated side
+   effects). Without a handler the wait ends with a timeout error
+   after the first window instead of hanging for minutes. */
+async function pollJob(jobId, keepGoing, onStuck){
+  let windowStart = Date.now();
+  while(true){
+    if(keepGoing && !keepGoing()) throw new Error("superseded");
+    await sleep(1000);
+    if(keepGoing && !keepGoing()) throw new Error("superseded");
+    let s = null, fatal = null;
+    try{
+      const r = await fetch(API_BASE + "/api/jobstatus?id=" + encodeURIComponent(jobId), {
+        headers: {"Authorization": "Bearer " + accessToken}
+      });
+      if(r.status === 404){ /* job not visible yet: keep waiting */ }
+      else if(!r.ok) fatal = new Error("status " + r.status);
+      else s = await r.json();
+    }catch(netErr){ /* network blip: counts toward the window */ }
+    if(fatal) throw fatal;
+    if(s){
+      if(s.error) throw new Error(String(s.error));
+      if(s.result) return s.result;
+      const st = String(s.state || "").toLowerCase();
+      if(FAIL_STATES.includes(st)) throw new Error("job " + st);
+      if(DONE_STATES.includes(st)) throw new Error("job done without result");
+    }
+    if(Date.now() - windowStart >= 60000){
+      if(onStuck){
+        let decision = null;
+        onStuck().then((v) => { decision = v; });
+        while(decision === null){
+          if(keepGoing && !keepGoing()) throw new Error("superseded");
+          await sleep(500);
+        }
+        if(decision){ windowStart = Date.now(); continue; }
+      }
+      const err = new Error("job timeout");
+      err.code = "timeout";
+      throw err;
+    }
+  }
+}
+
+/* Failure note with a Retry button in a note element. Resolves
+   true when the user taps Retry; the caller then resumes waiting
+   on the same job instead of starting a new one. */
+function stuckNote(noteId, msg){
+  return new Promise((resolve) => {
+    const n = document.getElementById(noteId);
+    if(!n){ resolve(false); return; }
+    n.className = "note err withretry";
+    n.textContent = "";
+    const span = document.createElement("span");
+    span.textContent = msg;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "retrybtn";
+    btn.textContent = tx("retry");
+    btn.addEventListener("click", () => {
+      setNote(noteId, "working", tx("loading"));
+      resolve(true);
+    });
+    n.appendChild(span);
+    n.appendChild(document.createTextNode(" "));
+    n.appendChild(btn);
+  });
+}
+
+/* ---------- chat ---------- */
+let chatBusy = false;
+function addMsg(cls, text, imgUrl){
+  const list = document.getElementById("chatlist");
+  const d = document.createElement("div");
+  d.className = "msg " + cls;
+  d.textContent = text;
+  if(imgUrl){
+    const im = document.createElement("img");
+    im.className = "chatimg"; im.src = imgUrl; im.alt = "";
+    d.appendChild(im);
+  }
+  list.appendChild(d);
+  list.scrollTop = list.scrollHeight;
+  return d;
+}
+let pendingImg = null;
+function clearPendingImg(){
+  pendingImg = null;
+  document.getElementById("attachprev").hidden = true;
+  document.getElementById("chatfile").value = "";
+}
+function downscaleImage(file){
+  return new Promise((res, rej) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      const max = 1024;
+      let w = img.naturalWidth, h = img.naturalHeight;
+      const sc = Math.min(1, max / Math.max(w, h));
+      w = Math.max(1, Math.round(w * sc));
+      h = Math.max(1, Math.round(h * sc));
+      const cv = document.createElement("canvas");
+      cv.width = w; cv.height = h;
+      cv.getContext("2d").drawImage(img, 0, 0, w, h);
+      URL.revokeObjectURL(url);
+      res(cv.toDataURL("image/jpeg", 0.82));
+    };
+    img.onerror = rej;
+    img.src = url;
+  });
+}
+let recog = null, recOn = false;
+function initMic(){
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const btn = document.getElementById("micbtn");
+  if(!SR){ btn.hidden = true; return; }
+  btn.addEventListener("click", () => {
+    if(recOn){ if(recog) recog.stop(); return; }
+    try{
+      recog = new SR();
+      recog.lang = (lang === "zh") ? "zh-CN" : (lang || "en");
+      recog.interimResults = true;
+      const inp = document.getElementById("chatinput");
+      const base = inp.value ? inp.value + " " : "";
+      recog.onresult = (e) => {
+        let fin = "", inter = "";
+        for(const r of e.results){
+          if(r.isFinal) fin += r[0].transcript;
+          else inter += r[0].transcript;
+        }
+        inp.value = base + fin + inter;
+      };
+      recog.onend = () => { recOn = false; btn.classList.remove("rec"); };
+      recog.onerror = () => { recOn = false; btn.classList.remove("rec"); };
+      recog.start();
+      recOn = true; btn.classList.add("rec");
+    }catch(e){ btn.hidden = true; }
+  });
+}
+async function sendChat(){
+  const inp = document.getElementById("chatinput");
+  const text = inp.value.trim();
+  if((!text && !pendingImg) || chatBusy || !accessToken) return;
+  chatBusy = true;
+  document.getElementById("chatsend").disabled = true;
+  setNote("chatstatus", "", "");
+  const img = pendingImg;
+  addMsg("me", text, img || undefined);
+  clearPendingImg();
+  inp.value = "";
+  const think = addMsg("nara thinking", tx("chat_thinking"));
+  try{
+    const payload = {text};
+    if(img){
+      payload.image_b64 = img.split(",")[1];
+      payload.image_mime = "image/jpeg";
+    }
+    const data = await runJob("chat", payload, null, async () => {
+      think.textContent = tx("job_timeout");
+      return stuckNote("chatstatus", tx("job_timeout"));
+    });
+    think.remove();
+    setNote("chatstatus", "", "");
+    if(data && data.reply) addMsg("nara", data.reply);
+    else setNote("chatstatus", "err", tx("chat_error"));
+  }catch(e){
+    think.remove();
+    setNote("chatstatus", "err", tx("chat_error"));
+  }
+  chatBusy = false;
+  document.getElementById("chatsend").disabled = false;
+  inp.focus();
+}
+
+/* ---------- create ---------- */
+let createKind = "image", createSeq = 0, createBusy = false, viewerCleanup = null;
+function b64ToBlob(b64, mime){
+  const bin = atob(b64);
+  const chunks = [];
+  for(let i = 0; i < bin.length; i += 32768){
+    const part = bin.slice(i, i + 32768);
+    const arr = new Uint8Array(part.length);
+    for(let j = 0; j < part.length; j++) arr[j] = part.charCodeAt(j);
+    chunks.push(arr);
+  }
+  return new Blob(chunks, {type: mime || "application/octet-stream"});
+}
+function disposeViewer(){
+  if(viewerCleanup){ try{ viewerCleanup(); }catch(e){} viewerCleanup = null; }
+}
+function clearResult(){
+  disposeViewer();
+  document.getElementById("result").innerHTML = "";
+}
+function addDownload(url, filename){
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  a.className = "dllink";
+  a.textContent = tx("download");
+  document.getElementById("result").appendChild(a);
+}
+function extFromMime(mime, fallback){
+  if(!mime) return fallback;
+  const sub = String(mime).split("/")[1] || "";
+  const clean = sub.split(";")[0].replace("jpeg", "jpg").replace("mpeg", "mp3").replace("x-wav", "wav");
+  return clean || fallback;
+}
+async function show3D(container, url){
+  try{
+    const THREE = await import("three");
+    const {GLTFLoader} = await import("three/addons/loaders/GLTFLoader.js");
+    const {OrbitControls} = await import("three/addons/controls/OrbitControls.js");
+    const renderer = new THREE.WebGLRenderer({antialias:true});
+    const w = container.clientWidth || 320, h = 320;
+    renderer.setSize(w, h);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    container.appendChild(renderer.domElement);
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x221a3f);
+    const camera = new THREE.PerspectiveCamera(45, w / h, 0.1, 1000);
+    camera.position.set(2.2, 1.6, 2.2);
+    scene.add(new THREE.HemisphereLight(0xffffff, 0x33245f, 1.1));
+    const dir = new THREE.DirectionalLight(0xffffff, 1.6);
+    dir.position.set(3, 5, 4);
+    scene.add(dir);
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    let raf = 0, alive = true;
+    const loop = () => {
+      if(!alive) return;
+      controls.update();
+      renderer.render(scene, camera);
+      raf = requestAnimationFrame(loop);
+    };
+    loop();
+    viewerCleanup = () => {
+      alive = false;
+      cancelAnimationFrame(raf);
+      try{ controls.dispose(); }catch(e){}
+      try{ renderer.dispose(); }catch(e){}
+      if(renderer.domElement.parentNode) renderer.domElement.parentNode.removeChild(renderer.domElement);
+    };
+    new GLTFLoader().load(url, (gltf) => {
+      const obj = gltf.scene;
+      const box = new THREE.Box3().setFromObject(obj);
+      const center = box.getCenter(new THREE.Vector3());
+      const size = box.getSize(new THREE.Vector3()).length() || 1;
+      obj.position.sub(center);
+      scene.add(obj);
+      camera.position.set(size * 0.85, size * 0.55, size * 0.85);
+      camera.near = size / 100;
+      camera.far = size * 100;
+      camera.updateProjectionMatrix();
+      controls.target.set(0, 0, 0);
+      controls.update();
+    }, undefined, () => {
+      container.textContent = tx("create_error");
+    });
+  }catch(e){
+    container.textContent = tx("create_error");
+  }
+}
+function renderCreateResult(kind, result){
+  clearResult();
+  const box = document.getElementById("result");
+  if(kind === "image"){
+    const blob = b64ToBlob(result.image_b64, result.mime || "image/png");
+    const url = URL.createObjectURL(blob);
+    const img = document.createElement("img");
+    img.src = url;
+    img.alt = "";
+    box.appendChild(img);
+    addDownload(url, "nara-image." + extFromMime(result.mime, "png"));
+  }else if(kind === "audio"){
+    const blob = b64ToBlob(result.audio_b64, result.mime || "audio/mpeg");
+    const url = URL.createObjectURL(blob);
+    const au = document.createElement("audio");
+    au.controls = true;
+    au.src = url;
+    box.appendChild(au);
+    addDownload(url, "nara-audio." + extFromMime(result.mime, "mp3"));
+  }else if(kind === "model3d"){
+    const blob = b64ToBlob(result.glb_b64, "model/gltf-binary");
+    const url = URL.createObjectURL(blob);
+    const view = document.createElement("div");
+    view.className = "viewer";
+    box.appendChild(view);
+    const hint = document.createElement("div");
+    hint.className = "hint";
+    hint.textContent = tx("view3d_hint");
+    box.appendChild(hint);
+    show3D(view, url);
+    addDownload(url, "nara-model.glb");
+  }
+}
+async function onGenerate(){
+  const prompt = document.getElementById("prompt").value.trim();
+  if(!prompt || createBusy || !accessToken) return;
+  createBusy = true;
+  const seq = ++createSeq;
+  const btn = document.getElementById("generate");
+  btn.disabled = true;
+  clearResult();
+  setNote("createstatus", "working", tx("create_working")); document.getElementById("createbar").hidden = false;
+  const payload = (createKind === "audio") ? {text: prompt} : {prompt};
+  try{
+    const result = await runJob(createKind, payload, () => seq === createSeq, async () => {
+      if(seq !== createSeq) return false;
+      return stuckNote("createstatus", tx("job_timeout"));
+    });
+    if(seq !== createSeq) return;
+    setNote("createstatus", "", "");
+    document.getElementById("createbar").hidden = true;
+    renderCreateResult(createKind, result);
+    meLoaded = false; homeLoaded = false; profileCache = null; libCache = null;
+  }catch(e){
+    if(seq !== createSeq) return;
+    if(String(e && e.message) !== "superseded")
+      document.getElementById("createbar").hidden = true;
+      setNote("createstatus", "err", tx("create_error"));
+  }
+  createBusy = false;
+  btn.disabled = false;
+}
+
+/* ---------- me ---------- */
+let meLoading = false, meLoaded = false;
+function avatarUrl(u){
+  if(!u) return "";
+  if(u.avatar) return "https://cdn.discordapp.com/avatars/" + u.id + "/" + u.avatar + ".png?size=128";
+  let idx = 0;
+  try{ idx = Number((BigInt(u.id) >> 22n) % 6n); }catch(e){}
+  return "https://cdn.discordapp.com/embed/avatars/" + idx + ".png";
+}
+async function loadMe(){
+  if(meLoading || meLoaded || !accessToken) return;
+  meLoading = true;
+  let meOk = false;
+  try{
+    const p = await getProfile();
+    if(p){
+      meOk = true;
+      syncLangFromProfile(p);
+      if(p.name) document.getElementById("mename").textContent = p.name;
+      const l = pickLang(p.lang || lang);
+      document.getElementById("melang").textContent = tx("me_language") + ": " + (LANG_NAMES[l] || l);
+      if(p.usage_today !== undefined && p.usage_today !== null)
+        document.getElementById("meusage").textContent = tx("me_usage") + ": " + p.usage_today;
+      if(p.coins !== undefined && p.coins !== null)
+        document.getElementById("mecoins").textContent = tx("me_coins") + ": " + p.coins;
+      if(p.moonstones !== undefined && p.moonstones !== null)
+        document.getElementById("memoon").textContent = tx("me_moonstones") + ": " + p.moonstones;
+      if(p.premium)
+        document.getElementById("mepremium").textContent = tx("me_premium");
+      updateClaim(p);
+    }
+  }catch(e){ /* profile lines stay as they are */ }
+  document.getElementById("liblist").innerHTML = "";
+  try{
+    const lib = await getLibrary();
+    const ul = document.getElementById("liblist");
+    ul.innerHTML = "";
+    const files = (lib && lib.files) || [];
+    for(const f of files){
+      const tile = document.createElement("button");
+      tile.type = "button";
+      tile.className = "libtile k-" + (f.kind || "file");
+      const lk = document.createElement("span");
+      lk.className = "lk"; lk.textContent = f.kind || "";
+      const lt = document.createElement("span");
+      lt.className = "lt"; lt.textContent = f.title || "";
+      tile.appendChild(lk); tile.appendChild(lt);
+      tile.addEventListener("click", () => openView(f));
+      ul.appendChild(tile);
+      if(f.kind === "image") _lazyThumb(tile, f);
+    }
+  }catch(e){ /* library list stays empty */ }
+  meLoading = false;
+  meLoaded = meOk;
+}
+
+let _thumbObs = null;
+function _lazyThumb(tile, f){
+  const load = async () => {
+    try{
+      const r = await runJob("view", {id: f.id});
+      if(!r || !r.b64) return;
+      const url = URL.createObjectURL(b64ToBlob(r.b64, r.mime || "image/png"));
+      const img = document.createElement("img");
+      img.className = "thumb"; img.src = url; img.alt = "";
+      const scrim = document.createElement("span");
+      scrim.className = "scrim";
+      tile.prepend(scrim); tile.prepend(img);
+      tile.classList.add("hasthumb");
+    }catch(e){ /* tile stays a kind tile */ }
+  };
+  if(!("IntersectionObserver" in window)){ load(); return; }
+  if(!_thumbObs){
+    _thumbObs = new IntersectionObserver((es) => {
+      for(const en of es){
+        if(en.isIntersecting){
+          _thumbObs.unobserve(en.target);
+          if(en.target._thumbLoad) en.target._thumbLoad();
+        }
+      }
+    }, {rootMargin: "120px"});
+  }
+  tile._thumbLoad = load;
+  _thumbObs.observe(tile);
+}
+
+/* ---------- shared profile / library fetchers ---------- */
+let profileCache = null, profileAt = 0, libCache = null, libAt = 0, libCount = null;
+let langSelValue = null;
+async function getProfile(){
+  if(profileCache && Date.now() - profileAt < 60000) return profileCache;
+  const p = await runJob("profile", {});
+  if(p){ profileCache = p; profileAt = Date.now(); }
+  return p;
+}
+async function getLibrary(){
+  if(libCache && Date.now() - libAt < 60000) return libCache;
+  const lib = await runJob("library", {});
+  if(lib){ libCache = lib; libAt = Date.now(); libCount = ((lib && lib.files) || []).length; }
+  return lib;
+}
+function renderLibCount(){
+  const el = document.getElementById("cardlib-s");
+  if(el) el.textContent = (libCount === null) ? "" : tx("hub_library_sub").replace("{n}", libCount);
+}
+function syncLangFromProfile(p){
+  if(!p || !p.lang) return;
+  const l = pickLang(p.lang);
+  langSelValue = p.lang_manual ? l : "auto";
+  if(l !== lang){ lang = l; applyStrings(); }
+  buildLangOptions();
+}
+
+/* ---------- home hub ---------- */
+let homeLoading = false, homeLoaded = false;
+async function loadHome(){
+  if(homeLoading || homeLoaded || !accessToken) return;
+  homeLoading = true;
+  let okProfile = false;
+  try{
+    const p = await getProfile();
+    if(p){
+      okProfile = true;
+      syncLangFromProfile(p);
+      let any = false;
+      if(p.coins !== undefined && p.coins !== null){
+        document.getElementById("chipcoins").innerHTML = tx("me_coins") + ": <b>" + p.coins + "</b>"; any = true;
+      }
+      if(p.moonstones !== undefined && p.moonstones !== null){
+        document.getElementById("chipmoon").innerHTML = tx("me_moonstones") + ": <b>" + p.moonstones + "</b>"; any = true;
+      }
+      if(p.usage_today !== undefined && p.usage_today !== null){
+        document.getElementById("chipusage").innerHTML = tx("me_usage") + ": <b>" + p.usage_today + "</b>"; any = true;
+      }
+      if(any) document.getElementById("chipsrow").style.display = "";
+      if(p.premium) document.getElementById("homepremium").textContent = tx("me_premium");
+      if(p.name && !document.getElementById("homename").textContent)
+        document.getElementById("homename").textContent = p.name;
+      if(p.avatar_url){
+        const hav = document.getElementById("homeavatar");
+        if(!hav.getAttribute("src")){
+          hav.src = p.avatar_url;
+          hav.onerror = () => { hav.style.visibility = "hidden"; };
+        }
+      }
+      if(document.getElementById("homename").textContent)
+        document.getElementById("playerchip").hidden = false;
+      updateClaim(p);
+      for(const el of document.querySelectorAll("#panel-home .skel"))
+        el.classList.remove("skel");
+    }
+  }catch(e){ /* chips stay hidden */ }
+  try{ await getLibrary(); renderLibCount(); }catch(e){ /* count stays blank */ }
+  homeLoading = false;
+  homeLoaded = okProfile;
+}
+function buildLangOptions(){
+  for(const id of ["langsel", "langsel2"]){
+    const sel = document.getElementById(id);
+    if(!sel) continue;
+    sel.innerHTML = "";
+    const o0 = document.createElement("option");
+    o0.value = "auto"; o0.textContent = tx("lang_auto");
+    sel.appendChild(o0);
+    for(const c of SUPPORTED){
+      const o = document.createElement("option");
+      o.value = c; o.textContent = LANG_NAMES[c];
+      sel.appendChild(o);
+    }
+    sel.value = langSelValue || lang;
+  }
+}
+async function onLangPick(sel, noteId){
+  const v = sel.value;
+  if(!accessToken) return;
+  sel.disabled = true;
+  setNote(noteId, "working", tx("create_working"));
+  try{
+    await runJob("setlang", {choice: v});
+    profileCache = null;
+    langSelValue = v;
+    if(v !== "auto") lang = v;
+    applyStrings(); buildLangOptions();
+    setNote(noteId, "ok", tx("me_language") + ": " + (v === "auto" ? tx("lang_auto") : (LANG_NAMES[v] || v)));
+    homeLoaded = false; meLoaded = false;
+  }catch(e){ setNote(noteId, "err", tx("create_error")); }
+  sel.disabled = false;
+}
+
+/* ---------- daily claim + library viewer ---------- */
+let claimState = null;
+function updateClaim(p){
+  const btn = document.getElementById("claimbtn");
+  const hbtn = document.getElementById("homeclaim");
+  const card = document.getElementById("claimcard");
+  if(!p || p.claim_amount === undefined || p.claim_amount === null){
+    btn.hidden = true; card.hidden = true; return;
+  }
+  claimState = p;
+  btn.hidden = false; card.hidden = false;
+  const label = p.claimed ? tx("claim_done") : tx("claim") + " · " + p.claim_amount;
+  for(const b of [btn, hbtn]){ b.disabled = !!p.claimed; b.textContent = label; }
+  document.getElementById("claimtitle").textContent = tx("claim");
+}
+async function doClaim(){
+  const btn = document.getElementById("claimbtn");
+  const hbtn = document.getElementById("homeclaim");
+  btn.disabled = true; hbtn.disabled = true;
+  setNote("claimnote", "working", tx("create_working"));
+  setNote("homenote", "working", tx("create_working"));
+  try{
+    const r = await runJob("claim", {});
+    if(r && r.claimed_now){
+      sfx("coin");
+      setNote("claimnote", "ok", tx("claim_got") + " " + r.amount);
+      setNote("homenote", "ok", tx("claim_got") + " " + r.amount);
+      if(r.coins !== undefined && r.coins !== null){
+        document.getElementById("mecoins").textContent = tx("me_coins") + ": " + r.coins;
+        document.getElementById("chipcoins").innerHTML = tx("me_coins") + ": <b>" + r.coins + "</b>";
+        if(profileCache) profileCache.coins = r.coins;
+      }
+      if(claimState) claimState.claimed = true;
+    }else if(r && r.reason === "claimed"){
+      setNote("claimnote", "", tx("claim_done"));
+      setNote("homenote", "", tx("claim_done"));
+      if(claimState) claimState.claimed = true;
+    }else{
+      setNote("claimnote", "err", tx("create_error"));
+      setNote("homenote", "err", tx("create_error"));
+    }
+  }catch(e){
+    setNote("claimnote", "err", tx("create_error"));
+    setNote("homenote", "err", tx("create_error"));
+  }
+  updateClaim(claimState);
+}
+function addLbDownload(box, url, name){
+  const a = document.createElement("a");
+  a.className = "dllink"; a.href = url; a.download = name;
+  a.textContent = tx("download"); box.appendChild(a);
+}
+function renderViewMedia(kind, r){
+  const box = document.getElementById("lbbody");
+  box.innerHTML = "";
+  if(kind === "image"){
+    const url = URL.createObjectURL(b64ToBlob(r.b64, r.mime || "image/png"));
+    const img = document.createElement("img");
+    img.src = url; img.alt = "";
+    box.appendChild(img);
+    addLbDownload(box, url, r.filename || "nara-image.png");
+  }else if(kind === "audio"){
+    const url = URL.createObjectURL(b64ToBlob(r.b64, r.mime || "audio/mpeg"));
+    const au = document.createElement("audio");
+    au.controls = true; au.src = url;
+    box.appendChild(au);
+    addLbDownload(box, url, r.filename || "nara-audio.mp3");
+  }else if(kind === "model3d"){
+    const url = URL.createObjectURL(b64ToBlob(r.b64, "model/gltf-binary"));
+    const view = document.createElement("div");
+    view.className = "viewer";
+    box.appendChild(view);
+    const hint = document.createElement("div");
+    hint.className = "hint";
+    hint.textContent = tx("view3d_hint");
+    box.appendChild(hint);
+    show3D(view, url);
+    addLbDownload(box, url, r.filename || "nara-model.glb");
+  }
+}
+async function openView(f){
+  const lb = document.getElementById("lightbox");
+  document.getElementById("lbtitle").textContent = f.title || "";
+  document.getElementById("lbbody").innerHTML = "";
+  setNote("lbnote", "working", tx("loading"));
+  lb.hidden = false;
+  try{
+    const r = await runJob("view", {id: f.id});
+    setNote("lbnote", "", "");
+    renderViewMedia((r && r.kind) || f.kind, r);
+  }catch(e){ setNote("lbnote", "err", tx("view_error")); }
+}
+function closeView(){
+  document.getElementById("lightbox").hidden = true;
+  document.getElementById("lbbody").innerHTML = "";
+}
+
+/* ---------- say hi ---------- */
+async function doHi(btn, noteId){
+  if(!inDiscord || !accessToken){ setNote(noteId, "", tx("preview_note")); return; }
+  btn.disabled = true;
+  btn.textContent = tx("sending");
+  setNote(noteId, "", "");
+  try{
+    const resp = await fetch(API_BASE + "/api/hi", {
+      method: "POST", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({access_token: accessToken})
+    });
+    if(!resp.ok) throw new Error("hi " + resp.status);
+    btn.textContent = tx("say_hi");
+    setNote(noteId, "ok", tx("sent"));
+  }catch(e){
+    btn.disabled = false;
+    btn.textContent = tx("say_hi");
+    setNote(noteId, "err", tx("error_note"));
+  }
+}
+
+
+/* ---------- casino ---------- */
+let casinoLoaded = false, casinoLoading = false, slotBet = 50, arenaPick = 4, arenaStake = 50;
+let arenaTimer = null, spinTimer = null;
+const SLOT_SYMS = ["🍒", "🍋", "🔔", "⭐", "💎"];
+function fmtNum(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+function chipRow(el, values, current, cb){
+  el.innerHTML = "";
+  for(const v of values){
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "chipbtn" + (v === current ? " sel" : "");
+    b.textContent = v;
+    b.addEventListener("click", () => { cb(v); chipRow(el, values, v, cb); });
+    el.appendChild(b);
+  }
+}
+async function loadCasino(){
+  if(casinoLoaded || casinoLoading || !accessToken) return;
+  casinoLoading = true;
+  const statsEl = document.getElementById("castats");
+  if(profileCache && profileCache.coins !== undefined && profileCache.coins !== null
+     && document.getElementById("cacoins").textContent === "...")
+    document.getElementById("cacoins").textContent = fmtNum(profileCache.coins);
+  if(!statsEl.textContent) statsEl.textContent = tx("loading");
+  let c = null;
+  for(let attempt = 0; attempt < 3 && !c; attempt++){
+    try{ c = await runJob("casino", {}); }
+    catch(e){ if(attempt < 2) await sleep(4000); }
+  }
+  casinoLoading = false;
+  if(!c){ statsEl.textContent = tx("error"); return; }
+  casinoLoaded = true;
+  try{ document.getElementById("cacoins").textContent = fmtNum(c.coins); }catch(e){}
+  window._caStats = c;
+  try{
+    statsEl.textContent =
+      tx("casino_stats").replace("{w}", c.wins).replace("{l}", c.losses)
+        .replace("{b}", fmtNum(c.biggest_win));
+  }catch(e){}
+  try{
+    slotBet = c.slots_default;
+    chipRow(document.getElementById("slotbets"),
+      [10, 50, 100, 200].filter(v => v >= c.slots_min && v <= c.slots_max),
+      slotBet, v => { slotBet = v; });
+  }catch(e){}
+  try{
+    arenaStake = 50;
+    chipRow(document.getElementById("arenastakes"),
+      [10, 50, 100, 500].filter(v => v >= c.bet_min && v <= c.bet_max),
+      arenaStake, v => { arenaStake = v; });
+    buildPickRow();
+  }catch(e){}
+  try{ renderArena(c.arena); }catch(e){}
+}
+function buildPickRow(){
+  const el = document.getElementById("pickrow");
+  el.innerHTML = "";
+  for(let n = 1; n <= 6; n++){
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "pickbtn" + (n === arenaPick ? " sel" : "");
+    b.textContent = n;
+    b.addEventListener("click", () => { arenaPick = n; buildPickRow(); });
+    el.appendChild(b);
+  }
+}
+function renderArena(a){
+  if(!a) return;
+  document.getElementById("arenaround").textContent =
+    tx("arena_round").replace("{n}", a.round_id).replace("{s}", a.ends_in);
+  document.getElementById("arenapot").textContent =
+    tx("arena_pot") + ": " + fmtNum(a.pot) + " · " +
+    tx("arena_players") + ": " + a.players.length;
+  const pl = document.getElementById("arenaplayers");
+  pl.innerHTML = "";
+  for(const p of a.players){
+    const row = document.createElement("div");
+    const nm = document.createElement("span");
+    nm.textContent = p.name + (p.you ? " ★" : "");
+    const vl = document.createElement("span");
+    vl.textContent = "🎲 " + p.pick + " · " + fmtNum(p.stake);
+    row.appendChild(nm); row.appendChild(vl); pl.appendChild(row);
+  }
+  const bf = document.getElementById("arenabarfill");
+  if(bf) bf.style.width =
+    Math.max(0, Math.min(100, (a.ends_in / 60) * 100)) + "%";
+  const jb = document.getElementById("joinbtn");
+  jb.disabled = !!a.joined;
+  const note = document.getElementById("arenanote");
+  if(a.joined){
+    const mine = a.players.find(p => p.you);
+    if(mine) note.textContent = tx("arena_joined")
+      .replace("{pick}", mine.pick).replace("{stake}", fmtNum(mine.stake));
+  }
+  const last = document.getElementById("arenalast");
+  if(a.last){
+    if(a.last.refunded) last.textContent = tx("arena_refunded");
+    else{
+      let t = tx("arena_last").replace("{d}", a.last.rolled);
+      if(a.last.winners && a.last.winners.length)
+        t += " · " + tx("arena_winners").replace("{list}",
+          a.last.winners.map(w => w.name + " +" + fmtNum(w.share)).join(", "));
+      last.textContent = t;
+    }
+  } else last.textContent = "";
+}
+async function refreshArena(){
+  if(currentTab !== "casino" || !accessToken) return;
+  try{ renderArena(await runJob("arena", {})); }catch(e){}
+}
+function startArenaPoll(){
+  stopArenaPoll();
+  arenaTimer = setInterval(refreshArena, 4000);
+}
+function stopArenaPoll(){
+  if(arenaTimer){ clearInterval(arenaTimer); arenaTimer = null; }
+}
+async function doSpin(){
+  const btn = document.getElementById("spinbtn");
+  const note = document.getElementById("slotsnote");
+  btn.disabled = true; note.textContent = "";
+  const reels = [0, 1, 2].map(i => document.getElementById("reel" + i));
+  for(const r of reels){ r.classList.add("spinning"); r.classList.remove("win"); }
+  spinTimer = setInterval(() => {
+    for(const r of reels)
+      r.textContent = SLOT_SYMS[Math.floor(Math.random() * SLOT_SYMS.length)];
+    sfx("tick");
+  }, 90);
+  try{
+    const res = await runJob("slots", {bet: slotBet});
+    await new Promise(r => setTimeout(r, 700));
+    clearInterval(spinTimer);
+    for(let i = 0; i < 3; i++){
+      reels[i].textContent = res.symbols[i];
+      reels[i].classList.remove("spinning");
+    }
+    document.getElementById("cacoins").textContent = fmtNum(res.coins);
+    profileCache = null; homeLoaded = false; meLoaded = false;
+    if(res.jackpot)
+      note.textContent = tx("casino_jackpot") + " " +
+        tx("casino_win").replace("{n}", fmtNum(res.payout));
+    else if(res.outcome === "win")
+      note.textContent = tx("casino_win").replace("{n}", fmtNum(res.payout));
+    else if(res.outcome === "push") note.textContent = tx("casino_push");
+    else note.textContent = tx("casino_loss");
+    if(res.jackpot || res.outcome === "win"){
+      for(const r of reels) r.classList.add("win");
+      sfx(res.jackpot ? "win" : "coin");
+    }else if(res.outcome === "push") sfx("coin");
+    if(window._caStats){
+      const c = window._caStats;
+      c.coins = res.coins;
+      if(res.jackpot || res.outcome === "win"){
+        c.wins = (c.wins || 0) + 1;
+        c.biggest_win = Math.max(c.biggest_win || 0, res.payout || 0);
+      }else if(res.outcome !== "push") c.losses = (c.losses || 0) + 1;
+      document.getElementById("castats").textContent =
+        tx("casino_stats").replace("{w}", c.wins).replace("{l}", c.losses)
+          .replace("{b}", fmtNum(c.biggest_win));
+    }
+  }catch(e){
+    clearInterval(spinTimer);
+    for(const r of reels) r.classList.remove("spinning");
+    sfx("err");
+    note.textContent = (e && e.message === "funds") ?
+      tx("casino_funds") : tx("error");
+  }
+  btn.disabled = false;
+}
+async function doJoin(){
+  const btn = document.getElementById("joinbtn");
+  const note = document.getElementById("arenanote");
+  btn.disabled = true;
+  try{
+    renderArena(await runJob("arena_join",
+      {pick: arenaPick, stake: arenaStake}));
+    profileCache = null;
+  }catch(e){
+    note.textContent = (e && e.message === "funds") ?
+      tx("casino_funds") : tx("error");
+    btn.disabled = false;
+  }
+}
+
+/* ---------- app entry ---------- */
+function enterApp(auth){
+  document.body.classList.add("app");
+  for(const b of ["home","chat","create","casino","me"])
+    document.getElementById("tabbtn-" + b).disabled = false;
+  if(auth && auth.user){
+    meUser = auth.user;
+    document.getElementById("mename").textContent = meUser.global_name || meUser.username || "";
+    document.getElementById("homename").textContent = meUser.global_name || meUser.username || "";
+    const hav = document.getElementById("homeavatar");
+    hav.src = avatarUrl(meUser);
+    hav.onerror = () => { hav.style.visibility = "hidden"; };
+    document.getElementById("playerchip").hidden = false;
+    const av = document.getElementById("avatar");
+    av.src = avatarUrl(meUser);
+    av.onerror = () => { av.style.visibility = "hidden"; };
+    document.getElementById("melang").textContent =
+      tx("me_language") + ": " + (LANG_NAMES[lang] || lang);
+  }
+  showTab("home");
+}
+async function init(){
+  await loadStrings();
+  document.getElementById("hi").addEventListener("click", (e) => doHi(e.currentTarget, "note"));
+  document.getElementById("hi2").addEventListener("click", (e) => doHi(e.currentTarget, "note2"));
+  document.getElementById("claimbtn").addEventListener("click", doClaim);
+  document.getElementById("homeclaim").addEventListener("click", doClaim);
+  document.getElementById("card-chat").addEventListener("click", () => showTab("chat"));
+  document.getElementById("card-create").addEventListener("click", () => showTab("create"));
+  document.getElementById("card-lib").addEventListener("click", () => showTab("me"));
+  document.getElementById("card-settings").addEventListener("click", () => showTab("settings"));
+  document.getElementById("card-casino").addEventListener("click", () => showTab("casino"));
+  for(const bb of document.querySelectorAll("[data-back]"))
+    bb.addEventListener("click", () => showTab("home"));
+  document.getElementById("spinbtn").addEventListener("click", doSpin);
+  document.getElementById("joinbtn").addEventListener("click", doJoin);
+  document.getElementById("langsel").addEventListener("change", (e) => onLangPick(e.currentTarget, "langnote"));
+  document.getElementById("langsel2").addEventListener("change", (e) => onLangPick(e.currentTarget, "langnote2"));
+  buildLangOptions();
+  document.getElementById("lbclose").addEventListener("click", closeView);
+  document.getElementById("lightbox").addEventListener("click", (e) => { if(e.target.id === "lightbox") closeView(); });
+  for(const b of ["home","chat","create","casino","me"])
+    document.getElementById("tabbtn-" + b).addEventListener("click", () => showTab(b));
+  document.getElementById("chatsend").addEventListener("click", sendChat);
+  document.getElementById("attachbtn").addEventListener("click", () =>
+    document.getElementById("chatfile").click());
+  document.getElementById("attachx").addEventListener("click",
+    clearPendingImg);
+  document.getElementById("chatfile").addEventListener("change", async (e) => {
+    const f = e.target.files && e.target.files[0];
+    if(!f) return;
+    try{
+      pendingImg = await downscaleImage(f);
+      document.getElementById("attachimg").src = pendingImg;
+      document.getElementById("attachprev").hidden = false;
+    }catch(err){ /* file unreadable: no attachment */ }
+  });
+  initMic();
+  applyPrefs();
+  document.getElementById("sw-sound").addEventListener("click", () => {
+    PREFS.sound = !PREFS.sound; savePrefs(); applyPrefs();
+    if(PREFS.sound) sfx("coin");
+  });
+  document.getElementById("sw-motion").addEventListener("click", () => {
+    PREFS.motion = !PREFS.motion; savePrefs(); applyPrefs(); sfx("tap");
+  });
+  document.getElementById("chatinput").addEventListener("keydown", (e) => {
+    if(e.key === "Enter" && !e.shiftKey){ e.preventDefault(); sendChat(); }
+  });
+  for(const kb of document.querySelectorAll(".kindbtn"))
+    kb.addEventListener("click", () => {
+      createKind = kb.dataset.kind;
+      for(const o of document.querySelectorAll(".kindbtn"))
+        o.classList.toggle("active", o === kb);
+    });
+  document.getElementById("generate").addEventListener("click", onGenerate);
+  // Temporary owner test mode (removed at public launch): a dev key
+  // in the URL or this tab session makes the page act as the owner
+  // without the Discord frame, so the owner can test from a plain
+  // link. The Worker checks the key before stamping any job as his.
+  let devKey = null;
+  try{
+    const q = new URLSearchParams(location.search).get("dev");
+    if(q){ devKey = q; sessionStorage.setItem("nara_dev_key", q);
+      history.replaceState(null, "", location.pathname); }
+    else devKey = sessionStorage.getItem("nara_dev_key");
+  }catch(e){ }
+  if(devKey){
+    // Inside the Discord proxy origin the relative /api mapping is
+    // the right road; anywhere else dev mode talks to the Worker
+    // directly (its origin allowlist includes this site).
+    if(!location.hostname.includes("discordsays.com"))
+      API_BASE = "https://nara-activity-api.nyd-nara.workers.dev";
+    accessToken = "dev:" + devKey;
+    inDiscord = true;
+    setNote("note", "", "");
+    document.getElementById("avatar").style.visibility = "hidden";
+    enterApp(null);
+    try{
+      const p = await runJob("profile", {});
+      if(p && p.name){
+        document.getElementById("who").textContent = ", " + p.name;
+        document.getElementById("mename").textContent = p.name;
+      }
+      if(p && p.lang){ lang = pickLang(p.lang); applyStrings(); }
+    }catch(e){ setNote("note", "err", "dev: " + ((e && e.message) || e)); }
+    return;
+  }
+  // Try the Discord Embedded App SDK. Outside Discord this import or ready() fails,
+  // and the page simply stays in preview mode.
+  let DiscordSDK;
+  try{
+    ({DiscordSDK} = await import("https://cdn.jsdelivr.net/npm/@discord/embedded-app-sdk/+esm"));
+  }catch(e){ setNote("note", "", tx("preview_note")); return; }
+  let sdk;
+  try{
+    sdk = new DiscordSDK(CLIENT_ID);
+    await Promise.race([
+      sdk.ready(),
+      new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 6000))
+    ]);
+  }catch(e){ setNote("note", "", tx("preview_note")); return; }
+  inDiscord = true;
+  try{
+    const {code} = await sdk.commands.authorize({
+      client_id: CLIENT_ID, response_type: "code", state: "", prompt: "none",
+      scope: ["identify"]
+    });
+    const resp = await fetch(API_BASE + "/api/auth", {
+      method: "POST", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({code})
+    });
+    if(!resp.ok){
+      const t = await resp.text();
+      throw new Error("auth " + resp.status + " " + t.slice(0, 160));
+    }
+    const data = await resp.json();
+    accessToken = data.access_token;
+    const auth = await sdk.commands.authenticate({access_token: accessToken});
+    if(auth && auth.user){
+      document.getElementById("who").textContent = ", " + (auth.user.global_name || auth.user.username);
+    }
+    if(auth && auth.locale){ lang = pickLang(auth.locale); applyStrings(); }
+    setNote("note", "", "");
+    enterApp(auth);
+  }catch(e){
+    // Auth backend not reachable yet: stay usable as a showcase page.
+    inDiscord = false;
+    setNote("note", "", tx("preview_note"));
+  }
+}
+
+/* ---------- motion + sound (reskin v3) ---------- */
+const PREFS = {sound: true, motion: true};
+try{
+  const raw = localStorage.getItem("nara_prefs");
+  if(raw){
+    const j = JSON.parse(raw);
+    if(typeof j.sound === "boolean") PREFS.sound = j.sound;
+    if(typeof j.motion === "boolean") PREFS.motion = j.motion;
+  }
+}catch(e){ }
+function savePrefs(){
+  try{ localStorage.setItem("nara_prefs", JSON.stringify(PREFS)); }
+  catch(e){ }
+}
+function applyPrefs(){
+  document.body.classList.toggle("nomotion", !PREFS.motion);
+  const sw1 = document.getElementById("sw-sound");
+  if(sw1){ sw1.classList.toggle("on", PREFS.sound);
+    sw1.setAttribute("aria-checked", String(PREFS.sound)); }
+  const sw2 = document.getElementById("sw-motion");
+  if(sw2){ sw2.classList.toggle("on", PREFS.motion);
+    sw2.setAttribute("aria-checked", String(PREFS.motion)); }
+}
+let _ac = null;
+function _tone(f0, f1, dur, type, vol, when){
+  if(!_ac) return;
+  const t = _ac.currentTime + (when || 0);
+  const o = _ac.createOscillator(), g = _ac.createGain();
+  o.type = type || "sine";
+  o.frequency.setValueAtTime(f0, t);
+  o.frequency.exponentialRampToValueAtTime(Math.max(f1, 1), t + dur);
+  g.gain.setValueAtTime(vol, t);
+  g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+  o.connect(g); g.connect(_ac.destination);
+  o.start(t); o.stop(t + dur + .02);
+}
+function sfx(kind){
+  if(!PREFS.sound) return;
+  try{
+    if(!window.AudioContext && !window.webkitAudioContext) return;
+    if(!_ac) _ac = new (window.AudioContext || window.webkitAudioContext)();
+    if(_ac.state === "suspended") _ac.resume();
+    if(kind === "tap") _tone(640, 420, .07, "sine", .05);
+    else if(kind === "open"){ _tone(520, 780, .09, "sine", .05); _tone(780, 1040, .08, "sine", .035, .05); }
+    else if(kind === "coin"){ _tone(988, 988, .07, "triangle", .06); _tone(1319, 1319, .12, "triangle", .06, .06); }
+    else if(kind === "win"){ _tone(659, 659, .09, "triangle", .055); _tone(880, 880, .09, "triangle", .055, .08); _tone(1175, 1175, .16, "triangle", .06, .16); }
+    else if(kind === "err") _tone(196, 147, .12, "square", .03);
+    else if(kind === "tick") _tone(1250, 900, .03, "square", .018);
+  }catch(e){ }
+}
+document.addEventListener("click", (e) => {
+  const b = e.target && e.target.closest ? e.target.closest("button") : null;
+  if(!b || b.disabled) return;
+  if(b.classList.contains("modecard")) sfx("open");
+  else if(b.id === "spinbtn" || b.id === "joinbtn") sfx("open");
+  else sfx("tap");
+});
+(function(){
+  const hero = document.querySelector(".hero");
+  if(hero && PREFS.motion){
+    for(let i = 0; i < 14; i++){
+      const sp = document.createElement("i");
+      sp.className = "spark";
+      sp.style.left = (4 + Math.random() * 92) + "%";
+      sp.style.top = (6 + Math.random() * 62) + "%";
+      sp.style.setProperty("--d", (2.4 + Math.random() * 2.2).toFixed(2) + "s");
+      sp.style.setProperty("--dl", (Math.random() * 4).toFixed(2) + "s");
+      hero.appendChild(sp);
+    }
+  }
+})();
+
+init();
+</script>
+</body>
+</html>
