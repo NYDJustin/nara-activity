@@ -108,9 +108,11 @@
   #chatlist[hidden]{display:none}
   .chatemptytitle{margin:0; font-size:16px; font-weight:700; color:var(--text)}
   #chatemptycap{font-size:13px}
-  .starterbtn{text-align:center; line-height:1.4; white-space:normal}
+  .starterbtn{display:flex; align-items:center; justify-content:space-between; gap:12px; width:100%; text-align:start; line-height:1.4; white-space:normal; padding:12px 16px; border-radius:12px; clip-path:polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); background:rgba(201,164,92,.07); border-color:rgba(201,164,92,.45); color:var(--text)}
+  .starterbtn::after{content:"\2192"; flex:none; display:flex; align-items:center; justify-content:center; width:30px; height:30px; border-radius:50%; background:var(--accent); color:var(--accent-ink); font-size:16px; font-weight:800; line-height:1}
+  [dir="rtl"] .starterbtn::after{transform:scaleX(-1)}
   #chatstarters{display:flex; flex-direction:column; gap:8px}
-  #chatstarterslabel{font-size:16px; font-weight:700; color:var(--text); margin:0}
+  #chatstarterslabel{font-family:"Plus Jakarta Sans","Segoe UI",system-ui,sans-serif; font-size:14.5px; font-weight:700; letter-spacing:0; text-transform:none; color:var(--muted); margin:0}
   .msg.me{align-self:flex-end; background:rgba(201,164,92,.16); border:1px solid rgba(201,164,92,.35); color:var(--text)}
   .msg.nara{align-self:flex-start; background:var(--surface-alt); border:1px solid var(--border)}
   .msg.thinking{color:var(--muted); animation:notePulse 1.2s ease-in-out infinite}
@@ -534,6 +536,7 @@
       <div class="row" style="margin-top:0">
         <input id="prompt" type="text" autocomplete="off">
       </div>
+      <div class="hint" id="createexamplehint" hidden></div>
       <div class="row kinds">
         <button class="kindbtn active" id="kind-image" type="button" data-kind="image" aria-pressed="true"></button>
         <button class="kindbtn" id="kind-model3d" type="button" data-kind="model3d" aria-pressed="false"></button>
@@ -650,7 +653,7 @@ const FALLBACK_EN = {
   a11y_voice_start:"Start voice input", a11y_voice_stop:"Stop voice input", tablist_label:"Main navigation",
   retry_load_library:"Load library again", library_create_first:"Create your first work",
   create_first_image:"Create an image", create_first_audio:"Create audio", create_first_model3d:"Create a 3D model",
-  library_example_prompt_1:"A cozy cabin under a starry night sky", library_example_prompt_2:"A short, calm melody for relaxing", library_example_prompt_3:"A small lighthouse on a rocky island",
+  library_example_prompt_1:"A cozy cabin under a starry night sky", library_example_prompt_2:"A short, calm melody for relaxing", library_example_prompt_3:"A small lighthouse on a rocky island", create_example_hint:"Edit this example or use it as it is",
   chat_empty:"No messages yet. Say hi to Nara to start.", retry_send:"Send again", session_error:"Your session has expired. Close this activity and open it again from Discord.", offline_error:"You seem to be offline. What you wrote is still here. Reconnect, then try again.",
   chat_empty_title:"What can I help you with?", chat_starters_label:"Tap to send one now:", chat_starter_1:"Tell me a short fun fact about the Moon", chat_starter_2:"Make an image of a starry night", chat_starter_3:"Start a word chain game with me: you say the first word, then I reply with a word that starts with its last letter", chat_not_sent:"Not sent", chat_cancel:"Stop waiting", chat_failed_twice:"Nara still could not reply after another try. Your message is still in the chat above. Check your connection, or try again later.",
   tab_home:"Home", hub_enter:"Enter",
@@ -742,6 +745,7 @@ function applyStrings(){
   document.getElementById("chatstarterslabel").textContent = tx("chat_starters_label");
   for(const sb of document.querySelectorAll(".starterbtn")) sb.textContent = tx(sb.getAttribute("data-starter"));
   document.getElementById("prompt").placeholder = tx("create_prompt_placeholder");
+  document.getElementById("createexamplehint").textContent = tx("create_example_hint");
   document.getElementById("kind-image").textContent = tx("create_image");
   document.getElementById("kind-model3d").textContent = tx("create_3d");
   document.getElementById("kind-audio").textContent = tx("create_audio");
@@ -1275,10 +1279,26 @@ function renderCreateResult(kind, result){
     addDownload(url, "nara-model.glb");
   }
 }
+let exampleHintText = "";
+function showCreateExampleHint(text){
+  exampleHintText = text;
+  const hint = document.getElementById("createexamplehint");
+  hint.hidden = false;
+  document.getElementById("prompt").setAttribute("aria-describedby", "createexamplehint");
+}
+function hideCreateExampleHint(){
+  exampleHintText = "";
+  const hint = document.getElementById("createexamplehint");
+  if(hint) hint.hidden = true;
+  const promptEl = document.getElementById("prompt");
+  if(promptEl) promptEl.removeAttribute("aria-describedby");
+}
 async function onGenerate(){
   const prompt = document.getElementById("prompt").value.trim();
   if(!prompt || createBusy || !accessToken) return;
   createBusy = true;
+  const submittedExample = exampleHintText;
+  hideCreateExampleHint();
   const seq = ++createSeq;
   const btn = document.getElementById("generate");
   btn.disabled = true;
@@ -1300,6 +1320,8 @@ async function onGenerate(){
     if(String(e && e.message) !== "superseded")
       document.getElementById("createbar").hidden = true;
       setNote("createstatus", "err", tx("create_error"));
+      if(submittedExample && document.getElementById("prompt").value.trim() === submittedExample)
+        showCreateExampleHint(submittedExample);
   }
   createBusy = false;
   btn.disabled = false;
@@ -1421,6 +1443,7 @@ async function loadLibraryList(){
       const makeBtn = ([kind, labelKey, promptKey], primary) => {
         const btn = document.createElement("button");
         btn.type = "button"; btn.className = primary ? "primary" : "chipbtn";
+        btn.setAttribute("aria-label", tx(labelKey) + ": " + tx(promptKey));
         btn.style.display = "flex"; btn.style.flexDirection = "column"; btn.style.alignItems = "center"; btn.style.gap = "2px"; btn.style.padding = "10px 16px";
         const lab = document.createElement("span");
         lab.textContent = tx(labelKey);
@@ -1433,7 +1456,9 @@ async function loadLibraryList(){
           const kb = document.querySelector('.kindbtn[data-kind="' + kind + '"]');
           if(kb) kb.click();
           const promptEl = document.getElementById("prompt");
-          if(promptEl && !promptEl.value.trim()) promptEl.value = tx(promptKey);
+          let filledExample = false;
+          if(promptEl && !promptEl.value.trim()){ promptEl.value = tx(promptKey); filledExample = true; }
+          if(filledExample) showCreateExampleHint(tx(promptKey)); else hideCreateExampleHint();
           showTab("create");
           if(promptEl){ promptEl.focus(); promptEl.setSelectionRange(promptEl.value.length, promptEl.value.length); }
         });
@@ -2029,12 +2054,19 @@ async function init(){
   });
   for(const kb of document.querySelectorAll(".kindbtn"))
     kb.addEventListener("click", () => {
+      const promptEl = document.getElementById("prompt");
+      const holdsExample = exampleHintText && promptEl && promptEl.value.trim() === exampleHintText;
+      if(!holdsExample) hideCreateExampleHint();
       createKind = kb.dataset.kind;
       for(const o of document.querySelectorAll(".kindbtn")){
         o.classList.toggle("active", o === kb);
         o.setAttribute("aria-pressed", o === kb ? "true" : "false");
       }
     });
+  document.getElementById("prompt").addEventListener("input", (e) => {
+    if(!e.target.value.trim()) hideCreateExampleHint();
+    else if(exampleHintText && e.target.value.trim() !== exampleHintText) hideCreateExampleHint();
+  });
   document.getElementById("generate").addEventListener("click", onGenerate);
   // Temporary owner test mode (removed at public launch): a dev key
   // in the URL or this tab session makes the page act as the owner
