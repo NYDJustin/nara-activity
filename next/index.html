@@ -298,6 +298,10 @@
     .modecard .ttl{font-size:30px}
     #card-chat .ttl{font-size:38px}
   }
+  @media (max-height:760px){
+    .hero{min-height:168px}
+    .heroword{font-size:52px}
+  }
   :focus-visible{outline:2px solid var(--accent2); outline-offset:2px}
   .modecard:focus-visible,.libtile:focus-visible,button.hibtn:focus-visible,button.primary:focus-visible,.backbtn:focus-visible,.toolbtn:focus-visible,.chipbtn:focus-visible,.pickbtn:focus-visible,.kindbtn:focus-visible,.switch:focus-visible{outline:none; box-shadow:inset 0 0 0 3px var(--accent2), inset 0 0 0 5px rgba(11,14,19,.85), 0 0 0 2px rgba(227,201,138,.55)}
   .tabbtn:focus-visible{outline:none; box-shadow:inset 0 -3px 0 var(--accent2); color:var(--accent2)}
@@ -488,11 +492,11 @@
       <div class="setrow"><span id="setsoundlabel"></span><button class="switch" id="sw-sound" type="button" role="switch" aria-checked="true"><i></i></button></div>
       <div class="setrow"><span id="setmotionlabel"></span><button class="switch" id="sw-motion" type="button" role="switch" aria-checked="true"><i></i></button></div>
     </div>
-    <div id="lightbox" hidden>
+    <div id="lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="lbtitle">
       <div class="lbcard">
-        <div id="lbtitle"></div>
+        <div id="lbtitle" tabindex="-1"></div>
         <div id="lbbody"></div>
-        <div class="note" id="lbnote"></div>
+        <div class="note" id="lbnote" role="status" aria-live="polite"></div>
         <button class="primary wide" id="lbclose" type="button"></button>
       </div>
     </div>
@@ -1319,12 +1323,15 @@ function renderViewMedia(kind, r){
     addLbDownload(box, url, r.filename || "nara-model.glb");
   }
 }
+let lbReturnFocus = null;
 async function openView(f){
   const lb = document.getElementById("lightbox");
+  if(lb.hidden) lbReturnFocus = document.activeElement;
   document.getElementById("lbtitle").textContent = f.title || "";
   document.getElementById("lbbody").innerHTML = "";
   setNote("lbnote", "working", tx("loading"));
   lb.hidden = false;
+  document.getElementById("lbtitle").focus();
   try{
     const r = await runJob("view", {id: f.id});
     setNote("lbnote", "", "");
@@ -1345,8 +1352,32 @@ async function openView(f){
   }
 }
 function closeView(){
-  document.getElementById("lightbox").hidden = true;
+  const lb = document.getElementById("lightbox");
+  if(lb.hidden) return;
+  lb.hidden = true;
   document.getElementById("lbbody").innerHTML = "";
+  if(lbReturnFocus && lbReturnFocus.isConnected) lbReturnFocus.focus();
+  else{
+    const grid = document.getElementById("liblist");
+    if(grid){ grid.setAttribute("tabindex", "-1"); grid.focus(); }
+  }
+  lbReturnFocus = null;
+}
+function onLightboxKeydown(e){
+  const lb = document.getElementById("lightbox");
+  if(lb.hidden) return;
+  if(e.key === "Escape"){ e.preventDefault(); closeView(); return; }
+  if(e.key !== "Tab") return;
+  const items = Array.from(lb.querySelectorAll(
+    "a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), audio[controls], video[controls], [tabindex]:not([tabindex=\"-1\"])"))
+    .filter((el) => el.offsetParent !== null || el.getClientRects().length);
+  if(!items.length) return;
+  if(!lb.contains(document.activeElement)){
+    e.preventDefault(); items[0].focus(); return;
+  }
+  const first = items[0], last = items[items.length - 1];
+  if(e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+  else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
 }
 
 /* ---------- say hi ---------- */
@@ -1596,6 +1627,7 @@ async function init(){
   buildLangOptions();
   document.getElementById("lbclose").addEventListener("click", closeView);
   document.getElementById("lightbox").addEventListener("click", (e) => { if(e.target.id === "lightbox") closeView(); });
+  document.addEventListener("keydown", onLightboxKeydown);
   for(const b of ["home","chat","create","casino","me"])
     document.getElementById("tabbtn-" + b).addEventListener("click", () => showTab(b));
   document.getElementById("chatsend").addEventListener("click", sendChat);
