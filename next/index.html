@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Nara</title>
 <script type="importmap">
 {
@@ -32,10 +32,10 @@
     font-family:"Plus Jakarta Sans","Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
     min-height:100vh; display:flex; justify-content:center;
   }
-  main{width:100%; max-width:560px; padding:0 18px calc(40px + env(safe-area-inset-bottom))}
+  main{width:100%; max-width:560px; padding:0 max(18px, env(safe-area-inset-right, 0px)) calc(40px + env(safe-area-inset-bottom, 0px)) max(18px, env(safe-area-inset-left, 0px))}
   .hero{
     position:relative; overflow:hidden;
-    margin:0 -18px; border-bottom:1px solid rgba(201,164,92,.35);
+    margin:0 calc(-1 * max(18px, env(safe-area-inset-right, 0px))) 0 calc(-1 * max(18px, env(safe-area-inset-left, 0px))); border-bottom:1px solid rgba(201,164,92,.35);
     background-color:var(--surface-alt);
     background-image:linear-gradient(180deg, rgba(11,14,19,.06) 45%, rgba(11,14,19,.55) 100%);
     background-position:center 30%; background-size:cover; background-repeat:no-repeat;
@@ -47,13 +47,13 @@
   .hero .spark{position:absolute; width:5px; height:5px; border-radius:50%; background:#ffe9a8; box-shadow:0 0 8px 2px rgba(255,220,140,.75); opacity:0; animation:twinkle var(--d,3s) ease-in-out var(--dl,0s) infinite; z-index:1; pointer-events:none}
   @keyframes twinkle{0%,100%{opacity:0; transform:translateY(0) scale(.7)}50%{opacity:.95; transform:translateY(-10px) scale(1.1)}}
   .heroword{
-    position:absolute; left:18px; bottom:18px; z-index:2;
+    position:absolute; left:max(18px, env(safe-area-inset-left, 0px)); bottom:18px; z-index:2;
     font-family:var(--font-disp); font-weight:700; font-size:56px; line-height:.95;
     letter-spacing:.05em; color:#fff; text-transform:uppercase;
     text-shadow:0 3px 22px rgba(0,0,0,.65), 0 1px 3px rgba(0,0,0,.8);
   }
   .heroword span{color:var(--accent)}
-  [dir="rtl"] .heroword{left:auto; right:18px}
+  [dir="rtl"] .heroword{left:auto; right:max(18px, env(safe-area-inset-right, 0px))}
   .card{
     background:var(--surface);
     border:1px solid var(--border); border-radius:14px; padding:22px 20px; margin-top:16px;
@@ -89,7 +89,7 @@
   @keyframes notePulse{0%,100%{opacity:.5}50%{opacity:1}}
   .tabs{display:flex; gap:8px; margin-top:18px; border-bottom:1px solid var(--border)}
   .tabbtn{
-    flex:1; min-height:48px; box-sizing:border-box; padding:11px 4px 9px; font-family:var(--font-disp); font-size:14.5px; font-weight:600; letter-spacing:.09em; text-transform:uppercase; color:var(--muted);
+    flex:1; min-width:0; min-height:48px; box-sizing:border-box; padding:11px 4px 9px; font-family:var(--font-disp); font-size:14.5px; font-weight:600; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
     background:transparent; border:none; border-bottom:2px solid transparent;
     border-radius:0; cursor:pointer;
   }
@@ -148,7 +148,7 @@
     border-radius:12px; padding:10px 14px; margin:7px 0; font-size:15px;
   }
   [dir="rtl"] p.tag, [dir="rtl"] ul.feats li{text-align:right}
-  #lightbox{position:fixed; inset:0; background:rgba(5,6,9,.74); display:flex; align-items:center; justify-content:center; padding:18px; z-index:50}
+  #lightbox{position:fixed; inset:0; background:rgba(5,6,9,.74); display:flex; align-items:center; justify-content:center; padding:max(18px, env(safe-area-inset-top, 0px)) max(18px, env(safe-area-inset-right, 0px)) max(18px, env(safe-area-inset-bottom, 0px)) max(18px, env(safe-area-inset-left, 0px)); z-index:50}
   #lightbox[hidden]{display:none}
   .lbcard{background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:18px; width:100%; max-width:520px; max-height:88vh; overflow-y:auto}
   #lbtitle{font-weight:700; font-size:17px; margin-bottom:10px}
@@ -185,8 +185,8 @@
   .modecard:hover{transform:translateY(-2px); box-shadow:inset 0 0 0 1px rgba(201,164,92,.75), 0 10px 26px rgba(0,0,0,.4)}
   .modecard:active{transform:scale(.985)}
   .modecard.soon:hover{transform:none; box-shadow:inset 0 0 0 1px rgba(201,164,92,.40)}
-  .playerchip{position:absolute; top:14px; inset-inline-end:14px; z-index:2; display:flex; align-items:center; gap:9px; margin:0; background:rgba(9,10,15,.58); border:1px solid rgba(201,164,92,.45); padding:5px 12px 5px 5px; backdrop-filter:blur(6px); clip-path:polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px)}
-  [dir="rtl"] .playerchip{padding:5px 5px 5px 12px}
+  .playerchip{position:absolute; top:calc(14px + env(safe-area-inset-top, 0px)); inset-inline-end:max(14px, env(safe-area-inset-right, 0px)); z-index:2; display:flex; align-items:center; gap:9px; margin:0; background:rgba(9,10,15,.58); border:1px solid rgba(201,164,92,.45); padding:5px 12px 5px 5px; backdrop-filter:blur(6px); clip-path:polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px)}
+  [dir="rtl"] .playerchip{padding:5px 5px 5px 12px; inset-inline-end:max(14px, env(safe-area-inset-left, 0px))}
   .playerchip img{width:30px; height:30px; border-radius:50%; border:2px solid var(--accent); background:var(--surface-alt)}
   .playerchip .pn{font-weight:700; font-size:16px}
   .playerchip .pp{color:var(--accent2); font-size:12.5px; font-weight:700}
@@ -294,7 +294,7 @@
     main{max-width:1080px}
     .hero{min-height:272px}
     .hero::before{background-position:center 30%}
-    .heroword{font-size:84px; left:26px; bottom:24px}
+    .heroword{font-size:84px; left:max(26px, env(safe-area-inset-left, 0px)); bottom:24px}
     .modecards{gap:14px}
     #card-chat{min-height:300px}
     #card-create{min-height:220px}
@@ -305,6 +305,10 @@
   @media (max-height:760px){
     .hero{min-height:168px}
     .heroword{font-size:52px}
+  }
+  @media (max-width:480px){
+    .tabs{gap:4px}
+    .tabbtn{font-size:12.5px; letter-spacing:.04em; padding-left:2px; padding-right:2px}
   }
   :focus-visible{outline:2px solid var(--accent2); outline-offset:2px}
   .modecard:focus-visible,.libtile:focus-visible,button.hibtn:focus-visible,button.primary:focus-visible,.backbtn:focus-visible,.toolbtn:focus-visible,.chipbtn:focus-visible,.pickbtn:focus-visible,.kindbtn:focus-visible,.switch:focus-visible{outline:none; box-shadow:inset 0 0 0 3px var(--accent2), inset 0 0 0 5px rgba(11,14,19,.85), 0 0 0 2px rgba(227,201,138,.55)}
@@ -471,7 +475,7 @@
     </div>
     <div id="panel-me" class="panel" role="tabpanel" aria-labelledby="tabbtn-me" hidden>
       <div class="secbanner sb-lib"><div class="secbar"><button class="backbtn" type="button" data-back aria-label="Back">&#8249;</button><span class="sectitle" id="sectitle-lib"></span></div></div>
-      <div class="mestrip">
+      <div class="mestrip" id="mestrip">
         <img id="avatar" alt="">
         <div>
           <div id="mename"></div>
@@ -484,6 +488,7 @@
       </div>
       <button class="primary wide" id="claimbtn" type="button" hidden></button>
       <div class="note" id="claimnote"></div>
+      <div class="note" id="profilenote" role="status" aria-live="polite"></div>
       <div class="note" id="libnote" role="status" aria-live="polite"></div>
       <div class="libgrid" id="liblist"></div>
       <button class="hibtn" id="hi2" type="button"></button>
@@ -537,6 +542,12 @@ const FALLBACK_EN = {
   claim_done:"Daily coins claimed", claim_got:"You got",
   loading:"Loading...", close:"Close",
   view_error:"That file could not be opened.",
+  library_empty:"No creations yet. Create your first image, audio or 3D model with Nara and it will show up here.",
+  library_error_heading:"Your library could not be loaded",
+  library_error_detail:"Your creations are safe. Try loading your library again.",
+  profile_error:"Your profile could not be loaded. Try again in a moment.",
+  viewer_untitled:"Untitled creation",
+  retry_load_library:"Load library again",
   tab_home:"Home", hub_enter:"Enter",
   hub_chat_sub:"Talk with Nara, she remembers you",
   hub_create_sub:"Images, 3D models and voice",
@@ -1061,10 +1072,26 @@ function avatarUrl(u){
   try{ idx = Number((BigInt(u.id) >> 22n) % 6n); }catch(e){}
   return "https://cdn.discordapp.com/embed/avatars/" + idx + ".png";
 }
+function showProfileError(){
+  const n = document.getElementById("profilenote");
+  if(!n) return;
+  n.setAttribute("role", "alert"); n.setAttribute("aria-live", "polite");
+  n.className = "note err withretry"; n.textContent = "";
+  const span = document.createElement("span");
+  span.textContent = tx("profile_error");
+  const btn = document.createElement("button");
+  btn.type = "button"; btn.className = "retrybtn"; btn.textContent = tx("retry");
+  btn.addEventListener("click", () => { meLoaded = false; loadMe(); });
+  n.appendChild(span); n.appendChild(btn);
+}
 async function loadMe(){
-  if(meLoading || !accessToken) return;
+  if(meLoading) return;
+  if(!accessToken){ showProfileError(); return; }
   if(meLoaded){ if(!libLoaded) await loadLibraryList(); return; }
   meLoading = true;
+  const strip = document.getElementById("mestrip");
+  if(strip) strip.classList.add("skel");
+  setNote("profilenote", "working", tx("loading"));
   let meOk = false;
   try{
     const p = await getProfile();
@@ -1085,6 +1112,9 @@ async function loadMe(){
       updateClaim(p);
     }
   }catch(e){ /* profile lines stay as they are */ }
+  if(strip) strip.classList.remove("skel");
+  if(meOk) setNote("profilenote", "", "");
+  else showProfileError();
   await loadLibraryList();
   meLoading = false;
   meLoaded = meOk;
@@ -1118,14 +1148,24 @@ async function loadLibraryList(){
       const lk = document.createElement("span");
       lk.className = "lk"; lk.textContent = f.kind || "";
       const lt = document.createElement("span");
-      lt.className = "lt"; lt.textContent = f.title || "";
+      lt.className = "lt"; lt.textContent = f.title || tx("viewer_untitled");
       tile.appendChild(lk); tile.appendChild(lt);
       tile.addEventListener("click", () => openView(f));
       ul.appendChild(tile);
       if(f.kind === "image") _lazyThumb(tile, f);
     }
     if(files.length) setNote("libnote", "", "");
-    else setNote("libnote", "", tx("hub_library_sub").replace("{n}", 0));
+    else{
+      const n = document.getElementById("libnote");
+      n.setAttribute("role", "status"); n.setAttribute("aria-live", "polite");
+      n.className = "note withretry"; n.textContent = "";
+      const span = document.createElement("span");
+      span.textContent = tx("library_empty");
+      const btn = document.createElement("button");
+      btn.type = "button"; btn.className = "primary"; btn.textContent = tx("tab_create");
+      btn.addEventListener("click", () => { showTab("create"); });
+      n.appendChild(span); n.appendChild(btn);
+    }
   }catch(e){
     const ul2 = document.getElementById("liblist");
     ul2.innerHTML = ""; ul2.setAttribute("aria-busy", "false");
@@ -1133,14 +1173,17 @@ async function loadLibraryList(){
     n.setAttribute("role", "alert");
     n.className = "note err withretry";
     n.textContent = "";
-    const span = document.createElement("span");
-    span.textContent = tx("error_note");
+    const head = document.createElement("span");
+    head.textContent = tx("library_error_heading");
+    const detail = document.createElement("span");
+    detail.textContent = tx("library_error_detail");
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "retrybtn";
-    btn.textContent = tx("retry");
+    btn.textContent = tx("retry_load_library");
     btn.addEventListener("click", () => { loadLibraryList(); });
-    n.appendChild(span);
+    n.appendChild(head);
+    n.appendChild(detail);
     n.appendChild(btn);
   }
   libLoading = false;
@@ -1363,7 +1406,7 @@ let lbReturnFocus = null;
 async function openView(f){
   const lb = document.getElementById("lightbox");
   if(lb.hidden) lbReturnFocus = document.activeElement;
-  document.getElementById("lbtitle").textContent = f.title || "";
+  document.getElementById("lbtitle").textContent = f.title || tx("viewer_untitled");
   document.getElementById("lbbody").innerHTML = "";
   setNote("lbnote", "working", tx("loading"));
   lb.hidden = false;
