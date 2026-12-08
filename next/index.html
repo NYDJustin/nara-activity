@@ -32,7 +32,7 @@
     font-family:"Plus Jakarta Sans","Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
     min-height:100vh; display:flex; justify-content:center;
   }
-  main{width:100%; max-width:560px; padding:0 18px 40px}
+  main{width:100%; max-width:560px; padding:0 18px calc(40px + env(safe-area-inset-bottom))}
   .hero{
     position:relative; overflow:hidden;
     margin:0 -18px; border-bottom:1px solid rgba(201,164,92,.35);
@@ -67,7 +67,7 @@
   ul.feats li{
     background:rgba(255,255,255,.03); border:1px solid var(--border);
     border-radius:12px; padding:11px 12px; margin:0; font-size:15.5px;
-    display:flex; align-items:center; gap:10px; min-height:66px;
+    display:flex; align-items:center; gap:10px; min-height:66px; text-wrap:balance;
   }
   ul.feats li::before{
     counter-increment:feat; content:counter(feat, decimal-leading-zero);
