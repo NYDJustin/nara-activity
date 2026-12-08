@@ -41,7 +41,7 @@
     background-position:center 30%; background-size:cover; background-repeat:no-repeat;
     min-height:216px;
   }
-  .hero::after{content:""; position:absolute; left:0; right:0; bottom:0; height:90px; background:linear-gradient(180deg, rgba(11,14,19,0), var(--bg)); pointer-events:none; z-index:1}
+  .hero::after{content:""; position:absolute; left:0; right:0; bottom:0; height:90px; background:radial-gradient(440px 190px at 10% 100%, rgba(6,6,10,.78), rgba(6,6,10,0) 72%), linear-gradient(180deg, rgba(11,14,19,0), var(--bg)); pointer-events:none; z-index:1}
   .hero::before{content:""; position:absolute; inset:0; background:url('hero-nara.jpg') 72% 30%/cover no-repeat; animation:heroDrift 26s ease-in-out infinite alternate; z-index:0}
   @keyframes heroDrift{from{transform:scale(1) translateY(0)}to{transform:scale(1.09) translateY(-8px)}}
   .hero .spark{position:absolute; width:5px; height:5px; border-radius:50%; background:#ffe9a8; box-shadow:0 0 8px 2px rgba(255,220,140,.75); opacity:0; animation:twinkle var(--d,3s) ease-in-out var(--dl,0s) infinite; z-index:1; pointer-events:none}
@@ -50,9 +50,9 @@
     position:absolute; left:max(18px, env(safe-area-inset-left, 0px)); bottom:18px; z-index:2;
     font-family:var(--font-disp); font-weight:700; font-size:56px; line-height:.95;
     letter-spacing:.05em; color:#fff; text-transform:uppercase;
-    text-shadow:0 3px 22px rgba(0,0,0,.65), 0 1px 3px rgba(0,0,0,.8);
+    text-shadow:0 3px 22px rgba(0,0,0,.65), 0 1px 3px rgba(0,0,0,.8), 0 0 4px rgba(0,0,0,.9), 0 0 4px rgba(0,0,0,.9);
   }
-  .heroword span{color:var(--accent)}
+  .heroword span{color:var(--accent2); text-shadow:0 0 4px rgba(0,0,0,.9), 0 0 4px rgba(0,0,0,.9), 0 1px 3px rgba(0,0,0,.8)}
   [dir="rtl"] .heroword{left:auto; right:max(18px, env(safe-area-inset-right, 0px))}
   .card{
     background:var(--surface);
@@ -159,16 +159,16 @@
   .chip{background:rgba(16,18,26,.72); border:1px solid rgba(201,164,92,.35); border-radius:99px; padding:6px 12px; font-size:13.5px; color:var(--muted); backdrop-filter:blur(6px)}
   .chip b{color:var(--accent2); font-weight:700}
   .modecards{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:6px}
-  .modecard{position:relative; overflow:hidden; min-height:158px; display:block; text-align:left; width:100%; padding:0; background-size:cover; background-position:center; cursor:pointer; font:inherit; color:var(--text); border:none; clip-path:polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px); box-shadow:inset 0 0 0 1px rgba(201,164,92,.40)}
+  .modecard{position:relative; overflow:hidden; min-height:158px; display:block; text-align:left; width:100%; padding:0; background-color:var(--surface-alt); background-size:cover; background-position:center; cursor:pointer; font:inherit; color:var(--text); border:none; clip-path:polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px); box-shadow:inset 0 0 0 1px rgba(201,164,92,.40)}
   .modecard.wide{grid-column:1/-1}
   #card-chat{min-height:224px}
   #card-create{min-height:176px}
-  .modecard .shade{position:absolute; inset:0; background:linear-gradient(0deg, rgba(6,6,10,.90) 6%, rgba(6,6,10,.38) 52%, rgba(6,6,10,.04) 82%)}
+  .modecard .shade{position:absolute; inset:0; background:linear-gradient(0deg, rgba(6,6,10,.94) 6%, rgba(6,6,10,.62) 52%, rgba(6,6,10,.08) 82%)}
   .modecard .mc{position:absolute; left:0; right:0; bottom:0; display:block; padding:14px 16px}
   .modecard .num{display:block; color:var(--accent); font-family:var(--font-disp); font-weight:600; font-size:13px; letter-spacing:.34em}
   .modecard .ttl{display:block; font-family:var(--font-disp); text-transform:uppercase; font-size:25px; font-weight:600; letter-spacing:.03em; margin:2px 0 1px; text-shadow:0 2px 10px rgba(0,0,0,.6)}
   #card-chat .ttl{font-size:31px}
-  .modecard .sub{display:block; color:#d7dee9; font-size:13px; line-height:1.35}
+  .modecard .sub{display:block; color:#eef2f8; font-size:14.5px; line-height:1.45; text-shadow:0 1px 6px rgba(0,0,0,.85), 0 0 2px rgba(0,0,0,.9)}
   .modecard:not(.wide) .sub{display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
   .modecard .enter{position:absolute; bottom:14px; inset-inline-end:14px; background:var(--accent); color:var(--accent-ink); padding:7px 17px 7px 12px; font-family:var(--font-disp); font-size:13px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; clip-path:polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%)}
   .modecard:not(.wide) .enter{bottom:auto; top:12px}
@@ -419,10 +419,10 @@
       <div class="secbanner sb-chat"><div class="secbar"><button class="backbtn" type="button" data-back aria-label="Back">&#8249;</button><span class="sectitle" id="sectitle-chat"></span></div></div>
       <div id="chatlist"></div>
       <div class="note" id="chatstatus"></div>
-      <div id="attachprev" hidden><img id="attachimg" alt=""><button id="attachx" type="button" aria-label="Remove">&#215;</button></div>
+      <div id="attachprev" hidden><img id="attachimg" alt=""><button id="attachx" type="button" aria-label="Remove attached image">&#215;</button></div>
       <div class="row">
         <button class="toolbtn" id="attachbtn" type="button" aria-label="Attach image"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
-        <button class="toolbtn" id="micbtn" type="button" aria-label="Voice input"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+        <button class="toolbtn" id="micbtn" type="button" aria-label="Start voice input" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
         <input id="chatinput" type="text" autocomplete="off">
         <button class="primary" id="chatsend" type="button"></button>
       </div>
@@ -436,9 +436,9 @@
         <input id="prompt" type="text" autocomplete="off">
       </div>
       <div class="row kinds">
-        <button class="kindbtn active" id="kind-image" type="button" data-kind="image"></button>
-        <button class="kindbtn" id="kind-model3d" type="button" data-kind="model3d"></button>
-        <button class="kindbtn" id="kind-audio" type="button" data-kind="audio"></button>
+        <button class="kindbtn active" id="kind-image" type="button" data-kind="image" aria-pressed="true"></button>
+        <button class="kindbtn" id="kind-model3d" type="button" data-kind="model3d" aria-pressed="false"></button>
+        <button class="kindbtn" id="kind-audio" type="button" data-kind="audio" aria-pressed="false"></button>
       </div>
       <button class="primary wide" id="generate" type="button"></button>
       <div class="note" id="createstatus"></div>
@@ -498,8 +498,8 @@
       <div class="secbanner sb-set"><div class="secbar"><button class="backbtn" type="button" data-back aria-label="Back">&#8249;</button><span class="sectitle" id="sectitle-set"></span></div></div>
       <div class="setrow"><span id="setlanglabel"></span><select class="langsel" id="langsel2"></select></div>
       <div class="note" id="langnote2"></div>
-      <div class="setrow"><span id="setsoundlabel"></span><button class="switch" id="sw-sound" type="button" role="switch" aria-checked="true"><i></i></button></div>
-      <div class="setrow"><span id="setmotionlabel"></span><button class="switch" id="sw-motion" type="button" role="switch" aria-checked="true"><i></i></button></div>
+      <div class="setrow"><span id="setsoundlabel"></span><button class="switch" id="sw-sound" type="button" role="switch" aria-checked="true" aria-labelledby="setsoundlabel"><i></i></button></div>
+      <div class="setrow"><span id="setmotionlabel"></span><button class="switch" id="sw-motion" type="button" role="switch" aria-checked="true" aria-labelledby="setmotionlabel"><i></i></button></div>
     </div>
     <div id="lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="lbtitle">
       <div class="lbcard">
@@ -547,6 +547,8 @@ const FALLBACK_EN = {
   library_error_detail:"Your creations are safe. Try loading your library again.",
   profile_error:"Your profile could not be loaded. Try again in a moment.",
   viewer_untitled:"Untitled creation",
+  a11y_back:"Back", a11y_remove_attachment:"Remove attached image", a11y_attach_image:"Attach image",
+  a11y_voice_start:"Start voice input", a11y_voice_stop:"Stop voice input", tablist_label:"Main navigation",
   retry_load_library:"Load library again",
   tab_home:"Home", hub_enter:"Enter",
   hub_chat_sub:"Talk with Nara, she remembers you",
@@ -617,6 +619,17 @@ function applyStrings(){
   document.getElementById("cardadv-p").textContent = tx("hub_soon");
   document.getElementById("langlabel").textContent = tx("me_language");
   document.getElementById("claimtitle").textContent = tx("claim");
+  document.getElementById("tabs").setAttribute("aria-label", tx("tablist_label"));
+  for(const bb of document.querySelectorAll("[data-back]")) bb.setAttribute("aria-label", tx("a11y_back"));
+  document.getElementById("attachx").setAttribute("aria-label", tx("a11y_remove_attachment"));
+  document.getElementById("attachbtn").setAttribute("aria-label", tx("a11y_attach_image"));
+  document.getElementById("micbtn").setAttribute("aria-label", tx("a11y_voice_start"));
+  updateMicLabel();
+  document.getElementById("sw-sound").setAttribute("aria-labelledby", "setsoundlabel");
+  document.getElementById("sw-motion").setAttribute("aria-labelledby", "setmotionlabel");
+  document.getElementById("chatinput").setAttribute("aria-label", tx("chat_placeholder"));
+  document.getElementById("prompt").setAttribute("aria-label", tx("create_prompt_placeholder"));
+  document.getElementById("langsel2").setAttribute("aria-labelledby", "setlanglabel");
   renderLibCount();
   document.getElementById("chatinput").placeholder = tx("chat_placeholder");
   document.getElementById("chatsend").textContent = tx("chat_send");
@@ -849,6 +862,11 @@ function downscaleImage(file){
   });
 }
 let recog = null, recOn = false;
+function updateMicLabel(){
+  const btn = document.getElementById("micbtn");
+  if(!btn) return;
+  btn.setAttribute("aria-pressed", recOn ? "true" : "false");
+}
 function initMic(){
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   const btn = document.getElementById("micbtn");
@@ -869,10 +887,10 @@ function initMic(){
         }
         inp.value = base + fin + inter;
       };
-      recog.onend = () => { recOn = false; btn.classList.remove("rec"); };
-      recog.onerror = () => { recOn = false; btn.classList.remove("rec"); };
+      recog.onend = () => { recOn = false; btn.classList.remove("rec"); updateMicLabel(); };
+      recog.onerror = () => { recOn = false; btn.classList.remove("rec"); updateMicLabel(); };
       recog.start();
-      recOn = true; btn.classList.add("rec");
+      recOn = true; btn.classList.add("rec"); updateMicLabel();
     }catch(e){ btn.hidden = true; }
   });
 }
@@ -1492,6 +1510,7 @@ function chipRow(el, values, current, cb){
     const b = document.createElement("button");
     b.type = "button";
     b.className = "chipbtn" + (v === current ? " sel" : "");
+    b.setAttribute("aria-pressed", v === current ? "true" : "false");
     b.textContent = v;
     b.addEventListener("click", () => { cb(v); chipRow(el, values, v, cb); });
     el.appendChild(b);
@@ -1542,6 +1561,7 @@ function buildPickRow(){
     const b = document.createElement("button");
     b.type = "button";
     b.className = "pickbtn" + (n === arenaPick ? " sel" : "");
+    b.setAttribute("aria-pressed", n === arenaPick ? "true" : "false");
     b.textContent = n;
     b.addEventListener("click", () => { arenaPick = n; buildPickRow(); });
     el.appendChild(b);
@@ -1739,8 +1759,10 @@ async function init(){
   for(const kb of document.querySelectorAll(".kindbtn"))
     kb.addEventListener("click", () => {
       createKind = kb.dataset.kind;
-      for(const o of document.querySelectorAll(".kindbtn"))
+      for(const o of document.querySelectorAll(".kindbtn")){
         o.classList.toggle("active", o === kb);
+        o.setAttribute("aria-pressed", o === kb ? "true" : "false");
+      }
     });
   document.getElementById("generate").addEventListener("click", onGenerate);
   // Temporary owner test mode (removed at public launch): a dev key
