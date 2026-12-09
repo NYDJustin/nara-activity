@@ -157,6 +157,14 @@
   .msg.me.failed:not(:has(.notsent)){background:rgba(201,164,92,.10); border:2px dashed var(--accent2); box-shadow:0 0 0 3px rgba(227,201,138,.18)}
   .msg.me.failed.stopped{background:rgba(201,164,92,.10); border:2px dashed var(--accent2); box-shadow:0 0 0 3px rgba(227,201,138,.18)}
   .msg.me.failed:not(:has(.notsent)):not(:has(.stoppedtag))::after{content:"?"; display:flex; align-items:center; justify-content:center; width:18px; height:18px; margin-top:6px; border-radius:50%; background:var(--accent2); color:var(--accent-ink); font-size:12px; font-weight:800}
+  /* Session expired is not a failed send either, and it is not unknown like stopped: the token is gone, the message was not sent, and there is deliberately no retry button in this bubble or in its note, because resending would fail the same way and the only recovery is to close and reopen the Activity. Session timeout guidance names treating expiry as a generic or retryable error a common mistake, and the expired path must read as reauthenticate or reopen, not retry. Until this round the session class that chatFailNote has set since the stopped tag landed had no paint of its own, so a session bubble wore the full red failure treatment above (red fill, solid error border, red halo, red not-sent disc) and promised a retry that does not exist. Fresh-eyes review then pushed it further, and rightly: a pure palette swap still read as a paler failure, and the most terminal state in the list was also the quietest. The final treatment gives session channels no other state uses: a slate fill raised to .24 (the strongest fill in the list, because nothing else can proceed until this is resolved), a solid 2px border in a lighter slate #aab3c5, a double ring (a slate ring at .35 plus a thin outer gold ring at .55, the gold marking that an action is owed), the not-sent label at near full text strength #eef1f6, and its disc carrying a reopen arrow glyph on gold with a dark mark instead of the failure exclamation on red, so the state reads by shape and symbol as reopen, not retry. Placed after the stopped rules so a bubble that somehow carries both classes reads as the terminal session state. */
+  .msg.me.failed.session{background:rgba(139,147,165,.24); border:2px solid #aab3c5; box-shadow:0 0 0 3px rgba(139,147,165,.35), 0 0 0 5px rgba(227,201,138,.55)}
+  .msg.me.failed.session .notsent{color:#eef1f6}
+  .msg.me.failed.session .notsent::before{content:"↻"; background:#e3c98a; color:#171106; font-size:13px}
+  /* Bridge paint for the two session surfaces that need wiring from the function lane: a reopen tag pill inside the session bubble, in the exact slot and geometry the failed bubble gives its retry pill (48px floor, 2px border, dark translucent backing, 8px top margin) but in the gold action palette, and a session note class under the list painted in the same slate and reopen language instead of the generic error red its note still wears today. Both rules are inert until the function lane renders a .reopentag span in the session bubble and adds the session class to the chat status note, with the tag wording supplied by a new strings key from the language lane; painting them now follows the same bridge pattern the stopped treatment used before its positive class landed. */
+  .msg.me.failed.session .reopentag{display:inline-flex; align-items:center; justify-content:center; min-height:48px; box-sizing:border-box; margin-top:8px; padding:4px 14px; border-radius:999px; border:2px solid #e3c98a; color:#e3c98a; background:rgba(11,14,19,.35); font-size:13px; font-weight:700}
+  .note.session{color:#c3cedd; font-weight:700; text-align:start; border:1px solid #8b93a5; border-radius:12px; padding:12px 14px; background:rgba(139,147,165,.10)}
+  .note.session:not(:empty)::before{content:"↻"; display:inline-flex; align-items:center; justify-content:center; width:18px; height:18px; margin-inline-end:7px; border-radius:50%; background:#8b93a5; color:#0b0e13; font-weight:800; vertical-align:-3px}
   .chatempty{display:flex; flex-direction:column; gap:10px; align-items:stretch}
   .chatempty[hidden]{display:none}
   #chatlist[hidden]{display:none}
@@ -722,6 +730,11 @@
     .msg.me.failed:not(:has(.notsent))::after{background:Highlight; color:HighlightText}
     .msg.me.failed.stopped{border:2px dashed Highlight}
     .msg.me.failed.stopped .stoppedtag::before{background:Highlight; color:HighlightText}
+    .msg.me.failed.session{border:2px solid CanvasText; outline:2px solid Highlight; outline-offset:3px}
+    .msg.me.failed.session .notsent::before{background:Highlight; color:HighlightText}
+    .msg.me.failed.session .reopentag{background:ButtonFace; color:ButtonText; border:2px solid ButtonText}
+    .note.session{border:1px solid CanvasText}
+    .note.session:not(:empty)::before{background:CanvasText; color:Canvas}
     /* Fresh-eyes follow-through in the same block: every other state or indicator that was painted only with author colours, gradients, opacity, filters, or a halo loses its signal in this mode the same way, so the same explicit system remap is extended to them here. The thinking dots are three radial-gradients (a non-URL background-image, forced to none), so the slot keeps its fixed 32px width and shows three system glyphs instead; the skeleton shimmer is a gradient too, so a skeleton keeps a dashed CanvasText edge as its loading marker. The success and error notes keep their glyphs but their discs are remapped (Highlight for ok, inverted CanvasText for err, matching the failed disc above) and the error note gains the border its colour used to supply. A selected check and the switch-on check are drawn with author-coloured borders on a Highlight ground, so they are redrawn in the ground's own text colour. The invalid input keeps its data-URL icon (URL images survive) and gains a real 2px CanvasText border to replace the halo that is forced to none. The record button and the in-bubble retry keep their shapes in explicit system colours. Casino dimming is neutralised exactly as the reduced-motion block already neutralises it, because state in this mode must not be carried by fading, and a spinning reel takes a dashed Highlight border as its still marker. */
     .msg.thinking::after{content:"\25CF \25CF \25CF"; background:none; width:auto; height:auto; font-size:9px; letter-spacing:2px; color:Highlight; animation:none}
     .skel{border:1px dashed CanvasText}
@@ -1082,7 +1095,7 @@ const FALLBACK_EN = {
   create_connection_error:"Nara could not be reached, so this creation's result is not known yet. Your description is still in the box. Check your connection. It may still finish on its own and appear in your Library, so check there before making it again. Making it again uses another one of today's creations.",
   me_language:"Language", me_language_mode:"Language mode: {mode}", me_language_mode_auto:"Language mode: Auto ({name})", me_usage:"Chats today",
   download:"Download", download_named:"Download {name}", library_view:"View in Library", view3d_hint:"Drag to spin, scroll to zoom.",
-  create_done_image:"Your image is ready and saved in your Library.", create_done_audio:"Your audio is ready and saved in your Library.", create_done_model3d:"Your 3D model is ready and saved in your Library.", create_another:"Create another", create_another_named:"Create another {kind}", library_view_named:"View your {kind} in the Library", create_check_library:"Check my Library for this {kind}", create_check_found:"Found in your Library: {title}. You do not need to create this {kind} again.", create_check_not_found:"Not in your Library yet: no {kind} from this description was found. It may still finish on its own, so wait a little, then check again. Creating it again uses another one of today's creations.", create_confirm_cost:"Create this {kind} again? This is a new creation, not a retry of the first one. It uses another one of today's creations. Your description is still in the box above: check it, change it if you need to, then tap the new creation button below.", create_check_view_found:"View the found {kind}: {title}", create_check_again:"Check my Library again for this {kind}", confirm_create_costly:"Create a new {kind}, using 1 more of today's creations", confirm_back_safe:"Go back without creating again", resumebar_dismiss:"Hide this notice", create_generate_desc:"Sends your description to Nara to create. This uses one of today's creations.",
+  create_done_image:"Your image is ready and saved in your Library.", create_done_audio:"Your audio is ready and saved in your Library.", create_done_model3d:"Your 3D model is ready and saved in your Library.", create_another:"Create another", create_another_named:"Create another {kind}", library_view_named:"View your {kind} in the Library", create_check_library:"Check my Library for this {kind}", create_check_found:"Found in your Library: {title}. You do not need to create this {kind} again.", create_check_not_found:"Not in your Library yet: no {kind} from this description was found. It may still finish on its own, so wait a little, then check again. Creating it again uses another one of today's creations.", create_confirm_cost:"This is a new creation, not a retry of the first one. It uses another one of today's creations. Your description is still in the box above: check it, change it if you need to, then tap \"Create a new {kind}, using 1 more of today's creations\" below.", confirm_create_heading:"Create a new {kind}?", create_confirm_changed:"Your description changed, so this confirmation no longer applies. A new creation uses another one of today's creations. Check the new text, then tap \"Create a new {kind}, using 1 more of today's creations\" if you still want a new creation.", create_check_view_found:"View the found {kind}: {title}", create_check_again:"Check my Library again for this {kind}", confirm_create_costly:"Create a new {kind}, using 1 more of today's creations", confirm_back_safe:"Go back without creating again", resumebar_dismiss:"Hide this notice", create_generate_desc:"Sends your description to Nara to create. This uses one of today's creations.",
   me_coins:"Coins", me_moonstones:"Moonstones", me_coins_value:"Coins: {n}", me_moonstones_value:"Moonstones: {n}", me_usage_value:"Chats today: {n}",
   me_premium:"Nara Premium member", claim:"Claim daily coins",
   claim_done:"Daily coins claimed", claim_got:"You got", claim_got_amount:"Coins received: {n}", claim_button_amount:"Claim daily coins · {n}", spin_button_amount:"Spin · Bet {n} coins", arena_join_button_detail:"Join · Guess {pick} · {stake} coins",
@@ -2390,6 +2403,7 @@ function chatFailNote(payload, bubble, failures, stopped, session){
 
 /* ---------- create ---------- */
 let createKind = "image", createSeq = 0, createBusy = false, viewerCleanup = null;
+let unknownCreate = null;
 function b64ToBlob(b64, mime){
   const bin = atob(b64);
   const chunks = [];
@@ -2735,17 +2749,28 @@ function findCreatedFile(files, rawKind, promptText){
   }
   return null;
 }
-function createFailNote(msg, kindKey, promptText){
+function createFailNote(msg, kindKey, promptText, displayMsg){
   const n = document.getElementById("createstatus");
   if(!n) return;
   n.setAttribute("role", "status");
   const rawKind = kindKey === "create_audio" ? "audio" : kindKey === "create_3d" ? "model3d" : "image";
   const kindName = kindKey ? tx(kindKey) : "";
+  /* Register this unknown outcome so every resubmission door for
+     the same kind and description (the main Generate button and
+     Enter in the box, not just the Create again pill in this note)
+     routes back through this note's confirmation step instead of
+     spending another creation unguarded. showConfirm is hoisted. */
+  unknownCreate = {kind: rawKind, prompt: String(promptText || "").trim(), confirm: showConfirm};
   n.className = "note err withretry";
   const span = document.createElement("span");
   span.tabIndex = -1;
-  function render(text, buttons, focusEl){
+  function render(text, buttons, focusEl, headingText){
     n.textContent = "";
+    if(headingText){
+      const h = document.createElement("strong");
+      h.textContent = headingText;
+      n.appendChild(h);
+    }
     span.textContent = text;
     n.appendChild(span);
     for(const b of buttons) n.appendChild(b);
@@ -2792,14 +2817,15 @@ function createFailNote(msg, kindKey, promptText){
            note returns, and focus moves to the box itself: the edit
            is now the live text, and the visitor can see and act on
            it there instead of wondering where the step went. */
-        createFailNote(msg, kindKey, promptText);
+        createFailNote(msg, kindKey, promptText, tx("create_confirm_changed", {kind: kindName}));
         const pb = document.getElementById("prompt");
         if(pb){ try{ pb.focus({preventScroll: false}); }catch(e){ try{ pb.focus(); }catch(e2){} } }
         return;
       }
+      unknownCreate = null;
       onGenerate();
     });
-    render(tx("create_confirm_cost", {kind: kindName}), [back, confirm], back);
+    render(tx("create_confirm_cost", {kind: kindName}), [back, confirm], back, tx("confirm_create_heading", {kind: kindName}));
   }
   async function runCheck(){
     const busy = makeBtn("primary", tx("create_check_library", {kind: kindName}), () => {});
@@ -2830,7 +2856,7 @@ function createFailNote(msg, kindKey, promptText){
       ]);
     }
   }
-  render(msg, [
+  render(displayMsg || msg, [
     makeBtn("primary", tx("create_check_library", {kind: kindName}), runCheck),
     createBtn()
   ]);
@@ -2845,6 +2871,10 @@ async function onGenerate(){
     return;
   }
   if(createBusy) return;
+  if(unknownCreate && unknownCreate.kind === createKind && unknownCreate.prompt === prompt){
+    unknownCreate.confirm();
+    return;
+  }
   if(lastCreateDoneKey === createKind + "\n" + prompt && document.getElementById("result").children.length){
     setNote("createstatus", "ok", tx("create_done_" + createKind));
     const t = document.getElementById("resulttitle");
@@ -2883,6 +2913,7 @@ async function onGenerate(){
       return keep;
     });
     if(seq !== createSeq) return;
+    if(unknownCreate && unknownCreate.kind === kind && unknownCreate.prompt === prompt) unknownCreate = null;
     setNote("createstatus", "ok", tx("create_done_" + kind));
     lastCreateDoneKey = kind + "\n" + prompt;
     hideCreateBar();
