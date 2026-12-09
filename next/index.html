@@ -32,7 +32,7 @@
     --bg:#0b0e13; --surface:#14181f; --surface-alt:#1c212b; --panel2:#10131a;
     --border:rgba(255,255,255,.09); --text:#edf0f5; --muted:#a9b5c6; --placeholder:#8595ad;
     --accent:#c9a45c; --accent-ink:#171106; --accent2:#e3c98a;
-    --ok:#7be3a8; --err:#e06c5b;
+    --ok:#7be3a8; --err:#e06c5b; --status-disc:18px; --status-glyph:12px;
     --font-disp:"Oswald","Oswald Fallback","Plus Jakarta Sans","Jakarta Fallback","Segoe UI",sans-serif;
     --sai-top:var(--discord-safe-area-inset-top, env(safe-area-inset-top, 0px));
     --sai-right:var(--discord-safe-area-inset-right, env(safe-area-inset-right, 0px));
@@ -107,9 +107,10 @@
   button.hibtn:disabled{opacity:.55; cursor:default}
   .note{margin-top:14px; font-size:14px; line-height:1.5; color:#c3cedd; min-height:20px; text-align:center}
   .note.ok{color:var(--ok)} .note.err{color:var(--err)}
+  /* Status discs (round 79, visual lane): the 18px success, error, stopped and session discs are drawn icons on a 24 grid with a 12px live area and a bold stroke for their small size, not font glyphs (check, exclamation, question and refresh characters) whose weight and optical size change with the platform font. The disc colour still carries the state and the wording beside it carries the meaning, following the Atlassian iconography pattern of small status icons beside field validation text. */
   .note.ok,.note.err{font-weight:700}
-  .note.ok:not(:empty)::before{content:"\2713"; display:inline-flex; align-items:center; justify-content:center; width:18px; height:18px; margin-inline-end:7px; border-radius:50%; background:var(--ok, #7be3a8); color:var(--accent-ink); font-weight:800; vertical-align:-3px}
-  .note.err:not(:empty)::before{content:"!"; display:inline-flex; align-items:center; justify-content:center; width:18px; height:18px; margin-inline-end:7px; border-radius:50%; background:var(--err, #e06c5b); color:#fff; font-weight:800; vertical-align:-3px}
+  .note.ok:not(:empty)::before{content:""; display:inline-flex; width:var(--status-disc); height:var(--status-disc); margin-inline-end:7px; border-radius:50%; background-color:var(--ok, #7be3a8); background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20d%3D%27M5%2013l4%204L19%207%27%20fill%3D%27none%27%20stroke%3D%27%23171106%27%20stroke-width%3D%273%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%2F%3E%3C%2Fsvg%3E"); background-size:var(--status-glyph); background-position:center; background-repeat:no-repeat; vertical-align:-3px}
+  .note.err:not(:empty)::before{content:""; display:inline-flex; width:var(--status-disc); height:var(--status-disc); margin-inline-end:7px; border-radius:50%; background-color:var(--err, #e06c5b); background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20d%3D%27M12%205.5V13%27%20fill%3D%27none%27%20stroke%3D%27%23fff%27%20stroke-width%3D%273%27%20stroke-linecap%3D%27round%27%2F%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2717%27%20r%3D%271.7%27%20fill%3D%27%23fff%27%2F%3E%3C%2Fsvg%3E"); background-size:var(--status-glyph); background-position:center; background-repeat:no-repeat; vertical-align:-3px}
   .note.working{position:relative; color:var(--text); font-size:15px; font-weight:600; padding-bottom:15px}
   .note.working::before{content:""; position:absolute; left:50%; bottom:3px; width:176px; height:4px; border-radius:99px; transform:translateX(-50%); background:rgba(255,255,255,.08)}
   .note.working::after{content:""; position:absolute; left:50%; bottom:3px; width:58px; height:4px; border-radius:99px; background:var(--accent2, #e3c98a); animation:workingBar 1.1s ease-in-out infinite alternate}
@@ -145,26 +146,26 @@
   .msg.me.failed{border:2px solid var(--err); background:rgba(224,108,91,.22); padding:9px 12px; box-shadow:0 0 0 3px rgba(224,108,91,.25)}
   /* The not-sent label inside a failed bubble gets the same second signal the error notes already use (the .note.err warning disc: a white mark on an 18px error disc), because at the stronger failed fill the plain var(--err) label colour falls below the 4.5 to 1 floor for its 13px bold text. Inside the failed bubble only, the label lifts to #f2a090 (about 6.4 to 1 on the composited failed fill), becomes a flex row, and carries the disc, so the state reads by shape and wording, not by red alone. */
   .msg.me.failed .notsent{color:#f2a090; display:flex; align-items:center; gap:6px; margin-top:6px}
-  .msg.me.failed .notsent::before{content:"!"; flex:none; display:inline-flex; align-items:center; justify-content:center; width:18px; height:18px; border-radius:50%; background:var(--err); color:#fff; font-size:12px; font-weight:800}
+  .msg.me.failed .notsent::before{content:""; flex:none; display:inline-flex; width:var(--status-disc); height:var(--status-disc); border-radius:50%; background-color:var(--err); background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20d%3D%27M12%205.5V13%27%20fill%3D%27none%27%20stroke%3D%27%23fff%27%20stroke-width%3D%273%27%20stroke-linecap%3D%27round%27%2F%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2717%27%20r%3D%271.7%27%20fill%3D%27%23fff%27%2F%3E%3C%2Fsvg%3E"); background-size:var(--status-glyph); background-position:center; background-repeat:no-repeat}
   .msg .notsent{display:block; margin-top:4px; font-size:13px; line-height:1.4; font-weight:700; color:var(--err)}
   .msg .stoppedtag{display:block; margin-top:4px; font-size:13px; line-height:1.4; font-weight:700; color:var(--accent2)}
   .msg.me.failed.stopped .stoppedtag{color:var(--accent2); display:flex; align-items:center; gap:6px; margin-top:6px}
-  .msg.me.failed.stopped .stoppedtag::before{content:"?"; flex:none; display:inline-flex; align-items:center; justify-content:center; width:18px; height:18px; border-radius:50%; background:var(--accent2); color:var(--accent-ink); font-size:12px; font-weight:800}
+  .msg.me.failed.stopped .stoppedtag::before{content:""; flex:none; display:inline-flex; width:var(--status-disc); height:var(--status-disc); border-radius:50%; background-color:var(--accent2); background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20d%3D%27M9.2%209.4A2.9%202.9%200%201%201%2012%2012.5c-.9.4-1.2%201-1.2%202%27%20fill%3D%27none%27%20stroke%3D%27%23171106%27%20stroke-width%3D%272.6%27%20stroke-linecap%3D%27round%27%2F%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2717.4%27%20r%3D%271.6%27%20fill%3D%27%23171106%27%2F%3E%3C%2Fsvg%3E"); background-size:var(--status-glyph); background-position:center; background-repeat:no-repeat}
   .msg.me.failed .chatretry{display:block; margin-top:8px}
   /* The retry button inside a failed bubble is the one element its visitor must find and tap, but it inherited the plain var(--err) text and border on a transparent background over the failed fill, the same combination this file already measured below the 4.5 to 1 floor for the not-sent label and lifted to #f2a090. The button now meets the standard its own label set: text and border in #f2a090, bold, a 2px border matching the bubble own failure border (the shared retry pill is border-box with a 48px floor, so the thicker border does not grow it), and a dark translucent backing that lifts the contrast further. Its display returns to the pill inline-flex centering the shared class defines everywhere else, instead of a full width block stretch, and the shared 10px side margin is zeroed so the pill aligns with the label row above it. This rule only paints the in-bubble button; the same action in the note under the list sits on the page surface, where the plain error colour already passes. */
   .msg.me.failed .chatretry{display:inline-flex; margin-top:8px; margin-left:0; margin-inline-start:0; color:#f2a090; border:2px solid #f2a090; font-weight:700; background:rgba(11,14,19,.35)}
   /* Stopped waiting is not a failed send: chatFailNote adds the failed class for the stopped state too, but no not-sent tag (the message did go through, and its own copy says Nara may still finish the reply, it just will not appear here), so the red fill, solid error border, and red halo above claim a certainty the state does not have and make a stopped bubble indistinguishable from a real failure in a scan down the list. Delivery-state systems give every state its own visibly different mark (sending gets a clock, failure gets the error treatment, never the same paint for both). The stopped bubble is selected exactly, a failed bubble carrying no not-sent tag, and repainted as outcome unknown: the gold fill drops to .10, deliberately below the normal own-message .16 so the stopped bubble never shares the exact success paint at scanning distance, the border becomes a 2px dashed gold (dashed reads as provisional where the solid error border reads as final, and the padding compensation from the failed rule already fits the same 2px width), the red halo is replaced by a soft gold one, and a gold question disc in the same 18px disc language as the error disc sits under the text, so the state reads by shape and symbol, not by red alone. No wording is added here: the stopped note under the list already carries the explanation in the visitor language. */
   .msg.me.failed:not(:has(.notsent)){background:rgba(201,164,92,.10); border:2px dashed var(--accent2); box-shadow:0 0 0 3px rgba(227,201,138,.18)}
   .msg.me.failed.stopped{background:rgba(201,164,92,.10); border:2px dashed var(--accent2); box-shadow:0 0 0 3px rgba(227,201,138,.18)}
-  .msg.me.failed:not(:has(.notsent)):not(:has(.stoppedtag))::after{content:"?"; display:flex; align-items:center; justify-content:center; width:18px; height:18px; margin-top:6px; border-radius:50%; background:var(--accent2); color:var(--accent-ink); font-size:12px; font-weight:800}
+  .msg.me.failed:not(:has(.notsent)):not(:has(.stoppedtag))::after{content:""; display:flex; width:var(--status-disc); height:var(--status-disc); margin-top:6px; border-radius:50%; background-color:var(--accent2); background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20d%3D%27M9.2%209.4A2.9%202.9%200%201%201%2012%2012.5c-.9.4-1.2%201-1.2%202%27%20fill%3D%27none%27%20stroke%3D%27%23171106%27%20stroke-width%3D%272.6%27%20stroke-linecap%3D%27round%27%2F%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2717.4%27%20r%3D%271.6%27%20fill%3D%27%23171106%27%2F%3E%3C%2Fsvg%3E"); background-size:var(--status-glyph); background-position:center; background-repeat:no-repeat}
   /* Session expired is not a failed send either, and it is not unknown like stopped: the token is gone, the message was not sent, and there is deliberately no retry button in this bubble or in its note, because resending would fail the same way and the only recovery is to close and reopen the Activity. Session timeout guidance names treating expiry as a generic or retryable error a common mistake, and the expired path must read as reauthenticate or reopen, not retry. Until this round the session class that chatFailNote has set since the stopped tag landed had no paint of its own, so a session bubble wore the full red failure treatment above (red fill, solid error border, red halo, red not-sent disc) and promised a retry that does not exist. Fresh-eyes review then pushed it further, and rightly: a pure palette swap still read as a paler failure, and the most terminal state in the list was also the quietest. The final treatment gives session channels no other state uses: a slate fill raised to .24 (the strongest fill in the list, because nothing else can proceed until this is resolved), a solid 2px border in a lighter slate #aab3c5, a double ring (a slate ring at .35 plus a thin outer gold ring at .55, the gold marking that an action is owed), the not-sent label at near full text strength #eef1f6, and its disc carrying a reopen arrow glyph on gold with a dark mark instead of the failure exclamation on red, so the state reads by shape and symbol as reopen, not retry. Placed after the stopped rules so a bubble that somehow carries both classes reads as the terminal session state. */
   .msg.me.failed.session{background:rgba(139,147,165,.24); border:2px solid #aab3c5; box-shadow:0 0 0 3px rgba(139,147,165,.35), 0 0 0 5px rgba(227,201,138,.55)}
   .msg.me.failed.session .notsent{color:#eef1f6}
-  .msg.me.failed.session .notsent::before{content:"↻"; background:#e3c98a; color:#171106; font-size:13px}
+  .msg.me.failed.session .notsent::before{content:""; background-color:#e3c98a; background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20d%3D%27M19.5%2012a7.5%207.5%200%201%201-2.2-5.2M19.5%203.5v4h-4%27%20fill%3D%27none%27%20stroke%3D%27%23171106%27%20stroke-width%3D%272.6%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%2F%3E%3C%2Fsvg%3E")}
   /* Bridge paint for the two session surfaces that need wiring from the function lane: a reopen tag pill inside the session bubble, in the exact slot and geometry the failed bubble gives its retry pill (48px floor, 2px border, dark translucent backing, 8px top margin) but in the gold action palette, and a session note class under the list painted in the same slate and reopen language instead of the generic error red its note still wears today. Both rules are inert until the function lane renders a .reopentag span in the session bubble and adds the session class to the chat status note, with the tag wording supplied by a new strings key from the language lane; painting them now follows the same bridge pattern the stopped treatment used before its positive class landed. */
   .msg.me.failed.session .reopentag{display:inline-flex; align-items:center; justify-content:center; min-height:48px; box-sizing:border-box; margin-top:8px; padding:4px 14px; border-radius:999px; border:2px solid #e3c98a; color:#e3c98a; background:rgba(11,14,19,.35); font-size:13px; font-weight:700}
   .note.session{color:#c3cedd; font-weight:700; text-align:start; border:1px solid #8b93a5; border-radius:12px; padding:12px 14px; background:rgba(139,147,165,.10)}
-  .note.session:not(:empty)::before{content:"↻"; display:inline-flex; align-items:center; justify-content:center; width:18px; height:18px; margin-inline-end:7px; border-radius:50%; background:#8b93a5; color:#0b0e13; font-weight:800; vertical-align:-3px}
+  .note.session:not(:empty)::before{content:""; display:inline-flex; width:var(--status-disc); height:var(--status-disc); margin-inline-end:7px; border-radius:50%; background-color:#e3c98a; background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20d%3D%27M19.5%2012a7.5%207.5%200%201%201-2.2-5.2M19.5%203.5v4h-4%27%20fill%3D%27none%27%20stroke%3D%27%23171106%27%20stroke-width%3D%272.6%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%2F%3E%3C%2Fsvg%3E"); background-size:var(--status-glyph); background-position:center; background-repeat:no-repeat; vertical-align:-3px}
   .chatempty{display:flex; flex-direction:column; gap:10px; align-items:stretch}
   .chatempty[hidden]{display:none}
   #chatlist[hidden]{display:none}
@@ -227,7 +228,7 @@
   .row input:focus{border-color:var(--accent)}
   .row input[aria-invalid="true"]{border-color:var(--err); box-shadow:0 0 0 1px var(--err)}
   /* The invalid state was colour alone: a red border and ring on a field whose error note sits elsewhere on the panel, so a visitor who cannot separate the red from the gold focus colour got no second signal inside the field itself. Material 3 text fields strongly recommend an error icon as that second indicator. The invalid field now carries a filled error disc at its inline end with room reserved for it, so typed text never runs under the icon; the disc mirrors in RTL like the select chevron does. */
-  .row input[aria-invalid="true"]{padding-inline-end:40px; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='10' fill='%23e06c5b'/%3E%3Cpath d='M12 7v6M12 16.5v.5' stroke='white' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 12px center; background-size:20px 20px}
+  .row input[aria-invalid="true"]{padding-inline-end:40px; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%23e06c5b'/%3E%3Cpath d='M12 6v6.5' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='12' cy='16.8' r='1.8' fill='white'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 12px center; background-size:18px 18px}
   [dir="rtl"] .row input[aria-invalid="true"]{background-position:left 12px center}
   #createinputerror, #chatinputerror{text-align:start}
   button.primary{
@@ -763,23 +764,23 @@
     .msg.me{border:2px solid Highlight}
     /* The two Chat delivery states built after this forced-colors system (failed in round 62, stopped in round 65) paint their distinction in author colours and a halo: a red fill, solid error border, and red halo for a real failure, a gold fill, dashed gold border, and gold halo for a stopped wait whose outcome is unknown. Forced colors strips all of that at paint time (author colours are replaced from the system palette and box-shadow is forced to none), and the generic own-bubble rule above then gives a failed bubble the exact same solid Highlight border as a normal sent bubble, so failure is carried only by its label text. Each state is remapped to system colours the author names explicitly, which forced colors honours as written: failure takes a solid CanvasText border with its warning disc inverted (CanvasText disc, Canvas mark), and the stopped bubble keeps its one surviving signal, the dashed style, now in explicit Highlight with its question disc in Highlight and HighlightText, so sent, failed, and stopped stay three visibly different shapes in this mode too. */
     .msg.me.failed{border:2px solid CanvasText}
-    .msg.me.failed .notsent::before{background:CanvasText; color:Canvas}
+    .msg.me.failed .notsent::before{background:CanvasText; color:Canvas; background-image:none; content:"!"; align-items:center; justify-content:center; font-size:11px; font-weight:800}
     .msg.me.failed:not(:has(.notsent)){border:2px dashed Highlight}
-    .msg.me.failed:not(:has(.notsent))::after{background:Highlight; color:HighlightText}
+    .msg.me.failed:not(:has(.notsent))::after{background:Highlight; color:HighlightText; background-image:none; content:"?"; align-items:center; justify-content:center; font-size:11px; font-weight:800}
     .msg.me.failed.stopped{border:2px dashed Highlight}
-    .msg.me.failed.stopped .stoppedtag::before{background:Highlight; color:HighlightText}
+    .msg.me.failed.stopped .stoppedtag::before{background:Highlight; color:HighlightText; background-image:none; content:"?"; align-items:center; justify-content:center; font-size:11px; font-weight:800}
     .msg.me.failed.session{border:2px solid CanvasText; outline:2px solid Highlight; outline-offset:3px}
-    .msg.me.failed.session .notsent::before{background:Highlight; color:HighlightText}
+    .msg.me.failed.session .notsent::before{background:Highlight; color:HighlightText; background-image:none; content:"\21BB"; align-items:center; justify-content:center; font-size:11px; font-weight:800}
     .msg.me.failed.session .reopentag{background:ButtonFace; color:ButtonText; border:2px solid ButtonText}
     .note.session{border:1px solid CanvasText}
-    .note.session:not(:empty)::before{background:CanvasText; color:Canvas}
+    .note.session:not(:empty)::before{background:CanvasText; color:Canvas; background-image:none; content:"\21BB"; align-items:center; justify-content:center; font-size:11px; font-weight:800}
     /* Fresh-eyes follow-through in the same block: every other state or indicator that was painted only with author colours, gradients, opacity, filters, or a halo loses its signal in this mode the same way, so the same explicit system remap is extended to them here. The thinking dots are three radial-gradients (a non-URL background-image, forced to none), so the slot keeps its fixed 32px width and shows three system glyphs instead; the skeleton shimmer is a gradient too, so a skeleton keeps a dashed CanvasText edge as its loading marker. The success and error notes keep their glyphs but their discs are remapped (Highlight for ok, inverted CanvasText for err, matching the failed disc above) and the error note gains the border its colour used to supply. A selected check and the switch-on check are drawn with author-coloured borders on a Highlight ground, so they are redrawn in the ground's own text colour. The invalid input keeps its data-URL icon (URL images survive) and gains a real 2px CanvasText border to replace the halo that is forced to none. The record button and the in-bubble retry keep their shapes in explicit system colours. Casino dimming is neutralised exactly as the reduced-motion block already neutralises it, because state in this mode must not be carried by fading, and a spinning reel takes a dashed Highlight border as its still marker. */
     .msg.thinking::after{content:"\25CF \25CF \25CF"; background:none; width:auto; height:auto; font-size:9px; letter-spacing:2px; color:Highlight; animation:none}
     .skel{border:1px dashed CanvasText}
     .skel::after{display:none}
     .hero .spark{display:none}
-    .note.ok:not(:empty)::before{background:Highlight; color:HighlightText}
-    .note.err:not(:empty)::before{background:CanvasText; color:Canvas}
+    .note.ok:not(:empty)::before{background:Highlight; color:HighlightText; background-image:none; content:"\2713"; align-items:center; justify-content:center; font-size:11px; font-weight:800}
+    .note.err:not(:empty)::before{background:CanvasText; color:Canvas; background-image:none; content:"!"; align-items:center; justify-content:center; font-size:11px; font-weight:800}
     .note.err{border:1px solid CanvasText}
     .chipbtn.sel::after,.pickbtn.sel::after{background:HighlightText}
     .switch.on i::after{background:HighlightText}
@@ -854,7 +855,7 @@
     .msg.me{border-color:rgba(201,164,92,.75); background:rgba(201,164,92,.24)}
     .msg.me.failed{background:rgba(224,108,91,.34); box-shadow:0 0 0 3px rgba(255,157,143,.5)}
     .msg.me.failed .notsent, .msg.me.failed .chatretry{color:#ffc4b8; border-color:#ffc4b8}
-    .note.err:not(:empty)::before, .msg.me.failed .notsent::before{background:#7a1f14; color:#fff}
+    .note.err:not(:empty)::before, .msg.me.failed .notsent::before{background-color:#7a1f14; color:#fff}
     .msg.me.failed.stopped, .msg.me.failed:not(:has(.notsent)){background:rgba(201,164,92,.18); border-color:#f2cd7e; box-shadow:0 0 0 3px rgba(227,201,138,.45)}
     .msg.me.failed .stoppedtag{color:#f2cd7e}
     .note{color:#e6ecf4}
@@ -863,10 +864,10 @@
     @keyframes thinkingWave{0%,100%{background:radial-gradient(circle at 4px 50%, rgba(227,201,138,1) 3.5px, rgba(227,201,138,0) 4.5px), radial-gradient(circle at 16px 50%, rgba(227,201,138,.75) 3.5px, rgba(227,201,138,0) 4.5px), radial-gradient(circle at 28px 50%, rgba(227,201,138,.75) 3.5px, rgba(227,201,138,0) 4.5px)}33%{background:radial-gradient(circle at 4px 50%, rgba(227,201,138,.75) 3.5px, rgba(227,201,138,0) 4.5px), radial-gradient(circle at 16px 50%, rgba(227,201,138,1) 3.5px, rgba(227,201,138,0) 4.5px), radial-gradient(circle at 28px 50%, rgba(227,201,138,.75) 3.5px, rgba(227,201,138,0) 4.5px)}66%{background:radial-gradient(circle at 4px 50%, rgba(227,201,138,.75) 3.5px, rgba(227,201,138,0) 4.5px), radial-gradient(circle at 16px 50%, rgba(227,201,138,.75) 3.5px, rgba(227,201,138,0) 4.5px), radial-gradient(circle at 28px 50%, rgba(227,201,138,1) 3.5px, rgba(227,201,138,0) 4.5px)}}
     /* The session-ended state was built after this contrast block (round 68) and paints entirely in hard-coded mid slate (#8b93a5 border, #aab3c5 ring, #c3cedd text) that no variable in this block lifts, while the failed state beside it brightens through var(--err) above. A visitor who asked for more contrast therefore gets the most terminal Chat state at normal strength, relatively dimmer than every state around it. It is lifted explicitly here, following the same pattern as the error and muted lifts above: border and note frame to the bright slate the label already uses, fill stronger, and the reopen disc and tag stay gold so the state keeps its own hue. */
     .msg.me.failed.session{border-color:#c3cedd; background:rgba(139,147,165,.34); box-shadow:0 0 0 3px rgba(195,206,221,.5), 0 0 0 5px rgba(227,201,138,.7)}
-    .msg.me.failed.session .notsent::before{background:#f2cd7e}
+    .msg.me.failed.session .notsent::before{background-color:#f2cd7e}
     .msg.me.failed.session .reopentag{color:#f2cd7e; border-color:#f2cd7e; background:rgba(11,14,19,.6)}
     .note.session{border-color:#c3cedd; color:#eef1f6; background:rgba(139,147,165,.16)}
-    .note.session:not(:empty)::before{background:#c3cedd}
+    .note.session:not(:empty)::before{background-color:#c3cedd}
   }
   @media (prefers-reduced-transparency: reduce){
     *{backdrop-filter:none !important; -webkit-backdrop-filter:none !important}
@@ -1048,7 +1049,7 @@
       <div id="chatempty" class="note chatempty"><h2 id="chatemptytitle" class="chatemptytitle">What can I help you with?</h2><div id="chatemptytext">No messages yet. Say hi to Nara to start.</div><div id="chatstarters" role="group" aria-labelledby="chatstarterslabel" aria-describedby="chatstartersendnote"><h3 id="chatstarterslabel">Tap to send one now:</h3><button type="button" class="chipbtn starterbtn" data-starter="chat_starter_1" aria-describedby="chatstarterdesc1">Tell me a short fun fact about the Moon</button><span class="sr-only" id="chatstarterdesc1" data-desc="chat_starter_1_desc">Sends right away. Nara replies with a short fun fact about the Moon.</span><button type="button" class="chipbtn starterbtn" data-starter="chat_starter_2" aria-describedby="chatstarterdesc2">Make an image of a starry night</button><span class="sr-only" id="chatstarterdesc2" data-desc="chat_starter_2_desc">Sends right away. Nara makes an image of a starry night in the chat.</span><button type="button" class="chipbtn starterbtn" data-starter="chat_starter_3" aria-describedby="chatstarterdesc3">Start a word chain game with me</button><span class="sr-only" id="chatstarterdesc3" data-desc="chat_starter_3_desc">Sends right away. Nara starts a word chain game with you.</span><div id="chatstartersendnote" class="hint">Choosing a suggestion sends that message to Nara right away. It does not fill the box for editing.</div></div><div id="chatemptycap">Your AI companion for Discord. Chat with me in 19 languages, ask me to create images, audio and 3D models, play games, and I will remember what matters to you, privately in your DMs.</div></div>
       <div id="chatlist" role="log" aria-live="polite" hidden></div>
       <div class="note" id="chatstatus" role="status" aria-live="polite"></div>
-      <div id="attachprev" hidden><img id="attachimg" alt="" width="94" height="94" loading="lazy" decoding="async"><button id="attachx" type="button" aria-label="Remove attached image">&#215;</button><div id="attachname" style="margin-top:6px; font-size:12px; line-height:1.35; color:var(--muted); max-width:220px; overflow-wrap:anywhere"></div><div class="toolcap" id="attachxcap" style="text-align:start; margin-top:4px">Remove attached image</div></div>
+      <div id="attachprev" role="group" aria-labelledby="attachname" aria-describedby="attachsize attachformat attachsentas" hidden><img id="attachimg" alt="" width="94" height="94" loading="lazy" decoding="async"><button id="attachx" type="button" aria-label="Remove attached image">&#215;</button><div id="attachname" style="margin-top:6px; font-size:12px; line-height:1.35; color:var(--muted); max-width:220px; overflow-wrap:anywhere"></div><div id="attachsize" style="margin-top:2px; font-size:12px; line-height:1.35; color:var(--muted); max-width:220px"></div><div id="attachformat" style="margin-top:2px; font-size:12px; line-height:1.35; color:var(--muted); max-width:220px"></div><div id="attachsentas" style="margin-top:4px; font-size:12px; line-height:1.35; color:var(--muted); max-width:220px">Sent as a smaller JPEG. If the image was animated, only its first frame is sent.</div><div class="toolcap" id="attachxcap" style="text-align:start; margin-top:4px">Remove attached image</div></div>
       <label class="createlabel" id="chatinputlabel" for="chatinput">Your message to Nara</label>
       <div class="row" style="margin-top:0">
         <!-- Attach is image only here, unlike the Discord composer plus that attaches any file, so its glyph is a picture (frame, sun, ridge) in the same inline 24 grid stroke 2 as the microphone beside it, matching its Attach image caption, not a plus that reads as add or create. -->
@@ -1059,7 +1060,7 @@
       </div>
       <div class="note err" id="chatinputerror" role="alert" hidden></div>
       <div class="hint" id="chatexamplehint" style="text-align:start" hidden></div>
-      <input id="chatfile" type="file" accept="image/*" hidden>
+      <input id="chatfile" type="file" accept=".png,.jpg,.jpeg,.webp,.gif,image/png,image/jpeg,image/webp,image/gif" hidden>
     </div>
 
     <div id="panel-create" class="panel" role="tabpanel" aria-labelledby="tabbtn-create" tabindex="-1" hidden>
@@ -1207,7 +1208,7 @@ const FALLBACK_EN = {
   chat_empty:"No messages yet. Say hi to Nara to start.", chat_empty_input:"Write a message first, or tap one of the suggestions above to send it right away.", retry_send:"Send again", session_error:"Your session has expired. A message you were sending did not go through. Copy anything you typed before you close, so you do not lose it. Your coins and creations are safe. Then close this Activity and open it again from Discord.", offline_error:"You seem to be offline. What you wrote is still here. Reconnect, then try again.",
   chat_empty_title:"What can I help you with?", chat_starters_label:"Tap to send one now:", chat_starter_send_note:"Choosing a suggestion sends that message to Nara right away. It does not fill the box for editing.", chat_starter_1_desc:"Sends right away. Nara replies with a short fun fact about the Moon.", chat_starter_2_desc:"Sends right away. Nara makes an image of a starry night in the chat.", chat_starter_3_desc:"Sends right away. Nara starts a word chain game with you.", chat_starter_1:"Tell me a short fun fact about the Moon", chat_starter_2:"Make an image of a starry night", chat_starter_3:"Start a word chain game with me", chat_not_sent:"Not sent yet. Tap Send again to resend this message.", chat_session_tag:"Session ended", chat_reopen_tag:"Close and reopen", chat_session_safe:"This message was not sent. Copy it before you close, so you do not lose it.", chat_stopped_tag:"Stopped waiting", chat_stopped:"You stopped waiting. Nara may still finish this reply, but it will not appear here. Your message is still in the chat above. Send again only if you want to ask a second time.", chat_cancel:"Stop waiting", chat_failed_twice:"Nara still could not reply after another try. Your message is still in the chat above. Check your connection, or try again later.",
   mic_error_blocked:"Voice input is blocked. Allow microphone access in your browser or Discord settings, then tap the microphone again, or type your message instead.", mic_error_audio:"No microphone could be used. Check that a microphone is connected and not in use by another app, or type your message instead.", mic_error_network:"Voice input needs a connection to its speech service. Reconnect, then try again, or type your message instead.", mic_error_language:"Voice input does not work in this language yet, even though the rest of this screen does. Type your message instead, or switch language and try the microphone again.", mic_error_service:"Voice input is not allowed by this browser or device, even though your microphone permission is on. Type your message instead.", mic_error_aborted:"Voice input stopped before anything was written. Tap the microphone to try again, or type your message instead.", mic_no_speech:"Nothing was heard. Check that your microphone is not muted and is the one selected, move a little closer, and try again, or type your message instead.", mic_listening:"Listening. Speak now.", mic_unsupported:"Voice input is not available in this browser. Type your message instead.", mic_ready:"Stopped. Your words are in the box. Check them, fix anything that looks wrong, then tap Send message. Nothing was sent yet.", mic_prompt:"Your browser is asking about the microphone. Tap Allow, then speak.", mic_error:"Voice input did not start. Check your microphone permission in your browser or Discord settings, or type your message instead.", mic_error_grammar:"Voice input could not process that phrasing. Try a shorter sentence, or type your message instead.", mic_error_unknown:"Voice input did not start. Tap the microphone to try again, or type your message instead.",
-  attach_error:"The image \"{name}\" could not be read, so it was not attached. Your message and any image already attached are still here. Pick a different image, or tap Attach image to try the same one again.", attach_unsupported:"\"{name}\" is not an image this browser can attach. Pick a PNG, JPEG, WebP, or GIF image instead. Your message and any image already attached are still here.", attach_too_large:"\"{name}\" is too large to attach. Images up to 20 MB can be attached. Pick a smaller image. Your message and any image already attached are still here.",
+  attach_error:"The image \"{name}\" could not be read, so it was not attached. Your message and any image already attached are still here. Pick a different image, or tap \"Attach image\" to try the same one again.", attach_unsupported:"\"{name}\" could not be attached as an image in this browser. Pick a PNG, JPEG, WebP, or GIF image instead. Your message and any image already attached are still here.", attach_sent_as:"Sent as a smaller JPEG. If the image was animated, only its first frame is sent.", attach_file_size:"Size: {size}", attach_file_format:"Format: {type}", attach_too_large:"\"{name}\" is too large to attach. Images up to 20 MB can be attached. Pick a smaller image. Your message and any image already attached are still here.",
   working_resumed_checking:"Welcome back. Nara is still working on the reply to your message above, and she is checking on it again now. The time you were away does not count toward the wait, your message is still here, and you do not need to do anything.", working_resumed_create:"Welcome back. Nara is still working on your {kind} from your description, and she is checking on it again now. You do not need to do anything. The finished result will be saved in your Library.", working_resumed_view:"Welcome back. Nara is checking on your creation again now. The time you were away does not count toward the wait, and you do not need to do anything. Your creation is still saved in your Library.", job_timeout_view:"This opening did not finish in time, so this page is no longer waiting. Nothing is lost: your creation is still saved in your Library. Tap \"Keep waiting for this creation\" to keep waiting for the same creation to open: waiting more does not use any of today's creations. Or tap \"Stop waiting\": you can open this creation again later from your Library.", view_stopped:"You stopped waiting. This page is no longer waiting to open this creation. Your creation is still saved in your Library, and opening it again does not use any of today's creations.", job_expired_note:"This wait has ended and Nara cannot reconnect to it. Nothing here was sent, spun, joined, or claimed a second time. For coins, your balance is the final record: check it in the Casino or the Me panel before trying again.", chat_background_note:"You can open another tab or minimise Discord now. Your message stays in the chat above. Come back to this tab to see the reply here: if you stop waiting, a finished reply will not appear here.", create_background_note:"You can open another tab now. This creation keeps running, and the finished result will be saved in your Library.",
   tab_home:"Home", hub_enter:"Enter", hub_open:"Open {screen}",
   hub_chat_sub:"Talk with Nara, she remembers you",
@@ -1318,6 +1319,9 @@ function applyStrings(){
   updateBackLabels();
   document.getElementById("attachx").setAttribute("aria-label", tx("a11y_remove_attachment"));
   document.getElementById("attachxcap").textContent = tx("a11y_remove_attachment");
+  document.getElementById("attachsentas").textContent = tx("attach_sent_as");
+  renderAttachMeta();
+  if(lastAttachError){ const n2 = document.getElementById("chatstatus"); if(n2){ n2.setAttribute("role", "alert"); setNote("chatstatus", "err", tx(lastAttachError.kind, {name: lastAttachError.name})); } }
   document.getElementById("attachbtn").setAttribute("aria-label", tx("a11y_attach_image"));
   document.getElementById("attachcap").textContent = tx("attach_image_caption");
   document.getElementById("miccap").textContent = tx("voice_input_caption");
@@ -2270,6 +2274,9 @@ function clearPendingImg(){
   document.getElementById("chatfile").value = "";
   const nm = document.getElementById("attachname");
   if(nm) nm.textContent = "";
+  document.getElementById("attachimg").alt = "";
+  pendingAttachMeta = null;
+  renderAttachMeta();
 }
 /* Attaching an image used to fail silently: a file the browser
    could not decode (a corrupt image, or a format this browser
@@ -2284,17 +2291,20 @@ function clearPendingImg(){
    as they were, so the visitor can pick a different image or try
    the same one again. */
 let attachErr = false;
+let lastAttachError = null;
 const ATTACH_TYPES = ["image/png", "image/jpeg", "image/webp", "image/gif"];
 const ATTACH_EXTS = [".png", ".jpg", ".jpeg", ".webp", ".gif"];
 const ATTACH_MAX_BYTES = 20 * 1024 * 1024;
 function attachKindFor(f){
+  if(f.type && !ATTACH_TYPES.includes(f.type)) return "attach_unsupported";
   if(f.size && f.size > ATTACH_MAX_BYTES) return "attach_too_large";
-  if(f.type) return ATTACH_TYPES.includes(f.type) ? "" : "attach_unsupported";
+  if(f.type) return "";
   const nm = (f.name || "").toLowerCase();
   return ATTACH_EXTS.some((x) => nm.endsWith(x)) ? "" : "attach_unsupported";
 }
 function showAttachError(kind, name){
   attachErr = true;
+  lastAttachError = {kind: kind || "attach_error", name: name || ""};
   const n = document.getElementById("chatstatus");
   n.setAttribute("role", "alert");
   setNote("chatstatus", "err", tx(kind || "attach_error", {name: name || ""}));
@@ -2302,11 +2312,54 @@ function showAttachError(kind, name){
   if(btn) btn.focus();
 }
 function clearAttachError(){
+  lastAttachError = null;
   if(!attachErr) return;
   attachErr = false;
   const n = document.getElementById("chatstatus");
   n.setAttribute("role", "status");
   setNote("chatstatus", "", "");
+}
+let pendingAttachMeta = null;
+/* The preview identity lines (size and format of the file the
+   visitor picked) are formatted with the UI language itself, not
+   the browser or account locale: per the MDN Intl.NumberFormat
+   pattern, the language of the user interface has to be passed
+   explicitly as the locales argument, and the unit name, decimal
+   separator and digit set then follow that language. The byte
+   count is scaled to byte, kilobyte or megabyte first (decimal
+   scaling, so the printed number matches the SI unit name and
+   the sizes Discord itself shows for the same file), because
+   the unit style only names the unit it is given. The format
+   line strips the image/ prefix from the MIME type (falling back
+   to the file extension when the browser reports no type), so it
+   names the format the visitor picked, while attach_sent_as
+   separately states what is actually sent. renderAttachMeta is
+   called again from applyStrings, so switching language while a
+   preview is up re-renders both lines in the new language. */
+function fmtFileSize(bytes){
+  const v = Number(bytes);
+  if(!isFinite(v) || v < 0) return "";
+  let unit = "byte", val = v, digits = 0;
+  if(v >= 1000 * 1000){ unit = "megabyte"; val = v / 1000000; digits = 1; }
+  else if(v >= 1000){ unit = "kilobyte"; val = v / 1000; digits = 1; }
+  if(unit === "kilobyte" && val >= 999.95){ unit = "megabyte"; val = val / 1000; digits = 1; }
+  try{ return new Intl.NumberFormat(lang || "en", {style: "unit", unit: unit, unitDisplay: "short", maximumFractionDigits: digits, minimumFractionDigits: 0}).format(val); }
+  catch(e){ try{ return new Intl.NumberFormat("en", {style: "unit", unit: unit, unitDisplay: "short", maximumFractionDigits: digits, minimumFractionDigits: 0}).format(val); }catch(e2){ return String(Math.round(val)); } }
+}
+function attachTypeLabel(f){
+  let t = (f && f.type) ? String(f.type).replace(/^image\//, "") : "";
+  if(!t && f && f.name){ const m = /\.([a-z0-9]+)$/i.exec(f.name); if(m) t = m[1]; }
+  t = t.toLowerCase();
+  if(t === "jpg") t = "jpeg";
+  return t ? t.toUpperCase() : "";
+}
+function renderAttachMeta(){
+  const sz = document.getElementById("attachsize");
+  const fm = document.getElementById("attachformat");
+  if(!sz || !fm) return;
+  if(!pendingAttachMeta){ sz.textContent = ""; fm.textContent = ""; return; }
+  sz.textContent = pendingAttachMeta.size > 0 ? tx("attach_file_size", {size: fmtFileSize(pendingAttachMeta.size)}) : "";
+  fm.textContent = pendingAttachMeta.type ? tx("attach_file_format", {type: pendingAttachMeta.type}) : "";
 }
 function downscaleImage(file){
   return new Promise((res, rej) => {
@@ -3973,7 +4026,7 @@ let arenaTimer = null, spinTimer = null, joinInFlight = false;
 const SLOT_SYMS = ["🍒", "🍋", "🔔", "⭐", "💎"];
 let numFmtLang = null, numFmt = null, numLocale = null;
 function setBoldValue(el, key, value){ if(!el) return; const parts = tx(key, {n: "\u0001"}).split("\u0001"); el.textContent = ""; parts.forEach((part, i) => { if(part) el.appendChild(document.createTextNode(part)); if(i < parts.length - 1){ const b = document.createElement("b"); b.textContent = value; el.appendChild(b); } }); }
-function fmtNum(n){ const v = Number(n); if(!isFinite(v)) return String(n); const loc = numLocale || lang || "en"; try{ if(numFmtLang !== loc){ numFmt = new Intl.NumberFormat(loc, {maximumFractionDigits: 0}); numFmtLang = loc; } return numFmt.format(v); }catch(e){ return String(v); } }
+function fmtNum(n){ const v = Number(n); if(!isFinite(v)) return String(n); const loc = lang || "en"; try{ if(numFmtLang !== loc){ numFmt = new Intl.NumberFormat(loc, {maximumFractionDigits: 0}); numFmtLang = loc; } return numFmt.format(v); }catch(e){ return String(v); } }
 function updateMoneyButtonLabels(){
   /* The two buttons that spend coins name their own cost, so the
      last thing read before committing states the bet, the guess,
@@ -4449,6 +4502,9 @@ async function init(){
       clearAttachError();
       clearChatEmptyError();
       document.getElementById("attachimg").src = pendingImg;
+      document.getElementById("attachimg").alt = f.name || "";
+      pendingAttachMeta = {size: f.size || 0, type: attachTypeLabel(f)};
+      renderAttachMeta();
       const nm = document.getElementById("attachname");
       if(nm) nm.textContent = f.name || "";
       document.getElementById("attachprev").hidden = false;
