@@ -462,7 +462,7 @@
   .chipbtn{border-radius:0; clip-path:polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px)}
   #castats{display:flex; gap:0; flex-wrap:wrap; background:var(--surface); box-shadow:inset 0 0 0 1px var(--border); clip-path:polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); padding:10px 14px; font-size:14.5px; line-height:1.55; color:var(--text)}
   .arenabar{height:6px; background:rgba(255,255,255,.08); margin:8px 0 4px; overflow:hidden}
-  .arenabar i{display:block; height:100%; background:linear-gradient(90deg, var(--accent2, #e3c98a), var(--accent, #c9a45c)); transition:width 1s linear}
+  .arenabar i{display:block; height:100%; background:linear-gradient(90deg, var(--accent2, #e3c98a), var(--accent, #c9a45c)); transition:width 1s linear; transform-origin:left center}
   .kindbtn{flex-direction:column; gap:5px; padding:13px 6px 11px; border-radius:0; clip-path:polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); font-size:14px}
   #kind-image::before{content:"\1F5BC"; font-size:25px}
   #kind-model3d::before{content:"\1F9CA"; font-size:25px}
@@ -651,10 +651,15 @@
   [dir="rtl"] .sectitle,[dir="rtl"] .modecard .ttl,[dir="rtl"] h3,[dir="rtl"] #lbtitle{font-family:"Segoe UI", Tahoma, Arial, sans-serif; font-weight:700}
   [dir="rtl"] .switch i{left:auto; right:4px; transition:right .18s ease, background .18s ease, transform .1s ease}
   [dir="rtl"] .switch.on i{left:auto; right:28px}
+  /* The waiting bar is the most-seen linear indicator in the Activity (chat, create, claim, library, profile, casino, file open) and it was the one linear surface with no RTL rule at all: its 58px segment always started covering the left half of the centred 176px track. In RTL it now mirrors exactly, starting on the right half, so on the Create panel it travels the same right-to-left direction as the Create bar beside it instead of opposing it. The reduced-motion overrides for this segment (left 50 percent, translateX(-50%), width 88px) are symmetric and need no RTL twin. */
+  [dir="rtl"] .note.working::after{animation-name:workingBarRtl}
+  @keyframes workingBarRtl{from{transform:translateX(30px)}to{transform:translateX(-88px)}}
   [dir="rtl"] #createbar i{animation-name:barSlideRtl}
   @keyframes barSlideRtl{0%{transform:translateX(110%)}100%{transform:translateX(-280%)}}
-  [dir="rtl"] .skel::after{background:linear-gradient(260deg, rgba(255,255,255,.03) 30%, rgba(255,255,255,.10) 50%, rgba(255,255,255,.03) 70%)}
-  [dir="rtl"] .arenabar i{background:linear-gradient(270deg, var(--accent2, #e3c98a), var(--accent, #c9a45c))}
+  /* Skeleton shimmer is a linear time sweep, so in RTL it mirrors like the Create bar above: same Nara gold and same strength as LTR (.04 to .16), gradient angled the mirrored way, and its own keyframes travelling right to left. Before this the RTL rule kept the LTR travel direction and downgraded the sweep to a weaker white (.03 to .10), so Arabic visitors got a dimmer, wrong-way loading signal than everyone else. */
+  [dir="rtl"] .skel::after{background:linear-gradient(260deg, rgba(227,201,138,.04) 30%, rgba(227,201,138,.16) 50%, rgba(227,201,138,.04) 70%); animation-name:shimmerRtl}
+  @keyframes shimmerRtl{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
+  [dir="rtl"] .arenabar i{background:linear-gradient(270deg, var(--accent2, #e3c98a), var(--accent, #c9a45c)); transform-origin:right center}
   [dir="rtl"] .claimcard{background:linear-gradient(240deg, rgba(201,164,92,.16), rgba(201,164,92,.05) 60%)}
   [dir="rtl"] .mestrip{background-image:linear-gradient(270deg, rgba(9,10,15,.9) 25%, rgba(9,10,15,.45)), url('card-library.jpg')}
   @media (forced-colors: active){
@@ -974,13 +979,13 @@ const FALLBACK_EN = {
   memory_privacy_note:"Nara saves facts you share in your chats with her, such as your name and your preferences, and that memory stays private to your conversations with her. She only uses it to continue your conversations. There is no memory off switch in this Activity yet.",
   retry:"Try again", retry_profile:"Load profile again", retry_view:"Open this file again", close_viewer:"Close viewer",
   error_note:"Something went wrong. Try again in a moment.",
-  job_timeout:"This is taking too long.",
-  job_timeout_create:"This is taking longer than usual. Nothing is lost. Tap \"Keep waiting for this result\" to keep waiting for the same result.",
+  job_timeout:"Still waiting for Nara's reply. Your message is still in the chat above, marked as not sent yet. Tap \"Keep waiting for this reply\" to keep waiting for this same reply: waiting more does not send your message again. Or tap \"Stop waiting\" to stop waiting here: Nara may still finish the reply, but it will not appear here.",
+  job_timeout_create:"This is taking longer than usual. Nothing is lost. Tap \"Keep waiting for this creation\" to keep waiting for the same result: waiting more does not start a new creation. Or tap \"Stop waiting\": your description stays in the box, and this creation may still finish on its own and appear in your Library, so check there before making it again. Making it again uses another one of today's creations.",
   create_prompt_placeholder:"Describe what to make...",
   create_image:"Image", create_3d:"3D model", create_audio:"Audio",
   create_generate:"Create", create_working:"Working on it...",
   create_error:"That did not work. Try again.",
-  retry_wait:"Keep waiting for this result", retry_create:"Create again",
+  retry_wait:"Keep waiting for this result", retry_wait_chat:"Keep waiting for this reply", retry_wait_create:"Keep waiting for this creation", retry_wait_claim:"Keep waiting for this claim", retry_wait_slots:"Keep waiting for this spin", retry_wait_arena:"Keep waiting for this arena entry", retry_create:"Create again",
   create_stopped:"You stopped waiting. Your description is still in the box. This creation may still finish on its own and appear in your Library, so check there before making it again.",
   create_connection_error:"Nara could not be reached. Your description is still in the box. Check your connection, then tap Create again.",
   me_language:"Language", me_language_mode:"Language mode: {mode}", me_language_mode_auto:"Language mode: Auto ({name})", me_usage:"Chats today",
@@ -991,7 +996,7 @@ const FALLBACK_EN = {
   claim_done:"Daily coins claimed", claim_got:"You got", claim_got_amount:"Coins received: {n}", claim_button_amount:"Claim daily coins · {n}", spin_button_amount:"Spin · Bet {n} coins", arena_join_button_detail:"Join · Guess {pick} · {stake} coins",
   loading:"Loading...", loading_library:"Loading your library...", loading_profile:"Loading your profile...", loading_file:"Opening your file...", loading_casino:"Loading Casino...", claim_working:"Claiming daily coins...", claim_error:"Your daily coins were not claimed. Your coin total is unchanged. Tap Try again to claim them.", create_working_image:"Creating your image...", create_working_audio:"Creating your audio...", create_working_model3d:"Creating your 3D model...", close:"Close",
   slots_stopped:"You stopped waiting. This page is no longer waiting for this spin, but the spin may still finish on its own. Waiting again or reloading does not spin again or place a second bet. Check your coin balance in the Casino before spinning again.", arena_stopped:"You stopped waiting. This page is no longer waiting for your arena entry, but your entry may still go through on its own. Waiting again or reloading does not join again or stake more coins. Check the arena in the Casino before joining again.", claim_stopped:"You stopped waiting. This page is no longer waiting for this claim, but the claim may still finish on its own. Waiting again or reloading does not claim a second time. Check your coin balance in the Me panel before claiming again.",
-  job_timeout_slots:"Still waiting for this spin. Tap \"Keep waiting for this result\" to keep waiting for the same spin: waiting more does not spin again or place a second bet. Or tap \"Stop waiting\": the spin may still finish on its own, so check your coin balance in the Casino before spinning again.", job_timeout_arena:"Still waiting for your arena entry. Tap \"Keep waiting for this result\" to keep waiting for the same entry: waiting more does not join again or stake more coins. Or tap \"Stop waiting\": your entry may still go through on its own, so check the arena in the Casino before joining again.", job_timeout_claim:"Still waiting for this claim. Tap \"Keep waiting for this result\" to keep waiting for the same claim: waiting more does not claim a second time. Or tap \"Stop waiting\": the claim may still finish on its own, so check your coin balance in the Me panel before claiming again.",
+  job_timeout_slots:"Still waiting for this spin. Tap \"Keep waiting for this spin\" to keep waiting for the same spin: waiting more does not spin again or place a second bet. Or tap \"Stop waiting\": the spin may still finish on its own, so check your coin balance in the Casino before spinning again.", job_timeout_arena:"Still waiting for your arena entry. Tap \"Keep waiting for this arena entry\" to keep waiting for the same entry: waiting more does not join again or stake more coins. Or tap \"Stop waiting\": your entry may still go through on its own, so check the arena in the Casino before joining again.", job_timeout_claim:"Still waiting for this claim. Tap \"Keep waiting for this claim\" to keep waiting for the same claim: waiting more does not claim a second time. Or tap \"Stop waiting\": the claim may still finish on its own, so check your coin balance in the Me panel before claiming again.",
   job_recovered_note:"Nara found this unfinished result and is checking it again. This reconnects to the same result: nothing was sent, spun, joined, or claimed a second time.", slots_wait_note:"Your spin is running. The \"Stop waiting\" button only stops this page waiting: the spin may still finish on its own, and stopping does not place a second bet. Check your coin balance in the Casino before spinning again.", arena_wait_note:"Your arena entry is running. The \"Stop waiting\" button only stops this page waiting: your entry may still go through on its own, and stopping does not stake more coins. Check the arena in the Casino before joining again.", claim_wait_note:"Your claim is running. The \"Stop waiting\" button only stops this page waiting: the claim may still finish on its own, and stopping does not claim a second time. Check your coin balance in the Me panel before claiming again.", working_resumed_slots:"Welcome back. This is the spin you started with a {stake} coin bet. Nara is checking that same spin again now, and you do not need to do anything. Waiting here does not spin again or place a second bet. If this check cannot confirm the result, check your coin balance in the Casino before spinning again.", working_resumed_arena:"Welcome back. This is your arena entry for round {n}: {pick} with {stake} coins. The round timer kept running while you were away, so this entry may already be finished. Nara is checking its result now. Waiting here does not join again or stake more coins.", working_resumed_claim:"Welcome back. This is your daily claim of {n} coins. Nara is checking that same claim again now, and you do not need to do anything. Waiting here does not claim a second time. If this check cannot confirm it, check your coin balance in the Me panel before claiming again.", casino_spin_error_unknown:"This spin did not finish on this screen, and its result is not known yet. Your bet may already have been placed, so do not spin again yet. Check your coin balance in the Casino first, and wait for this spin to show a final result there. A lower balance alone does not prove the spin is finished, because the bet is taken before the result is final.", arena_join_error_unknown:"Your arena entry did not finish on this screen, and its result is not known yet. Your stake may already have been taken, so do not join again yet. Check the arena in the Casino first. If your name is in the player list, your entry went through.",
   view_error:"That file could not be opened.",
   library_empty:"No creations yet. Create your first image, audio or 3D model with Nara and it will show up here.",
@@ -1007,7 +1012,7 @@ const FALLBACK_EN = {
   chat_empty:"No messages yet. Say hi to Nara to start.", chat_empty_input:"Write a message first, or tap one of the suggestions above to send it right away.", retry_send:"Send again", session_error:"Your session has expired. Close this activity and open it again from Discord.", offline_error:"You seem to be offline. What you wrote is still here. Reconnect, then try again.",
   chat_empty_title:"What can I help you with?", chat_starters_label:"Tap to send one now:", chat_starter_send_note:"Choosing a suggestion sends that message to Nara right away. It does not fill the box for editing.", chat_starter_1_desc:"Sends right away. Nara replies with a short fun fact about the Moon.", chat_starter_2_desc:"Sends right away. Nara makes an image of a starry night in the chat.", chat_starter_3_desc:"Sends right away. Nara starts a word chain game with you.", chat_starter_1:"Tell me a short fun fact about the Moon", chat_starter_2:"Make an image of a starry night", chat_starter_3:"Start a word chain game with me", chat_not_sent:"Not sent", chat_cancel:"Stop waiting", chat_failed_twice:"Nara still could not reply after another try. Your message is still in the chat above. Check your connection, or try again later.",
   mic_error_blocked:"Voice input is blocked. Allow microphone access in your browser or Discord settings, then tap the microphone again, or type your message instead.", mic_error_audio:"No microphone could be used. Check that a microphone is connected and not in use by another app, or type your message instead.", mic_error_network:"Voice input needs a connection to its speech service. Reconnect, then try again, or type your message instead.", mic_error_language:"Voice input does not work in this language yet, even though the rest of this screen does. Type your message instead, or switch language and try the microphone again.", mic_error_service:"Voice input is not allowed by this browser or device, even though your microphone permission is on. Type your message instead.", mic_error_aborted:"Voice input stopped before anything was written. Tap the microphone to try again, or type your message instead.", mic_no_speech:"Nothing was heard. Check that your microphone is not muted and is the one selected, move a little closer, and try again, or type your message instead.", mic_listening:"Listening. Speak now.", mic_unsupported:"Voice input is not available in this browser. Type your message instead.", mic_ready:"Stopped. Your words are in the box. Check them, fix anything that looks wrong, then tap Send message. Nothing was sent yet.", mic_prompt:"Your browser is asking about the microphone. Tap Allow, then speak.", mic_error:"Voice input did not start. Check your microphone permission in your browser or Discord settings, or type your message instead.", mic_error_grammar:"Voice input could not process that phrasing. Try a shorter sentence, or type your message instead.", mic_error_unknown:"Voice input did not start. Tap the microphone to try again, or type your message instead.",
-  working_resumed_checking:"Welcome back. Nara is still working on the reply to your message above, and she is checking on it again now. The time you were away does not count toward the wait, your message is still here, and you do not need to do anything.", working_resumed_create:"Welcome back. Nara is still working on your {kind} from your description, and she is checking on it again now. You do not need to do anything. The finished result will be saved in your Library.", chat_background_note:"You can open another tab or minimise Discord now. Your message stays in the chat above. Come back to this tab to see the reply here: if you stop waiting, a finished reply will not appear here.", create_background_note:"You can open another tab now. This creation keeps running, and the finished result will be saved in your Library.",
+  working_resumed_checking:"Welcome back. Nara is still working on the reply to your message above, and she is checking on it again now. The time you were away does not count toward the wait, your message is still here, and you do not need to do anything.", working_resumed_create:"Welcome back. Nara is still working on your {kind} from your description, and she is checking on it again now. You do not need to do anything. The finished result will be saved in your Library.", working_resumed_view:"Welcome back. Nara is checking on your creation again now. The time you were away does not count toward the wait, and you do not need to do anything. Your creation is still saved in your Library.", chat_background_note:"You can open another tab or minimise Discord now. Your message stays in the chat above. Come back to this tab to see the reply here: if you stop waiting, a finished reply will not appear here.", create_background_note:"You can open another tab now. This creation keeps running, and the finished result will be saved in your Library.",
   tab_home:"Home", hub_enter:"Enter", hub_open:"Open {screen}",
   hub_chat_sub:"Talk with Nara, she remembers you",
   hub_create_sub:"Images, 3D models and voice",
@@ -1428,15 +1433,23 @@ let pendingRecovered = false;
    strings lane landed it: the stuck text names both buttons and
    states that waiting more never duplicates the money action,
    and the stopped text says where to verify the outcome. */
+function waitRetryKey(kind){
+  if(kind === "chat") return "retry_wait_chat";
+  if(kind === "image" || kind === "audio" || kind === "model3d") return "retry_wait_create";
+  if(kind === "slots") return "retry_wait_slots";
+  if(kind === "arena_join") return "retry_wait_arena";
+  if(kind === "claim") return "retry_wait_claim";
+  return "retry_wait";
+}
 function recoveryWait(rec){
   const kind = rec.kind || "";
   const ctx = rec.ctx || {};
-  if(kind === "chat") return {tab: "chat", noteId: "chatstatus", working: tx("chat_thinking") + " " + tx("chat_wait_note"), stuck: tx("job_timeout"), stopped: tx("chat_stopped")};
-  if(kind === "image" || kind === "audio" || kind === "model3d") return {tab: "create", noteId: "createstatus", working: tx("create_working_" + kind) + " " + tx("create_wait_note_" + kind), stuck: tx("job_timeout_create"), stopped: tx("create_stopped"), resumed: tx("working_resumed_create", {kind: tx(createKindLabelKey(kind))})};
-  if(kind === "slots") return {tab: "casino", noteId: "slotsnote", working: tx("casino_spinning") + (ctx.bet !== undefined ? " " + tx("casino_bet_option", {n: fmtNum(ctx.bet)}) : ""), stuck: tx("job_timeout_slots"), stopped: tx("slots_stopped"), waitKey: "slots_wait_note", resumed: ctx.bet !== undefined ? tx("working_resumed_slots", {stake: fmtNum(ctx.bet)}) : ""};
-  if(kind === "arena_join") return {tab: "casino", noteId: "arenanote", working: (ctx.pick !== undefined && ctx.stake !== undefined) ? tx("arena_joined", {pick: ctx.pick, stake: fmtNum(ctx.stake)}) : tx("loading_casino"), stuck: tx("job_timeout_arena"), stopped: tx("arena_stopped"), waitKey: "arena_wait_note"};
-  if(kind === "claim") return {tab: "", noteId: "homenote", working: tx("claim_working"), stuck: tx("job_timeout_claim"), stopped: tx("claim_stopped"), waitKey: "claim_wait_note"};
-  if(kind === "view") return {tab: "", noteId: "homenote", working: tx("loading_file"), stuck: tx("working_elapsed_note"), stopped: tx("working_elapsed_note")};
+  if(kind === "chat") return {tab: "chat", noteId: "chatstatus", working: tx("chat_thinking") + " " + tx("chat_wait_note"), stuck: tx("job_timeout"), stopped: tx("chat_stopped"), retryLabel: tx("retry_wait_chat")};
+  if(kind === "image" || kind === "audio" || kind === "model3d") return {tab: "create", noteId: "createstatus", working: tx("create_working_" + kind) + " " + tx("create_wait_note_" + kind), stuck: tx("job_timeout_create"), stopped: tx("create_stopped"), retryLabel: tx("retry_wait_create"), resumed: tx("working_resumed_create", {kind: tx(createKindLabelKey(kind))})};
+  if(kind === "slots") return {tab: "casino", noteId: "slotsnote", working: tx("casino_spinning") + (ctx.bet !== undefined ? " " + tx("casino_bet_option", {n: fmtNum(ctx.bet)}) : ""), stuck: tx("job_timeout_slots"), stopped: tx("slots_stopped"), retryLabel: tx("retry_wait_slots"), waitKey: "slots_wait_note", resumed: ctx.bet !== undefined ? tx("working_resumed_slots", {stake: fmtNum(ctx.bet)}) : ""};
+  if(kind === "arena_join") return {tab: "casino", noteId: "arenanote", working: (ctx.pick !== undefined && ctx.stake !== undefined) ? tx("arena_joined", {pick: ctx.pick, stake: fmtNum(ctx.stake)}) : tx("loading_casino"), stuck: tx("job_timeout_arena"), stopped: tx("arena_stopped"), retryLabel: tx("retry_wait_arena"), waitKey: "arena_wait_note"};
+  if(kind === "claim") return {tab: "", noteId: "homenote", working: tx("claim_working"), stuck: tx("job_timeout_claim"), stopped: tx("claim_stopped"), retryLabel: tx("retry_wait_claim"), waitKey: "claim_wait_note"};
+  if(kind === "view") return {tab: "", noteId: "homenote", working: tx("loading_file"), stuck: tx("working_elapsed_note"), stopped: tx("working_elapsed_note"), resumed: tx("working_resumed_view")};
   return null;
 }
 function recoverySpin(rec, on){
@@ -1467,7 +1480,7 @@ async function recoverPendingJob(){
       result = await pollJob(id,
         () => !(stop && stop.stopped),
         wait ? async () => {
-          const keep = await stuckNote(wait.noteId, wait.stuck, tx("chat_cancel"), tx("retry_wait"), "", wait.working);
+          const keep = await stuckNote(wait.noteId, wait.stuck, tx("chat_cancel"), wait.retryLabel || tx(waitRetryKey(rec.kind)), "", wait.working);
           if(keep) stop = armWaitStop(wait.noteId, wait.working, {waitKey: wait.waitKey, resumed: wait.resumed});
           return keep;
         } : undefined);
@@ -2030,7 +2043,7 @@ async function deliverChat(payload, bubble, failures){
   let stop = armWaitStop("chatstatus", tx("chat_thinking"));
   try{
     const data = await runJob("chat", payload, () => !stop.stopped, async () => {
-      const keep = await stuckNote("chatstatus", tx("job_timeout"), tx("chat_cancel"), tx("retry_wait"), "", tx("chat_thinking"));
+      const keep = await stuckNote("chatstatus", tx("job_timeout"), tx("chat_cancel"), tx("retry_wait_chat"), "", tx("chat_thinking"));
       if(keep) stop = armWaitStop("chatstatus", tx("chat_thinking"));
       return keep;
     });
@@ -2483,7 +2496,7 @@ async function onGenerate(){
     const result = await runJob(kind, payload, () => seq === createSeq && !stop.stopped, async () => {
       if(seq !== createSeq) return false;
       hideCreateBar();
-      const keep = await stuckNote("createstatus", tx("job_timeout_create"), tx("chat_cancel"), tx("retry_wait"), "", tx("create_working_" + kind));
+      const keep = await stuckNote("createstatus", tx("job_timeout_create"), tx("chat_cancel"), tx("retry_wait_create"), "", tx("create_working_" + kind));
       if(!keep) stoppedWaiting = true;
       if(keep && seq === createSeq){ showCreateBar(kind); stop = armWaitStop("createstatus", tx("create_working_" + kind), {resumed: tx("working_resumed_create", {kind: tx(createKindLabelKey(kind))})}); }
       return keep;
@@ -2981,8 +2994,10 @@ async function doClaim(){
   let claimStopHome = armWaitStop("homenote", tx("claim_working"), claimOpts);
   try{
     const r = await runJob("claim", {}, () => !claimStop.stopped && !claimStopHome.stopped, async () => {
-      setNote("homenote", "err", tx("job_timeout_claim"));
-      const keep = await stuckNote("claimnote", tx("job_timeout_claim"), tx("chat_cancel"), tx("retry_wait"), "", tx("claim_working"));
+      const keep = await Promise.race([
+        stuckNote("claimnote", tx("job_timeout_claim"), tx("chat_cancel"), tx("retry_wait_claim"), "", tx("claim_working")),
+        stuckNote("homenote", tx("job_timeout_claim"), tx("chat_cancel"), tx("retry_wait_claim"), "", tx("claim_working"))
+      ]);
       if(keep){ claimStop = armWaitStop("claimnote", tx("claim_working"), claimOpts); claimStopHome = armWaitStop("homenote", tx("claim_working"), claimOpts); }
       else claimStoppedWaiting = true;
       return keep;
@@ -3439,7 +3454,7 @@ async function doSpin(){
   let spinStop = armWaitStop("slotsnote", spinWorking, spinOpts);
   try{
     const res = await runJob("slots", {bet: slotBet}, () => !spinStop.stopped, async () => {
-      const keep = await stuckNote("slotsnote", tx("job_timeout_slots"), tx("chat_cancel"), tx("retry_wait"), "", spinWorking);
+      const keep = await stuckNote("slotsnote", tx("job_timeout_slots"), tx("chat_cancel"), tx("retry_wait_slots"), "", spinWorking);
       if(keep) spinStop = armWaitStop("slotsnote", spinWorking, spinOpts);
       else spinStoppedWaiting = true;
       return keep;
@@ -3515,7 +3530,7 @@ async function doJoin(){
   try{
     const joined = await runJob("arena_join",
       {pick: arenaPick, stake: arenaStake}, () => !joinStop.stopped, async () => {
-        const keep = await stuckNote("arenanote", tx("job_timeout_arena"), tx("chat_cancel"), tx("retry_wait"), "", joinWorking);
+        const keep = await stuckNote("arenanote", tx("job_timeout_arena"), tx("chat_cancel"), tx("retry_wait_arena"), "", joinWorking);
         if(keep) joinStop = armWaitStop("arenanote", joinWorking, joinOpts);
         else joinStoppedWaiting = true;
         return keep;
