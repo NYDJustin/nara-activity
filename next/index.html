@@ -174,8 +174,11 @@
   .starterbtn::after{content:"\2192"; flex:none; display:flex; align-items:center; justify-content:center; width:30px; height:30px; border-radius:50%; background:var(--accent); color:var(--accent-ink); font-size:16px; font-weight:800; line-height:1}
   [dir="rtl"] .starterbtn::after{transform:scaleX(-1)}
   #chatstarters{display:flex; flex-direction:column; gap:8px}
+  #homestarters{display:flex; flex-direction:column; gap:8px; margin:0 0 14px}
   #chatstarterslabel{font-family:"Plus Jakarta Sans","Jakarta Fallback","Segoe UI",system-ui,sans-serif; font-size:14.5px; font-weight:700; letter-spacing:0; text-transform:none; color:var(--muted); margin:0}
+  #homestarterslabel{font-family:"Plus Jakarta Sans","Jakarta Fallback","Segoe UI",system-ui,sans-serif; font-size:14.5px; font-weight:700; letter-spacing:0; text-transform:none; color:var(--muted); margin:0}
   #chatstartersendnote{text-align:start; margin-top:2px; line-height:1.45}
+  #homestartersendnote{text-align:start; margin-top:2px; line-height:1.45}
   /* Screen-reader-only text: clip technique on purpose. Never switch this to display:none, visibility:hidden, or the hidden attribute, or screen readers lose the text. */
   .sr-only{position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(1px,1px,1px,1px); clip-path:inset(50%); white-space:nowrap; border:0}
   /* Reading measure: long-form text caps at the same 66ch as chat bubbles, so a wider frame never stretches a line past a comfortable read. */
@@ -794,7 +797,9 @@
   }
   @media (prefers-contrast: more){
     :root{--muted:#d3dce8; --border:rgba(255,255,255,.38); --err:#ff9d8f; --ok:#9df0bd}
-    .tabbtn:disabled,.chipbtn:disabled,.pickbtn:disabled,.kindbtn:disabled,.toolbtn:disabled,.backbtn:disabled,.libtile:disabled,button.hibtn:disabled,button.primary:disabled,.modecard:disabled,.retrybtn:disabled,#attachx:disabled,.switch:disabled,select.langsel:disabled,.row input:disabled,.starterbtn:disabled{opacity:.55; color:var(--muted); border-style:dashed; border-color:rgba(255,255,255,.38)}
+    .tabbtn:disabled,.chipbtn:disabled,.pickbtn:disabled,.kindbtn:disabled,.toolbtn:disabled,.backbtn:disabled,.libtile:disabled,button.hibtn:disabled,button.primary:disabled,.modecard:disabled,.retrybtn:disabled,#attachx:disabled,.switch:disabled,select.langsel:disabled,.row input:disabled,.starterbtn:disabled{opacity:.85; color:#c9d4e2; border-style:dashed; border-color:rgba(255,255,255,.38)}
+    .modecard:disabled .ttl{opacity:1}
+    .row input::placeholder{color:#c2cedd; opacity:1}
     .modecard:disabled,.libtile:disabled{border:1px dashed rgba(255,255,255,.38); box-shadow:none}
     .modecard:disabled .enter,.starterbtn:disabled::after{background:transparent; color:var(--muted)}
     .switch:disabled i{background:var(--muted)}
@@ -806,6 +811,23 @@
     h2, ul.feats li::before, .modecard .num{color:#f2cd7e}
     .card, ul.feats li, ul.lib li, .msg.nara, .kindbtn, .row input{border-width:1.5px}
     :focus-visible{outline-width:3px}
+    /* Fresh-eyes follow-through in the same block: the other Chat states were painted hard-coded too, so they never lifted either. Sent and stopped are lifted as a pair and pushed further apart (the two states a visitor most easily confuses: solid lifted border and .24 fill for sent, dashed bright gold and a .45 halo for stopped), the failed fill and halo lift with its border, and the error discs are inverted to a dark ground because the lifted var(--err) behind a white mark drops the mark to about 2 to 1. The plain note, the working track, and the idle thinking dots lift too, and the session rules below stay last so the terminal state keeps its own slate identity on top of the failed base. */
+    .msg.me{border-color:rgba(201,164,92,.75); background:rgba(201,164,92,.24)}
+    .msg.me.failed{background:rgba(224,108,91,.34); box-shadow:0 0 0 3px rgba(255,157,143,.5)}
+    .msg.me.failed .notsent, .msg.me.failed .chatretry{color:#ffc4b8; border-color:#ffc4b8}
+    .note.err:not(:empty)::before, .msg.me.failed .notsent::before{background:#7a1f14; color:#fff}
+    .msg.me.failed.stopped, .msg.me.failed:not(:has(.notsent)){background:rgba(201,164,92,.18); border-color:#f2cd7e; box-shadow:0 0 0 3px rgba(227,201,138,.45)}
+    .msg.me.failed .stoppedtag{color:#f2cd7e}
+    .note{color:#e6ecf4}
+    .note.working::before{background:rgba(255,255,255,.32)}
+    .note.working::after{background:#f2cd7e}
+    @keyframes thinkingWave{0%,100%{background:radial-gradient(circle at 4px 50%, rgba(227,201,138,1) 3.5px, rgba(227,201,138,0) 4.5px), radial-gradient(circle at 16px 50%, rgba(227,201,138,.75) 3.5px, rgba(227,201,138,0) 4.5px), radial-gradient(circle at 28px 50%, rgba(227,201,138,.75) 3.5px, rgba(227,201,138,0) 4.5px)}33%{background:radial-gradient(circle at 4px 50%, rgba(227,201,138,.75) 3.5px, rgba(227,201,138,0) 4.5px), radial-gradient(circle at 16px 50%, rgba(227,201,138,1) 3.5px, rgba(227,201,138,0) 4.5px), radial-gradient(circle at 28px 50%, rgba(227,201,138,.75) 3.5px, rgba(227,201,138,0) 4.5px)}66%{background:radial-gradient(circle at 4px 50%, rgba(227,201,138,.75) 3.5px, rgba(227,201,138,0) 4.5px), radial-gradient(circle at 16px 50%, rgba(227,201,138,.75) 3.5px, rgba(227,201,138,0) 4.5px), radial-gradient(circle at 28px 50%, rgba(227,201,138,1) 3.5px, rgba(227,201,138,0) 4.5px)}}
+    /* The session-ended state was built after this contrast block (round 68) and paints entirely in hard-coded mid slate (#8b93a5 border, #aab3c5 ring, #c3cedd text) that no variable in this block lifts, while the failed state beside it brightens through var(--err) above. A visitor who asked for more contrast therefore gets the most terminal Chat state at normal strength, relatively dimmer than every state around it. It is lifted explicitly here, following the same pattern as the error and muted lifts above: border and note frame to the bright slate the label already uses, fill stronger, and the reopen disc and tag stay gold so the state keeps its own hue. */
+    .msg.me.failed.session{border-color:#c3cedd; background:rgba(139,147,165,.34); box-shadow:0 0 0 3px rgba(195,206,221,.5), 0 0 0 5px rgba(227,201,138,.7)}
+    .msg.me.failed.session .notsent::before{background:#f2cd7e}
+    .msg.me.failed.session .reopentag{color:#f2cd7e; border-color:#f2cd7e; background:rgba(11,14,19,.6)}
+    .note.session{border-color:#c3cedd; color:#eef1f6; background:rgba(139,147,165,.16)}
+    .note.session:not(:empty)::before{background:#c3cedd}
   }
   @media (prefers-reduced-transparency: reduce){
     *{backdrop-filter:none !important; -webkit-backdrop-filter:none !important}
@@ -899,6 +921,7 @@
         <button class="primary wide" id="homeclaim" type="button" style="margin-top:10px"></button>
         <div class="note" id="homenote" role="status" aria-live="polite"></div>
       </div>
+      <div id="homestarters" role="group" aria-labelledby="homestarterslabel" aria-describedby="homestartersendnote"><h3 id="homestarterslabel">Tap to send one now:</h3><div id="homestartersendnote" class="hint">Choosing a suggestion sends that message to Nara right away. It does not fill the box for editing.</div><button type="button" class="chipbtn starterbtn" data-starter="chat_starter_1" data-homestarter="1" aria-describedby="homestarterdesc1">Tell me a short fun fact about the Moon</button><span class="sr-only" id="homestarterdesc1" data-desc="chat_starter_1_desc">Sends right away. Nara replies with a short fun fact about the Moon.</span></div>
       <div class="modecards">
         <button class="modecard wide" id="card-chat" type="button" style="background-image:url('card-chat.jpg')">
           <span class="shade"></span><span class="mc">
@@ -1229,6 +1252,8 @@ function applyStrings(){
   document.getElementById("chatemptytext").textContent = tx("chat_empty");
   document.getElementById("chatemptycap").textContent = tx("tagline");
   document.getElementById("chatstarterslabel").textContent = tx("chat_starters_label");
+  document.getElementById("homestarterslabel").textContent = tx("chat_starters_label");
+  document.getElementById("homestartersendnote").textContent = tx("chat_starter_send_note");
   document.getElementById("chatstartersendnote").textContent = tx("chat_starter_send_note");
   for(const ds of document.querySelectorAll("[data-desc]")) ds.textContent = tx(ds.getAttribute("data-desc"));
   for(const sb of document.querySelectorAll(".starterbtn")) sb.textContent = tx(sb.getAttribute("data-starter"));
@@ -2059,6 +2084,10 @@ function chatLock(v){
     const el = document.getElementById(id);
     if(el) el.disabled = v;
   }
+  /* Starters are send buttons too: leaving them live during a send
+     let a tap overwrite the input and strand its text in the locked
+     box, where it could go out later as an unintended second send. */
+  for(const sb of document.querySelectorAll(".starterbtn")) sb.disabled = v;
 }
 function addMsg(cls, text, imgUrl){
   const list = document.getElementById("chatlist");
@@ -2086,8 +2115,24 @@ let pendingImg = null;
 for(const sb of document.querySelectorAll(".starterbtn")){
   sb.addEventListener("click", (e) => {
     e.stopPropagation();
+    /* A starter that lives on Home must land the visitor in Chat
+       first: sending without navigating would run the whole reply
+       flow on a hidden panel, with its status notes out of sight. */
+    /* Busy guard BEFORE any navigation or overwrite: sendChat would
+       stop silently at its own busy check, but by then the starter
+       text would already sit in the locked input as a future send. */
+    if(chatBusy) return;
     const inp = document.getElementById("chatinput");
-    inp.value = tx(sb.getAttribute("data-starter"));
+    const starterText = tx(sb.getAttribute("data-starter"));
+    /* A draft the visitor already typed is theirs: never overwrite
+       it with a starter. Land them in Chat with the draft intact. */
+    if(inp.value.trim() && inp.value.trim() !== starterText.trim()){
+      if(sb.hasAttribute("data-homestarter")) showTab("chat");
+      inp.focus();
+      return;
+    }
+    if(sb.hasAttribute("data-homestarter")) showTab("chat");
+    inp.value = starterText;
     sendChat();
   });
 }
