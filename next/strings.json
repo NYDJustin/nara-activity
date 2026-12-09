@@ -238,7 +238,10 @@
   "slots_wait_note": "لفّتك جارية الآن. زر \"إيقاف الانتظار\" يوقف انتظار هذه الصفحة فقط: قد تكتمل اللفة من تلقاء نفسها، والإيقاف لا يضع رهانًا ثانيًا. تحقق من رصيد عملاتك في الكازينو قبل التدوير مرة أخرى.",
   "arena_wait_note": "دخولك إلى الساحة جارٍ الآن. زر \"إيقاف الانتظار\" يوقف انتظار هذه الصفحة فقط: قد يتم دخولك من تلقاء نفسه، والإيقاف لا يراهن بعملات إضافية. تحقق من الساحة في الكازينو قبل الدخول مرة أخرى.",
   "claim_wait_note": "استلامك جارٍ الآن. زر \"إيقاف الانتظار\" يوقف انتظار هذه الصفحة فقط: قد يكتمل الاستلام من تلقاء نفسه، والإيقاف لا يستلم مرة ثانية. تحقق من رصيد عملاتك في لوحة أنا قبل الاستلام مرة أخرى.",
-  "arena_joining": "جارٍ الانضمام إلى جولة الساحة..."
+  "arena_joining": "جارٍ الانضمام إلى جولة الساحة...",
+  "create_another_named": "إنشاء {kind} مرة أخرى",
+  "library_view_named": "عرض {kind} في المكتبة",
+  "resumebar_dismiss": "إخفاء هذا الإشعار"
  },
  "de": {
   "boot_loading": "Nara startet...",
@@ -479,7 +482,10 @@
   "slots_wait_note": "Dein Dreh läuft. Die Schaltfläche \"Warten abbrechen\" stoppt nur das Warten dieser Seite: Der Dreh kann trotzdem von selbst fertig werden, und das Abbrechen setzt keinen zweiten Einsatz. Prüfe dein Münzguthaben im Casino, bevor du erneut drehst.",
   "arena_wait_note": "Dein Arena-Beitritt läuft. Die Schaltfläche \"Warten abbrechen\" stoppt nur das Warten dieser Seite: Dein Beitritt kann trotzdem von selbst durchgehen, und das Abbrechen setzt keine weiteren Münzen. Prüfe die Arena im Casino, bevor du erneut beitrittst.",
   "claim_wait_note": "Dein Abholen läuft. Die Schaltfläche \"Warten abbrechen\" stoppt nur das Warten dieser Seite: Das Abholen kann trotzdem von selbst fertig werden, und das Abbrechen holt nicht ein zweites Mal ab. Prüfe dein Münzguthaben im Ich-Bereich, bevor du erneut abholst.",
-  "arena_joining": "Du trittst der Arena-Runde bei..."
+  "arena_joining": "Du trittst der Arena-Runde bei...",
+  "create_another_named": "Noch ein {kind} erstellen",
+  "library_view_named": "{kind} in der Bibliothek ansehen",
+  "resumebar_dismiss": "Diesen Hinweis ausblenden"
  },
  "en": {
   "boot_loading": "Starting Nara...",
@@ -720,7 +726,10 @@
   "slots_wait_note": "Your spin is running. The \"Stop waiting\" button only stops this page waiting: the spin may still finish on its own, and stopping does not place a second bet. Check your coin balance in the Casino before spinning again.",
   "arena_wait_note": "Your arena entry is running. The \"Stop waiting\" button only stops this page waiting: your entry may still go through on its own, and stopping does not stake more coins. Check the arena in the Casino before joining again.",
   "claim_wait_note": "Your claim is running. The \"Stop waiting\" button only stops this page waiting: the claim may still finish on its own, and stopping does not claim a second time. Check your coin balance in the Me panel before claiming again.",
-  "arena_joining": "Joining the arena round..."
+  "arena_joining": "Joining the arena round...",
+  "create_another_named": "Create another {kind}",
+  "library_view_named": "View your {kind} in the Library",
+  "resumebar_dismiss": "Hide this notice"
  },
  "es": {
   "boot_loading": "Iniciando Nara...",
@@ -961,7 +970,10 @@
   "slots_wait_note": "Tu giro está en curso. El botón \"Dejar de esperar\" solo detiene la espera de esta página: el giro aún puede terminar por sí solo, y detenerte no hace una segunda apuesta. Revisa tu saldo de monedas en el Casino antes de girar de nuevo.",
   "arena_wait_note": "Tu entrada a la arena está en curso. El botón \"Dejar de esperar\" solo detiene la espera de esta página: tu entrada aún puede completarse por sí sola, y detenerte no apuesta más monedas. Revisa la arena en el Casino antes de entrar de nuevo.",
   "claim_wait_note": "Tu reclamación está en curso. El botón \"Dejar de esperar\" solo detiene la espera de esta página: la reclamación aún puede terminar por sí sola, y detenerte no reclama una segunda vez. Revisa tu saldo de monedas en el panel Yo antes de reclamar de nuevo.",
-  "arena_joining": "Entrando a la ronda de la arena..."
+  "arena_joining": "Entrando a la ronda de la arena...",
+  "create_another_named": "Crear {kind} otra vez",
+  "library_view_named": "Ver tu {kind} en la Biblioteca",
+  "resumebar_dismiss": "Ocultar este aviso"
  },
  "fr": {
   "boot_loading": "Nara démarre...",
@@ -1202,7 +1214,10 @@
   "slots_wait_note": "Ton tour est en cours. Le bouton \"Arrêter d'attendre\" arrête seulement l'attente de cette page : le tour peut encore se terminer tout seul, et arrêter ne place pas une deuxième mise. Vérifie ton solde de pièces dans le Casino avant de rejouer.",
   "arena_wait_note": "Ton entrée dans l'arène est en cours. Le bouton \"Arrêter d'attendre\" arrête seulement l'attente de cette page : ton entrée peut encore se faire toute seule, et arrêter ne mise pas plus de pièces. Vérifie l'arène dans le Casino avant d'entrer à nouveau.",
   "claim_wait_note": "Ta récupération est en cours. Le bouton \"Arrêter d'attendre\" arrête seulement l'attente de cette page : la récupération peut encore se terminer toute seule, et arrêter ne récupère pas une deuxième fois. Vérifie ton solde de pièces dans le panneau Moi avant de récupérer à nouveau.",
-  "arena_joining": "Entrée dans la manche de l'arène..."
+  "arena_joining": "Entrée dans la manche de l'arène...",
+  "create_another_named": "Créer {kind} à nouveau",
+  "library_view_named": "Voir {kind} dans la Bibliothèque",
+  "resumebar_dismiss": "Masquer cet avis"
  },
  "hi": {
   "boot_loading": "Nara शुरू हो रही है...",
@@ -1443,7 +1458,10 @@
   "slots_wait_note": "आपका स्पिन चल रहा है। \"प्रतीक्षा रोकिए\" बटन केवल इस पृष्ठ की प्रतीक्षा रोकता है: स्पिन फिर भी अपने आप पूरा हो सकता है, और रोकने से दूसरा दांव नहीं लगता। फिर से घुमाने से पहले कैसीनो में अपना सिक्का शेष देख लीजिए।",
   "arena_wait_note": "अखाड़े में आपकी प्रविष्टि चल रही है। \"प्रतीक्षा रोकिए\" बटन केवल इस पृष्ठ की प्रतीक्षा रोकता है: आपकी प्रविष्टि फिर भी अपने आप हो सकती है, और रोकने से अधिक सिक्के दांव पर नहीं लगते। फिर से शामिल होने से पहले कैसीनो में अखाड़ा देख लीजिए।",
   "claim_wait_note": "आपका दावा चल रहा है। \"प्रतीक्षा रोकिए\" बटन केवल इस पृष्ठ की प्रतीक्षा रोकता है: दावा फिर भी अपने आप पूरा हो सकता है, और रोकने से दूसरी बार दावा नहीं होता। फिर से दावा करने से पहले मैं पैनल में अपना सिक्का शेष देख लीजिए।",
-  "arena_joining": "अखाड़े के राउंड में शामिल हो रहे हैं..."
+  "arena_joining": "अखाड़े के राउंड में शामिल हो रहे हैं...",
+  "create_another_named": "एक और {kind} बनाइए",
+  "library_view_named": "लाइब्रेरी में {kind} देखें",
+  "resumebar_dismiss": "इस सूचना को छिपाइए"
  },
  "id": {
   "boot_loading": "Memulai Nara...",
@@ -1684,7 +1702,10 @@
   "slots_wait_note": "Putaranmu sedang berjalan. Tombol \"Berhenti menunggu\" hanya menghentikan halaman ini menunggu: putaran itu mungkin tetap selesai sendiri, dan berhenti tidak memasang taruhan kedua. Cek saldo koinmu di Kasino sebelum memutar lagi.",
   "arena_wait_note": "Entri arenamu sedang berjalan. Tombol \"Berhenti menunggu\" hanya menghentikan halaman ini menunggu: entrimu mungkin tetap masuk sendiri, dan berhenti tidak mempertaruhkan koin lagi. Cek arena di Kasino sebelum ikut lagi.",
   "claim_wait_note": "Klaimmu sedang berjalan. Tombol \"Berhenti menunggu\" hanya menghentikan halaman ini menunggu: klaim itu mungkin tetap selesai sendiri, dan berhenti tidak mengklaim untuk kedua kalinya. Cek saldo koinmu di panel Aku sebelum mengklaim lagi.",
-  "arena_joining": "Bergabung ke ronde arena..."
+  "arena_joining": "Bergabung ke ronde arena...",
+  "create_another_named": "Buat {kind} satu lagi",
+  "library_view_named": "Lihat {kind} di Perpustakaan",
+  "resumebar_dismiss": "Sembunyikan pemberitahuan ini"
  },
  "it": {
   "boot_loading": "Avvio di Nara...",
@@ -1925,7 +1946,10 @@
   "slots_wait_note": "Il tuo giro è in corso. Il pulsante \"Smetti di aspettare\" ferma solo l'attesa di questa pagina: il giro può comunque finire da solo, e fermarti non piazza una seconda scommessa. Controlla il tuo saldo di monete nel Casinò prima di girare di nuovo.",
   "arena_wait_note": "La tua entrata nell'arena è in corso. Il pulsante \"Smetti di aspettare\" ferma solo l'attesa di questa pagina: la tua entrata può comunque completarsi da sola, e fermarti non scommette altre monete. Controlla l'arena nel Casinò prima di entrare di nuovo.",
   "claim_wait_note": "La tua riscossione è in corso. Il pulsante \"Smetti di aspettare\" ferma solo l'attesa di questa pagina: la riscossione può comunque finire da sola, e fermarti non riscuote una seconda volta. Controlla il tuo saldo di monete nel pannello Io prima di riscuotere di nuovo.",
-  "arena_joining": "Entrata nel round dell'arena in corso..."
+  "arena_joining": "Entrata nel round dell'arena in corso...",
+  "create_another_named": "Crea {kind} di nuovo",
+  "library_view_named": "Vedi {kind} nella Biblioteca",
+  "resumebar_dismiss": "Nascondi questo avviso"
  },
  "ja": {
   "boot_loading": "Naraを起動中...",
@@ -2166,7 +2190,10 @@
   "slots_wait_note": "スピンが実行中だよ。「待つのをやめる」ボタンはこのページが待つのをやめるだけで、スピンはそれでも自動で終わることがあるし、やめても2回目のベットにはならないよ。もう一度回す前に、カジノでコイン残高を確認してね。",
   "arena_wait_note": "アリーナへの参加が実行中だよ。「待つのをやめる」ボタンはこのページが待つのをやめるだけで、参加はそれでも自動で通ることがあるし、やめてもコインをさらに賭けることはないよ。もう一度参加する前に、カジノでアリーナを確認してね。",
   "claim_wait_note": "受け取りが実行中だよ。「待つのをやめる」ボタンはこのページが待つのをやめるだけで、受け取りはそれでも自動で終わることがあるし、やめても2回目の受け取りにはならないよ。もう一度受け取る前に、「自分」パネルでコイン残高を確認してね。",
-  "arena_joining": "アリーナのラウンドに参加中..."
+  "arena_joining": "アリーナのラウンドに参加中...",
+  "create_another_named": "{kind}をもう一つ作る",
+  "library_view_named": "ライブラリで{kind}を見る",
+  "resumebar_dismiss": "このお知らせを非表示にする"
  },
  "ko": {
   "boot_loading": "Nara를 시작하는 중이에요...",
@@ -2407,7 +2434,10 @@
   "slots_wait_note": "스핀이 진행 중이에요. \"기다리기 중단\" 버튼은 이 페이지의 기다리기만 멈춰요: 스핀은 그래도 스스로 끝날 수 있고, 중단해도 두 번째 베팅이 되지 않아요. 다시 돌리기 전에 카지노에서 코인 잔액을 확인해 주세요.",
   "arena_wait_note": "아레나 입장이 진행 중이에요. \"기다리기 중단\" 버튼은 이 페이지의 기다리기만 멈춰요: 입장은 그래도 스스로 완료될 수 있고, 중단해도 코인을 더 걸지 않아요. 다시 입장하기 전에 카지노에서 아레나를 확인해 주세요.",
   "claim_wait_note": "받기가 진행 중이에요. \"기다리기 중단\" 버튼은 이 페이지의 기다리기만 멈춰요: 받기는 그래도 스스로 끝날 수 있고, 중단해도 두 번째로 받지 않아요. 다시 받기 전에 나 패널에서 코인 잔액을 확인해 주세요.",
-  "arena_joining": "아레나 라운드에 입장하는 중이에요..."
+  "arena_joining": "아레나 라운드에 입장하는 중이에요...",
+  "create_another_named": "{kind} 하나 더 만들기",
+  "library_view_named": "라이브러리에서 {kind} 보기",
+  "resumebar_dismiss": "이 알림 숨기기"
  },
  "nl": {
   "boot_loading": "Nara wordt gestart...",
@@ -2648,7 +2678,10 @@
   "slots_wait_note": "Je draai loopt. De knop \"Stop met wachten\" stopt alleen het wachten van deze pagina: de draai kan alsnog vanzelf af worden, en stoppen plaatst geen tweede inzet. Controleer je muntsaldo in het Casino voordat je opnieuw draait.",
   "arena_wait_note": "Je arena-deelname loopt. De knop \"Stop met wachten\" stopt alleen het wachten van deze pagina: je deelname kan alsnog vanzelf doorgaan, en stoppen zet geen extra munten in. Controleer de arena in het Casino voordat je opnieuw deelneemt.",
   "claim_wait_note": "Je claim loopt. De knop \"Stop met wachten\" stopt alleen het wachten van deze pagina: de claim kan alsnog vanzelf af worden, en stoppen claimt niet een tweede keer. Controleer je muntsaldo in het Ik-paneel voordat je opnieuw claimt.",
-  "arena_joining": "Deelnemen aan de arena-ronde..."
+  "arena_joining": "Deelnemen aan de arena-ronde...",
+  "create_another_named": "Maak nog een {kind}",
+  "library_view_named": "Bekijk je {kind} in de Bibliotheek",
+  "resumebar_dismiss": "Deze melding verbergen"
  },
  "pl": {
   "boot_loading": "Uruchamianie Nara...",
@@ -2889,7 +2922,10 @@
   "slots_wait_note": "Twój obrót jest w toku. Przycisk \"Przestań czekać\" zatrzymuje tylko czekanie tej strony: obrót może mimo to sam się dokończyć, a zatrzymanie nie stawia drugiej stawki. Sprawdź saldo monet w Kasynie, zanim zakręcisz ponownie.",
   "arena_wait_note": "Twoje wejście na arenę jest w toku. Przycisk \"Przestań czekać\" zatrzymuje tylko czekanie tej strony: twoje wejście może mimo to samo się dokończyć, a zatrzymanie nie stawia kolejnych monet. Sprawdź arenę w Kasynie, zanim wejdziesz ponownie.",
   "claim_wait_note": "Twój odbiór jest w toku. Przycisk \"Przestań czekać\" zatrzymuje tylko czekanie tej strony: odbiór może mimo to sam się dokończyć, a zatrzymanie nie odbiera po raz drugi. Sprawdź saldo monet w panelu Ja, zanim odbierzesz ponownie.",
-  "arena_joining": "Dołączanie do rundy areny..."
+  "arena_joining": "Dołączanie do rundy areny...",
+  "create_another_named": "Utwórz kolejny {kind}",
+  "library_view_named": "Zobacz {kind} w Bibliotece",
+  "resumebar_dismiss": "Ukryj to powiadomienie"
  },
  "pt": {
   "boot_loading": "Iniciando Nara...",
@@ -3130,7 +3166,10 @@
   "slots_wait_note": "Seu giro está em andamento. O botão \"Parar de esperar\" para apenas a espera desta página: o giro ainda pode terminar sozinho, e parar não faz uma segunda aposta. Verifique seu saldo de moedas no Cassino antes de girar de novo.",
   "arena_wait_note": "Sua entrada na arena está em andamento. O botão \"Parar de esperar\" para apenas a espera desta página: sua entrada ainda pode se completar sozinha, e parar não aposta mais moedas. Verifique a arena no Cassino antes de entrar de novo.",
   "claim_wait_note": "Seu resgate está em andamento. O botão \"Parar de esperar\" para apenas a espera desta página: o resgate ainda pode terminar sozinho, e parar não resgata uma segunda vez. Verifique seu saldo de moedas no painel Eu antes de resgatar de novo.",
-  "arena_joining": "Entrando na rodada da arena..."
+  "arena_joining": "Entrando na rodada da arena...",
+  "create_another_named": "Criar {kind} de novo",
+  "library_view_named": "Ver {kind} na Biblioteca",
+  "resumebar_dismiss": "Ocultar este aviso"
  },
  "ru": {
   "boot_loading": "Запуск Nara...",
@@ -3371,7 +3410,10 @@
   "slots_wait_note": "Твой спин выполняется. Кнопка \"Отменить ожидание\" останавливает только ожидание этой страницы: спин всё равно может завершиться сам, а остановка не ставит вторую ставку. Проверь баланс монет в Казино, прежде чем крутить снова.",
   "arena_wait_note": "Твой вход на арену выполняется. Кнопка \"Отменить ожидание\" останавливает только ожидание этой страницы: твой вход всё равно может пройти сам, а остановка не ставит больше монет. Проверь арену в Казино, прежде чем входить снова.",
   "claim_wait_note": "Твоё получение выполняется. Кнопка \"Отменить ожидание\" останавливает только ожидание этой страницы: получение всё равно может завершиться само, а остановка не получает второй раз. Проверь баланс монет на панели Я, прежде чем получать снова.",
-  "arena_joining": "Вход в раунд арены..."
+  "arena_joining": "Вход в раунд арены...",
+  "create_another_named": "Создать {kind} ещё раз",
+  "library_view_named": "Открыть {kind} в Библиотеке",
+  "resumebar_dismiss": "Скрыть это уведомление"
  },
  "th": {
   "boot_loading": "กำลังเริ่ม Nara อยู่ค่ะ...",
@@ -3612,7 +3654,10 @@
   "slots_wait_note": "การหมุนของคุณกำลังทำงานอยู่ค่ะ ปุ่ม \"ไม่รอแล้ว\" จะหยุดเฉพาะการรอของหน้านี้เท่านั้นค่ะ การหมุนอาจยังเสร็จเองได้ และการหยุดจะไม่วางเดิมพันครั้งที่สองค่ะ โปรดตรวจสอบยอดเหรียญของคุณในคาสิโนก่อนหมุนอีกครั้งค่ะ",
   "arena_wait_note": "การเข้าอารีน่าของคุณกำลังทำงานอยู่ค่ะ ปุ่ม \"ไม่รอแล้ว\" จะหยุดเฉพาะการรอของหน้านี้เท่านั้นค่ะ การเข้าของคุณอาจยังผ่านเองได้ และการหยุดจะไม่เดิมพันเหรียญเพิ่มค่ะ โปรดตรวจสอบอารีน่าในคาสิโนก่อนเข้าอีกครั้งค่ะ",
   "claim_wait_note": "การรับของคุณกำลังทำงานอยู่ค่ะ ปุ่ม \"ไม่รอแล้ว\" จะหยุดเฉพาะการรอของหน้านี้เท่านั้นค่ะ การรับอาจยังเสร็จเองได้ และการหยุดจะไม่รับเป็นครั้งที่สองค่ะ โปรดตรวจสอบยอดเหรียญของคุณในแผงฉันก่อนรับอีกครั้งค่ะ",
-  "arena_joining": "กำลังเข้าร่วมรอบอารีน่าค่ะ..."
+  "arena_joining": "กำลังเข้าร่วมรอบอารีน่าค่ะ...",
+  "create_another_named": "สร้าง{kind}อีกหนึ่ง",
+  "library_view_named": "ดู{kind}ในห้องสมุด",
+  "resumebar_dismiss": "ซ่อนประกาศนี้"
  },
  "tr": {
   "boot_loading": "Nara başlatılıyor...",
@@ -3853,7 +3898,10 @@
   "slots_wait_note": "Dönüşün çalışıyor. \"Beklemeyi durdur\" düğmesi yalnızca bu sayfanın beklemesini durdurur: dönüş yine de kendi kendine tamamlanabilir ve durdurmak ikinci bir bahis koymaz. Yeniden döndürmeden önce Casinoda para bakiyeni kontrol et.",
   "arena_wait_note": "Arena girişin çalışıyor. \"Beklemeyi durdur\" düğmesi yalnızca bu sayfanın beklemesini durdurur: girişin yine de kendi kendine gerçekleşebilir ve durdurmak daha fazla para yatırmaz. Yeniden girmeden önce Casinoda arenayı kontrol et.",
   "claim_wait_note": "Alımın çalışıyor. \"Beklemeyi durdur\" düğmesi yalnızca bu sayfanın beklemesini durdurur: alım yine de kendi kendine tamamlanabilir ve durdurmak ikinci kez almaz. Yeniden almadan önce Ben panelinde para bakiyeni kontrol et.",
-  "arena_joining": "Arena turuna katılıyorsun..."
+  "arena_joining": "Arena turuna katılıyorsun...",
+  "create_another_named": "Bir {kind} daha oluştur",
+  "library_view_named": "Kütüphanede {kind} görüntüle",
+  "resumebar_dismiss": "Bu bildirimi gizle"
  },
  "uk": {
   "boot_loading": "Запуск Nara...",
@@ -4094,7 +4142,10 @@
   "slots_wait_note": "Твій спін виконується. Кнопка \"Скасувати очікування\" зупиняє лише очікування цієї сторінки: спін все одно може завершитися сам, а зупинка не ставить другу ставку. Перевір баланс монет у Казино, перш ніж крутити знову.",
   "arena_wait_note": "Твій вхід на арену виконується. Кнопка \"Скасувати очікування\" зупиняє лише очікування цієї сторінки: твій вхід все одно може пройти сам, а зупинка не ставить більше монет. Перевір арену в Казино, перш ніж входити знову.",
   "claim_wait_note": "Твоє отримання виконується. Кнопка \"Скасувати очікування\" зупиняє лише очікування цієї сторінки: отримання все одно може завершитися саме, а зупинка не отримує другий раз. Перевір баланс монет на панелі Я, перш ніж отримувати знову.",
-  "arena_joining": "Вхід у раунд арени..."
+  "arena_joining": "Вхід у раунд арени...",
+  "create_another_named": "Створити {kind} ще раз",
+  "library_view_named": "Відкрити {kind} в Бібліотеці",
+  "resumebar_dismiss": "Сховати це сповіщення"
  },
  "vi": {
   "boot_loading": "Đang khởi động Nara...",
@@ -4335,7 +4386,10 @@
   "slots_wait_note": "Lượt quay của bạn đang chạy. Nút \"Dừng chờ\" chỉ dừng việc chờ của trang này: lượt quay vẫn có thể tự hoàn thành, và việc dừng không đặt cược lần thứ hai. Hãy kiểm tra số dư xu của bạn trong Sòng bạc trước khi quay lại.",
   "arena_wait_note": "Lượt vào đấu trường của bạn đang chạy. Nút \"Dừng chờ\" chỉ dừng việc chờ của trang này: lượt vào của bạn vẫn có thể tự hoàn tất, và việc dừng không cược thêm xu. Hãy kiểm tra đấu trường trong Sòng bạc trước khi vào lại.",
   "claim_wait_note": "Lượt nhận của bạn đang chạy. Nút \"Dừng chờ\" chỉ dừng việc chờ của trang này: lượt nhận vẫn có thể tự hoàn thành, và việc dừng không nhận lần thứ hai. Hãy kiểm tra số dư xu của bạn trong bảng Tôi trước khi nhận lại.",
-  "arena_joining": "Đang vào vòng đấu trường..."
+  "arena_joining": "Đang vào vòng đấu trường...",
+  "create_another_named": "Tạo thêm một {kind} nữa",
+  "library_view_named": "Xem {kind} trong Thư viện",
+  "resumebar_dismiss": "Ẩn thông báo này"
  },
  "zh": {
   "boot_loading": "正在启动 Nara...",
@@ -4576,6 +4630,9 @@
   "slots_wait_note": "你的转动正在进行。“停止等待”按钮只会停止此页面等待：这次转动仍可能自行完成，停止也不会下第二次注。再次转动前，先在赌场查看你的金币余额。",
   "arena_wait_note": "你进入竞技场正在进行。“停止等待”按钮只会停止此页面等待：你的进入仍可能自行完成，停止也不会再押更多金币。再次进入前，先在赌场查看竞技场。",
   "claim_wait_note": "你的领取正在进行。“停止等待”按钮只会停止此页面等待：这次领取仍可能自行完成，停止也不会第二次领取。再次领取前，先在“我的”面板查看你的金币余额。",
-  "arena_joining": "正在加入竞技场回合..."
+  "arena_joining": "正在加入竞技场回合...",
+  "create_another_named": "再创建{kind}",
+  "library_view_named": "在作品库中查看{kind}",
+  "resumebar_dismiss": "隐藏此通知"
  }
 }
