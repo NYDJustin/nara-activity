@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0b0e13">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Nara</title>
 <script type="importmap">
 {
@@ -43,7 +43,7 @@
     background:radial-gradient(900px 480px at 50% -10%, rgba(201,164,92,.07) 0%, rgba(11,14,19,0) 55%) fixed, var(--bg);
     color:var(--text);
     font-family:"Plus Jakarta Sans","Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
-    min-height:100vh; display:flex; justify-content:center;
+    min-height:100vh; min-height:100svh; display:flex; justify-content:center;
   }
   main{width:100%; max-width:560px; padding:0 max(18px, var(--sai-right)) calc(40px + var(--sai-bottom)) max(18px, var(--sai-left))}
   .hero{
@@ -80,7 +80,7 @@
   ul.feats li{
     background:rgba(255,255,255,.03); border:1px solid var(--border);
     border-radius:12px; padding:11px 12px; margin:0; font-size:15.5px;
-    display:flex; align-items:center; gap:10px; min-height:66px; text-wrap:balance;
+    display:flex; align-items:flex-start; gap:10px; min-height:66px; text-wrap:balance;
   }
   ul.feats li::before{
     counter-increment:feat; content:counter(feat, decimal-leading-zero);
@@ -112,7 +112,7 @@
   .tabbtn.active{color:var(--accent2); background:rgba(201,164,92,.07); border-bottom-color:var(--accent)}
   .tabbtn:disabled{opacity:.45; cursor:default}
   .panel{margin-top:16px; scroll-margin-top:calc(-1 * (var(--sec-strip) + 16px + var(--sai-top)))}
-  #chatlist{display:flex; flex-direction:column; gap:8px; max-height:46vh; overflow-y:auto; padding:4px 2px}
+  #chatlist{display:flex; flex-direction:column; gap:8px; max-height:46vh; max-height:46svh; overflow-y:auto; padding:4px 2px}
   .msg{
     max-width:85%; padding:10px 13px; border-radius:14px; font-size:15.5px;
     line-height:1.45; white-space:pre-wrap; word-break:break-word;
@@ -194,9 +194,9 @@
     border-radius:12px; padding:10px 14px; margin:7px 0; font-size:15px;
   }
   p.tag, ul.feats li{text-align:start}
-  #lightbox{position:fixed; inset:0; background:rgba(5,6,9,.74); display:flex; align-items:center; justify-content:center; padding:max(18px, var(--sai-top)) max(18px, var(--sai-right)) max(18px, var(--sai-bottom)) max(18px, var(--sai-left)); z-index:50}
+  #lightbox{position:fixed; inset:0; height:100vh; height:100dvh; background:rgba(5,6,9,.74); display:flex; align-items:center; justify-content:center; padding:max(18px, var(--sai-top)) max(18px, var(--sai-right)) max(18px, var(--sai-bottom)) max(18px, var(--sai-left)); z-index:50}
   #lightbox[hidden]{display:none}
-  .lbcard{background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:18px; width:100%; max-width:520px; max-height:88vh; overflow-y:auto}
+  .lbcard{background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:18px; width:100%; max-width:520px; max-height:88vh; max-height:88dvh; overflow-y:auto}
   #lbtitle{font-weight:700; font-size:17px; margin-bottom:10px}
   /* Long unbroken user content (file names, display names) wraps instead of overflowing the frame */
   #lbtitle, ul.lib li, .libtile .lt, #mename, .playerchip .pn{overflow-wrap:anywhere}
@@ -437,7 +437,7 @@
     #chatinput{order:-1; flex:1 1 100%; min-height:48px}
     .secbanner{height:84px; top:-22px}
     .secbanner .sectitle{font-size:23px}
-    .hero::before{animation:none}
+    .hero::before{animation:none; background-position:60% 30%}
     .playerchip{backdrop-filter:none; background:rgba(9,10,15,.92)}
     .chip{backdrop-filter:none; background:rgba(16,18,26,.92)}
     .kindbtn{font-size:13.5px; white-space:nowrap}
@@ -445,6 +445,7 @@
   @media (max-width:360px){
     .modecards{grid-template-columns:1fr}
     .modecard{min-height:132px}
+    .modecard:not(.wide) .sub{-webkit-line-clamp:unset}
     .modecard .ttl{font-size:22px}
     .reels{gap:8px}
     .reel{width:72px; height:72px; font-size:42px}
@@ -626,6 +627,7 @@
 
     <div id="panel-chat" class="panel" role="tabpanel" aria-labelledby="tabbtn-chat" tabindex="-1" hidden>
       <div class="secbanner sb-chat"><div class="secbar"><button class="backbtn" type="button" data-back aria-label="Back">&#8249;</button><span class="sectitle" id="sectitle-chat"></span></div></div>
+      <div class="note" id="memorynote" style="text-align:start; margin-top:10px">Nara saves facts you share in your DMs, such as your name and your preferences, and that memory stays private to your DMs. She only uses it to continue your conversations. There is no memory off switch in this Activity yet.</div>
       <div id="chatempty" class="note chatempty"><h2 id="chatemptytitle" class="chatemptytitle">What can I help you with?</h2><div id="chatemptytext">No messages yet. Say hi to Nara to start.</div><div id="chatstarters" role="group" aria-labelledby="chatstarterslabel" aria-describedby="chatstartersendnote"><h3 id="chatstarterslabel">Tap to send one now:</h3><button type="button" class="chipbtn starterbtn" data-starter="chat_starter_1" aria-describedby="chatstarterdesc1">Tell me a short fun fact about the Moon</button><span class="sr-only" id="chatstarterdesc1" data-desc="chat_starter_1_desc">Sends right away. Nara replies with a short fun fact about the Moon.</span><button type="button" class="chipbtn starterbtn" data-starter="chat_starter_2" aria-describedby="chatstarterdesc2">Make an image of a starry night</button><span class="sr-only" id="chatstarterdesc2" data-desc="chat_starter_2_desc">Sends right away. Nara makes an image of a starry night in the chat.</span><button type="button" class="chipbtn starterbtn" data-starter="chat_starter_3" aria-describedby="chatstarterdesc3">Start a word chain game with me</button><span class="sr-only" id="chatstarterdesc3" data-desc="chat_starter_3_desc">Sends right away. Nara starts a word chain game with you.</span><div id="chatstartersendnote" class="hint">Choosing a suggestion sends that message to Nara right away. It does not fill the box for editing.</div></div><div id="chatemptycap">Your AI companion for Discord. Chat with me in 19 languages, ask me to create images, audio and 3D models, play games, and I will remember what matters to you, privately in your DMs.</div></div>
       <div id="chatlist" role="log" aria-live="polite" hidden></div>
       <div class="note" id="chatstatus" role="status" aria-live="polite"></div>
@@ -634,7 +636,7 @@
       <div class="row">
         <button class="toolbtn" id="attachbtn" type="button" aria-label="Attach image"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
         <button class="toolbtn" id="micbtn" type="button" aria-label="Start voice input" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
-        <input id="chatinput" type="text" autocomplete="off" aria-required="true" aria-label="Talk to Nara..." placeholder="Talk to Nara...">
+        <input id="chatinput" type="text" autocomplete="off" aria-required="true" aria-label="Talk to Nara..." aria-describedby="memorynote" placeholder="Talk to Nara...">
         <button class="primary" id="chatsend" type="button">Send message</button>
       </div>
       <input id="chatfile" type="file" accept="image/*" hidden>
@@ -745,6 +747,7 @@ const FALLBACK_EN = {
   chat_thinking:"Nara is thinking...",
   chat_error:"That message did not go through. Try again.",
   mic_error:"Voice input did not start. Check your microphone permission in your browser or Discord settings, or type your message instead.",
+  memory_privacy_note:"Nara saves facts you share in your DMs, such as your name and your preferences, and that memory stays private to your DMs. She only uses it to continue your conversations. There is no memory off switch in this Activity yet.",
   retry:"Try again",
   error_note:"Something went wrong. Try again in a moment.",
   job_timeout:"This is taking too long.",
@@ -859,6 +862,7 @@ function applyStrings(){
   renderLibCount();
   document.getElementById("chatinput").placeholder = tx("chat_placeholder");
   document.getElementById("chatsend").textContent = tx("chat_send");
+  document.getElementById("memorynote").textContent = tx("memory_privacy_note");
   document.getElementById("chatemptytitle").textContent = tx("chat_empty_title");
   document.getElementById("chatemptytext").textContent = tx("chat_empty");
   document.getElementById("chatemptycap").textContent = tx("tagline");
