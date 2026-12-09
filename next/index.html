@@ -280,6 +280,8 @@
   #chatemptycap{line-height:1.55}
   .muted{line-height:1.55}
   .createlabel{display:block; font-weight:700; font-size:15px; margin:0 0 8px; text-align:start}
+  #chatinputlabel{display:flex; align-items:center; min-height:44px}
+  @media (min-width:481px){ #chatinputlabel{margin-inline-start:112px} }
   a.dllink{display:inline-flex; align-items:center; min-height:48px; margin-top:10px; color:var(--accent2); font-weight:600; font-size:15px; transition:color .15s ease, background-color .15s ease, text-decoration-color .15s ease; text-decoration:underline; text-decoration-color:rgba(227,201,138,.65); text-decoration-thickness:2px; text-underline-offset:4px}
   a.dllink:hover{text-decoration-color:var(--accent2); text-decoration-thickness:3px}
   .mehead{display:flex; gap:14px; align-items:center}
@@ -352,8 +354,8 @@
   .claimcard .ct{font-family:var(--font-disp); font-weight:600; letter-spacing:.06em; text-transform:uppercase; font-size:16px}
   .langrow{display:flex; align-items:center; gap:10px; margin-top:16px}
   .langrow label{color:var(--muted); font-size:14.5px}
-  /* The language select is the one control still wearing browser chrome: the native dropdown arrow renders in the platform style and size, in a colour unrelated to the indigo and gold surface around it, and the 10px end padding lets a long language name run right up to that arrow. The native control stays (its list, keyboard, and mobile picker are the browser's), but its closed face takes the house chevron: appearance none, a gold SVG chevron as a background layer at the inline end, and 38px of end padding reserved for it. */
-  select.langsel{flex:1; height:48px; min-height:48px; box-sizing:border-box; appearance:none; -webkit-appearance:none; cursor:pointer; background-color:var(--panel2); background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23e3c98a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 14px center; background-size:12px 8px; color:var(--text); border:1px solid rgba(201,164,92,.45); border-radius:10px; padding:0 10px; padding-inline-start:14px; padding-inline-end:38px; font:inherit; font-size:16px; line-height:1.25; transition:border-color .15s ease, background-color .15s ease}
+  /* The language select is the one control still wearing browser chrome: the native dropdown arrow renders in the platform style and size, in a colour unrelated to the indigo and gold surface around it, and the 10px end padding lets a long language name run right up to that arrow. The native control stays (its list, keyboard, and mobile picker are the browser's), but its closed face takes the house chevron: appearance none, a gold SVG chevron as a background layer at the inline end, and 38px of end padding reserved for it. The chevron itself is drawn on the house 24 grid like every other functional glyph (its first drawing was a one-off 12x8 canvas, the only non-square glyph footprint in the file, so its stroke and optical size could not be predicted from the set rule) and shown at the full 24px step with ink widened to 14x7 units, at the same 12px end inset as the invalid-field error icon in the same column, with 44px of end padding (12 inset + 24 glyph + 8 gap). Its stroke colour stays baked into the data URL, not a mask, because a select cannot host a masked pseudo element and the forced-colors block already restores the native arrow in that mode. */
+  select.langsel{flex:1; height:48px; min-height:48px; box-sizing:border-box; appearance:none; -webkit-appearance:none; cursor:pointer; background-color:var(--panel2); background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 8.5l7 7 7-7' fill='none' stroke='%23e3c98a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 12px center; background-size:24px 24px; color:var(--text); border:1px solid rgba(201,164,92,.45); border-radius:10px; padding:0 10px; padding-inline-start:14px; padding-inline-end:44px; font:inherit; font-size:16px; line-height:1.25; transition:border-color .15s ease, background-color .15s ease}
   .setrow select.langsel{flex:0 1 260px; min-width:180px}
   .panel{animation:panelIn .28s ease both}
   @keyframes panelIn{from{opacity:0; transform:translateY(6px)}to{opacity:1; transform:none}}
@@ -705,7 +707,7 @@
   [dir="rtl"] .claimcard,[dir="rtl"] .libtile,[dir="rtl"] .mestrip,[dir="rtl"] .kindbtn{clip-path:polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px))}
   [dir="rtl"] .secbanner{clip-path:polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px))}
   [dir="rtl"] .chipbtn,[dir="rtl"] select.langsel,[dir="rtl"] #castats,[dir="rtl"] .setrow,[dir="rtl"] .reel{clip-path:polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px))}
-  [dir="rtl"] select.langsel{background-position:left 14px center}
+  [dir="rtl"] select.langsel{background-position:left 12px center}
   [dir="rtl"] .playerchip{clip-path:polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px))}
   [dir="rtl"] h2,[dir="rtl"] .tabbtn,[dir="rtl"] .sectitle,[dir="rtl"] .modecard .ttl,[dir="rtl"] .modecard .num,[dir="rtl"] .libtile .lk,[dir="rtl"] .claimcard .ct,[dir="rtl"] h3,[dir="rtl"] #lbtitle,[dir="rtl"] h1{letter-spacing:0; text-transform:none}
   [dir="rtl"] body{font-family:"Segoe UI", Tahoma, "Plus Jakarta Sans", "Jakarta Fallback", Arial, sans-serif}
@@ -1033,14 +1035,15 @@
       <div id="chatempty" class="note chatempty"><h2 id="chatemptytitle" class="chatemptytitle">What can I help you with?</h2><div id="chatemptytext">No messages yet. Say hi to Nara to start.</div><div id="chatstarters" role="group" aria-labelledby="chatstarterslabel" aria-describedby="chatstartersendnote"><h3 id="chatstarterslabel">Tap to send one now:</h3><button type="button" class="chipbtn starterbtn" data-starter="chat_starter_1" aria-describedby="chatstarterdesc1">Tell me a short fun fact about the Moon</button><span class="sr-only" id="chatstarterdesc1" data-desc="chat_starter_1_desc">Sends right away. Nara replies with a short fun fact about the Moon.</span><button type="button" class="chipbtn starterbtn" data-starter="chat_starter_2" aria-describedby="chatstarterdesc2">Make an image of a starry night</button><span class="sr-only" id="chatstarterdesc2" data-desc="chat_starter_2_desc">Sends right away. Nara makes an image of a starry night in the chat.</span><button type="button" class="chipbtn starterbtn" data-starter="chat_starter_3" aria-describedby="chatstarterdesc3">Start a word chain game with me</button><span class="sr-only" id="chatstarterdesc3" data-desc="chat_starter_3_desc">Sends right away. Nara starts a word chain game with you.</span><div id="chatstartersendnote" class="hint">Choosing a suggestion sends that message to Nara right away. It does not fill the box for editing.</div></div><div id="chatemptycap">Your AI companion for Discord. Chat with me in 19 languages, ask me to create images, audio and 3D models, play games, and I will remember what matters to you, privately in your DMs.</div></div>
       <div id="chatlist" role="log" aria-live="polite" hidden></div>
       <div class="note" id="chatstatus" role="status" aria-live="polite"></div>
-      <div class="note err" id="chatinputerror" role="alert" hidden></div>
       <div id="attachprev" hidden><img id="attachimg" alt="" width="94" height="94" loading="lazy" decoding="async"><button id="attachx" type="button" aria-label="Remove attached image">&#215;</button></div>
-      <div class="row">
+      <label class="createlabel" id="chatinputlabel" for="chatinput">Your message to Nara</label>
+      <div class="row" style="margin-top:0">
         <button class="toolbtn" id="attachbtn" type="button" aria-label="Attach image"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
         <button class="toolbtn" id="micbtn" type="button" aria-label="Start voice input" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
-        <input id="chatinput" type="text" autocomplete="off" aria-required="true" aria-label="Talk to Nara..." aria-describedby="memorynote" placeholder="Talk to Nara...">
+        <input id="chatinput" type="text" autocomplete="off" aria-required="true" aria-describedby="memorynote" placeholder="Talk to Nara...">
         <button class="primary" id="chatsend" type="button">Send message</button>
       </div>
+      <div class="note err" id="chatinputerror" role="alert" hidden></div>
       <input id="chatfile" type="file" accept="image/*" hidden>
     </div>
 
@@ -1146,7 +1149,7 @@ const LANG_NAMES = {
 // English fallback copy for the v2 keys, used only if strings.json does not carry them yet.
 const FALLBACK_EN = {
   tab_chat:"Chat", tab_create:"Create", tab_me:"Me",
-  chat_placeholder:"Talk to Nara...", chat_send:"Send message",
+  chat_placeholder:"Talk to Nara...", chat_input_label:"Your message to Nara", chat_send:"Send message",
   chat_thinking:"Nara is thinking...",
   chat_error:"Nara could not reply to that message. Your message is still in the chat above. Tap Send again to resend it.",
   chat_fallback_reply:"No reply from Nara arrived, so this note is standing in for one. Your message is still in the chat above. Tap Send again to resend it.",
@@ -1166,7 +1169,7 @@ const FALLBACK_EN = {
   create_connection_error:"Nara could not be reached, so this creation's result is not known yet. Your description is still in the box. Check your connection. It may still finish on its own and appear in your Library, so check there before making it again. Making it again uses another one of today's creations.",
   me_language:"Language", me_language_mode:"Language mode: {mode}", me_language_mode_auto:"Language mode: Auto ({name})", me_usage:"Chats today",
   download:"Download", download_named:"Download {name}", library_view:"View in Library", view3d_hint:"Drag to spin, scroll to zoom.",
-  create_done_image:"Your image is ready and saved in your Library.", create_done_audio:"Your audio is ready and saved in your Library.", create_done_model3d:"Your 3D model is ready and saved in your Library.", create_another:"Create another", create_another_named:"Create another {kind}", library_view_named:"View your {kind} in the Library", create_check_library:"Check my Library for this {kind}", create_check_found:"Found in your Library: {title}. You do not need to create this {kind} again.", create_check_not_found:"Not in your Library yet: no {kind} from this description was found. It may still finish on its own, so wait a little, then check again. Creating it again uses another one of today's creations.", create_confirm_cost:"This is a new creation, not a retry of the first one. It uses another one of today's creations. Your description is still in the box above: check it, change it if you need to, then tap \"Create a new {kind}, using 1 more of today's creations\" below.", confirm_create_heading:"Create a new {kind}?", create_confirm_changed:"Your description changed, so this confirmation no longer applies. A new creation uses another one of today's creations. Check the new text, then tap \"Create a new {kind}, using 1 more of today's creations\" if you still want a new creation.", create_check_view_found:"View the found {kind}: {title}", create_check_again:"Check my Library again for this {kind}", confirm_create_costly:"Create a new {kind}, using 1 more of today's creations", confirm_back_safe:"Go back without creating again", resumebar_dismiss:"Hide this notice", create_generate_desc:"Sends your description to Nara to create. This uses one of today's creations.",
+  create_done_image:"Your image is ready and saved in your Library.", create_done_audio:"Your audio is ready and saved in your Library.", create_done_model3d:"Your 3D model is ready and saved in your Library.", create_another:"Create another", create_another_named:"Create another {kind}", library_view_named:"View your {kind} in the Library", create_check_library:"Check my Library for this {kind}", create_check_found:"Found in your Library: {title}. You do not need to create this {kind} again.", create_check_not_found:"Not in your Library yet: no {kind} from this description was found. It may still finish on its own, so wait a little, then check again. Creating it again uses another one of today's creations.", create_confirm_quote:"Your description: \"{prompt}\"", create_confirm_cost:"This is a new creation, not a retry of the first one. It uses another one of today's creations. Your description is still in the box above: check it, change it if you need to, then tap \"Create a new {kind}, using 1 more of today's creations\" below.", confirm_create_heading:"Create a new {kind}?", create_confirm_changed:"Your description changed, so this confirmation no longer applies. A new creation uses another one of today's creations. Check the new text, then tap \"Create a new {kind}, using 1 more of today's creations\" if you still want a new creation.", create_check_view_found:"View the found {kind}: {title}", create_check_again:"Check my Library again for this {kind}", confirm_create_costly:"Create a new {kind}, using 1 more of today's creations", confirm_back_safe:"Go back without creating again", resumebar_dismiss:"Hide this notice", create_generate_desc:"Sends your description to Nara to create. This uses one of today's creations.",
   me_coins:"Coins", me_moonstones:"Moonstones", me_coins_value:"Coins: {n}", me_moonstones_value:"Moonstones: {n}", me_usage_value:"Chats today: {n}",
   me_premium:"Nara Premium member", claim:"Claim daily coins",
   claim_done:"Daily coins claimed", claim_got:"You got", claim_got_amount:"Coins received: {n}", claim_button_amount:"Claim daily coins · {n}", spin_button_amount:"Spin · Bet {n} coins", arena_join_button_detail:"Join · Guess {pick} · {stake} coins",
@@ -1222,7 +1225,7 @@ function setCardPill(id, titleKey){
 }
 function settingsSubText(){ return [tx("me_language"), tx("set_sound"), tx("set_motion")].join(", "); }
 /* The Chat composer has two mutually exclusive states and its
-   placeholder and accessible name must say which one it is in.
+   placeholder must say which one it is in.
    Material Design text fields: a field should indicate its state,
    enabled or disabled, with clear label, input and assistive text,
    and a disabled field is uneditable. When the session is dead the
@@ -1302,7 +1305,8 @@ function applyStrings(){
   updateMicLabel();
   document.getElementById("sw-sound").setAttribute("aria-labelledby", "setsoundlabel");
   document.getElementById("sw-motion").setAttribute("aria-labelledby", "setmotionlabel");
-  document.getElementById("chatinput").setAttribute("aria-label", chatPlaceholderText());
+  document.getElementById("chatinputlabel").textContent = tx("chat_input_label");
+  document.getElementById("chatinput").removeAttribute("aria-label");
   document.getElementById("langsel2").setAttribute("aria-labelledby", "setlanglabel");
   renderLibCount();
   document.getElementById("chatinput").placeholder = chatPlaceholderText();
@@ -1620,7 +1624,8 @@ const FAIL_STATES = ["error","failed","failure","cancelled","canceled"];
 let sessionDead = false;
 /* One owner for the terminal composer state. Every path that
    learns the session is dead must end in the same place: the
-   placeholder and accessible name state the session reason, the
+   placeholder states the session reason, the persistent label
+   above the field keeps naming the field, the
    field carries the sessionlocked class so its paint can differ
    from the temporary busy fade, and the whole row locks. Before
    this helper the lock lived only inside chatFailNote, so a
@@ -1631,7 +1636,7 @@ function lockSessionComposer(){
   const el = document.getElementById("chatinput");
   if(el){
     el.placeholder = chatPlaceholderText();
-    el.setAttribute("aria-label", chatPlaceholderText());
+    el.removeAttribute("aria-label");
     el.setAttribute("aria-describedby", "chatstatus");
     el.classList.add("sessionlocked");
   }
@@ -2367,7 +2372,7 @@ function showChatEmptyError(){
   const inp = document.getElementById("chatinput");
   chatEmptyErr = true;
   inp.setAttribute("aria-invalid", "true");
-  inp.setAttribute("aria-describedby", "memorynote chatinputerror");
+  inp.setAttribute("aria-describedby", "chatinputerror memorynote");
   const e = document.getElementById("chatinputerror");
   e.textContent = tx("chat_empty_input");
   e.hidden = false;
@@ -3036,7 +3041,16 @@ function createFailNote(msg, kindKey, promptText, displayMsg){
   function createBtn(){
     return makeBtn("retrybtn", tx("retry_create"), showConfirm);
   }
-  function showConfirm(){
+  /* The snapshot this confirmation covers. It starts as the failed
+     attempt's description and is the only text the confirm button
+     may spend on. If the visitor edits the box, the confirm handler
+     adopts the edited text as the new snapshot and re-renders this
+     same step with the changed note, instead of bouncing back to
+     the failure note whose Create again button would reopen this
+     step with the old snapshot forever. */
+  let confirmPrompt = String(promptText || "").trim();
+  function showConfirm(changed){
+    changed = changed === true;
     /* The safe option comes first, carries the primary styling, and
        receives focus, so the costly action is never the default a
        habitual second tap lands on. Its label is confirm_back_safe
@@ -3056,25 +3070,40 @@ function createFailNote(msg, kindKey, promptText, displayMsg){
        note raises its role to alert for this step (createFailNote
        resets it to status when the failure note returns). */
     n.setAttribute("role", "alert");
-    const back = makeBtn("primary", tx("confirm_back_safe"), () => { createFailNote(msg, kindKey, promptText); });
+    const back = makeBtn("primary", tx("confirm_back_safe"), () => { createFailNote(msg, kindKey, confirmPrompt); });
     const confirm = makeBtn("retrybtn", tx("confirm_create_costly", {kind: kindName}), () => {
       const box = document.getElementById("prompt");
       const current = box ? String(box.value || "").trim() : "";
-      if(current !== String(promptText || "").trim()){
+      if(current !== confirmPrompt){
         /* The edited text is a different creation than the one this
-           confirmation covered, so nothing is spent. The failure
-           note returns, and focus moves to the box itself: the edit
-           is now the live text, and the visitor can see and act on
-           it there instead of wondering where the step went. */
-        createFailNote(msg, kindKey, promptText, tx("create_confirm_changed", {kind: kindName}));
-        const pb = document.getElementById("prompt");
-        if(pb){ try{ pb.focus({preventScroll: false}); }catch(e){ try{ pb.focus(); }catch(e2){} } }
+           confirmation covered, so nothing is spent on this tap.
+           The step does not collapse back to the failure note: the
+           edited text becomes the snapshot, the unknown outcome
+           registration follows it, and this same confirmation
+           re-renders quoting the new text with the changed note,
+           so one more tap on the same confirm button proceeds on
+           a text the visitor has now seen quoted. */
+        confirmPrompt = current;
+        unknownCreate = {kind: rawKind, prompt: confirmPrompt, confirm: showConfirm};
+        showConfirm(true);
         return;
       }
       unknownCreate = null;
       onGenerate();
     });
-    render(tx("create_confirm_cost", {kind: kindName}), [back, confirm], back, tx("confirm_create_heading", {kind: kindName}));
+    /* Play back the single answer this confirmation covers, in
+       the note itself (ONS Check answers: playback of a single
+       answer before confirming). The quote is its own span, so
+       the entered value reads as a checkable item, separate from
+       the cost sentence in the span after it. The quote is the
+       snapshot this step covers: if the box was edited since, the
+       confirm handler above adopts the edited text and re-renders
+       this step quoting it, so the visitor never confirms a text
+       they have not seen quoted here. */
+    render(tx("create_confirm_quote", {prompt: confirmPrompt}), [back, confirm], back, tx("confirm_create_heading", {kind: kindName}));
+    const costSpan = document.createElement("span");
+    costSpan.textContent = changed ? tx("create_confirm_changed", {kind: kindName}) : tx("create_confirm_cost", {kind: kindName});
+    n.insertBefore(costSpan, back);
   }
   async function runCheck(){
     const busy = makeBtn("primary", tx("create_check_library", {kind: kindName}), () => {});
