@@ -171,7 +171,8 @@
   .chatemptytitle{margin:0; font-size:16px; font-weight:700; color:var(--text)}
   #chatemptycap{font-size:13px}
   .starterbtn{display:flex; align-items:center; justify-content:space-between; gap:12px; width:100%; text-align:start; line-height:1.4; white-space:normal; padding:12px 16px; border-radius:12px; clip-path:polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); background:rgba(201,164,92,.07); border-color:rgba(201,164,92,.45); color:var(--text)}
-  .starterbtn::after{content:"\2192"; flex:none; display:flex; align-items:center; justify-content:center; width:30px; height:30px; border-radius:50%; background:var(--accent); color:var(--accent-ink); font-size:16px; font-weight:800; line-height:1}
+  /* The starter arrow sits in its 30px disc as a drawn icon, not a font character: house 24 grid, stroke 2, round caps, 20px live area inside the disc (Material Design 3 icon layout), ink baked into the data URL because the disc is a background surface. Forced colors restores the font arrow in that block, the same fallback the thinking dots use. */
+  .starterbtn::after{content:""; flex:none; width:30px; height:30px; border-radius:50%; background:var(--accent) url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20d%3D%27M4%2012h15M13%205.5L19.5%2012%2013%2018.5%27%20fill%3D%27none%27%20stroke%3D%27%23171208%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%2F%3E%3C%2Fsvg%3E") center/20px 20px no-repeat}
   [dir="rtl"] .starterbtn::after{transform:scaleX(-1)}
   #chatstarters{display:flex; flex-direction:column; gap:8px}
   #homestarters{display:flex; flex-direction:column; gap:8px; margin:0 0 14px}
@@ -536,12 +537,16 @@
   /* Chat images are the one result image surface without the shared frame: the Create result and Library viewer images sit in a panel2 box with a 1px border at radius 12px, while a chat image letterboxed on surface-alt, the exact colour of the Nara bubble it sits in, with no border at all, so a dark or transparent edged image blends into the bubble and its edges disappear. It takes the same frame tokens, panel2 letterbox plus the 1px border token; the radius stays 8px because radius scales with container size and at 230px wide this is the small image of the family, nested inside a 14px bubble corner. */
   .msg img.chatimg{display:block; max-width:230px; width:100%; aspect-ratio:4/3; object-fit:contain; background:var(--panel2); border:1px solid var(--border); border-radius:8px; margin-top:6px}
   .toolbtn{width:48px; height:48px; flex:none; display:flex; align-items:center; justify-content:center; color:var(--accent2); background:var(--surface); border:1px solid var(--border); cursor:pointer; clip-path:polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px)}
+  .toolwrap{display:flex; flex-direction:column; align-items:center; gap:4px; flex:none}
+  .toolcap{font-size:13px; line-height:1.25; color:var(--text); text-align:center; max-width:84px}
   .toolbtn.rec{position:relative; color:#ff8585; border:2px solid #ff8585; box-shadow:inset 0 0 0 1px rgba(11,14,19,.85); animation:claimPulse 1.1s ease-in-out infinite}
   .toolbtn.rec::after{content:"REC"; position:absolute; left:50%; bottom:2px; transform:translateX(-50%); font-size:10px; font-weight:800; letter-spacing:.08em; line-height:1; color:#ff8585}
   #attachprev{position:relative; margin:10px 0 2px; width:max-content; max-width:240px}
   /* The attachment preview was the one image surface with no frame layer at all: no background token and no stroke, so a dark or transparent edged upload sat undefined on the card, its only boundary the corner cut. It takes the family letterbox token behind the image and an inset stroke in the same border token its sibling image surfaces use; the inset shadow follows the clip-path cut corners where a plain border would be clipped away. */
   #attachprev img{width:94px; height:94px; object-fit:cover; object-position:50% 30%; display:block; background:var(--panel2); box-shadow:inset 0 0 0 1px var(--border); clip-path:polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px)}
-  #attachx{position:absolute; top:-9px; right:-9px; width:44px; height:44px; border-radius:50%; background:var(--accent); color:#171208; border:none; font-size:15px; line-height:1; cursor:pointer; z-index:2; transition:transform .1s ease, filter .15s ease}
+  #attachx{position:absolute; top:-9px; right:-9px; width:44px; height:44px; border-radius:50%; background:var(--accent); color:#171208; border:none; font-size:0; line-height:1; cursor:pointer; z-index:2; display:flex; align-items:center; justify-content:center; transition:transform .1s ease, filter .15s ease}
+  /* Remove is the standard close symbol, drawn in the house 24 grid at stroke 2 with its ink inside the 20px live area (Material Design 3 icon layout), not the font glyph &#215; whose weight changes with the platform font. The text node stays but is sized to zero; the aria-label carries the name. */
+  #attachx::before{content:""; flex:none; width:20px; height:20px; background:var(--accent-ink); -webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20d%3D%27M6%206l12%2012M18%206L6%2018%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%2F%3E%3C%2Fsvg%3E"); mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20d%3D%27M6%206l12%2012M18%206L6%2018%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%2F%3E%3C%2Fsvg%3E"); -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat; -webkit-mask-position:center; mask-position:center; -webkit-mask-size:contain; mask-size:contain}
   .sb-set{background-image:linear-gradient(rgba(6,6,10,.38), rgba(6,6,10,.38)), url('hero-nara.jpg')}
   .setrow{display:flex; align-items:center; justify-content:space-between; gap:14px; background:var(--surface); box-shadow:inset 3px 0 0 var(--accent), inset 0 0 0 1px var(--border); padding:16px 18px; margin-top:12px; min-height:64px; clip-path:polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); font-weight:600}
   .switch{width:64px; height:40px; flex:none; background:#232936; border:1px solid var(--border); border-radius:999px; position:relative; cursor:pointer; padding:0; transition:background-color .15s ease, box-shadow .15s ease}
@@ -750,7 +755,9 @@
     .libtile:disabled::after{background:GrayText}
     .backbtn::before{background:ButtonText}
     .backbtn:disabled::before{background:GrayText}
-    .starterbtn::after{background:ButtonFace; color:ButtonText; border:1px solid ButtonText}
+    #attachx::before{background:ButtonText}
+    #attachx:disabled::before{background:GrayText}
+    .starterbtn::after{content:"\2192"; display:flex; align-items:center; justify-content:center; background:ButtonFace; color:ButtonText; border:1px solid ButtonText; font-size:16px; font-weight:800; line-height:1}
     .switch i::after{background:ButtonFace}
     .tabbtn.active{border-bottom:2px solid Highlight; color:Highlight}
     .msg.me{border:2px solid Highlight}
@@ -831,7 +838,8 @@
     .modecard:disabled .ttl{opacity:1}
     .row input::placeholder{color:#c2cedd; opacity:1}
     .modecard:disabled,.libtile:disabled{border:1px dashed rgba(255,255,255,.38); box-shadow:none}
-    .modecard:disabled .enter,.starterbtn:disabled::after{background:transparent; color:var(--muted)}
+    .modecard:disabled .enter{background:transparent; color:var(--muted)}
+    .starterbtn:disabled::after{background-color:transparent; background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20d%3D%27M4%2012h15M13%205.5L19.5%2012%2013%2018.5%27%20fill%3D%27none%27%20stroke%3D%27%23d3dce8%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%2F%3E%3C%2Fsvg%3E")}
     .backbtn:disabled::before{background:var(--muted)}
     .switch:disabled i{background:var(--muted)}
     .switch.on:disabled i::after{background:var(--bg)}
@@ -1040,15 +1048,16 @@
       <div id="chatempty" class="note chatempty"><h2 id="chatemptytitle" class="chatemptytitle">What can I help you with?</h2><div id="chatemptytext">No messages yet. Say hi to Nara to start.</div><div id="chatstarters" role="group" aria-labelledby="chatstarterslabel" aria-describedby="chatstartersendnote"><h3 id="chatstarterslabel">Tap to send one now:</h3><button type="button" class="chipbtn starterbtn" data-starter="chat_starter_1" aria-describedby="chatstarterdesc1">Tell me a short fun fact about the Moon</button><span class="sr-only" id="chatstarterdesc1" data-desc="chat_starter_1_desc">Sends right away. Nara replies with a short fun fact about the Moon.</span><button type="button" class="chipbtn starterbtn" data-starter="chat_starter_2" aria-describedby="chatstarterdesc2">Make an image of a starry night</button><span class="sr-only" id="chatstarterdesc2" data-desc="chat_starter_2_desc">Sends right away. Nara makes an image of a starry night in the chat.</span><button type="button" class="chipbtn starterbtn" data-starter="chat_starter_3" aria-describedby="chatstarterdesc3">Start a word chain game with me</button><span class="sr-only" id="chatstarterdesc3" data-desc="chat_starter_3_desc">Sends right away. Nara starts a word chain game with you.</span><div id="chatstartersendnote" class="hint">Choosing a suggestion sends that message to Nara right away. It does not fill the box for editing.</div></div><div id="chatemptycap">Your AI companion for Discord. Chat with me in 19 languages, ask me to create images, audio and 3D models, play games, and I will remember what matters to you, privately in your DMs.</div></div>
       <div id="chatlist" role="log" aria-live="polite" hidden></div>
       <div class="note" id="chatstatus" role="status" aria-live="polite"></div>
-      <div id="attachprev" hidden><img id="attachimg" alt="" width="94" height="94" loading="lazy" decoding="async"><button id="attachx" type="button" aria-label="Remove attached image">&#215;</button><div id="attachname" style="margin-top:6px; font-size:12px; line-height:1.35; color:var(--muted); max-width:220px; overflow-wrap:anywhere"></div></div>
+      <div id="attachprev" hidden><img id="attachimg" alt="" width="94" height="94" loading="lazy" decoding="async"><button id="attachx" type="button" aria-label="Remove attached image">&#215;</button><div id="attachname" style="margin-top:6px; font-size:12px; line-height:1.35; color:var(--muted); max-width:220px; overflow-wrap:anywhere"></div><div class="toolcap" id="attachxcap" style="text-align:start; margin-top:4px">Remove attached image</div></div>
       <label class="createlabel" id="chatinputlabel" for="chatinput">Your message to Nara</label>
       <div class="row" style="margin-top:0">
-        <button class="toolbtn" id="attachbtn" type="button" aria-label="Attach image"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
-        <button class="toolbtn" id="micbtn" type="button" aria-label="Start voice input" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
-        <input id="chatinput" type="text" autocomplete="off" aria-required="true" aria-describedby="memorynote" placeholder="Talk to Nara...">
+        <span class="toolwrap"><button class="toolbtn" id="attachbtn" type="button" aria-label="Attach image"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><span class="toolcap" id="attachcap">Attach image</span></span>
+        <span class="toolwrap"><button class="toolbtn" id="micbtn" type="button" aria-label="Start voice input" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><span class="toolcap" id="miccap">Voice input</span></span>
+        <input id="chatinput" type="text" autocomplete="off" aria-required="true" aria-describedby="chatexamplehint memorynote" placeholder="Talk to Nara...">
         <button class="primary" id="chatsend" type="button">Send message</button>
       </div>
       <div class="note err" id="chatinputerror" role="alert" hidden></div>
+      <div class="hint" id="chatexamplehint" style="text-align:start" hidden></div>
       <input id="chatfile" type="file" accept="image/*" hidden>
     </div>
 
@@ -1155,6 +1164,7 @@ const LANG_NAMES = {
 const FALLBACK_EN = {
   tab_chat:"Chat", tab_create:"Create", tab_me:"Me",
   chat_placeholder:"Talk to Nara...", chat_input_label:"Your message to Nara", chat_send:"Send message",
+  attach_image_caption:"Attach image", voice_input_caption:"Voice input", chat_placeholder_example:"Example: \"Tell me a short fun fact about the Moon\"",
   chat_thinking:"Nara is thinking...",
   chat_error:"Nara could not reply to that message. Your message is still in the chat above. Tap Send again to resend it.",
   chat_fallback_reply:"No reply from Nara arrived, so this note is standing in for one. Your message is still in the chat above. Tap Send again to resend it.",
@@ -1306,7 +1316,11 @@ function applyStrings(){
   }
   updateBackLabels();
   document.getElementById("attachx").setAttribute("aria-label", tx("a11y_remove_attachment"));
+  document.getElementById("attachxcap").textContent = tx("a11y_remove_attachment");
   document.getElementById("attachbtn").setAttribute("aria-label", tx("a11y_attach_image"));
+  document.getElementById("attachcap").textContent = tx("attach_image_caption");
+  document.getElementById("miccap").textContent = tx("voice_input_caption");
+  document.getElementById("chatexamplehint").textContent = tx("chat_placeholder_example");
   document.getElementById("micbtn").setAttribute("aria-label", tx(recOn ? "a11y_voice_stop" : "a11y_voice_start"));
   updateMicLabel();
   document.getElementById("sw-sound").setAttribute("aria-labelledby", "setsoundlabel");
@@ -2205,6 +2219,8 @@ function addMsg(cls, text, imgUrl){
   const empty = document.getElementById("chatempty");
   if(empty) empty.hidden = true;
   list.hidden = false;
+  const exhint = document.getElementById("chatexamplehint");
+  if(exhint) exhint.hidden = false;
   const d = document.createElement("div");
   d.className = "msg " + cls;
   d.textContent = text;
@@ -2329,6 +2345,8 @@ function updateMicLabel(){
   if(!btn) return;
   btn.setAttribute("aria-pressed", recOn ? "true" : "false");
   btn.setAttribute("aria-label", tx(recOn ? "a11y_voice_stop" : "a11y_voice_start"));
+  const cap = document.getElementById("miccap");
+  if(cap) cap.textContent = tx(recOn ? "a11y_voice_stop" : "a11y_voice_start");
 }
 /* Voice input failure used to be silent: onerror only reset the
    button state, and a start() exception hid the button for good, so
@@ -2429,7 +2447,7 @@ function showChatEmptyError(){
   const inp = document.getElementById("chatinput");
   chatEmptyErr = true;
   inp.setAttribute("aria-invalid", "true");
-  inp.setAttribute("aria-describedby", "chatinputerror memorynote");
+  inp.setAttribute("aria-describedby", "chatinputerror chatexamplehint memorynote");
   const e = document.getElementById("chatinputerror");
   e.textContent = tx("chat_empty_input");
   e.hidden = false;
@@ -2443,7 +2461,7 @@ function clearChatEmptyError(){
   /* Restore the original link instead of removing it: the field
      started out described by the memory note, and deleting the
      attribute left it described by nothing after one empty submit. */
-  inp.setAttribute("aria-describedby", "memorynote");
+  inp.setAttribute("aria-describedby", "chatexamplehint memorynote");
   const e = document.getElementById("chatinputerror");
   e.textContent = "";
   e.hidden = true;
