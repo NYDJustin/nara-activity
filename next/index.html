@@ -20,9 +20,9 @@
 <style>
   [hidden]{display:none !important}
   :root{
-    color-scheme:dark; scrollbar-color:rgba(227,201,138,.85) rgba(255,255,255,.06);
+    color-scheme:dark; scrollbar-width:auto; scrollbar-color:rgba(227,201,138,.85) rgba(255,255,255,.10);
     --bg:#0b0e13; --surface:#14181f; --surface-alt:#1c212b; --panel2:#10131a;
-    --border:rgba(255,255,255,.09); --text:#edf0f5; --muted:#a9b5c6;
+    --border:rgba(255,255,255,.09); --text:#edf0f5; --muted:#a9b5c6; --placeholder:#8595ad;
     --accent:#c9a45c; --accent-ink:#171106; --accent2:#e3c98a;
     --ok:#7be3a8; --err:#e06c5b;
     --font-disp:"Oswald","Plus Jakarta Sans","Segoe UI",sans-serif;
@@ -33,6 +33,9 @@
     --sec-strip:62px;
   }
   *{box-sizing:border-box}
+  ::selection{background:var(--accent); color:var(--accent-ink); text-shadow:none}
+  button.hibtn::selection, button.primary::selection, .chipbtn.sel::selection, .pickbtn.sel::selection, .kindbtn.active::selection, .modecard .enter::selection, #attachx::selection{background:var(--accent-ink); color:var(--accent2)}
+  .row input::selection{background:var(--accent2); color:var(--accent-ink)}
   html,body{margin:0;padding:0}
   html{background:#0b0e13; -webkit-text-size-adjust:100%; text-size-adjust:100%; -webkit-tap-highlight-color:transparent; scroll-padding-top:calc(var(--sec-strip) + 16px + var(--sai-top))}
   select, input, textarea, audio{color-scheme:dark}
@@ -97,7 +100,7 @@
   .note.working::after{content:""; position:absolute; left:50%; bottom:3px; width:58px; height:4px; background:var(--accent2); animation:workingBar 1.1s ease-in-out infinite alternate}
   @keyframes workingBar{from{transform:translateX(-88px)}to{transform:translateX(30px)}}
   .retrybtn{margin-left:10px; min-width:48px; min-height:48px; padding:4px 14px; display:inline-flex; align-items:center; justify-content:center; box-sizing:border-box; border-radius:999px; border:1px solid var(--err); background:transparent; color:var(--err); font-size:13px; cursor:pointer}
-  .note.err.withretry{display:flex; flex-direction:column; align-items:center; gap:12px}
+  .note.err.withretry,.note.withretry{display:flex; flex-direction:column; align-items:center; gap:12px}
   .note.err.withretry .retrybtn{margin-left:0}
   @keyframes notePulse{0%,100%{opacity:.5}50%{opacity:1}}
   .tabs{display:flex; gap:8px; margin-top:18px; border-bottom:1px solid var(--border)}
@@ -138,6 +141,10 @@
     background:var(--panel2); border:1px solid rgba(255,255,255,.12);
     border-radius:12px; outline:none; min-width:0;
   }
+  .row input{caret-color:var(--accent2)}
+  .row input::placeholder{color:var(--placeholder); opacity:1; font-style:italic}
+  .row input:placeholder-shown{border-style:dashed}
+  .row input:not(:placeholder-shown){border-style:solid}
   .row input:focus{border-color:var(--accent)}
   .row input[aria-invalid="true"]{border-color:var(--err); box-shadow:0 0 0 1px var(--err)}
   #createinputerror, #chatinputerror{text-align:start}
@@ -168,7 +175,7 @@
   .viewer canvas{display:block}
   .hint{color:var(--muted); font-size:13.5px; text-align:center; margin-top:8px}
   .createlabel{display:block; font-weight:700; font-size:15px; margin:0 0 8px; text-align:start}
-  a.dllink{display:inline-block; margin-top:10px; color:var(--accent2); font-weight:600; font-size:15px; transition:color .15s ease, background-color .15s ease}
+  a.dllink{display:inline-flex; align-items:center; min-height:48px; margin-top:10px; color:var(--accent2); font-weight:600; font-size:15px; transition:color .15s ease, background-color .15s ease}
   .mehead{display:flex; gap:14px; align-items:center}
   .mehead img{width:64px; height:64px; border-radius:50%; border:2px solid var(--accent); background:var(--surface-alt)}
   #mename{font-size:19px; font-weight:700}
@@ -184,6 +191,12 @@
   #lightbox[hidden]{display:none}
   .lbcard{background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:18px; width:100%; max-width:520px; max-height:88vh; overflow-y:auto}
   #lbtitle{font-weight:700; font-size:17px; margin-bottom:10px}
+  /* Long unbroken user content (file names, display names) wraps instead of overflowing the frame */
+  #lbtitle, ul.lib li, .libtile .lt, #mename, .playerchip .pn{overflow-wrap:anywhere}
+  .msg, #who, .note, .hint, #castats, .chip, .muted, .modecard .ttl, .modecard .sub, a.dllink, .playerchip .pp, .sectitle, .claimcard .ct, #arenaplayers>div>span, .plist div>span{overflow-wrap:anywhere}
+  #arenaplayers>div>span, .plist div>span, .mestrip>div, .playerchip>div, .secbar .sectitle, .setrow>span, .kindbtn, .note.err.withretry>span{min-width:0}
+  #arenaplayers>div>span:last-child, .plist div>span:last-child{flex:none; text-align:end}
+  .playerchip{max-width:calc(100% - 28px - var(--sai-left) - var(--sai-right))}
   #lbbody img{width:100%; border-radius:12px; border:1px solid var(--border)}
   #lbbody audio{width:100%}
   ul.lib li{cursor:pointer}
@@ -369,13 +382,23 @@
   .lbcard{border-radius:0; clip-path:polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px); box-shadow:inset 0 0 0 1px rgba(201,164,92,.4)}
   #lbtitle{font-family:var(--font-disp); text-transform:uppercase; letter-spacing:.05em; font-size:20px; margin-bottom:10px}
   #chatlist{background:rgba(255,255,255,.02); box-shadow:inset 0 0 0 1px var(--border); padding:12px 10px; min-height:180px}
-  #chatlist, .lbcard{background-image:linear-gradient(var(--surface) 30%, rgba(20,24,31,0)), linear-gradient(rgba(20,24,31,0), var(--surface) 70%), radial-gradient(farthest-side at 50% 0, rgba(0,0,0,.85), rgba(0,0,0,0)), radial-gradient(farthest-side at 50% 100%, rgba(0,0,0,.85), rgba(0,0,0,0)); background-repeat:no-repeat; background-position:50% 0, 50% 100%, 50% 0, 50% 100%; background-size:100% 40px, 100% 40px, 100% 16px, 100% 16px; background-attachment:local, local, scroll, scroll; overscroll-behavior:contain; scrollbar-width:auto; scrollbar-color:rgba(227,201,138,.85) rgba(255,255,255,.06)}
-  #chatlist{box-shadow:inset 0 0 0 1px var(--border), inset 0 -14px 14px -14px rgba(227,201,138,.45); scroll-padding-top:12px}
+  #chatlist, .lbcard{background-image:linear-gradient(var(--surface) 30%, rgba(20,24,31,0)), linear-gradient(rgba(20,24,31,0), var(--surface) 70%), radial-gradient(farthest-side at 50% 0, rgba(0,0,0,.85), rgba(0,0,0,0)), radial-gradient(farthest-side at 50% 100%, rgba(0,0,0,.85), rgba(0,0,0,0)); background-repeat:no-repeat; background-position:50% 0, 50% 100%, 50% 0, 50% 100%; background-size:100% 40px, 100% 40px, 100% 16px, 100% 16px; background-attachment:local, local, scroll, scroll; overscroll-behavior:contain; scrollbar-width:auto; scrollbar-color:rgba(227,201,138,.85) rgba(255,255,255,.10)}
+  #chatlist{box-shadow:inset 0 0 0 1px var(--border), inset 0 -18px 18px -12px rgba(227,201,138,.55); scroll-padding-top:12px}
   .lbcard{box-shadow:inset 0 0 0 1px rgba(201,164,92,.4), inset 0 -14px 14px -14px rgba(227,201,138,.45); scroll-padding-top:12px; scroll-padding-bottom:72px}
-  #chatlist::-webkit-scrollbar, .lbcard::-webkit-scrollbar{width:10px; height:10px}
-  #chatlist::-webkit-scrollbar-track, .lbcard::-webkit-scrollbar-track{background:rgba(255,255,255,.05); border-radius:99px}
+  #chatlist::-webkit-scrollbar, .lbcard::-webkit-scrollbar{width:14px; height:14px}
+  #chatlist::-webkit-scrollbar-track, .lbcard::-webkit-scrollbar-track{background:rgba(255,255,255,.09); border-radius:99px}
   #chatlist::-webkit-scrollbar-thumb, .lbcard::-webkit-scrollbar-thumb{background:rgba(227,201,138,.80); border-radius:99px; border:1px solid rgba(11,14,19,.9); background-clip:padding-box}
   #chatlist::-webkit-scrollbar-thumb:hover, .lbcard::-webkit-scrollbar-thumb:hover{background:rgba(227,201,138,.95); border:1px solid rgba(11,14,19,.9); background-clip:padding-box}
+  /* Document scrollbar matches the inner scrollbars above, not the browser default */
+  html::-webkit-scrollbar{width:14px; height:14px}
+  html::-webkit-scrollbar-track{background:rgba(255,255,255,.08)}
+  html::-webkit-scrollbar-thumb{background:rgba(227,201,138,.80); border-radius:99px; border:1px solid rgba(11,14,19,.9); background-clip:padding-box}
+  html::-webkit-scrollbar-thumb:hover{background:rgba(227,201,138,.95); border:1px solid rgba(11,14,19,.9); background-clip:padding-box}
+  /* Narrow tab bar (overflow-x at 360px) uses the same system at header scale */
+  .tabs{scrollbar-width:auto; scrollbar-color:rgba(227,201,138,.85) rgba(255,255,255,.10)}
+  .tabs::-webkit-scrollbar{height:8px}
+  .tabs::-webkit-scrollbar-track{background:rgba(255,255,255,.09); border-radius:99px}
+  .tabs::-webkit-scrollbar-thumb{background:rgba(227,201,138,.85); border-radius:99px; border:1px solid rgba(11,14,19,.9); background-clip:padding-box}
   #lbclose{position:sticky; bottom:0; box-shadow:0 -10px 18px rgba(5,6,9,.55)}
   #arenaplayers>div{display:flex; justify-content:space-between; gap:10px; background:var(--surface); box-shadow:inset 0 0 0 1px var(--border); padding:8px 12px; margin-top:6px}
   select.langsel{border-radius:0; clip-path:polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px)}
@@ -479,6 +502,8 @@
     .libempty::before{border:1px solid CanvasText}
     .tabbtn:disabled,.chipbtn:disabled,.pickbtn:disabled,.kindbtn:disabled,.toolbtn:disabled,.backbtn:disabled,.libtile:disabled,button.hibtn:disabled,button.primary:disabled{opacity:1; color:GrayText}
     a.dllink{color:LinkText; text-decoration:underline}
+    ::selection{background:Highlight; color:HighlightText}
+    .row input::placeholder{color:GrayText; opacity:1}
   }
   @media (prefers-contrast: more){
     :root{--muted:#d3dce8; --border:rgba(255,255,255,.38); --err:#ff9d8f; --ok:#9df0bd}
@@ -712,6 +737,7 @@ const FALLBACK_EN = {
   chat_placeholder:"Talk to Nara...", chat_send:"Send message",
   chat_thinking:"Nara is thinking...",
   chat_error:"That message did not go through. Try again.",
+  mic_error:"Voice input did not start. Check your microphone permission in your browser or Discord settings, or type your message instead.",
   retry:"Try again",
   error_note:"Something went wrong. Try again in a moment.",
   job_timeout:"This is taking too long.",
@@ -719,8 +745,11 @@ const FALLBACK_EN = {
   create_image:"Image", create_3d:"3D model", create_audio:"Audio",
   create_generate:"Create", create_working:"Working on it...",
   create_error:"That did not work. Try again.",
+  retry_wait:"Keep waiting for this result", retry_create:"Create again",
+  create_stopped:"You stopped waiting, so nothing was created. Your description is still in the box. Tap Create whenever you are ready to try again.",
+  create_connection_error:"Nara could not be reached. Your description is still in the box. Check your connection, then tap Create again.",
   me_language:"Language", me_usage:"Chats today",
-  download:"Download", view3d_hint:"Drag to spin, scroll to zoom.",
+  download:"Download", library_view:"View in Library", view3d_hint:"Drag to spin, scroll to zoom.",
   me_coins:"Coins", me_moonstones:"Moonstones",
   me_premium:"Nara Premium member", claim:"Claim daily coins",
   claim_done:"Daily coins claimed", claim_got:"You got",
@@ -744,7 +773,7 @@ const FALLBACK_EN = {
   hub_library:"Library", hub_library_sub:"{n} creations saved", hub_settings:"Settings", set_sound:"Sound effects", set_motion:"Animations",
   hub_adventure:"Dream Adventures",
   hub_adventure_sub:"Story journeys Nara tells just for you",
-  hub_soon:"Coming soon", lang_auto:"Auto", lang_working:"Changing language...", lang_error:"Language did not change. Try again in a moment.", lang_changed:"Language changed. Everything on this screen is now in the new language.", tab_casino:"Casino", hub_casino:"Casino", hub_casino_sub:"Slots and the shared dice arena", casino_slots:"Slots", casino_spin:"Spin", casino_bet:"Bet", casino_payout:"Payout", casino_win:"You won {n} coins!", casino_loss:"No win this time.", casino_push:"Your stake is back.", casino_jackpot:"JACKPOT! Three gems!", casino_paytable:"Three of a kind: 🍒 4x · 🍋 6x · 🔔 12x · ⭐ 30x · 💎 150x. Two cherries or two lemons return your stake.", casino_funds:"Not enough coins for that bet.", casino_stats:"Wins {w} · Losses {l} · Biggest win {b}", arena_title:"Dice Arena", arena_sub:"Everyone guesses the same die. Guess right and split the pot.", arena_pot:"Pot", arena_round:"Round {n} ends in {s}s", arena_join:"Join round", arena_joined:"You are in: {pick} with {stake} coins.", arena_last:"Last round: rolled {d}", arena_refunded:"Last round: not enough players or no winner, all stakes returned.", arena_winners:"Winners: {list}", arena_players:"Players"
+  hub_soon:"Coming soon", lang_auto:"Auto", lang_working:"Changing language...", lang_error:"Language did not change. Try again in a moment.", lang_changed:"Language changed. Everything on this screen is now in the new language.", lang_auto_changed:"Auto is on. This screen uses the language you write in. Current language: {name}", lang_retry:"Try changing language again", tab_casino:"Casino", hub_casino:"Casino", hub_casino_sub:"Slots and the shared dice arena", casino_slots:"Slots", casino_spin:"Spin", casino_bet:"Bet", casino_payout:"Payout", casino_win:"You won {n} coins!", casino_loss:"No win this time.", casino_push:"Your stake is back.", casino_jackpot:"JACKPOT! Three gems!", casino_paytable:"Three of a kind: 🍒 4x · 🍋 6x · 🔔 12x · ⭐ 30x · 💎 150x. Two cherries or two lemons return your stake.", casino_funds:"Not enough coins for that bet.", casino_stats:"Wins {w} · Losses {l} · Biggest win {b}", arena_title:"Dice Arena", arena_sub:"Everyone guesses the same die. Guess right and split the pot.", arena_pot:"Pot", arena_round:"Round {n} ends in {s}s", arena_join:"Join round", arena_joined:"You are in: {pick} with {stake} coins.", arena_last:"Last round: rolled {d}", arena_refunded:"Last round: not enough players or no winner, all stakes returned.", arena_winners:"Winners: {list}", arena_players:"Players"
 };
 let S = null, lang = "en", accessToken = null, inDiscord = false, meUser = null;
 
@@ -753,13 +782,16 @@ function pickLang(raw){
   const p = String(raw).toLowerCase().split("-")[0];
   return SUPPORTED.includes(p) ? p : "en";
 }
-function tx(k){
+function tx(k, vars){
+  let out = null;
   if(S){
     const t = S[lang] || {};
-    if(t[k]) return t[k];
-    if(S.en && S.en[k]) return S.en[k];
+    if(t[k]) out = t[k];
+    else if(S.en && S.en[k]) out = S.en[k];
   }
-  return FALLBACK_EN[k] || k;
+  if(out === null) out = FALLBACK_EN[k] || k;
+  if(vars) for(const name of Object.keys(vars)) out = out.split("{" + name + "}").join(String(vars[name]));
+  return out;
 }
 function applyStrings(){
   document.documentElement.lang = lang;
@@ -811,7 +843,7 @@ function applyStrings(){
   updateBackLabels();
   document.getElementById("attachx").setAttribute("aria-label", tx("a11y_remove_attachment"));
   document.getElementById("attachbtn").setAttribute("aria-label", tx("a11y_attach_image"));
-  document.getElementById("micbtn").setAttribute("aria-label", tx("a11y_voice_start"));
+  document.getElementById("micbtn").setAttribute("aria-label", tx(recOn ? "a11y_voice_stop" : "a11y_voice_start"));
   updateMicLabel();
   document.getElementById("sw-sound").setAttribute("aria-labelledby", "setsoundlabel");
   document.getElementById("sw-motion").setAttribute("aria-labelledby", "setmotionlabel");
@@ -851,6 +883,7 @@ function applyStrings(){
     const n = document.getElementById(nid);
     if(n) n.textContent = "";
   }
+  renderLangNotes();
 }
 async function loadStrings(){
   const r = await fetch("strings.json", {cache:"no-cache"});
@@ -1021,18 +1054,18 @@ async function pollJob(jobId, keepGoing, onStuck){
 /* Failure note with a Retry button in a note element. Resolves
    true when the user taps Retry; the caller then resumes waiting
    on the same job instead of starting a new one. */
-function stuckNote(noteId, msg, cancelLabel){
+function stuckNote(noteId, msg, cancelLabel, retryLabel, noteKind){
   return new Promise((resolve) => {
     const n = document.getElementById(noteId);
     if(!n){ resolve(false); return; }
-    n.className = "note err withretry";
+    n.className = "note" + (noteKind === undefined ? " err" : (noteKind ? " " + noteKind : "")) + " withretry";
     n.textContent = "";
     const span = document.createElement("span");
     span.textContent = msg;
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "retrybtn";
-    btn.textContent = tx("retry");
+    btn.textContent = retryLabel || tx("retry");
     btn.addEventListener("click", () => {
       setNote(noteId, "working", tx("loading"));
       resolve(true);
@@ -1049,6 +1082,7 @@ function stuckNote(noteId, msg, cancelLabel){
       n.appendChild(document.createTextNode(" "));
       n.appendChild(cbtn);
     }
+    try{ btn.focus(); }catch(e){}
   });
 }
 
@@ -1125,34 +1159,90 @@ function updateMicLabel(){
   const btn = document.getElementById("micbtn");
   if(!btn) return;
   btn.setAttribute("aria-pressed", recOn ? "true" : "false");
+  btn.setAttribute("aria-label", tx(recOn ? "a11y_voice_stop" : "a11y_voice_start"));
+}
+/* Voice input failure used to be silent: onerror only reset the
+   button state, and a start() exception hid the button for good, so
+   a denied microphone read as a dead control. Per the MDN
+   SpeechRecognitionErrorEvent contract, "aborted" is the visitor
+   cancelling and "no-speech" is a quiet miss, neither is a failure
+   to announce. Every other kind, and a start() throw, surfaces
+   mic_error as an alert, with focus kept on the microphone
+   button so the retry is one tap and no keyboard covers it. */
+const MIC_SILENT_KINDS = {aborted: 1, "no-speech": 1};
+function showMicError(kind){
+  const n = document.getElementById("chatstatus");
+  n.setAttribute("role", "alert");
+  /* One generic text for every failure misdiagnoses most of them:
+     a network failure is not a permission problem, so the network
+     kind routes to the existing connection copy instead. The
+     remaining kinds keep mic_error until per kind keys exist in
+     all 19 languages (need recorded in the wheel log). Focus stays
+     on the microphone button: forcing the text field would open
+     the touch keyboard over the error on a small frame, and the
+     button is the one tap retry. */
+  setNote("chatstatus", "err", tx(kind === "network" ? "offline_error" : "mic_error"));
+  const btn = document.getElementById("micbtn");
+  if(btn) btn.focus();
+}
+function clearMicError(){
+  const n = document.getElementById("chatstatus");
+  if(n.classList.contains("err")){
+    n.setAttribute("role", "status");
+    setNote("chatstatus", "", "");
+  }
 }
 function initMic(){
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   const btn = document.getElementById("micbtn");
   if(!SR){ btn.hidden = true; return; }
   btn.addEventListener("click", () => {
-    if(recOn){ if(recog) recog.stop(); return; }
+    if(recOn){
+      /* Stop cleans its own state at the tap, not whenever onend
+         happens to arrive, so the button never looks like it is
+         still recording after the visitor stopped it. */
+      recOn = false; btn.classList.remove("rec"); updateMicLabel();
+      if(recog) recog.stop();
+      return;
+    }
+    clearMicError();
     try{
       recog = new SR();
       recog.lang = (lang === "zh") ? "zh-CN" : (lang || "en");
       recog.interimResults = true;
       const inp = document.getElementById("chatinput");
       const base = inp.value ? inp.value + " " : "";
+      let recApplied = "";
+      /* Recording state starts at onstart, the event that proves
+         capture actually began, not optimistically at the tap. */
+      recog.onstart = () => { recOn = true; btn.classList.add("rec"); updateMicLabel(); };
       recog.onresult = (e) => {
         let fin = "", inter = "";
         for(const r of e.results){
           if(r.isFinal) fin += r[0].transcript;
           else inter += r[0].transcript;
         }
-        inp.value = base + fin + inter;
+        const combined = fin + inter;
+        /* Rewrite only the transcript suffix applied so far. If
+           the visitor typed into the field mid recording, their
+           text no longer ends with that suffix, and the new
+           transcript is appended instead of silently overwriting
+           what they typed. */
+        const cur = inp.value;
+        let stem;
+        if(recApplied && cur.endsWith(recApplied)) stem = cur.slice(0, cur.length - recApplied.length);
+        else if(!recApplied) stem = base;
+        else stem = cur ? cur.replace(/\s+$/, "") + " " : cur;
+        inp.value = stem + combined;
+        recApplied = combined;
       };
       recog.onend = () => { recOn = false; btn.classList.remove("rec"); updateMicLabel(); };
-      recog.onerror = () => { recOn = false; btn.classList.remove("rec"); updateMicLabel(); };
+      recog.onerror = (e) => { recOn = false; btn.classList.remove("rec"); updateMicLabel(); const kind = e && e.error; if(!MIC_SILENT_KINDS[kind]) showMicError(kind); };
       recog.start();
-      recOn = true; btn.classList.add("rec"); updateMicLabel();
-    }catch(e){ btn.hidden = true; }
+    }catch(e){ recOn = false; btn.classList.remove("rec"); updateMicLabel(); showMicError(); }
   });
 }
+
 /* Empty submit used to be a silent no-op: no message, no error, no
    focus change, so a tap on Send or Enter looked like a dead button.
    The empty error follows the Create pattern and WCAG ARIA21: mark
@@ -1301,6 +1391,22 @@ function addDownload(url, filename){
   a.textContent = tx("download");
   document.getElementById("result").appendChild(a);
 }
+/* A finished creation is saved to the Library, but until this round
+   the result area only offered Download, so the visitor had no path
+   from success to the place the creation actually lives. The button
+   uses the library_view string that already exists in all 19
+   languages, and forces a fresh Library load: a Create success
+   invalidates the profile and library caches, but the libLoaded flag
+   itself is not reset by onGenerate, so without this the Me panel
+   could show the pre-creation list. */
+function addLibraryButton(){
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "primary wide";
+  btn.textContent = tx("library_view");
+  btn.addEventListener("click", () => { libLoaded = false; showTab("me"); });
+  document.getElementById("result").appendChild(btn);
+}
 function extFromMime(mime, fallback){
   if(!mime) return fallback;
   const sub = String(mime).split("/")[1] || "";
@@ -1365,12 +1471,27 @@ async function show3D(container, url){
 function renderCreateResult(kind, result){
   clearResult();
   const box = document.getElementById("result");
+  /* Success used to appear silently below the fold: the status line
+     was blanked, the image carried alt "", and nothing moved focus or
+     scroll, while failure got text, colour, and focus. The result now
+     opens with a labelled heading built from the existing per kind
+     label keys, the artefact carries that label as its accessible
+     name, and focus plus scroll land on the heading when rendering
+     finishes, so success gets the same attention treatment failure
+     already had. A per kind success sentence still needs new strings
+     keys from the language lane (recorded in the wheel log). */
+  const kindKey = kind === "audio" ? "create_audio" : kind === "model3d" ? "create_3d" : "create_image";
+  const title = document.createElement("h3");
+  title.id = "resulttitle";
+  title.tabIndex = -1;
+  title.textContent = tx(kindKey);
+  box.appendChild(title);
   if(kind === "image"){
     const blob = b64ToBlob(result.image_b64, result.mime || "image/png");
     const url = URL.createObjectURL(blob);
     const img = document.createElement("img");
     img.src = url;
-    img.alt = "";
+    img.alt = tx(kindKey);
     box.appendChild(img);
     addDownload(url, "nara-image." + extFromMime(result.mime, "png"));
   }else if(kind === "audio"){
@@ -1378,6 +1499,7 @@ function renderCreateResult(kind, result){
     const url = URL.createObjectURL(blob);
     const au = document.createElement("audio");
     au.controls = true;
+    au.setAttribute("aria-label", tx(kindKey));
     au.src = url;
     box.appendChild(au);
     addDownload(url, "nara-audio." + extFromMime(result.mime, "mp3"));
@@ -1386,6 +1508,7 @@ function renderCreateResult(kind, result){
     const url = URL.createObjectURL(blob);
     const view = document.createElement("div");
     view.className = "viewer";
+    view.setAttribute("aria-label", tx(kindKey));
     box.appendChild(view);
     const hint = document.createElement("div");
     hint.className = "hint";
@@ -1394,6 +1517,9 @@ function renderCreateResult(kind, result){
     show3D(view, url);
     addDownload(url, "nara-model.glb");
   }
+  addLibraryButton();
+  try{ title.focus({preventScroll:true}); }catch(e){ try{ title.focus(); }catch(e2){} }
+  try{ box.scrollIntoView({block:"nearest"}); }catch(e){}
 }
 let exampleHintText = "";
 function createHintKey(){
@@ -1479,6 +1605,26 @@ function clearCreateEmptyError(){
   e.hidden = true;
   updateCreateDescribedBy();
 }
+/* Create failure note with one in-note recovery button labelled
+   Create again (retry_create). Tapping it resubmits the preserved
+   prompt through onGenerate, the same recovery pattern the timeout
+   and Library notes already use, instead of text-only advice. */
+function createFailNote(msg){
+  const n = document.getElementById("createstatus");
+  if(!n) return;
+  n.className = "note err withretry";
+  n.textContent = "";
+  const span = document.createElement("span");
+  span.textContent = msg;
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "retrybtn";
+  btn.textContent = tx("retry_create");
+  btn.addEventListener("click", () => { onGenerate(); });
+  n.appendChild(span);
+  n.appendChild(btn);
+  try{ btn.focus(); }catch(e){}
+}
 async function onGenerate(){
   const promptEl = document.getElementById("prompt");
   const prompt = promptEl.value.trim();
@@ -1499,11 +1645,13 @@ async function onGenerate(){
   clearResult();
   setNote("createstatus", "working", tx("create_working_" + createKind)); document.getElementById("createbar").hidden = false;
   const payload = (createKind === "audio") ? {text: prompt} : {prompt};
+  let stoppedWaiting = false;
   try{
     const result = await runJob(createKind, payload, () => seq === createSeq, async () => {
       if(seq !== createSeq) return false;
       document.getElementById("createbar").hidden = true;
-      const keep = await stuckNote("createstatus", tx("job_timeout"), tx("chat_cancel"));
+      const keep = await stuckNote("createstatus", tx("job_timeout"), tx("chat_cancel"), tx("retry_wait"), "");
+      if(!keep) stoppedWaiting = true;
       if(keep && seq === createSeq) document.getElementById("createbar").hidden = false;
       return keep;
     });
@@ -1514,11 +1662,15 @@ async function onGenerate(){
     meLoaded = false; homeLoaded = false; profileCache = null; libCache = null;
   }catch(e){
     if(seq !== createSeq) return;
-    if(String(e && e.message) !== "superseded")
+    const msg = String(e && e.message);
+    if(msg !== "superseded"){
       document.getElementById("createbar").hidden = true;
-      setNote("createstatus", "err", tx("create_error"));
+      if(stoppedWaiting) setNote("createstatus", "", tx("create_stopped"));
+      else if(msg === "job network") createFailNote(tx("create_connection_error"));
+      else createFailNote(tx("create_error"));
       if(submittedExample && document.getElementById("prompt").value.trim() === submittedExample)
         showCreateExampleHint(submittedExample);
+    }
   }
   createBusy = false;
   btn.disabled = false;
@@ -1561,7 +1713,7 @@ async function loadMe(){
       syncLangFromProfile(p);
       if(p.name) document.getElementById("mename").textContent = p.name;
       const l = pickLang(p.lang || lang);
-      document.getElementById("melang").textContent = tx("me_language") + ": " + (LANG_NAMES[l] || l);
+      document.getElementById("melang").textContent = langModeText(l);
       if(p.usage_today !== undefined && p.usage_today !== null)
         document.getElementById("meusage").textContent = tx("me_usage") + ": " + p.usage_today;
       if(p.coins !== undefined && p.coins !== null)
@@ -1750,6 +1902,8 @@ function syncLangFromProfile(p){
   if(!p || !p.lang) return;
   const l = pickLang(p.lang);
   langSelValue = p.lang_manual ? l : "auto";
+  if(!p.lang_manual) lastLangNote = {auto: true, kind: "ok"};
+  else if(lastLangNote && lastLangNote.auto) lastLangNote = null;
   if(l !== lang){ lang = l; applyStrings(); }
   buildLangOptions();
 }
@@ -1810,17 +1964,47 @@ function buildLangOptions(){
       o.value = c; o.textContent = LANG_NAMES[c]; o.lang = c;
       sel.appendChild(o);
     }
-    sel.value = langSelValue || lang;
+    sel.value = langSelValue || "auto";
   }
 }
 let langPickBusy = false;
+let lastLangNote = null;
+let lastLangRetry = null;
 function setLangNotes(kind, text){
   for(const nid of ["langnote", "langnote2"]) setNote(nid, kind, text);
+}
+function renderLangNotes(){
+  if(!lastLangNote) return;
+  if(lastLangNote.auto) setLangNotes("ok", tx("lang_auto_changed", {name: LANG_NAMES[lang] || lang}));
+  else setLangNotes(lastLangNote.kind, tx(lastLangNote.key));
+  if(lastLangNote.kind === "err" && lastLangRetry){
+    for(const [nid, sid] of [["langnote", "langsel"], ["langnote2", "langsel2"]]){
+      const note = document.getElementById(nid);
+      const s2 = document.getElementById(sid);
+      if(!note || !s2) continue;
+      const msg = note.textContent;
+      note.className = "note err withretry";
+      note.textContent = "";
+      const span = document.createElement("span");
+      span.textContent = msg;
+      note.appendChild(span);
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "retrybtn"; b.textContent = tx("lang_retry");
+      b.addEventListener("click", () => { s2.value = lastLangRetry.v; onLangPick(s2, nid); });
+      note.appendChild(b);
+    }
+  }
+}
+function langModeText(l){
+  const nm = LANG_NAMES[l] || l;
+  return (langSelValue === "auto")
+    ? tx("me_language") + ": " + tx("lang_auto") + " (" + nm + ")"
+    : tx("me_language") + ": " + nm;
 }
 async function onLangPick(sel, noteId){
   const v = sel.value;
   const prevSel = langSelValue;
-  const prev = langSelValue || lang;
+  const prev = langSelValue || "auto";
   const sels = ["langsel", "langsel2"].map((id) => document.getElementById(id)).filter(Boolean);
   if(langPickBusy){ for(const s of sels) s.value = prev; return; }
   if(!accessToken){
@@ -1833,31 +2017,22 @@ async function onLangPick(sel, noteId){
   for(const s of sels) s.disabled = true;
   setLangNotes("working", tx("lang_working"));
   try{
-    await runJob("setlang", {choice: v});
+    const res = await runJob("setlang", {choice: v});
     profileCache = null;
     langSelValue = v;
     if(v !== "auto") lang = v;
+    else if(res && res.lang) lang = pickLang(res.lang);
+    lastLangNote = (v === "auto") ? {auto: true, kind: "ok"} : {kind: "ok", key: "lang_changed"};
+    lastLangRetry = null;
     applyStrings(); buildLangOptions();
-    if(v === "auto") setLangNotes("ok", tx("me_language") + ": " + tx("lang_auto"));
-    else setLangNotes("ok", tx("lang_changed"));
+    renderLangNotes();
     homeLoaded = false; meLoaded = false;
   }catch(e){
     langSelValue = prevSel;
     buildLangOptions();
-    setLangNotes("err", tx("lang_error"));
-    const note = document.getElementById(noteId);
-    if(note){
-      const msg = note.textContent;
-      note.className = "note err withretry";
-      note.textContent = "";
-      const span = document.createElement("span");
-      span.textContent = msg;
-      note.appendChild(span);
-      const b = document.createElement("button");
-      b.type = "button"; b.className = "retrybtn"; b.textContent = tx("retry");
-      b.addEventListener("click", () => { sel.value = v; onLangPick(sel, noteId); });
-      note.appendChild(b);
-    }
+    lastLangNote = {kind: "err", key: "lang_error"};
+    lastLangRetry = {v};
+    renderLangNotes();
   }
   langPickBusy = false;
   for(const s of sels) s.disabled = false;
@@ -2226,8 +2401,7 @@ function enterApp(auth){
     const av = document.getElementById("avatar");
     av.src = avatarUrl(meUser);
     av.onerror = () => { av.style.visibility = "hidden"; };
-    document.getElementById("melang").textContent =
-      tx("me_language") + ": " + (LANG_NAMES[lang] || lang);
+    document.getElementById("melang").textContent = langModeText(lang);
   }
   showTab("home");
 }
