@@ -116,6 +116,11 @@
   .retrybtn{margin-left:10px; min-width:48px; min-height:48px; padding:4px 14px; display:inline-flex; align-items:center; justify-content:center; box-sizing:border-box; border-radius:999px; border:1px solid var(--err); background:transparent; color:var(--err); font-size:13px; cursor:pointer}
   .note.err.withretry,.note.withretry{display:flex; flex-direction:column; align-items:center; gap:12px}
   .note.err.withretry .retrybtn{margin-left:0}
+  .resumebar{margin-top:14px; padding:12px 14px; border:1px solid var(--border); border-radius:12px; background:var(--panel2); display:flex; flex-direction:column; gap:10px; align-items:stretch; font-size:14.5px; line-height:1.5}
+  .resumebar[hidden]{display:none}
+  .resumebar{position:sticky; top:10px; z-index:5}
+  .resumebar .barbtns{display:flex; gap:10px; justify-content:center; flex-wrap:wrap}
+  .resumebar .retrybtn{color:var(--accent2); border-color:var(--border)}
   @keyframes notePulse{0%,100%{opacity:.5}50%{opacity:1}}
   .tabs{display:flex; gap:8px; margin-top:18px; border-bottom:1px solid var(--border)}
   .tabbtn{
@@ -124,7 +129,10 @@
     border-radius:0; cursor:pointer;
   }
   .tabbtn.active{color:var(--accent2); background:rgba(201,164,92,.07); border-bottom-color:var(--accent)}
-  .tabbtn:disabled{opacity:.45; cursor:default}
+  .tabbtn:disabled{opacity:.55; cursor:default}
+  /* One disabled language: every interactive family that can be disabled sits at the same .55 and stays flat, including the families that had no disabled rule at all (mode cards, retry, attach close, switch, language select, text input), so a faded control never still lifts or glows on hover. */
+  .modecard:disabled, .retrybtn:disabled, #attachx:disabled, .switch:disabled, select.langsel:disabled, .row input:disabled{opacity:.55; cursor:default}
+  .modecard:disabled{transform:none}
   .panel{margin-top:16px; scroll-margin-top:calc(-1 * (var(--sec-strip) + 16px + var(--sai-top)))}
   #chatlist{display:flex; flex-direction:column; gap:8px; max-height:46vh; max-height:46svh; overflow-y:auto; padding:4px 2px}
   .msg{
@@ -150,6 +158,17 @@
   p.tag, #memorynote, .note, #chatemptycap, .modecard .sub{max-width:66ch}
   .msg.me{align-self:flex-end; background:rgba(201,164,92,.16); border:1px solid rgba(201,164,92,.35); color:var(--text)}
   .msg.nara{align-self:flex-start; background:var(--surface-alt); border:1px solid var(--border)}
+  /* Sender corner: speaker direction was carried by alignment and fill alone, both bubbles the same symmetric 14px shape, so a short one-line bubble read as a generic card until its side was checked. Following the modern tail replacement, one corner on the sender side tightens to 4px. The corner is the TOP one on each side: Nara's avatar marker sits at the top of her bubble (top:2px), so the tightened start-start corner points at the sender herself, the same top-tail convention as WhatsApp; own messages mirror it at start-end. Logical properties mirror both by themselves in RTL. The other three corners keep 14px. */
+  .msg.me{border-start-end-radius:4px}
+  .msg.nara{border-start-start-radius:4px}
+  /* Grouping: consecutive bubbles from the same speaker sit closer (gap 8px pulled to about 3px by the negative margin) than a change of speaker, so a run reads as one thought and a speaker change reads as a break, without any markup or grouping classes. Inside a run only the last bubble carries the identity marks: earlier Nara bubbles hide the avatar circle and earlier bubbles on both sides give back the tightened sender corner, so the avatar and the pointing corner appear once, on the bubble that closes the run. */
+  .msg.me + .msg.me, .msg.nara + .msg.nara{margin-top:-5px}
+  .msg.me:has(+ .msg.me){border-start-end-radius:14px}
+  .msg.nara:has(+ .msg.nara){border-start-start-radius:14px}
+  .msg.nara:has(+ .msg.nara)::before{visibility:hidden}
+  /* Media echo: an image inside a bubble keeps its uniform 8px card corners by default, which fights the bubble direction; its bottom corner on the sender side tightens to the same 4px so the media reads as part of its bubble, not a pasted card. */
+  .msg.me img.chatimg{border-end-end-radius:4px}
+  .msg.nara img.chatimg{border-end-start-radius:4px}
   .msg.thinking{color:var(--muted); animation:notePulse 1.2s ease-in-out infinite}
   .row{display:flex; gap:8px; margin-top:12px}
   .row input{
@@ -189,7 +208,12 @@
   #result .rs-btn{height:48px; width:100%; border-radius:12px; background:var(--surface-alt); margin-top:12px}
   #result .rs-chip{height:48px; width:42%; border-radius:999px; background:var(--surface-alt); margin-top:12px}
   #result img{width:100%; aspect-ratio:4/3; object-fit:contain; background:var(--panel2); border-radius:12px; border:1px solid var(--border)}
-  #result audio{width:100%}
+  /* Audio results are the one result surface with no themed box of its own: the native player sat on the page background at whatever height the browser chose, while its image sibling and its own 54px skeleton both reserve a bordered panel2 box. One rule gives both players (Create result and Library viewer) that same box, and the WebKit panel paints the controls surface itself in the Nara surface tone instead of the browser grey. Browsers without the vendor pseudo keep the standard box, which already matches. */
+  #result audio, #lbbody audio{width:100%; height:54px; background:var(--panel2); border:1px solid var(--border); border-radius:12px}
+  audio::-webkit-media-controls-panel{background-color:var(--surface-alt); color:var(--text); border-radius:12px}
+  audio::-webkit-media-controls-enclosure{border-radius:12px}
+  audio::-webkit-media-controls-timeline{background-color:rgba(227,201,138,.55); border-radius:99px}
+  audio::-webkit-media-controls-volume-slider{background-color:rgba(227,201,138,.55)}
   #createbar{height:4px; border-radius:99px; background:rgba(255,255,255,.07); overflow:hidden; margin-top:12px}
   #createbar i{display:block; height:100%; width:40%; border-radius:99px; background:var(--accent, #c9a45c); animation:barSlide 1.1s ease-in-out infinite}
   @keyframes barSlide{0%{transform:translateX(-110%)}100%{transform:translateX(280%)}}
@@ -207,7 +231,7 @@
   .kindbtn{min-height:48px; box-sizing:border-box}
   .hint{color:var(--muted); font-size:13.5px; text-align:center; margin-top:8px}
   .createlabel{display:block; font-weight:700; font-size:15px; margin:0 0 8px; text-align:start}
-  a.dllink{display:inline-flex; align-items:center; min-height:48px; margin-top:10px; color:var(--accent2); font-weight:600; font-size:15px; transition:color .15s ease, background-color .15s ease; text-decoration:underline; text-decoration-color:rgba(227,201,138,.65); text-decoration-thickness:2px; text-underline-offset:4px}
+  a.dllink{display:inline-flex; align-items:center; min-height:48px; margin-top:10px; color:var(--accent2); font-weight:600; font-size:15px; transition:color .15s ease, background-color .15s ease, text-decoration-color .15s ease; text-decoration:underline; text-decoration-color:rgba(227,201,138,.65); text-decoration-thickness:2px; text-underline-offset:4px}
   a.dllink:hover{text-decoration-color:var(--accent2); text-decoration-thickness:3px}
   .mehead{display:flex; gap:14px; align-items:center}
   .mehead img{width:64px; height:64px; border-radius:50%; border:2px solid var(--accent); background:var(--surface-alt); object-fit:cover; object-position:50% 30%; flex:none; display:block}
@@ -244,7 +268,6 @@
   .playerchip{max-width:calc(100% - 28px - var(--sai-left) - var(--sai-right))}
   #lbbody{min-height:168px}
   #lbbody img{width:100%; aspect-ratio:4/3; object-fit:contain; background:var(--panel2); border-radius:12px; border:1px solid var(--border)}
-  #lbbody audio{width:100%}
   ul.lib li{cursor:pointer}
   .chips{display:flex; gap:8px; flex-wrap:wrap; margin:2px 0 14px}
   .chip{background:rgba(16,18,26,.72); border:1px solid rgba(201,164,92,.35); border-radius:99px; padding:6px 12px; font-size:13.5px; color:var(--muted); backdrop-filter:blur(6px); max-width:100%; box-sizing:border-box}
@@ -254,7 +277,7 @@
   .modecard.wide{grid-column:1/-1}
   #card-chat{min-height:224px}
   #card-create{min-height:176px}
-  .modecard .shade{position:absolute; inset:0; background:linear-gradient(0deg, rgba(6,6,10,.94) 6%, rgba(6,6,10,.62) 52%, rgba(6,6,10,.08) 82%)}
+  .modecard .shade{position:absolute; inset:0; background:linear-gradient(0deg, rgba(6,6,10,.96) 0, rgba(6,6,10,.88) 38%, rgba(6,6,10,.35) 68%, rgba(6,6,10,.08) 88%)}
   .modecard .mc{position:absolute; left:0; right:0; bottom:0; display:block; padding:14px 16px}
   .modecard .num{display:block; color:var(--accent); font-family:var(--font-disp); font-weight:600; font-size:13px; letter-spacing:.34em}
   .modecard .ttl{display:block; font-family:var(--font-disp); text-transform:uppercase; font-size:25px; font-weight:600; letter-spacing:.03em; margin:2px 0 1px; text-shadow:0 2px 10px rgba(0,0,0,.6)}
@@ -276,21 +299,28 @@
   .claimcard .ct{font-family:var(--font-disp); font-weight:600; letter-spacing:.06em; text-transform:uppercase; font-size:16px}
   .langrow{display:flex; align-items:center; gap:10px; margin-top:16px}
   .langrow label{color:var(--muted); font-size:14.5px}
-  select.langsel{flex:1; min-height:48px; box-sizing:border-box; background:var(--surface-alt); color:var(--text); border:1px solid var(--border); border-radius:10px; padding:9px 10px; font:inherit; font-size:16px; transition:border-color .15s ease, background-color .15s ease}
+  /* The language select is the one control still wearing browser chrome: the native dropdown arrow renders in the platform style and size, in a colour unrelated to the indigo and gold surface around it, and the 10px end padding lets a long language name run right up to that arrow. The native control stays (its list, keyboard, and mobile picker are the browser's), but its closed face takes the house chevron: appearance none, a gold SVG chevron as a background layer at the inline end, and 38px of end padding reserved for it. */
+  select.langsel{flex:1; height:48px; min-height:48px; box-sizing:border-box; appearance:none; -webkit-appearance:none; cursor:pointer; background-color:var(--panel2); background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23e3c98a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 14px center; background-size:12px 8px; color:var(--text); border:1px solid rgba(201,164,92,.45); border-radius:10px; padding:0 10px; padding-inline-start:14px; padding-inline-end:38px; font:inherit; font-size:16px; line-height:1.25; transition:border-color .15s ease, background-color .15s ease}
+  .setrow select.langsel{flex:0 1 260px; min-width:180px}
   .panel{animation:panelIn .28s ease both}
   @keyframes panelIn{from{opacity:0; transform:translateY(6px)}to{opacity:1; transform:none}}
   .modecard{transition:transform .15s ease, box-shadow .15s ease}
   @media (hover:hover) and (pointer:fine){
-    .modecard:hover{transform:translateY(-2px); box-shadow:inset 0 0 0 1px rgba(201,164,92,.75), 0 10px 26px rgba(0,0,0,.4)}
+    .modecard:not(:disabled):hover{transform:translateY(-2px); box-shadow:inset 0 0 0 1px rgba(201,164,92,.75), inset 0 0 0 999px rgba(227,201,138,.07), 0 10px 26px rgba(0,0,0,.4)}
     .modecard.soon:hover{transform:none; box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
     button.hibtn:not(:disabled):hover, button.primary:not(:disabled):hover{filter:brightness(1.09)}
-    .kindbtn:not(:disabled):hover, .chipbtn:not(:disabled):hover, .pickbtn:not(:disabled):hover, .toolbtn:not(:disabled):hover, .backbtn:not(:disabled):hover{border-color:rgba(201,164,92,.75); color:var(--accent2)}
+    .kindbtn:not(:disabled):hover, .chipbtn:not(:disabled):hover, .pickbtn:not(:disabled):hover, .toolbtn:not(:disabled):hover, .backbtn:not(:disabled):hover{background:rgba(201,164,92,.12); border-color:rgba(201,164,92,.75); color:var(--accent2)}
     .tabbtn:not(:disabled):not(.active):hover{color:var(--text); background:rgba(255,255,255,.05)}
-    .row input:hover, select.langsel:hover{border-color:rgba(227,201,138,.55)}
-    .switch:hover{box-shadow:0 0 0 2px rgba(227,201,138,.45)}
+    .row input:not(:disabled):hover, select.langsel:not(:disabled):hover{background-color:rgba(201,164,92,.06); border-color:rgba(227,201,138,.55)}
+    .switch:not(:disabled):hover{box-shadow:0 0 0 2px rgba(227,201,138,.45)}
     .chipbtn.sel:not(:disabled):hover, .pickbtn.sel:not(:disabled):hover{color:var(--accent-ink)}
     .retrybtn:not(:disabled):hover{border-color:var(--err); background:rgba(224,108,91,.12)}
-    .libtile:not(:disabled):hover{box-shadow:inset 0 0 0 1px rgba(201,164,92,.8)}
+    .libtile:not(:disabled):hover{box-shadow:inset 0 0 0 1px rgba(201,164,92,.8), inset 0 0 0 999px rgba(201,164,92,.08)}
+    /* Chat starter prompts are the one interactive button family with no hover state at all: they had a pressed state and a transition, but inside the fine-pointer block every sibling (mode cards, chips, picks, kind buttons, tiles, list rows) confirms hover while a starter stays pixel-identical under the cursor, so the first action offered in an empty Chat reads as static text until it is already pressed. It gets the same low-emphasis gold surface layer as its siblings, stepped below its own pressed .28 so hover and pressed still read as a progression, and its arrow disc brightens the way the pressed state already brightens it. */
+    .starterbtn:not(:disabled):hover{background:rgba(201,164,92,.16); border-color:rgba(201,164,92,.75)}
+    .starterbtn:not(:disabled):hover::after{filter:brightness(1.12)}
+    #attachx:not(:disabled):hover{filter:brightness(1.12)}
+    a.dllink:hover{background:rgba(201,164,92,.10)}
     ul.lib li:hover{border-color:rgba(201,164,92,.55)}
   }
   .modecard:not(.soon):active{transform:scale(.985); box-shadow:inset 0 0 0 2px var(--accent2), inset 0 0 0 999px rgba(227,201,138,.14)}
@@ -300,6 +330,9 @@
   button.hibtn:not(:disabled):active, button.primary:not(:disabled):active{filter:brightness(.92); transform:scale(.985)}
   .kindbtn:not(:disabled):active, .chipbtn:not(:disabled):active, .pickbtn:not(:disabled):active, .toolbtn:not(:disabled):active, .backbtn:not(:disabled):active, .libtile:not(:disabled):active{transform:scale(.97)}
   .kindbtn:not(:disabled):active, .chipbtn:not(:disabled):active, .pickbtn:not(:disabled):active{background:rgba(201,164,92,.28)}
+  /* Selected and pressed at once: the generic pressed wash above would fade the solid gold selected fill to a translucent brown exactly while it is being pressed, weakening the selected signal at the moment of interaction. Selected controls keep their solid fill and take a thin dark layer on top instead, so the ladder reads unselected hover .12, unselected pressed .28, selected solid, selected pressed solid plus layer. */
+  .chipbtn.sel:not(:disabled):active, .pickbtn.sel:not(:disabled):active, .kindbtn.active:not(:disabled):active{background:var(--accent); box-shadow:inset 0 0 0 2px var(--accent-ink), inset 0 0 0 999px rgba(23,17,6,.18)}
+  .tabbtn.active:not(:disabled):active{background:rgba(201,164,92,.24); color:var(--accent2)}
   .tabbtn:not(:disabled):active{background:rgba(201,164,92,.16); color:var(--accent2)}
   .switch:active i{transform:scale(.88)}
   .toolbtn:not(:disabled):active, .backbtn:not(:disabled):active{background:rgba(201,164,92,.28); color:#fff}
@@ -308,7 +341,7 @@
   .starterbtn:not(:disabled):active::after{filter:brightness(1.12)}
   #attachx:not(:disabled):active{transform:scale(.92); filter:brightness(.92)}
   a.dllink:active{color:#fff; background:rgba(201,164,92,.22); text-decoration:underline}
-  select.langsel:active{border-color:var(--accent2); background:rgba(201,164,92,.14)}
+  select.langsel:active{border-color:var(--accent2); background-color:rgba(201,164,92,.14)}
   .switch:active{background:#2c3444}
   .switch.on:active{background:#b28e46}
   .chipbtn:disabled, .pickbtn:disabled, .kindbtn:disabled, .toolbtn:disabled, .backbtn:disabled, .libtile:disabled{opacity:.55; cursor:default}
@@ -426,12 +459,14 @@
   #kind-audio::before{content:"\1F50A"; font-size:25px}
   .msg.nara{margin-left:40px; position:relative}
   .msg.nara::before{content:""; position:absolute; left:-40px; top:2px; width:31px; height:31px; border-radius:50%; background:url('card-chat.jpg') 68% 30%/cover; border:1.5px solid var(--accent)}
-  .msg img.chatimg{display:block; max-width:230px; width:100%; aspect-ratio:4/3; object-fit:contain; background:var(--surface-alt); border-radius:8px; margin-top:6px}
+  /* Chat images are the one result image surface without the shared frame: the Create result and Library viewer images sit in a panel2 box with a 1px border at radius 12px, while a chat image letterboxed on surface-alt, the exact colour of the Nara bubble it sits in, with no border at all, so a dark or transparent edged image blends into the bubble and its edges disappear. It takes the same frame tokens, panel2 letterbox plus the 1px border token; the radius stays 8px because radius scales with container size and at 230px wide this is the small image of the family, nested inside a 14px bubble corner. */
+  .msg img.chatimg{display:block; max-width:230px; width:100%; aspect-ratio:4/3; object-fit:contain; background:var(--panel2); border:1px solid var(--border); border-radius:8px; margin-top:6px}
   .toolbtn{width:48px; height:48px; flex:none; display:flex; align-items:center; justify-content:center; color:var(--accent2); background:var(--surface); border:1px solid var(--border); cursor:pointer; clip-path:polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px)}
   .toolbtn.rec{position:relative; color:#ff8585; border:2px solid #ff8585; box-shadow:inset 0 0 0 1px rgba(11,14,19,.85); animation:claimPulse 1.1s ease-in-out infinite}
   .toolbtn.rec::after{content:"REC"; position:absolute; left:50%; bottom:2px; transform:translateX(-50%); font-size:8.5px; font-weight:800; letter-spacing:.08em; line-height:1; color:#ff8585}
   #attachprev{position:relative; margin:10px 0 2px; width:94px}
-  #attachprev img{width:94px; height:94px; object-fit:cover; object-position:50% 30%; display:block; clip-path:polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px)}
+  /* The attachment preview was the one image surface with no frame layer at all: no background token and no stroke, so a dark or transparent edged upload sat undefined on the card, its only boundary the corner cut. It takes the family letterbox token behind the image and an inset stroke in the same border token its sibling image surfaces use; the inset shadow follows the clip-path cut corners where a plain border would be clipped away. */
+  #attachprev img{width:94px; height:94px; object-fit:cover; object-position:50% 30%; display:block; background:var(--panel2); box-shadow:inset 0 0 0 1px var(--border); clip-path:polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px)}
   #attachx{position:absolute; top:-9px; right:-9px; width:44px; height:44px; border-radius:50%; background:var(--accent); color:#171208; border:none; font-size:15px; line-height:1; cursor:pointer; z-index:2; transition:transform .1s ease, filter .15s ease}
   .sb-set{background-image:linear-gradient(rgba(6,6,10,.38), rgba(6,6,10,.38)), url('hero-nara.jpg')}
   .setrow{display:flex; align-items:center; justify-content:space-between; gap:14px; background:var(--surface); box-shadow:inset 3px 0 0 var(--accent), inset 0 0 0 1px var(--border); padding:16px 18px; margin-top:12px; min-height:64px; clip-path:polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); font-weight:600}
@@ -493,6 +528,25 @@
   @media (max-height:760px){
     .hero{min-height:168px}
     .heroword{font-size:52px}
+    /* Short frames: the 3D viewer is the one fixed-height surface the height queries never touched, a flat 320px at every frame height, so in a 720px or shorter frame it eats most of the lightbox card and pushes the title, hint and close row far down the card scroll. It steps down with the frame instead, and the Create model skeleton steps with it so the reserved space still matches the viewer that lands in it. */
+    .viewer{height:240px}
+    #result .rs-box.rs-model3d{height:240px}
+  }
+  /* Mid short tier (480 to 700px tall, the Discord window not fullscreen, split view and zoomed 720p class): the height steps used to jump from the 760px trims straight to the under 480px compact class, so this whole band kept full size cards, banners and viewer. The big surfaces step down once here instead. The section banner keeps its stuck strip identical (76px tall at top -14px leaves the same 62px strip as 110px at -48px), the lightbox close row releases like it already does in the shorter tiers, and the viewer and its Create skeleton step together again. */
+  @media (max-height:700px) and (min-height:480px){
+    .hero{min-height:128px}
+    .heroword{font-size:40px}
+    #card-chat{min-height:160px}
+    #card-create{min-height:132px}
+    .modecard{min-height:120px}
+    .secbanner{min-height:76px; top:-14px}
+    .viewer{height:200px}
+    #result .rs-box.rs-model3d{height:200px}
+    #lbclose{position:static; box-shadow:none}
+    .lbcard{scroll-padding-bottom:18px}
+    .libempty{min-height:200px}
+    .libempty::before{height:44px; line-height:44px}
+    .reel{width:60px; height:60px; font-size:32px}
   }
   /* Compact height (under 480px, the landscape phone class): height is classified separately from width, so a wide but short frame gets a short layout, not the portrait one squeezed. Hero, welcome card, mode cards and section banners shrink so the first actionable content enters the first viewport. */
   @media (max-height:479px){
@@ -507,6 +561,8 @@
     #card-create{min-height:120px}
     .secbanner{min-height:84px; top:-22px}
     .secbanner .sectitle{font-size:23px}
+    .viewer{height:176px}
+    #result .rs-box.rs-model3d{height:176px}
   }
   /* Short frames release the section banner entirely (W3C C34): below 480px of height the stuck 62px strip alone would permanently cover about a sixth of a landscape phone frame and far more of a zoomed or split frame, so the banner scrolls away with the panel like ordinary content. Taller frames keep the compact sticky strip from the 760px query above. */
   @media (max-height:479px){
@@ -555,9 +611,11 @@
     .libgrid{gap:8px}
   }
   :focus-visible{outline:2px solid var(--accent2); outline-offset:2px}
-  .modecard:focus-visible,.libtile:focus-visible,button.hibtn:focus-visible,button.primary:focus-visible,.backbtn:focus-visible,.toolbtn:focus-visible,.chipbtn:focus-visible,.pickbtn:focus-visible,.kindbtn:focus-visible,.switch:focus-visible{outline:none; box-shadow:inset 0 0 0 3px var(--accent2), inset 0 0 0 5px rgba(11,14,19,.85), 0 0 0 2px rgba(227,201,138,.55)}
+  .modecard:focus-visible,.libtile:focus-visible,button.hibtn:focus-visible,button.primary:focus-visible,.backbtn:focus-visible,.toolbtn:focus-visible,.chipbtn:focus-visible,.pickbtn:focus-visible,.kindbtn:focus-visible,.switch:focus-visible,.starterbtn:focus-visible,.retrybtn:focus-visible,#attachx:focus-visible{outline:none; box-shadow:inset 0 0 0 3px var(--accent2), inset 0 0 0 5px rgba(11,14,19,.85), 0 0 0 2px rgba(227,201,138,.55)}
   .tabbtn:focus-visible{outline:none; box-shadow:inset 0 -3px 0 var(--accent2); color:var(--accent2)}
   .row input:focus-visible,select.langsel:focus-visible{outline:2px solid var(--accent2); outline-offset:1px; border-color:var(--accent2)}
+  /* The select is clipped to a diagonal polygon, so the rectangular outline above would disagree with its cut corners; it takes the same inset ring as the other clipped controls instead. */
+  select.langsel:focus-visible{outline:none; box-shadow:inset 0 0 0 2px var(--accent2), inset 0 0 0 4px rgba(11,14,19,.85)}
   [dir="rtl"] .hero::after{background:radial-gradient(440px 190px at 90% 100%, rgba(6,6,10,.78), rgba(6,6,10,0) 72%), linear-gradient(180deg, rgba(11,14,19,0), var(--bg))}
   [dir="rtl"] .modecard,[dir="rtl"] .libtile{text-align:right}
   [dir="rtl"] .libtile::after{right:auto; left:11px}
@@ -575,6 +633,7 @@
   [dir="rtl"] .claimcard,[dir="rtl"] .libtile,[dir="rtl"] .mestrip,[dir="rtl"] .kindbtn{clip-path:polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px))}
   [dir="rtl"] .secbanner{clip-path:polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px))}
   [dir="rtl"] .chipbtn,[dir="rtl"] select.langsel,[dir="rtl"] #castats,[dir="rtl"] .setrow,[dir="rtl"] .reel{clip-path:polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px))}
+  [dir="rtl"] select.langsel{background-position:left 14px center}
   [dir="rtl"] .playerchip{clip-path:polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px))}
   [dir="rtl"] h2,[dir="rtl"] .tabbtn,[dir="rtl"] .sectitle,[dir="rtl"] .modecard .ttl,[dir="rtl"] .modecard .num,[dir="rtl"] .libtile .lk,[dir="rtl"] .claimcard .ct,[dir="rtl"] h3{letter-spacing:0; text-transform:none}
   [dir="rtl"] body{font-family:"Segoe UI", Tahoma, "Plus Jakarta Sans", "Jakarta Fallback", Arial, sans-serif}
@@ -589,7 +648,7 @@
   [dir="rtl"] .mestrip{background-image:linear-gradient(270deg, rgba(9,10,15,.9) 25%, rgba(9,10,15,.45)), url('card-library.jpg')}
   @media (forced-colors: active){
     :focus-visible{outline:3px solid Highlight; outline-offset:2px}
-    .modecard:focus-visible,.libtile:focus-visible,button.hibtn:focus-visible,button.primary:focus-visible,.backbtn:focus-visible,.toolbtn:focus-visible,.chipbtn:focus-visible,.pickbtn:focus-visible,.kindbtn:focus-visible,.switch:focus-visible,.tabbtn:focus-visible{outline:3px solid Highlight; outline-offset:2px; box-shadow:none}
+    .modecard:focus-visible,.libtile:focus-visible,button.hibtn:focus-visible,button.primary:focus-visible,.backbtn:focus-visible,.toolbtn:focus-visible,.chipbtn:focus-visible,.pickbtn:focus-visible,.kindbtn:focus-visible,.switch:focus-visible,.starterbtn:focus-visible,.retrybtn:focus-visible,#attachx:focus-visible,.tabbtn:focus-visible{outline:3px solid Highlight; outline-offset:2px; box-shadow:none}
     button.hibtn,button.primary,.modecard,.libtile,.backbtn,.toolbtn,.kindbtn,.setrow,.libempty,.lbcard,.claimcard,.modecard .enter,.modecard .soonpill{clip-path:none}
     .modecard,.libempty,.lbcard,.setrow,#castats,#chatlist,.libtile,.machine,.secbanner{border:1px solid CanvasText}
     button.primary,button.hibtn{border:2px solid ButtonText}
@@ -614,6 +673,7 @@
     a.dllink{color:LinkText; text-decoration:underline}
     ::selection{background:Highlight; color:HighlightText}
     .row input::placeholder{color:GrayText; opacity:1}
+    select.langsel{appearance:auto; -webkit-appearance:auto; background-image:none; clip-path:none; padding-inline-end:10px}
   }
   @media (prefers-contrast: more){
     :root{--muted:#d3dce8; --border:rgba(255,255,255,.38); --err:#ff9d8f; --ok:#9df0bd}
@@ -653,7 +713,7 @@
 <main>
   <div class="hero" role="img" aria-label="Nara">
     <div class="playerchip" id="playerchip" hidden>
-      <img id="homeavatar" alt="" width="30" height="30">
+      <img id="homeavatar" alt="" width="30" height="30" loading="eager" decoding="async">
       <div>
         <div class="pn" id="homename"></div>
         <div class="pp" id="homepremium"></div>
@@ -674,6 +734,14 @@
       <button class="tabbtn" id="tabbtn-casino" type="button" data-tab="casino" role="tab" aria-controls="panel-casino" aria-selected="false" tabindex="-1" disabled>Casino</button>
       <button class="tabbtn" id="tabbtn-me" type="button" data-tab="me" role="tab" aria-controls="panel-me" aria-selected="false" tabindex="-1" disabled>Me</button>
     </nav>
+
+    <div id="resumebar" class="resumebar" role="status" hidden>
+      <span id="resumebartext"></span>
+      <div class="barbtns">
+        <button id="resumebarbtn" type="button" class="retrybtn"></button>
+        <button id="resumebardismiss" type="button" class="retrybtn">Close</button>
+      </div>
+    </div>
 
     <div id="panel-home" class="panel" role="tabpanel" aria-labelledby="tabbtn-home" tabindex="-1" hidden>
       <div class="chips" id="chipsrow" style="display:none">
@@ -755,7 +823,7 @@
       <div id="chatlist" role="log" aria-live="polite" hidden></div>
       <div class="note" id="chatstatus" role="status" aria-live="polite"></div>
       <div class="note err" id="chatinputerror" role="alert" hidden></div>
-      <div id="attachprev" hidden><img id="attachimg" alt="" width="94" height="94"><button id="attachx" type="button" aria-label="Remove attached image">&#215;</button></div>
+      <div id="attachprev" hidden><img id="attachimg" alt="" width="94" height="94" loading="lazy" decoding="async"><button id="attachx" type="button" aria-label="Remove attached image">&#215;</button></div>
       <div class="row">
         <button class="toolbtn" id="attachbtn" type="button" aria-label="Attach image"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
         <button class="toolbtn" id="micbtn" type="button" aria-label="Start voice input" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
@@ -818,7 +886,7 @@
     <div id="panel-me" class="panel" role="tabpanel" aria-labelledby="tabbtn-me" tabindex="-1" hidden>
       <div class="secbanner sb-lib"><div class="secbar"><button class="backbtn" type="button" data-back aria-label="Back">&#8249;</button><span class="sectitle" id="sectitle-lib"></span></div></div>
       <div class="mestrip" id="mestrip">
-        <img id="avatar" alt="" width="56" height="56">
+        <img id="avatar" alt="" width="56" height="56" loading="lazy" decoding="async">
         <div>
           <div id="mename"></div>
           <div class="muted" id="melang"></div>
@@ -884,27 +952,31 @@ const FALLBACK_EN = {
   create_stopped:"You stopped waiting. Your description is still in the box. This creation may still finish on its own and appear in your Library, so check there before making it again.",
   create_connection_error:"Nara could not be reached. Your description is still in the box. Check your connection, then tap Create again.",
   me_language:"Language", me_language_mode:"Language mode: {mode}", me_language_mode_auto:"Language mode: Auto ({name})", me_usage:"Chats today",
-  download:"Download", library_view:"View in Library", view3d_hint:"Drag to spin, scroll to zoom.",
+  download:"Download", download_named:"Download {name}", library_view:"View in Library", view3d_hint:"Drag to spin, scroll to zoom.",
   create_done_image:"Your image is ready and saved in your Library.", create_done_audio:"Your audio is ready and saved in your Library.", create_done_model3d:"Your 3D model is ready and saved in your Library.", create_another:"Create another", create_generate_desc:"Sends your description to Nara to create. This uses one of today's creations.",
   me_coins:"Coins", me_moonstones:"Moonstones", me_coins_value:"Coins: {n}", me_moonstones_value:"Moonstones: {n}", me_usage_value:"Chats today: {n}",
   me_premium:"Nara Premium member", claim:"Claim daily coins",
   claim_done:"Daily coins claimed", claim_got:"You got", claim_got_amount:"Coins received: {n}", claim_button_amount:"Claim daily coins · {n}",
   loading:"Loading...", loading_library:"Loading your library...", loading_profile:"Loading your profile...", loading_file:"Opening your file...", loading_casino:"Loading Casino...", claim_working:"Claiming daily coins...", claim_error:"Your daily coins were not claimed. Your coin total is unchanged. Tap Try again to claim them.", create_working_image:"Creating your image...", create_working_audio:"Creating your audio...", create_working_model3d:"Creating your 3D model...", close:"Close",
+  slots_stopped:"You stopped waiting. This page is no longer waiting for this spin, but the spin may still finish on its own. Waiting again or reloading does not spin again or place a second bet. Check your coin balance in the Casino before spinning again.", arena_stopped:"You stopped waiting. This page is no longer waiting for your arena entry, but your entry may still go through on its own. Waiting again or reloading does not join again or stake more coins. Check the arena in the Casino before joining again.", claim_stopped:"You stopped waiting. This page is no longer waiting for this claim, but the claim may still finish on its own. Waiting again or reloading does not claim a second time. Check your coin balance in the Me panel before claiming again.",
+  job_timeout_slots:"Still waiting for this spin. Tap \"Keep waiting for this result\" to keep waiting for the same spin: waiting more does not spin again or place a second bet. Or tap \"Stop waiting\": the spin may still finish on its own, so check your coin balance in the Casino before spinning again.", job_timeout_arena:"Still waiting for your arena entry. Tap \"Keep waiting for this result\" to keep waiting for the same entry: waiting more does not join again or stake more coins. Or tap \"Stop waiting\": your entry may still go through on its own, so check the arena in the Casino before joining again.", job_timeout_claim:"Still waiting for this claim. Tap \"Keep waiting for this result\" to keep waiting for the same claim: waiting more does not claim a second time. Or tap \"Stop waiting\": the claim may still finish on its own, so check your coin balance in the Me panel before claiming again.",
+  job_recovered_note:"Nara found this unfinished result and is checking it again. This reconnects to the same result: nothing was sent, spun, joined, or claimed a second time.", slots_wait_note:"Your spin is running. The \"Stop waiting\" button only stops this page waiting: the spin may still finish on its own, and stopping does not place a second bet. Check your coin balance in the Casino before spinning again.", arena_wait_note:"Your arena entry is running. The \"Stop waiting\" button only stops this page waiting: your entry may still go through on its own, and stopping does not stake more coins. Check the arena in the Casino before joining again.", claim_wait_note:"Your claim is running. The \"Stop waiting\" button only stops this page waiting: the claim may still finish on its own, and stopping does not claim a second time. Check your coin balance in the Me panel before claiming again.", working_resumed_slots:"Welcome back. This is the spin you started with a {stake} coin bet. Nara is checking that same spin again now, and you do not need to do anything. Waiting here does not spin again or place a second bet. If this check cannot confirm the result, check your coin balance in the Casino before spinning again.", working_resumed_arena:"Welcome back. This is your arena entry for round {n}: {pick} with {stake} coins. The round timer kept running while you were away, so this entry may already be finished. Nara is checking its result now. Waiting here does not join again or stake more coins.", working_resumed_claim:"Welcome back. This is your daily claim of {n} coins. Nara is checking that same claim again now, and you do not need to do anything. Waiting here does not claim a second time. If this check cannot confirm it, check your coin balance in the Me panel before claiming again.", casino_spin_error_unknown:"This spin did not finish on this screen, and its result is not known yet. Your bet may already have been placed, so do not spin again yet. Check your coin balance in the Casino first, and wait for this spin to show a final result there. A lower balance alone does not prove the spin is finished, because the bet is taken before the result is final.", arena_join_error_unknown:"Your arena entry did not finish on this screen, and its result is not known yet. Your stake may already have been taken, so do not join again yet. Check the arena in the Casino first. If your name is in the player list, your entry went through.",
   view_error:"That file could not be opened.",
   library_empty:"No creations yet. Create your first image, audio or 3D model with Nara and it will show up here.",
   library_error_heading:"Your library could not be loaded",
   library_error_detail:"Your creations are safe. Try loading your library again.",
   profile_error:"Your profile could not be loaded. Try again in a moment.",
   viewer_untitled:"Untitled creation",
-  a11y_back:"Back", a11y_remove_attachment:"Remove attached image", a11y_attach_image:"Attach image",
+  a11y_back:"Back", back_to:"Back to {screen}", a11y_remove_attachment:"Remove attached image", a11y_attach_image:"Attach image",
   a11y_voice_start:"Start voice input", a11y_voice_stop:"Stop voice input", tablist_label:"Main navigation",
   retry_load_library:"Load library again", library_create_first:"Create your first work", library_new_badge:"New", library_new_count:"New creations: {n}",
   create_first_image:"Create an image", create_first_audio:"Create audio", create_first_model3d:"Create a 3D model",
-  library_example_prompt_1:"A cozy cabin under a starry night sky", library_example_prompt_2:"A short, calm melody for relaxing", library_example_prompt_3:"A small lighthouse on a rocky island", create_example_hint:"Edit this example or use it as it is", create_empty_prompt:"Write what you want to make first, or keep the example and tap Create to use it as it is.", create_empty_prompt_short:"Write what you want to make first.", create_use_example:"Use this example", create_kind_label:"Type to create", create_prompt_label:"What to create", create_hint_image:"Describe the scene, the style, and the mood. Add lighting, colors, or a point of view for a closer match.", create_hint_audio:"Describe the sound or melody you want to hear. Add the instruments, tempo, or mood if they matter.", create_hint_model3d:"Describe the object and its shape. Add its size, parts, and material so the form is clear.",
+  library_example_prompt_1:"A cozy cabin under a starry night sky", library_example_prompt_2:"A short, calm melody for relaxing", library_example_prompt_3:"A small lighthouse on a rocky island", create_example_hint:"Edit this example or use it as it is", create_empty_prompt:"Write what you want to make first, or keep the example and tap Create to use it as it is.", create_empty_prompt_short:"Write what you want to make first.", create_use_example:"Use this example", create_use_example_named:"Use this example: {example}", create_kind_label:"Type to create", create_prompt_label:"What to create", create_hint_image:"Describe the scene, the style, and the mood. Add lighting, colors, or a point of view for a closer match.", create_hint_audio:"Describe the sound or melody you want to hear. Add the instruments, tempo, or mood if they matter.", create_hint_model3d:"Describe the object and its shape. Add its size, parts, and material so the form is clear.",
   chat_empty:"No messages yet. Say hi to Nara to start.", chat_empty_input:"Write a message first, or tap one of the suggestions above to send it right away.", retry_send:"Send again", session_error:"Your session has expired. Close this activity and open it again from Discord.", offline_error:"You seem to be offline. What you wrote is still here. Reconnect, then try again.",
   chat_empty_title:"What can I help you with?", chat_starters_label:"Tap to send one now:", chat_starter_send_note:"Choosing a suggestion sends that message to Nara right away. It does not fill the box for editing.", chat_starter_1_desc:"Sends right away. Nara replies with a short fun fact about the Moon.", chat_starter_2_desc:"Sends right away. Nara makes an image of a starry night in the chat.", chat_starter_3_desc:"Sends right away. Nara starts a word chain game with you.", chat_starter_1:"Tell me a short fun fact about the Moon", chat_starter_2:"Make an image of a starry night", chat_starter_3:"Start a word chain game with me", chat_not_sent:"Not sent", chat_cancel:"Stop waiting", chat_failed_twice:"Nara still could not reply after another try. Your message is still in the chat above. Check your connection, or try again later.",
   mic_error_blocked:"Voice input is blocked. Allow microphone access in your browser or Discord settings, then tap the microphone again, or type your message instead.", mic_error_audio:"No microphone could be used. Check that a microphone is connected and not in use by another app, or type your message instead.", mic_error_network:"Voice input needs a connection to its speech service. Reconnect, then try again, or type your message instead.", mic_error_language:"Voice input does not work in this language yet, even though the rest of this screen does. Type your message instead, or switch language and try the microphone again.", mic_error_service:"Voice input is not allowed by this browser or device, even though your microphone permission is on. Type your message instead.", mic_error_aborted:"Voice input stopped before anything was written. Tap the microphone to try again, or type your message instead.", mic_no_speech:"Nothing was heard. Check that your microphone is not muted and is the one selected, move a little closer, and try again, or type your message instead.", mic_listening:"Listening. Speak now.", mic_unsupported:"Voice input is not available in this browser. Type your message instead.", mic_ready:"Stopped. Your words are in the box. Check them, fix anything that looks wrong, then tap Send message. Nothing was sent yet.", mic_prompt:"Your browser is asking about the microphone. Tap Allow, then speak.", mic_error:"Voice input did not start. Check your microphone permission in your browser or Discord settings, or type your message instead.", mic_error_grammar:"Voice input could not process that phrasing. Try a shorter sentence, or type your message instead.", mic_error_unknown:"Voice input did not start. Tap the microphone to try again, or type your message instead.",
-  tab_home:"Home", hub_enter:"Enter",
+  working_resumed_checking:"Welcome back. Nara is still working on the reply to your message above, and she is checking on it again now. The time you were away does not count toward the wait, your message is still here, and you do not need to do anything.", chat_background_note:"You can open another tab or minimise Discord now. Your message stays in the chat above. Come back to this tab to see the reply here: if you stop waiting, a finished reply will not appear here.", create_background_note:"You can open another tab now. This creation keeps running, and the finished result will be saved in your Library.",
+  tab_home:"Home", hub_enter:"Enter", hub_open:"Open {screen}",
   hub_chat_sub:"Talk with Nara, she remembers you",
   hub_create_sub:"Images, 3D models and voice",
   hub_library:"Library", hub_library_sub:"{n} creations saved", hub_settings:"Settings", set_sound:"Sound effects", set_motion:"Animations",
@@ -982,6 +1054,8 @@ function applyStrings(){
   document.getElementById("langlabel").textContent = tx("me_language");
   document.getElementById("claimtitle").textContent = tx("claim");
   document.getElementById("tabs").setAttribute("aria-label", tx("tablist_label"));
+  for(const [cardId, titleKey] of [["card-chat", "tab_chat"], ["card-create", "tab_create"], ["card-casino", "hub_casino"], ["card-lib", "hub_library"], ["card-settings", "hub_settings"]])
+    document.getElementById(cardId).setAttribute("aria-label", tx("hub_open", {screen: tx(titleKey)}));
   updateBackLabels();
   document.getElementById("attachx").setAttribute("aria-label", tx("a11y_remove_attachment"));
   document.getElementById("attachbtn").setAttribute("aria-label", tx("a11y_attach_image"));
@@ -1071,7 +1145,7 @@ const BACK_TITLES = {home: "tab_home", chat: "tab_chat", create: "tab_create",
   casino: "tab_casino", me: "hub_library", settings: "hub_settings"};
 function updateBackLabels(){
   const target = navStack.length ? navStack[navStack.length - 1] : "home";
-  const label = tx("a11y_back") + ": " + tx(BACK_TITLES[target] || "tab_home");
+  const label = tx("back_to", {screen: tx(BACK_TITLES[target] || "tab_home")});
   for(const bb of document.querySelectorAll("[data-back]"))
     bb.setAttribute("aria-label", label);
 }
@@ -1104,6 +1178,16 @@ function showTab(name, isBack){
       document.body.classList.contains("app"));
     if(!inApp && TABNAMES.includes(name)) document.getElementById("tabbtn-" + name).focus();
     else document.getElementById("panel-" + name).focus();
+  }
+  if(resumeBarNoteId){
+    const bn = document.getElementById(resumeBarNoteId);
+    if(bn && notePanelName(bn) === name) hideResumeBar();
+  }
+  if(prev !== name && !resumeBarNoteId){
+    /* Navigating inside the app is also a return: surface an
+       unfinished wait that lives on another panel. */
+    const nxt = findNextResumeWait();
+    if(nxt) showResumeBar(nxt[0], nxt[1]);
   }
   if(prev !== name) window.scrollTo(0, isBack ? (panelScroll[name] || 0) : 0);
   updateBackLabels();
@@ -1160,6 +1244,13 @@ function onTabsKeydown(e){
 let hiddenStartedAt = document.hidden ? Date.now() : null;
 let hiddenTotalMs = 0;
 let visWakeResolvers = [];
+/* Active waits that can greet a returning visitor, keyed by note
+   id and registered by armWaitStop below. The Resume Prompt
+   pattern (UI Patterns): a returning visitor gets the unfinished
+   task put back in front of them, once per return, with context
+   about what is still happening, and never after they stopped
+   the wait on purpose or the wait already finished. */
+const activeWaitNotes = {};
 function currentHiddenMs(){ return hiddenTotalMs + (hiddenStartedAt !== null ? Date.now() - hiddenStartedAt : 0); }
 function wakeVisibilityWaiters(){ const rs = visWakeResolvers; visWakeResolvers = []; for(const r of rs) r(); }
 const DONE_STATES = ["done","complete","completed","succeeded","success","finished"];
@@ -1181,13 +1272,25 @@ function sessionErr(){
   const e = new Error("session expired"); e.code = "session"; return e;
 }
 function isSessionErr(e){ return !!e && e.code === "session"; }
+/* One fetch ceiling for every job call: without it a stalled
+   connection never settles, so the 60 second stuck prompt, the one
+   designed escape hatch, may itself never fire (fresh-eyes critic,
+   round 50, against the NN/g progress reference). An abort lands
+   in the callers' existing network blip paths: runJob retries the
+   submission, pollJob counts the window and keeps polling. */
+async function fetchTimeout(url, opts, ms){
+  const ctl = new AbortController();
+  const t = setTimeout(() => ctl.abort(), ms || 15000);
+  try{ return await fetch(url, Object.assign({}, opts, {signal: ctl.signal})); }
+  finally{ clearTimeout(t); }
+}
 async function runJob(kind, payload, keepGoing, onStuck){
   if(sessionDead) throw sessionErr();
   let resp = null;
   for(let attempt = 0; attempt < 5; attempt++){
     while(document.hidden) await sleep(500);
     try{
-      resp = await fetch(API_BASE + "/api/job", {
+      resp = await fetchTimeout(API_BASE + "/api/job", {
         method: "POST", headers: {"Content-Type": "application/json"},
         body: JSON.stringify({access_token: accessToken, kind, payload: payload || {}})
       });
@@ -1279,18 +1382,18 @@ let pendingRecovered = false;
    The view kind announces on the Home note instead of its own:
    its own note lives inside the closed lightbox, so a Stop
    button there would be unreachable. Money kinds (slots, arena,
-   claim) have no kind specific stopped copy yet, so their
-   stopped row keeps the elapsed note on screen rather than
-   erasing to blank; the honest stopped texts for those kinds
-   are recorded as a strings need in the wheel log. */
+   claim) carry their own stuck and stopped copy since the
+   strings lane landed it: the stuck text names both buttons and
+   states that waiting more never duplicates the money action,
+   and the stopped text says where to verify the outcome. */
 function recoveryWait(rec){
   const kind = rec.kind || "";
   const ctx = rec.ctx || {};
   if(kind === "chat") return {tab: "chat", noteId: "chatstatus", working: tx("chat_thinking") + " " + tx("chat_wait_note"), stuck: tx("job_timeout"), stopped: tx("chat_stopped")};
   if(kind === "image" || kind === "audio" || kind === "model3d") return {tab: "create", noteId: "createstatus", working: tx("create_working_" + kind) + " " + tx("create_wait_note_" + kind), stuck: tx("job_timeout_create"), stopped: tx("create_stopped")};
-  if(kind === "slots") return {tab: "casino", noteId: "slotsnote", working: tx("casino_spinning") + (ctx.bet !== undefined ? " " + tx("casino_bet_option", {n: fmtNum(ctx.bet)}) : ""), stuck: tx("working_elapsed_note"), stopped: tx("working_elapsed_note")};
-  if(kind === "arena_join") return {tab: "casino", noteId: "arenanote", working: (ctx.pick !== undefined && ctx.stake !== undefined) ? tx("arena_joined", {pick: ctx.pick, stake: fmtNum(ctx.stake)}) : tx("loading_casino"), stuck: tx("working_elapsed_note"), stopped: tx("working_elapsed_note")};
-  if(kind === "claim") return {tab: "", noteId: "homenote", working: tx("claim_working"), stuck: tx("working_elapsed_note"), stopped: tx("working_elapsed_note")};
+  if(kind === "slots") return {tab: "casino", noteId: "slotsnote", working: tx("casino_spinning") + (ctx.bet !== undefined ? " " + tx("casino_bet_option", {n: fmtNum(ctx.bet)}) : ""), stuck: tx("job_timeout_slots"), stopped: tx("slots_stopped"), waitKey: "slots_wait_note", resumed: ctx.bet !== undefined ? tx("working_resumed_slots", {stake: fmtNum(ctx.bet)}) : ""};
+  if(kind === "arena_join") return {tab: "casino", noteId: "arenanote", working: (ctx.pick !== undefined && ctx.stake !== undefined) ? tx("arena_joined", {pick: ctx.pick, stake: fmtNum(ctx.stake)}) : tx("loading_casino"), stuck: tx("job_timeout_arena"), stopped: tx("arena_stopped"), waitKey: "arena_wait_note"};
+  if(kind === "claim") return {tab: "", noteId: "homenote", working: tx("claim_working"), stuck: tx("job_timeout_claim"), stopped: tx("claim_stopped"), waitKey: "claim_wait_note"};
   if(kind === "view") return {tab: "", noteId: "homenote", working: tx("loading_file"), stuck: tx("working_elapsed_note"), stopped: tx("working_elapsed_note")};
   return null;
 }
@@ -1313,7 +1416,7 @@ async function recoverPendingJob(){
     let stop = null;
     if(wait){
       if(wait.tab) showTab(wait.tab);
-      stop = armWaitStop(wait.noteId, wait.working);
+      stop = armWaitStop(wait.noteId, tx("job_recovered_note") + " " + wait.working, {waitKey: wait.waitKey, resumed: wait.resumed});
       recoverySpin(rec, true);
       if(rec.kind === "claim") setNote("claimnote", "working", wait.working);
     }
@@ -1323,7 +1426,7 @@ async function recoverPendingJob(){
         () => !(stop && stop.stopped),
         wait ? async () => {
           const keep = await stuckNote(wait.noteId, wait.stuck, tx("chat_cancel"), tx("retry_wait"), "", wait.working);
-          if(keep) stop = armWaitStop(wait.noteId, wait.working);
+          if(keep) stop = armWaitStop(wait.noteId, wait.working, {waitKey: wait.waitKey, resumed: wait.resumed});
           return keep;
         } : undefined);
     }
@@ -1449,7 +1552,7 @@ async function pollJob(jobId, keepGoing, onStuck){
     if(keepGoing && !keepGoing()) throw new Error("superseded");
     let s = null, fatal = null;
     try{
-      const r = await fetch(API_BASE + "/api/jobstatus?id=" + encodeURIComponent(jobId), {
+      const r = await fetchTimeout(API_BASE + "/api/jobstatus?id=" + encodeURIComponent(jobId), {
         headers: {"Authorization": "Bearer " + accessToken}
       });
       if(r.status === 404){ /* job not visible yet: keep waiting */ }
@@ -1534,10 +1637,31 @@ function stuckNote(noteId, msg, cancelLabel, retryLabel, noteKind, workingMsg){
    it as Not sent with a Send again path, Create treats it with the
    existing create_stopped copy (the creation may still finish and
    appear in Library). */
-function armWaitStop(noteId, msg){
+function armWaitStop(noteId, msg, opts){
   const token = {stopped: false};
   const n = document.getElementById(noteId);
   if(!n) return token;
+  /* Say, before the visitor leaves, what leaving means for this
+     wait: Chat and Create already own background notes in every
+     language, written for exactly this moment, so the visitor
+     switches tabs knowing the work continues and where its
+     result will be, instead of guessing and resending. */
+  if(noteId === "chatstatus" && !msg.includes(tx("chat_background_note"))) msg = msg + " " + tx("chat_background_note");
+  if(noteId === "createstatus" && !msg.includes(tx("create_background_note"))) msg = msg + " " + tx("create_background_note");
+  /* Money waits carry their consequence up front, not only after
+     a stop: the caller names its wait note, which says from the
+     first second that Stop waiting only stops this page, the
+     money action may still finish on its own, and where to verify
+     before acting again. It is passed per call, not keyed by
+     noteId, because homenote also serves non money waits. */
+  if(opts && opts.waitKey && !msg.includes(tx(opts.waitKey))) msg = msg + " " + tx(opts.waitKey);
+  /* The resumed text is per surface, not one generic elapsed
+     sentence: Chat owns a full welcome back string, and Create
+     reuses its background note, which names the continuing
+     creation and where its result lands, so a returning Create
+     visitor can tell the page noticed they left. Other notes
+     keep the elapsed note until their own resumed strings land. */
+  activeWaitNotes[noteId] = {token: token, resumed: (opts && opts.resumed) ? opts.resumed : (noteId === "chatstatus" ? tx("working_resumed_checking") : (noteId === "createstatus" ? tx("create_background_note") : tx("working_elapsed_note")))};
   n.className = "note working withretry";
   n.textContent = "";
   const span = document.createElement("span");
@@ -1546,11 +1670,89 @@ function armWaitStop(noteId, msg){
   btn.type = "button";
   btn.className = "retrybtn";
   btn.textContent = tx("chat_cancel");
-  btn.addEventListener("click", () => { token.stopped = true; btn.disabled = true; });
+  btn.addEventListener("click", () => { token.stopped = true; btn.disabled = true; delete activeWaitNotes[noteId]; });
   n.appendChild(span);
   n.appendChild(document.createTextNode(" "));
   n.appendChild(btn);
   return token;
+}
+
+/* Put the unfinished wait back in front of a returning visitor,
+   once per return: only waits that are still visibly working are
+   touched, a wait the visitor stopped on purpose stays stopped
+   and silent, and a finished wait (its note no longer carries the
+   working class) is never resurrected. */
+let resumeBarNoteId = null;
+let resumeBarTimer = null;
+const resumeBarDismissed = new Set();
+function notePanelName(n){
+  const p = n && n.closest ? n.closest("[id^='panel-']") : null;
+  return p ? p.id.slice("panel-".length) : null;
+}
+function hideResumeBar(){
+  const bar = document.getElementById("resumebar");
+  if(bar) bar.hidden = true;
+  resumeBarNoteId = null;
+  if(resumeBarTimer){ clearInterval(resumeBarTimer); resumeBarTimer = null; }
+}
+/* Material banner pattern: one persistent, nonmodal banner at the
+   top of the content, below the tab bar, stays until its action is
+   taken or the state that caused it resolves. A returning visitor
+   whose unfinished wait lives on another panel gets the banner on
+   the panel they actually landed on, not silence. */
+function findNextResumeWait(){
+  for(const noteId of Object.keys(activeWaitNotes)){
+    if(resumeBarDismissed.has(noteId)) continue;
+    const entry = activeWaitNotes[noteId];
+    if(!entry || entry.token.stopped) continue;
+    const n = document.getElementById(noteId);
+    if(!n || !n.classList.contains("working")) continue;
+    const panel = notePanelName(n);
+    if(panel && panel !== currentTab) return [noteId, entry];
+  }
+  return null;
+}
+function showResumeBar(noteId, entry){
+  const n = document.getElementById(noteId);
+  const panel = notePanelName(n);
+  if(!panel) return;
+  const bar = document.getElementById("resumebar");
+  document.getElementById("resumebartext").textContent = entry.resumed;
+  document.getElementById("resumebarbtn").textContent =
+    tx("hub_open", {screen: tx(BACK_TITLES[panel] || "tab_home")});
+  document.getElementById("resumebardismiss").textContent = tx("close");
+  resumeBarNoteId = noteId;
+  bar.hidden = false;
+  if(resumeBarTimer) clearInterval(resumeBarTimer);
+  resumeBarTimer = setInterval(() => {
+    const e2 = activeWaitNotes[resumeBarNoteId];
+    const n2 = resumeBarNoteId ? document.getElementById(resumeBarNoteId) : null;
+    if(!e2 || e2.token.stopped || !n2 || !n2.classList.contains("working")){
+      /* The state that caused the banner resolved: promote the
+         next unfinished wait instead of dropping it silently. */
+      const nxt = findNextResumeWait();
+      if(nxt) showResumeBar(nxt[0], nxt[1]); else hideResumeBar();
+    }
+  }, 2000);
+}
+function showResumedWaitNotes(){
+  resumeBarDismissed.clear();
+  let bannerShown = false;
+  for(const noteId of Object.keys(activeWaitNotes)){
+    const entry = activeWaitNotes[noteId];
+    if(!entry || entry.token.stopped){ delete activeWaitNotes[noteId]; continue; }
+    const n = document.getElementById(noteId);
+    if(!n || !n.classList.contains("working")){ delete activeWaitNotes[noteId]; continue; }
+    const panel = notePanelName(n);
+    if(panel && panel !== currentTab){
+      const span = n.querySelector("span");
+      if(span) span.textContent = entry.resumed;
+      if(!bannerShown){ showResumeBar(noteId, entry); bannerShown = true; }
+      continue;
+    }
+    const span = n.querySelector("span");
+    if(span) span.textContent = entry.resumed;
+  }
 }
 
 /* ---------- chat ---------- */
@@ -1924,12 +2126,19 @@ function showResultSkeleton(kind){
   box.appendChild(wrap);
   try{ box.scrollIntoView({block: "nearest"}); }catch(e){}
 }
+function creationFilename(kind, ext){
+  const el = document.getElementById("prompt");
+  const raw = el ? String(el.value || "") : "";
+  const slug = raw.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40).replace(/-+$/g, "");
+  const base = slug ? "nara-" + slug : "nara-" + kind;
+  return base + "." + ext;
+}
 function addDownload(url, filename){
   const a = document.createElement("a");
   a.href = url;
   a.download = filename;
   a.className = "dllink";
-  a.textContent = tx("download");
+  a.textContent = filename ? tx("download_named", {name: filename}) : tx("download");
   document.getElementById("result").appendChild(a);
 }
 /* A finished creation is saved to the Library, but until this round
@@ -2054,7 +2263,7 @@ function renderCreateResult(kind, result){
     img.alt = tx(kindKey);
     img.addEventListener("error", () => { setNote("createstatus", "err", tx("create_error")); });
     box.appendChild(img);
-    addDownload(url, "nara-image." + extFromMime(result.mime, "png"));
+    addDownload(url, creationFilename("image", extFromMime(result.mime, "png")));
   }else if(kind === "audio"){
     const blob = b64ToBlob(result.audio_b64, result.mime || "audio/mpeg");
     const url = URL.createObjectURL(blob);
@@ -2063,7 +2272,7 @@ function renderCreateResult(kind, result){
     au.setAttribute("aria-label", tx(kindKey));
     au.src = url;
     box.appendChild(au);
-    addDownload(url, "nara-audio." + extFromMime(result.mime, "mp3"));
+    addDownload(url, creationFilename("audio", extFromMime(result.mime, "mp3")));
   }else if(kind === "model3d"){
     const blob = b64ToBlob(result.glb_b64, "model/gltf-binary");
     const url = URL.createObjectURL(blob);
@@ -2076,7 +2285,7 @@ function renderCreateResult(kind, result){
     hint.textContent = tx("view3d_hint");
     box.appendChild(hint);
     show3D(view, url);
-    addDownload(url, "nara-model.glb");
+    addDownload(url, creationFilename("model", "glb"));
   }
   addLibraryButton();
   addCreateAnotherButton();
@@ -2126,7 +2335,7 @@ function updateUseExampleBtn(){
   const promptEl = document.getElementById("prompt");
   if(!btn || !promptEl) return;
   btn.hidden = !!promptEl.value.trim();
-  btn.setAttribute("aria-label", tx("create_use_example") + ": " + tx(createExampleKey()));
+  btn.setAttribute("aria-label", tx("create_use_example_named", {example: tx(createExampleKey())}));
 }
 function onUseExample(){
   const promptEl = document.getElementById("prompt");
@@ -2721,8 +2930,20 @@ async function doClaim(){
   hbtn.setAttribute("aria-busy", "true");
   setNote("claimnote", "working", tx("claim_working"));
   setNote("homenote", "working", tx("claim_working"));
+  let claimStoppedWaiting = false;
+  const claimOpts = {waitKey: "claim_wait_note", resumed: (claimState && claimState.claim_amount !== undefined && claimState.claim_amount !== null) ? tx("working_resumed_claim", {n: fmtNum(claimState.claim_amount)}) : ""};
+  let claimStop = armWaitStop("claimnote", tx("claim_working"), claimOpts);
+  let claimStopHome = armWaitStop("homenote", tx("claim_working"), claimOpts);
   try{
-    const r = await runJob("claim", {});
+    const r = await runJob("claim", {}, () => !claimStop.stopped && !claimStopHome.stopped, async () => {
+      setNote("homenote", "err", tx("job_timeout_claim"));
+      const keep = await stuckNote("claimnote", tx("job_timeout_claim"), tx("chat_cancel"), tx("retry_wait"), "", tx("claim_working"));
+      if(keep){ claimStop = armWaitStop("claimnote", tx("claim_working"), claimOpts); claimStopHome = armWaitStop("homenote", tx("claim_working"), claimOpts); }
+      else claimStoppedWaiting = true;
+      return keep;
+    });
+    delete activeWaitNotes["claimnote"];
+    delete activeWaitNotes["homenote"];
     if(r && r.claimed_now){
       sfx("coin");
       setNote("claimnote", "ok", tx("claim_got_amount", {n: fmtNum(r.amount)}));
@@ -2742,7 +2963,12 @@ async function doClaim(){
       setNote("homenote", "err", tx("claim_error"));
     }
   }catch(e){
-    if(isSessionErr(e)){
+    delete activeWaitNotes["claimnote"];
+    delete activeWaitNotes["homenote"];
+    if(claimStop.stopped || claimStopHome.stopped || claimStoppedWaiting){
+      setNote("claimnote", "", tx("claim_stopped"));
+      setNote("homenote", "", tx("claim_stopped"));
+    }else if(isSessionErr(e)){
       claimSession = true;
       setNote("claimnote", "err", tx("session_error"));
       setNote("homenote", "err", tx("session_error"));
@@ -2762,7 +2988,7 @@ async function doClaim(){
 function addLbDownload(box, url, name){
   const a = document.createElement("a");
   a.className = "dllink"; a.href = url; a.download = name;
-  a.textContent = tx("download"); box.appendChild(a);
+  a.textContent = name ? tx("download_named", {name: name}) : tx("download"); box.appendChild(a);
 }
 function renderViewMedia(kind, r){
   const box = document.getElementById("lbbody");
@@ -2893,8 +3119,8 @@ async function doHi(btn, noteId){
 
 
 /* ---------- casino ---------- */
-let casinoLoaded = false, casinoLoading = false, slotBet = 50, arenaPick = 4, arenaStake = 50;
-let arenaTimer = null, spinTimer = null;
+let casinoLoaded = false, casinoLoading = false, slotBet = 50, arenaPick = 4, arenaStake = 50, arenaRoundId = null;
+let arenaTimer = null, spinTimer = null, joinInFlight = false;
 const SLOT_SYMS = ["🍒", "🍋", "🔔", "⭐", "💎"];
 let numFmtLang = null, numFmt = null, numLocale = null;
 function setBoldValue(el, key, value){ if(!el) return; const parts = tx(key, {n: "\u0001"}).split("\u0001"); el.textContent = ""; parts.forEach((part, i) => { if(part) el.appendChild(document.createTextNode(part)); if(i < parts.length - 1){ const b = document.createElement("b"); b.textContent = value; el.appendChild(b); } }); }
@@ -2989,6 +3215,7 @@ function joinWinnerList(items){
 }
 function renderArena(a){
   if(!a) return;
+  arenaRoundId = a.round_id;
   document.getElementById("arenaround").textContent =
     tx("arena_round").replace("{n}", fmtNum(a.round_id)).replace("{s}", fmtNum(a.ends_in));
   document.getElementById("arenapot").textContent =
@@ -3010,7 +3237,7 @@ function renderArena(a){
     bf.parentElement.setAttribute("aria-valuenow", String(pct));
   }
   const jb = document.getElementById("joinbtn");
-  jb.disabled = !!a.joined;
+  jb.disabled = !!a.joined || joinInFlight;
   const note = document.getElementById("arenanote");
   if(a.joined){
     const mine = a.players.find(p => p.you);
@@ -3075,6 +3302,27 @@ document.addEventListener("freeze", () => {
   pauseMediaForHidden();
   if(arenaTimer){ clearInterval(arenaTimer); arenaTimer = null; }
 });
+document.getElementById("resumebarbtn").addEventListener("click", () => {
+  const noteId = resumeBarNoteId;
+  const n = noteId ? document.getElementById(noteId) : null;
+  const panel = notePanelName(n);
+  hideResumeBar();
+  if(panel){
+    showTab(panel);
+    if(n){
+      n.setAttribute("tabindex", "-1");
+      n.focus();
+      if(n.scrollIntoView) n.scrollIntoView({block: "center"});
+    }
+  }
+});
+document.getElementById("resumebardismiss").addEventListener("click", () => {
+  /* Dismissal for this return only: the wait itself is untouched,
+     and the next unfinished wait is promoted into the banner. */
+  if(resumeBarNoteId) resumeBarDismissed.add(resumeBarNoteId);
+  const nxt = findNextResumeWait();
+  if(nxt) showResumeBar(nxt[0], nxt[1]); else hideResumeBar();
+});
 document.addEventListener("visibilitychange", () => {
   document.documentElement.classList.toggle("pagehidden", document.hidden);
   if(document.hidden){
@@ -3083,8 +3331,13 @@ document.addEventListener("visibilitychange", () => {
     pauseMediaForHidden();
     return;
   }
-  if(hiddenStartedAt !== null){ hiddenTotalMs += Date.now() - hiddenStartedAt; hiddenStartedAt = null; }
+  let hiddenForMs = 0;
+  if(hiddenStartedAt !== null){ hiddenForMs = Date.now() - hiddenStartedAt; hiddenTotalMs += hiddenForMs; hiddenStartedAt = null; }
   wakeVisibilityWaiters();
+  /* A brief flicker away is not an interruption worth a greeting;
+     five seconds or more away earns the resume note, once, on
+     this return only. */
+  if(hiddenForMs >= 5000) showResumedWaitNotes();
   if(arenaPollWanted && currentTab === "casino" && !arenaTimer){
     refreshArena();
     arenaTimer = setInterval(refreshArena, 4000);
@@ -3093,8 +3346,17 @@ document.addEventListener("visibilitychange", () => {
 async function doSpin(){
   const btn = document.getElementById("spinbtn");
   const note = document.getElementById("slotsnote");
+  /* Warn before the error is made, not after a server round trip:
+     when the balance this page already knows cannot cover the
+     selected bet, say so in place and never submit. The balance
+     can be stale, so this only blocks the case that is certainly
+     unaffordable; the server funds error still covers the rest. */
+  if(window._caStats && typeof window._caStats.coins === "number" && slotBet > window._caStats.coins){
+    note.className = "note err"; note.textContent = tx("casino_funds"); return;
+  }
   let spinSession = false;
   btn.disabled = true; note.textContent = "";
+  for(const el of document.querySelectorAll("#slotbets .chipbtn")) el.disabled = true;
   document.getElementById("slotmachine").setAttribute("aria-busy", "true");
   const reels = [0, 1, 2].map(i => document.getElementById("reel" + i));
   for(const r of reels){ r.classList.add("spinning"); r.classList.remove("win"); }
@@ -3104,8 +3366,19 @@ async function doSpin(){
       r.textContent = SLOT_SYMS[Math.floor(Math.random() * SLOT_SYMS.length)];
     sfx("tick");
   }, 90);
+  const spinWorking = tx("casino_spinning") + " " + tx("casino_bet_option", {n: fmtNum(slotBet)});
+  let spinStoppedWaiting = false;
+  const spinOpts = {waitKey: "slots_wait_note", resumed: tx("working_resumed_slots", {stake: fmtNum(slotBet)})};
+  let spinStop = armWaitStop("slotsnote", spinWorking, spinOpts);
   try{
-    const res = await runJob("slots", {bet: slotBet});
+    const res = await runJob("slots", {bet: slotBet}, () => !spinStop.stopped, async () => {
+      const keep = await stuckNote("slotsnote", tx("job_timeout_slots"), tx("chat_cancel"), tx("retry_wait"), "", spinWorking);
+      if(keep) spinStop = armWaitStop("slotsnote", spinWorking, spinOpts);
+      else spinStoppedWaiting = true;
+      return keep;
+    });
+    delete activeWaitNotes["slotsnote"];
+    note.className = "note";
     await new Promise(r => setTimeout(r, 700));
     clearInterval(spinTimer);
     for(let i = 0; i < 3; i++){
@@ -3138,12 +3411,19 @@ async function doSpin(){
   }catch(e){
     clearInterval(spinTimer);
     for(const r of reels) r.classList.remove("spinning");
-    sfx("err");
-    spinSession = isSessionErr(e);
-    note.textContent = spinSession ? tx("session_error") :
-      ((e && e.message === "funds") ? tx("casino_funds") : tx("error"));
+    delete activeWaitNotes["slotsnote"];
+    note.className = "note";
+    if(spinStop.stopped || spinStoppedWaiting){
+      note.textContent = tx("slots_stopped");
+    }else{
+      sfx("err");
+      spinSession = isSessionErr(e);
+      note.textContent = spinSession ? tx("session_error") :
+        ((e && e.message === "funds") ? tx("casino_funds") : tx("casino_spin_error_unknown"));
+    }
   }
   document.getElementById("slotmachine").removeAttribute("aria-busy");
+  for(const el of document.querySelectorAll("#slotbets .chipbtn")) el.disabled = false;
   /* A session error leaves Spin disabled: the next tap would fail
      the same way, and the note already says to reopen the Activity. */
   btn.disabled = spinSession;
@@ -3151,16 +3431,47 @@ async function doSpin(){
 async function doJoin(){
   const btn = document.getElementById("joinbtn");
   const note = document.getElementById("arenanote");
+  /* Same pre-commit funds guard as Spin: a stake above the known
+     balance is refused here, before any job is submitted. */
+  if(window._caStats && typeof window._caStats.coins === "number" && arenaStake > window._caStats.coins){
+    note.className = "note err"; note.textContent = tx("casino_funds"); return;
+  }
   btn.disabled = true;
   btn.setAttribute("aria-busy", "true");
+  joinInFlight = true;
+  for(const el of document.querySelectorAll("#pickrow .pickbtn, #arenastakes .chipbtn")) el.disabled = true;
+  const joinWorking = tx("arena_joined", {pick: arenaPick, stake: fmtNum(arenaStake)});
+  let joinStoppedWaiting = false;
+  const joinOpts = {waitKey: "arena_wait_note", resumed: arenaRoundId !== null && arenaRoundId !== undefined ? tx("working_resumed_arena", {n: fmtNum(arenaRoundId), pick: fmtNum(arenaPick), stake: fmtNum(arenaStake)}) : ""};
+  let joinStop = armWaitStop("arenanote", joinWorking, joinOpts);
   try{
-    renderArena(await runJob("arena_join",
-      {pick: arenaPick, stake: arenaStake}));
+    const joined = await runJob("arena_join",
+      {pick: arenaPick, stake: arenaStake}, () => !joinStop.stopped, async () => {
+        const keep = await stuckNote("arenanote", tx("job_timeout_arena"), tx("chat_cancel"), tx("retry_wait"), "", joinWorking);
+        if(keep) joinStop = armWaitStop("arenanote", joinWorking, joinOpts);
+        else joinStoppedWaiting = true;
+        return keep;
+      });
+    delete activeWaitNotes["arenanote"];
+    note.className = "note";
+    joinInFlight = false;
+    for(const el of document.querySelectorAll("#pickrow .pickbtn, #arenastakes .chipbtn")) el.disabled = false;
+    renderArena(joined);
     profileCache = null;
   }catch(e){
-    note.textContent = isSessionErr(e) ? tx("session_error") :
-      ((e && e.message === "funds") ? tx("casino_funds") : tx("error"));
-    btn.disabled = isSessionErr(e);
+    delete activeWaitNotes["arenanote"];
+    note.className = "note";
+    joinInFlight = false;
+    for(const el of document.querySelectorAll("#pickrow .pickbtn, #arenastakes .chipbtn")) el.disabled = false;
+    if(joinStop.stopped || joinStoppedWaiting){
+      note.textContent = tx("arena_stopped");
+      btn.disabled = false;
+    }else{
+      note.textContent = isSessionErr(e) ? tx("session_error") :
+        ((e && e.message === "funds") ? tx("casino_funds") : tx("arena_join_error_unknown"));
+      btn.disabled = isSessionErr(e);
+      if(!isSessionErr(e) && e.message !== "funds") refreshArena();
+    }
   }
   btn.removeAttribute("aria-busy");
 }
