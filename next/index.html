@@ -141,7 +141,11 @@
     max-width:min(85%, 66ch); padding:10px 13px; border-radius:14px; font-size:15.5px;
     line-height:1.45; white-space:pre-wrap; word-break:break-word;
   }
-  .msg.me.failed{opacity:.55}
+  /* Failed own message: Discord's own failed-send treatment keeps the message visible to its sender at full strength and marks the bubble itself red, with the failure wording attached, because the sender still has to read what did not go through and decide whether to send it again. Fading the whole bubble to .55 borrowed this file's disabled opacity, so a failed message read as an inert, disabled thing, and the fade also halved its attached not-sent label (var(--err) at 13px bold), the one line that explains the state, exactly when it had to be read. The bubble now stays at full opacity, its fill shifts from the own-message gold tint to a stronger error tint (.22, so the failed fill is visibly distant from the successful gold fill in a scan down the list), its border doubles to 2px in full var(--err) with the padding stepped down 1px on each side so the bubble does not grow, and a soft error halo pulls the eye to this exact bubble. Failure is carried by the bubble's own red treatment plus its text label, never by dimming alone. Alignment on the sender side and the tightened sender corner keep it reading as an own message. */
+  .msg.me.failed{border:2px solid var(--err); background:rgba(224,108,91,.22); padding:9px 12px; box-shadow:0 0 0 3px rgba(224,108,91,.25)}
+  /* The not-sent label inside a failed bubble gets the same second signal the error notes already use (the .note.err warning disc: a white mark on an 18px error disc), because at the stronger failed fill the plain var(--err) label colour falls below the 4.5 to 1 floor for its 13px bold text. Inside the failed bubble only, the label lifts to #f2a090 (about 6.4 to 1 on the composited failed fill), becomes a flex row, and carries the disc, so the state reads by shape and wording, not by red alone. */
+  .msg.me.failed .notsent{color:#f2a090; display:flex; align-items:center; gap:6px; margin-top:6px}
+  .msg.me.failed .notsent::before{content:"!"; flex:none; display:inline-flex; align-items:center; justify-content:center; width:18px; height:18px; border-radius:50%; background:var(--err); color:#fff; font-size:12px; font-weight:800}
   .msg .notsent{display:block; margin-top:4px; font-size:13px; line-height:1.4; font-weight:700; color:var(--err)}
   .chatempty{display:flex; flex-direction:column; gap:10px; align-items:stretch}
   .chatempty[hidden]{display:none}
@@ -998,7 +1002,7 @@ const FALLBACK_EN = {
   create_connection_error:"Nara could not be reached, so this creation's result is not known yet. Your description is still in the box. Check your connection. It may still finish on its own and appear in your Library, so check there before making it again. Making it again uses another one of today's creations.",
   me_language:"Language", me_language_mode:"Language mode: {mode}", me_language_mode_auto:"Language mode: Auto ({name})", me_usage:"Chats today",
   download:"Download", download_named:"Download {name}", library_view:"View in Library", view3d_hint:"Drag to spin, scroll to zoom.",
-  create_done_image:"Your image is ready and saved in your Library.", create_done_audio:"Your audio is ready and saved in your Library.", create_done_model3d:"Your 3D model is ready and saved in your Library.", create_another:"Create another", create_another_named:"Create another {kind}", library_view_named:"View your {kind} in the Library", resumebar_dismiss:"Hide this notice", create_generate_desc:"Sends your description to Nara to create. This uses one of today's creations.",
+  create_done_image:"Your image is ready and saved in your Library.", create_done_audio:"Your audio is ready and saved in your Library.", create_done_model3d:"Your 3D model is ready and saved in your Library.", create_another:"Create another", create_another_named:"Create another {kind}", library_view_named:"View your {kind} in the Library", create_check_library:"Check my Library for this {kind}", create_check_found:"Found in your Library: {title}. You do not need to create this {kind} again.", create_check_not_found:"Not in your Library yet: no {kind} from this description was found. It may still finish on its own, so wait a little, then check again. Creating it again uses another one of today's creations.", create_confirm_cost:"Create this {kind} again? This is a new creation, not a retry of the first one. It uses another one of today's creations. Your description is still in the box above: check it, change it if you need to, then confirm.", create_check_view_found:"View the found {kind}: {title}", create_check_again:"Check my Library again for this {kind}", resumebar_dismiss:"Hide this notice", create_generate_desc:"Sends your description to Nara to create. This uses one of today's creations.",
   me_coins:"Coins", me_moonstones:"Moonstones", me_coins_value:"Coins: {n}", me_moonstones_value:"Moonstones: {n}", me_usage_value:"Chats today: {n}",
   me_premium:"Nara Premium member", claim:"Claim daily coins",
   claim_done:"Daily coins claimed", claim_got:"You got", claim_got_amount:"Coins received: {n}", claim_button_amount:"Claim daily coins · {n}", spin_button_amount:"Spin · Bet {n} coins", arena_join_button_detail:"Join · Guess {pick} · {stake} coins",
@@ -2452,47 +2456,108 @@ function clearCreateEmptyError(){
   e.hidden = true;
   updateCreateDescribedBy();
 }
-/* Create failure note with one in-note recovery button labelled
-   Create again (retry_create). Tapping it resubmits the preserved
-   prompt through onGenerate, the same recovery pattern the timeout
-   and Library notes already use, instead of text-only advice. */
-function createFailNote(msg, kindKey){
+/* Create failure note. The failure text advises checking the
+   Library before making the creation again, because making it again
+   spends another of today's creations and the first attempt may
+   still finish on its own. The note therefore offers, in place:
+   (1) a Library check that fetches the list fresh and matches a
+   file of the same kind whose title is the submitted description
+   (Library titles are the description text, with a " (n)" suffix
+   on duplicates, and the list is newest first, so the first match
+   is the newest candidate), reporting found with a View action for
+   that exact file, or not found with a check again action;
+   (2) Create again behind a cost confirmation step that restates
+   the cost in create_confirm_cost before anything resubmits, with
+   Cancel returning to this note unchanged. */
+function findCreatedFile(files, rawKind, promptText){
+  const want = String(promptText || "").trim().toLowerCase();
+  if(!want) return null;
+  for(const f of files || []){
+    if(!f || f.kind !== rawKind) continue;
+    const t = String(f.title || "").trim().toLowerCase();
+    if(t === want || t.replace(/\s\(\d+\)$/, "") === want) return f;
+  }
+  return null;
+}
+function createFailNote(msg, kindKey, promptText){
   const n = document.getElementById("createstatus");
   if(!n) return;
+  const rawKind = kindKey === "create_audio" ? "audio" : kindKey === "create_3d" ? "model3d" : "image";
+  const kindName = kindKey ? tx(kindKey) : "";
   n.className = "note err withretry";
-  n.textContent = "";
   const span = document.createElement("span");
-  span.textContent = msg;
   span.tabIndex = -1;
-  /* The failure text itself advises checking the Library before
-     making the creation again, because making it again spends
-     another of today's creations and the first attempt may still
-     finish on its own. Until this round the note offered only the
-     costly action and even moved focus onto it, so the advised
-     safe recovery existed as words but not as a control. The
-     Library button now comes first as the primary action; Create again
-     stays available second for visitors who have checked. */
-  const lib = document.createElement("button");
-  lib.type = "button";
-  lib.className = "primary";
-  lib.textContent = kindKey ? tx("library_view_named", {kind: tx(kindKey)}) : tx("library_view");
-  lib.addEventListener("click", () => { libLoaded = false; showTab("me"); });
-  const btn = document.createElement("button");
-  btn.type = "button";
-  btn.className = "retrybtn";
-  btn.textContent = tx("retry_create");
-  btn.addEventListener("click", () => { onGenerate(); });
-  n.appendChild(span);
-  n.appendChild(lib);
-  n.appendChild(btn);
-  /* Focus lands on the summary text first, not on a button, so a
-     keyboard or screen reader visitor hears what happened and what
-     it costs before meeting either action, the same attention
-     treatment the success heading already gets. The note is also
-     scrolled into view, because a failure below the fold otherwise
-     shows nothing visible at all. */
-  try{ n.scrollIntoView({block: "nearest"}); }catch(e){}
-  try{ span.focus({preventScroll: true}); }catch(e){ try{ span.focus(); }catch(e2){} }
+  function render(text, buttons, focusEl){
+    n.textContent = "";
+    span.textContent = text;
+    n.appendChild(span);
+    for(const b of buttons) n.appendChild(b);
+    try{ n.scrollIntoView({block: "nearest"}); }catch(e){}
+    const target = focusEl || span;
+    try{ target.focus({preventScroll: true}); }catch(e){ try{ target.focus(); }catch(e2){} }
+  }
+  function makeBtn(cls, text, fn){
+    const b = document.createElement("button");
+    b.type = "button"; b.className = cls; b.textContent = text;
+    b.addEventListener("click", fn);
+    return b;
+  }
+  function createBtn(){
+    return makeBtn("retrybtn", tx("retry_create"), showConfirm);
+  }
+  function showConfirm(){
+    /* The safe option comes first, carries the primary styling, and
+       receives focus, so the costly action is never the default a
+       habitual second tap lands on. Its label is the existing Back
+       string, not Stop waiting: nothing is being waited on in this
+       state, and the button only returns to the failure note. The
+       confirmation also freezes the failed snapshot: if the visitor
+       edited the description box since the failure, the edited text
+       is a different creation, so the confirmation is abandoned and
+       the failure note returns instead of spending a creation on a
+       text that was never confirmed. */
+    const back = makeBtn("primary", tx("a11y_back"), () => { createFailNote(msg, kindKey, promptText); });
+    const confirm = makeBtn("retrybtn", tx("retry_create"), () => {
+      const box = document.getElementById("prompt");
+      const current = box ? String(box.value || "").trim() : "";
+      if(current !== String(promptText || "").trim()){ createFailNote(msg, kindKey, promptText); return; }
+      onGenerate();
+    });
+    render(tx("create_confirm_cost", {kind: kindName}), [back, confirm], back);
+  }
+  async function runCheck(){
+    const busy = makeBtn("primary", tx("create_check_library", {kind: kindName}), () => {});
+    busy.disabled = true;
+    render(tx("loading_library"), [busy]);
+    let lib = null;
+    try{ libCache = null; lib = await getLibrary(); }catch(e){ lib = null; }
+    if(!document.body.contains(n)) return;
+    if(!lib){
+      /* A failed check is inconclusive, so the costly path is not
+         offered from it: only checking again, until a check has
+         actually succeeded and reported found or not found. */
+      render(tx("error_note"), [
+        makeBtn("primary", tx("create_check_again", {kind: kindName}), runCheck)
+      ]);
+      return;
+    }
+    const found = findCreatedFile((lib && lib.files) || [], rawKind, promptText);
+    if(found){
+      render(tx("create_check_found", {title: found.title || tx("viewer_untitled")}), [
+        makeBtn("primary", tx("create_check_view_found", {kind: kindName, title: found.title || tx("viewer_untitled")}), () => { openView(found); }),
+        createBtn()
+      ]);
+    }else{
+      render(tx("create_check_not_found"), [
+        makeBtn("primary", tx("create_check_again", {kind: kindName}), runCheck),
+        createBtn()
+      ]);
+    }
+  }
+  render(msg, [
+    makeBtn("primary", tx("create_check_library", {kind: kindName}), runCheck),
+    createBtn()
+  ]);
 }
 let lastCreateDoneKey = null;
 async function onGenerate(){
@@ -2560,8 +2625,8 @@ async function onGenerate(){
       hideCreateBar();
       if(stoppedWaiting) setNote("createstatus", "", tx("create_stopped"));
       else if(isSessionErr(e)) setNote("createstatus", "err", tx("session_error"));
-      else if(msg === "job network") createFailNote(tx("create_connection_error"), kind === "audio" ? "create_audio" : kind === "model3d" ? "create_3d" : "create_image");
-      else createFailNote(tx("create_error"), kind === "audio" ? "create_audio" : kind === "model3d" ? "create_3d" : "create_image");
+      else if(msg === "job network") createFailNote(tx("create_connection_error"), kind === "audio" ? "create_audio" : kind === "model3d" ? "create_3d" : "create_image", prompt);
+      else createFailNote(tx("create_error"), kind === "audio" ? "create_audio" : kind === "model3d" ? "create_3d" : "create_image", prompt);
       if(submittedExample && document.getElementById("prompt").value.trim() === submittedExample)
         showCreateExampleHint(submittedExample);
     }
