@@ -30,10 +30,11 @@
     --sai-right:var(--discord-safe-area-inset-right, env(safe-area-inset-right, 0px));
     --sai-bottom:var(--discord-safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
     --sai-left:var(--discord-safe-area-inset-left, env(safe-area-inset-left, 0px));
+    --sec-strip:62px;
   }
   *{box-sizing:border-box}
   html,body{margin:0;padding:0}
-  html{background:#0b0e13; -webkit-text-size-adjust:100%; text-size-adjust:100%; -webkit-tap-highlight-color:transparent}
+  html{background:#0b0e13; -webkit-text-size-adjust:100%; text-size-adjust:100%; -webkit-tap-highlight-color:transparent; scroll-padding-top:calc(var(--sec-strip) + 16px + var(--sai-top))}
   select, input, textarea, audio{color-scheme:dark}
   body{
     background:radial-gradient(900px 480px at 50% -10%, rgba(201,164,92,.07) 0%, rgba(11,14,19,0) 55%) fixed, var(--bg);
@@ -107,7 +108,7 @@
   }
   .tabbtn.active{color:var(--accent2); background:rgba(201,164,92,.07); border-bottom-color:var(--accent)}
   .tabbtn:disabled{opacity:.45; cursor:default}
-  .panel{margin-top:16px}
+  .panel{margin-top:16px; scroll-margin-top:calc(-1 * (var(--sec-strip) + 16px + var(--sai-top)))}
   #chatlist{display:flex; flex-direction:column; gap:8px; max-height:46vh; overflow-y:auto; padding:4px 2px}
   .msg{
     max-width:85%; padding:10px 13px; border-radius:14px; font-size:15.5px;
@@ -369,8 +370,8 @@
   #lbtitle{font-family:var(--font-disp); text-transform:uppercase; letter-spacing:.05em; font-size:20px; margin-bottom:10px}
   #chatlist{background:rgba(255,255,255,.02); box-shadow:inset 0 0 0 1px var(--border); padding:12px 10px; min-height:180px}
   #chatlist, .lbcard{background-image:linear-gradient(var(--surface) 30%, rgba(20,24,31,0)), linear-gradient(rgba(20,24,31,0), var(--surface) 70%), radial-gradient(farthest-side at 50% 0, rgba(0,0,0,.85), rgba(0,0,0,0)), radial-gradient(farthest-side at 50% 100%, rgba(0,0,0,.85), rgba(0,0,0,0)); background-repeat:no-repeat; background-position:50% 0, 50% 100%, 50% 0, 50% 100%; background-size:100% 40px, 100% 40px, 100% 16px, 100% 16px; background-attachment:local, local, scroll, scroll; overscroll-behavior:contain; scrollbar-width:auto; scrollbar-color:rgba(227,201,138,.85) rgba(255,255,255,.06)}
-  #chatlist{box-shadow:inset 0 0 0 1px var(--border), inset 0 -14px 14px -14px rgba(227,201,138,.45)}
-  .lbcard{box-shadow:inset 0 0 0 1px rgba(201,164,92,.4), inset 0 -14px 14px -14px rgba(227,201,138,.45)}
+  #chatlist{box-shadow:inset 0 0 0 1px var(--border), inset 0 -14px 14px -14px rgba(227,201,138,.45); scroll-padding-top:12px}
+  .lbcard{box-shadow:inset 0 0 0 1px rgba(201,164,92,.4), inset 0 -14px 14px -14px rgba(227,201,138,.45); scroll-padding-top:12px; scroll-padding-bottom:72px}
   #chatlist::-webkit-scrollbar, .lbcard::-webkit-scrollbar{width:10px; height:10px}
   #chatlist::-webkit-scrollbar-track, .lbcard::-webkit-scrollbar-track{background:rgba(255,255,255,.05); border-radius:99px}
   #chatlist::-webkit-scrollbar-thumb, .lbcard::-webkit-scrollbar-thumb{background:rgba(227,201,138,.80); border-radius:99px; border:1px solid rgba(11,14,19,.9); background-clip:padding-box}
@@ -622,6 +623,7 @@
         <button class="kindbtn" id="kind-model3d" type="button" data-kind="model3d" aria-pressed="false">3D model</button>
         <button class="kindbtn" id="kind-audio" type="button" data-kind="audio" aria-pressed="false">Audio</button>
       </div>
+      <button class="chipbtn" id="createuseexample" type="button" style="margin-top:8px">Use this example</button>
       <button class="primary wide" id="generate" type="button">Create from my description</button>
       <div class="note" id="createstatus" role="status" aria-live="polite"></div>
       <div id="createbar" hidden><i></i></div>
@@ -733,7 +735,7 @@ const FALLBACK_EN = {
   a11y_voice_start:"Start voice input", a11y_voice_stop:"Stop voice input", tablist_label:"Main navigation",
   retry_load_library:"Load library again", library_create_first:"Create your first work",
   create_first_image:"Create an image", create_first_audio:"Create audio", create_first_model3d:"Create a 3D model",
-  library_example_prompt_1:"A cozy cabin under a starry night sky", library_example_prompt_2:"A short, calm melody for relaxing", library_example_prompt_3:"A small lighthouse on a rocky island", create_example_hint:"Edit this example or use it as it is", create_empty_prompt:"Write what you want to make first, or keep the example and tap Create to use it as it is.", create_kind_label:"Type to create", create_prompt_label:"What to create", create_hint_image:"Describe the scene, the style, and the mood. Add lighting, colors, or a point of view for a closer match.", create_hint_audio:"Describe the sound or melody you want to hear. Add the instruments, tempo, or mood if they matter.", create_hint_model3d:"Describe the object and its shape. Add its size, parts, and material so the form is clear.",
+  library_example_prompt_1:"A cozy cabin under a starry night sky", library_example_prompt_2:"A short, calm melody for relaxing", library_example_prompt_3:"A small lighthouse on a rocky island", create_example_hint:"Edit this example or use it as it is", create_empty_prompt:"Write what you want to make first, or keep the example and tap Create to use it as it is.", create_empty_prompt_short:"Write what you want to make first.", create_use_example:"Use this example", create_kind_label:"Type to create", create_prompt_label:"What to create", create_hint_image:"Describe the scene, the style, and the mood. Add lighting, colors, or a point of view for a closer match.", create_hint_audio:"Describe the sound or melody you want to hear. Add the instruments, tempo, or mood if they matter.", create_hint_model3d:"Describe the object and its shape. Add its size, parts, and material so the form is clear.",
   chat_empty:"No messages yet. Say hi to Nara to start.", chat_empty_input:"Write a message first, or tap one of the suggestions above to send it right away.", retry_send:"Send again", session_error:"Your session has expired. Close this activity and open it again from Discord.", offline_error:"You seem to be offline. What you wrote is still here. Reconnect, then try again.",
   chat_empty_title:"What can I help you with?", chat_starters_label:"Tap to send one now:", chat_starter_send_note:"Choosing a suggestion sends that message to Nara right away. It does not fill the box for editing.", chat_starter_1_desc:"Sends right away. Nara replies with a short fun fact about the Moon.", chat_starter_2_desc:"Sends right away. Nara makes an image of a starry night in the chat.", chat_starter_3_desc:"Sends right away. Nara starts a word chain game with you.", chat_starter_1:"Tell me a short fun fact about the Moon", chat_starter_2:"Make an image of a starry night", chat_starter_3:"Start a word chain game with me", chat_not_sent:"Not sent", chat_cancel:"Stop waiting", chat_failed_twice:"Nara still could not reply after another try. Your message is still in the chat above. Check your connection, or try again later.",
   tab_home:"Home", hub_enter:"Enter",
@@ -826,9 +828,10 @@ function applyStrings(){
   for(const ds of document.querySelectorAll("[data-desc]")) ds.textContent = tx(ds.getAttribute("data-desc"));
   for(const sb of document.querySelectorAll(".starterbtn")) sb.textContent = tx(sb.getAttribute("data-starter"));
   document.getElementById("createexamplehint").textContent = tx("create_example_hint");
+  document.getElementById("createuseexample").textContent = tx("create_use_example");
   document.getElementById("createpromptlabel").textContent = tx("create_prompt_label");
   document.getElementById("createkinds").setAttribute("aria-label", tx("create_kind_label"));
-  if(createEmptyErr) document.getElementById("createinputerror").textContent = tx("create_empty_prompt");
+  if(createEmptyErr) document.getElementById("createinputerror").textContent = tx("create_empty_prompt_short");
   updateCreateKindHint();
   document.getElementById("kind-image").textContent = tx("create_image");
   document.getElementById("kind-model3d").textContent = tx("create_3d");
@@ -1404,6 +1407,7 @@ function updateCreateKindHint(){
   if(hint) hint.textContent = tx(createHintKey());
   const promptEl = document.getElementById("prompt");
   if(promptEl) promptEl.placeholder = tx(createExampleKey());
+  updateUseExampleBtn();
   updateCreateDescribedBy();
 }
 function updateCreateDescribedBy(){
@@ -1429,6 +1433,24 @@ function hideCreateExampleHint(){
   if(hint) hint.hidden = true;
   updateCreateDescribedBy();
 }
+function updateUseExampleBtn(){
+  const btn = document.getElementById("createuseexample");
+  const promptEl = document.getElementById("prompt");
+  if(!btn || !promptEl) return;
+  btn.hidden = !!promptEl.value.trim();
+  btn.setAttribute("aria-label", tx("create_use_example") + ": " + tx(createExampleKey()));
+}
+function onUseExample(){
+  const promptEl = document.getElementById("prompt");
+  if(!promptEl || promptEl.value.trim()) return;
+  const filled = tx(createExampleKey());
+  promptEl.value = filled;
+  showCreateExampleHint(filled);
+  clearCreateEmptyError();
+  updateUseExampleBtn();
+  promptEl.focus();
+  try{ promptEl.setSelectionRange(filled.length, filled.length); }catch(e){ }
+}
 /* Empty Create submit used to mark the field invalid and focus it
    with no message at all (round 15), so the visitor got a red ring
    and no instruction. The dedicated error element follows the W3C
@@ -1442,7 +1464,7 @@ function showCreateEmptyError(){
   createEmptyErr = true;
   promptEl.setAttribute("aria-invalid", "true");
   const e = document.getElementById("createinputerror");
-  e.textContent = tx("create_empty_prompt");
+  e.textContent = tx("create_empty_prompt_short");
   e.hidden = false;
   updateCreateDescribedBy();
   promptEl.focus();
@@ -2280,10 +2302,13 @@ async function init(){
       }
     });
   document.getElementById("prompt").addEventListener("input", (e) => {
+    updateUseExampleBtn();
     if(e.target.value.trim()) clearCreateEmptyError();
     if(!e.target.value.trim()) hideCreateExampleHint();
     else if(exampleHintText && e.target.value.trim() !== exampleHintText) hideCreateExampleHint();
   });
+  document.getElementById("createuseexample").addEventListener("click", onUseExample);
+  updateUseExampleBtn();
   document.getElementById("generate").addEventListener("click", onGenerate);
   document.getElementById("prompt").addEventListener("keydown", (e) => {
     if(e.key === "Enter" && !e.shiftKey){ e.preventDefault(); onGenerate(); }
