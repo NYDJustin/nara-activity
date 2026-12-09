@@ -278,7 +278,9 @@
   "attach_error": "تعذر قراءة الصورة «{name}»، لذا لم يتم إرفاقها. رسالتك وأي صورة مرفقة من قبل ما زالت هنا. اختر صورة أخرى، أو اضغط على «إرفاق صورة» لتجربة الصورة نفسها مرة أخرى.",
   "attach_unsupported": "تعذر إرفاق «{name}» كصورة في هذا المتصفح. اختر صورة PNG أو JPEG أو WebP أو GIF بدلا من ذلك. رسالتك وأي صورة مرفقة من قبل ما زالت هنا.",
   "attach_too_large": "«{name}» كبيرة جدا للإرفاق. يمكن إرفاق صور حتى 20 MB. اختر صورة أصغر. رسالتك وأي صورة مرفقة من قبل ما زالت هنا.",
-  "attach_sent_as": "تم الإرسال كصورة JPEG أصغر. إذا كانت الصورة متحركة، يتم إرسال إطارها الأول فقط."
+  "attach_sent_as": "تم الإرسال كصورة JPEG أصغر. إذا كانت الصورة متحركة، يتم إرسال إطارها الأول فقط.",
+  "attach_file_size": "الحجم: ⁦{size}⁩",
+  "attach_file_format": "صيغة الملف: ⁦{type}⁩"
  },
  "de": {
   "boot_loading": "Nara startet…",
@@ -559,7 +561,9 @@
   "attach_error": "Das Bild „{name}“ konnte nicht gelesen werden und wurde deshalb nicht angehängt. Deine Nachricht und ein bereits angehängtes Bild sind noch da. Wähle ein anderes Bild, oder tippe auf „Bild anhängen“, um dasselbe Bild noch einmal zu versuchen.",
   "attach_unsupported": "„{name}“ konnte in diesem Browser nicht als Bild angehängt werden. Wähle stattdessen ein Bild als PNG, JPEG, WebP oder GIF. Deine Nachricht und ein bereits angehängtes Bild sind noch da.",
   "attach_too_large": "„{name}“ ist zu groß zum Anhängen. Bilder bis zu 20 MB können angehängt werden. Wähle ein kleineres Bild. Deine Nachricht und ein bereits angehängtes Bild sind noch da.",
-  "attach_sent_as": "Gesendet als kleineres JPEG. War das Bild animiert, wird nur sein erstes Einzelbild gesendet."
+  "attach_sent_as": "Gesendet als kleineres JPEG. War das Bild animiert, wird nur sein erstes Einzelbild gesendet.",
+  "attach_file_size": "Größe: {size}",
+  "attach_file_format": "Format: {type}"
  },
  "en": {
   "boot_loading": "Starting Nara…",
@@ -840,7 +844,9 @@
   "attach_error": "The image \"{name}\" could not be read, so it was not attached. Your message and any image already attached are still here. Pick a different image, or tap \"Attach image\" to try the same one again.",
   "attach_unsupported": "\"{name}\" could not be attached as an image in this browser. Pick a PNG, JPEG, WebP, or GIF image instead. Your message and any image already attached are still here.",
   "attach_too_large": "\"{name}\" is too large to attach. Images up to 20 MB can be attached. Pick a smaller image. Your message and any image already attached are still here.",
-  "attach_sent_as": "Sent as a smaller JPEG. If the image was animated, only its first frame is sent."
+  "attach_sent_as": "Sent as a smaller JPEG. If the image was animated, only its first frame is sent.",
+  "attach_file_size": "Size: {size}",
+  "attach_file_format": "Format: {type}"
  },
  "es": {
   "boot_loading": "Iniciando Nara…",
@@ -1121,7 +1127,9 @@
   "attach_error": "La imagen «{name}» no se pudo leer, así que no se adjuntó. Tu mensaje y cualquier imagen ya adjunta siguen aquí. Elige otra imagen, o toca «Adjuntar imagen» para intentar con la misma otra vez.",
   "attach_unsupported": "«{name}» no se pudo adjuntar como imagen en este navegador. Elige en su lugar una imagen PNG, JPEG, WebP o GIF. Tu mensaje y cualquier imagen ya adjunta siguen aquí.",
   "attach_too_large": "«{name}» es demasiado grande para adjuntarla. Se pueden adjuntar imágenes de hasta 20 MB. Elige una imagen más pequeña. Tu mensaje y cualquier imagen ya adjunta siguen aquí.",
-  "attach_sent_as": "Enviada como un JPEG más pequeño. Si la imagen era animada, solo se envía su primer fotograma."
+  "attach_sent_as": "Enviada como un JPEG más pequeño. Si la imagen era animada, solo se envía su primer fotograma.",
+  "attach_file_size": "Tamaño: {size}",
+  "attach_file_format": "Formato: {type}"
  },
  "fr": {
   "boot_loading": "Nara démarre…",
@@ -1402,7 +1410,9 @@
   "attach_error": "L'image « {name} » n'a pas pu être lue, elle n'a donc pas été jointe. Ton message et toute image déjà jointe sont toujours là. Choisis une autre image, ou touche « Joindre une image » pour réessayer avec la même.",
   "attach_unsupported": "« {name} » n'a pas pu être jointe comme image dans ce navigateur. Choisis plutôt une image PNG, JPEG, WebP ou GIF. Ton message et toute image déjà jointe sont toujours là.",
   "attach_too_large": "« {name} » est trop grande pour être jointe. Tu peux joindre une image de 20 MB maximum. Choisis une image plus petite. Ton message et toute image déjà jointe sont toujours là.",
-  "attach_sent_as": "Envoyée comme un JPEG plus petit. Si l'image était animée, seule sa première image est envoyée."
+  "attach_sent_as": "Envoyée comme un JPEG plus petit. Si l'image était animée, seule sa première image est envoyée.",
+  "attach_file_size": "Taille : {size}",
+  "attach_file_format": "Format : {type}"
  },
  "hi": {
   "boot_loading": "Nara शुरू हो रही है…",
@@ -1683,7 +1693,9 @@
   "attach_error": "छवि «{name}» पढ़ी नहीं जा सकी, इसलिए वह संलग्न नहीं हुई। आपका संदेश और पहले से संलग्न कोई छवि अभी भी यहाँ है। कोई दूसरी छवि चुनिए, या उसी छवि को फिर आज़माने के लिए «छवि संलग्न करें» दबाइए।",
   "attach_unsupported": "«{name}» इस ब्राउज़र में छवि के रूप में संलग्न नहीं हो सकी। इसके बजाय PNG, JPEG, WebP या GIF छवि चुनिए। आपका संदेश और पहले से संलग्न कोई छवि अभी भी यहाँ है।",
   "attach_too_large": "«{name}» संलग्न करने के लिए बहुत बड़ी है। 20 MB तक की छवियाँ संलग्न की जा सकती हैं। कोई छोटी छवि चुनिए। आपका संदेश और पहले से संलग्न कोई छवि अभी भी यहाँ है।",
-  "attach_sent_as": "छोटे JPEG के रूप में भेजी गई। यदि छवि एनिमेटेड थी, तो उसका केवल पहला फ्रेम भेजा जाता है।"
+  "attach_sent_as": "छोटे JPEG के रूप में भेजी गई। यदि छवि एनिमेटेड थी, तो उसका केवल पहला फ्रेम भेजा जाता है।",
+  "attach_file_size": "आकार: {size}",
+  "attach_file_format": "प्रारूप: {type}"
  },
  "id": {
   "boot_loading": "Memulai Nara…",
@@ -1964,7 +1976,9 @@
   "attach_error": "Gambar \"{name}\" tidak bisa dibaca, jadi tidak dilampirkan. Pesanmu dan gambar yang sudah terlampir tetap di sini. Pilih gambar lain, atau ketuk \"Lampirkan gambar\" untuk mencoba gambar yang sama lagi.",
   "attach_unsupported": "\"{name}\" tidak bisa dilampirkan sebagai gambar di browser ini. Pilih gambar PNG, JPEG, WebP, atau GIF sebagai gantinya. Pesanmu dan gambar yang sudah terlampir tetap di sini.",
   "attach_too_large": "\"{name}\" terlalu besar untuk dilampirkan. Gambar hingga 20 MB bisa dilampirkan. Pilih gambar yang lebih kecil. Pesanmu dan gambar yang sudah terlampir tetap di sini.",
-  "attach_sent_as": "Terkirim sebagai JPEG yang lebih kecil. Jika gambarnya animasi, hanya bingkai pertamanya yang terkirim."
+  "attach_sent_as": "Terkirim sebagai JPEG yang lebih kecil. Jika gambarnya animasi, hanya bingkai pertamanya yang terkirim.",
+  "attach_file_size": "Ukuran: {size}",
+  "attach_file_format": "Format: {type}"
  },
  "it": {
   "boot_loading": "Avvio di Nara…",
@@ -2245,7 +2259,9 @@
   "attach_error": "L'immagine «{name}» non è stata letta, quindi non è stata allegata. Il tuo messaggio e qualsiasi immagine già allegata sono ancora qui. Scegli un'altra immagine, o tocca «Allega immagine» per riprovare con la stessa.",
   "attach_unsupported": "«{name}» non è stata allegata come immagine in questo browser. Scegli invece un'immagine PNG, JPEG, WebP o GIF. Il tuo messaggio e qualsiasi immagine già allegata sono ancora qui.",
   "attach_too_large": "«{name}» è troppo grande da allegare. Si possono allegare immagini fino a 20 MB. Scegli un'immagine più piccola. Il tuo messaggio e qualsiasi immagine già allegata sono ancora qui.",
-  "attach_sent_as": "Inviata come JPEG più piccolo. Se l'immagine era animata, viene inviato solo il suo primo fotogramma."
+  "attach_sent_as": "Inviata come JPEG più piccolo. Se l'immagine era animata, viene inviato solo il suo primo fotogramma.",
+  "attach_file_size": "Dimensioni: {size}",
+  "attach_file_format": "Formato: {type}"
  },
  "ja": {
   "boot_loading": "Naraを起動中…",
@@ -2526,7 +2542,9 @@
   "attach_error": "画像「{name}」は読み込めなかったので、添付されなかったよ。メッセージと、すでに添付した画像はそのまま残っているよ。別の画像を選ぶか、「画像を添付」をタップしてもう一度同じ画像を試してね。",
   "attach_unsupported": "「{name}」はこのブラウザで画像として添付できなかったよ。代わりにPNG、JPEG、WebP、GIFの画像を選んでね。メッセージと、すでに添付した画像はそのまま残っているよ。",
   "attach_too_large": "「{name}」は大きすぎて添付できないよ。添付できるのは20 MBまでの画像だよ。小さい画像を選んでね。メッセージと、すでに添付した画像はそのまま残っているよ。",
-  "attach_sent_as": "小さいJPEGとして送信されたよ。アニメーション画像の場合は、最初のフレームだけが送信されるよ。"
+  "attach_sent_as": "小さいJPEGとして送信されたよ。アニメーション画像の場合は、最初のフレームだけが送信されるよ。",
+  "attach_file_size": "サイズ：{size}",
+  "attach_file_format": "形式：{type}"
  },
  "ko": {
   "boot_loading": "Nara를 시작하는 중이에요…",
@@ -2807,7 +2825,9 @@
   "attach_error": "이미지를 읽을 수 없어서 첨부되지 않았어요: \"{name}\". 메시지와 이미 첨부한 이미지는 그대로 남아 있어요. 다른 이미지를 선택하거나, \"이미지 첨부\"를 눌러 같은 이미지를 다시 시도해 보세요.",
   "attach_unsupported": "이 브라우저가 첨부할 수 없는 이미지예요: \"{name}\". 대신 PNG, JPEG, WebP, GIF 이미지를 선택해 주세요. 메시지와 이미 첨부한 이미지는 그대로 남아 있어요.",
   "attach_too_large": "첨부하기에 너무 큰 이미지예요: \"{name}\". 최대 20 MB까지의 이미지를 첨부할 수 있어요. 더 작은 이미지를 선택해 주세요. 메시지와 이미 첨부한 이미지는 그대로 남아 있어요.",
-  "attach_sent_as": "더 작은 JPEG로 전송됐어요. 애니메이션 이미지였다면 첫 프레임만 전송돼요."
+  "attach_sent_as": "더 작은 JPEG로 전송됐어요. 애니메이션 이미지였다면 첫 프레임만 전송돼요.",
+  "attach_file_size": "크기: {size}",
+  "attach_file_format": "형식: {type}"
  },
  "nl": {
   "boot_loading": "Nara wordt gestart…",
@@ -3088,7 +3108,9 @@
   "attach_error": "De afbeelding \"{name}\" kon niet worden gelezen en is daarom niet bijgevoegd. Je bericht en een al bijgevoegde afbeelding staan er nog. Kies een andere afbeelding, of tik op \"Afbeelding bijvoegen\" om dezelfde nog eens te proberen.",
   "attach_unsupported": "\"{name}\" kon in deze browser niet als afbeelding worden bijgevoegd. Kies in plaats daarvan een afbeelding als PNG, JPEG, WebP of GIF. Je bericht en een al bijgevoegde afbeelding staan er nog.",
   "attach_too_large": "\"{name}\" is te groot om bij te voegen. Afbeeldingen tot 20 MB kunnen worden bijgevoegd. Kies een kleinere afbeelding. Je bericht en een al bijgevoegde afbeelding staan er nog.",
-  "attach_sent_as": "Verzonden als kleinere JPEG. Was de afbeelding geanimeerd, dan wordt alleen het eerste frame verzonden."
+  "attach_sent_as": "Verzonden als kleinere JPEG. Was de afbeelding geanimeerd, dan wordt alleen het eerste frame verzonden.",
+  "attach_file_size": "Grootte: {size}",
+  "attach_file_format": "Formaat: {type}"
  },
  "pl": {
   "boot_loading": "Uruchamianie Nara…",
@@ -3369,7 +3391,9 @@
   "attach_error": "Obrazu „{name}” nie udało się odczytać, więc nie został załączony. Twoja wiadomość i już załączony obraz nadal tu są. Wybierz inny obraz albo stuknij „Załącz obraz”, aby spróbować z tym samym jeszcze raz.",
   "attach_unsupported": "„{name}” nie udało się załączyć jako obrazu w tej przeglądarce. Wybierz zamiast tego obraz PNG, JPEG, WebP lub GIF. Twoja wiadomość i już załączony obraz nadal tu są.",
   "attach_too_large": "„{name}” jest za duży, aby go załączyć. Można załączać obrazy do 20 MB. Wybierz mniejszy obraz. Twoja wiadomość i już załączony obraz nadal tu są.",
-  "attach_sent_as": "Wysłany jako mniejszy JPEG. Jeśli obraz był animowany, wysyłany jest tylko jego pierwszy kadr."
+  "attach_sent_as": "Wysłany jako mniejszy JPEG. Jeśli obraz był animowany, wysyłany jest tylko jego pierwszy kadr.",
+  "attach_file_size": "Rozmiar: {size}",
+  "attach_file_format": "Format: {type}"
  },
  "pt": {
   "boot_loading": "Iniciando Nara…",
@@ -3650,7 +3674,9 @@
   "attach_error": "A imagem \"{name}\" não pôde ser lida, então não foi anexada. Sua mensagem e qualquer imagem já anexada continuam aqui. Escolha outra imagem, ou toque em \"Anexar imagem\" para tentar a mesma de novo.",
   "attach_unsupported": "\"{name}\" não pôde ser anexada como imagem neste navegador. Escolha uma imagem PNG, JPEG, WebP ou GIF. Sua mensagem e qualquer imagem já anexada continuam aqui.",
   "attach_too_large": "\"{name}\" é grande demais para anexar. Imagens de até 20 MB podem ser anexadas. Escolha uma imagem menor. Sua mensagem e qualquer imagem já anexada continuam aqui.",
-  "attach_sent_as": "Enviada como um JPEG menor. Se a imagem era animada, apenas o primeiro quadro dela é enviado."
+  "attach_sent_as": "Enviada como um JPEG menor. Se a imagem era animada, apenas o primeiro quadro dela é enviado.",
+  "attach_file_size": "Tamanho: {size}",
+  "attach_file_format": "Formato: {type}"
  },
  "ru": {
   "boot_loading": "Запуск Nara…",
@@ -3931,7 +3957,9 @@
   "attach_error": "Изображение «{name}» не удалось прочитать, поэтому оно не прикрепилось. Твоё сообщение и уже прикреплённое изображение на месте. Выбери другое изображение или нажми «Прикрепить изображение», чтобы попробовать то же ещё раз.",
   "attach_unsupported": "«{name}» не удалось прикрепить как изображение в этом браузере. Выбери вместо него изображение PNG, JPEG, WebP или GIF. Твоё сообщение и уже прикреплённое изображение на месте.",
   "attach_too_large": "«{name}» слишком большое для прикрепления. Можно прикреплять изображения до 20 MB. Выбери изображение поменьше. Твоё сообщение и уже прикреплённое изображение на месте.",
-  "attach_sent_as": "Отправлено как JPEG меньшего размера. Если изображение было анимированным, отправляется только его первый кадр."
+  "attach_sent_as": "Отправлено как JPEG меньшего размера. Если изображение было анимированным, отправляется только его первый кадр.",
+  "attach_file_size": "Размер: {size}",
+  "attach_file_format": "Формат: {type}"
  },
  "th": {
   "boot_loading": "กำลังเริ่ม Nara อยู่ค่ะ…",
@@ -4212,7 +4240,9 @@
   "attach_error": "อ่านรูปภาพ \"{name}\" ไม่ได้ค่ะ จึงไม่ได้แนบไป ข้อความของคุณและรูปภาพที่แนบไว้แล้วยังอยู่ที่นี่ค่ะ เลือกรูปภาพอื่น หรือแตะ \"แนบรูปภาพ\" เพื่อลองรูปเดิมอีกครั้งค่ะ",
   "attach_unsupported": "แนบ \"{name}\" เป็นรูปภาพในเบราว์เซอร์นี้ไม่ได้ค่ะ เลือกรูปภาพ PNG, JPEG, WebP หรือ GIF แทนค่ะ ข้อความของคุณและรูปภาพที่แนบไว้แล้วยังอยู่ที่นี่ค่ะ",
   "attach_too_large": "\"{name}\" ใหญ่เกินไปที่จะแนบค่ะ แนบรูปภาพได้สูงสุด 20 MB ค่ะ เลือกรูปภาพที่เล็กกว่านี้ค่ะ ข้อความของคุณและรูปภาพที่แนบไว้แล้วยังอยู่ที่นี่ค่ะ",
-  "attach_sent_as": "ส่งเป็น JPEG ขนาดเล็กลงค่ะ หากรูปภาพเป็นภาพเคลื่อนไหว จะส่งเฉพาะเฟรมแรกเท่านั้นค่ะ"
+  "attach_sent_as": "ส่งเป็น JPEG ขนาดเล็กลงค่ะ หากรูปภาพเป็นภาพเคลื่อนไหว จะส่งเฉพาะเฟรมแรกเท่านั้นค่ะ",
+  "attach_file_size": "ขนาด: {size}",
+  "attach_file_format": "รูปแบบ: {type}"
  },
  "tr": {
   "boot_loading": "Nara başlatılıyor…",
@@ -4493,7 +4523,9 @@
   "attach_error": "\"{name}\" resmi okunamadığı için eklenmedi. Mesajın ve zaten ekli olan resim hâlâ burada. Başka bir resim seç ya da aynı resmi tekrar denemek için \"Resim ekle\" düğmesine dokun.",
   "attach_unsupported": "\"{name}\" bu tarayıcıda resim olarak eklenemedi. Bunun yerine PNG, JPEG, WebP veya GIF resmi seç. Mesajın ve zaten ekli olan resim hâlâ burada.",
   "attach_too_large": "\"{name}\" eklemek için çok büyük. 20 MB büyüklüğüne kadar resimler eklenebilir. Daha küçük bir resim seç. Mesajın ve zaten ekli olan resim hâlâ burada.",
-  "attach_sent_as": "Daha küçük bir JPEG olarak gönderildi. Resim animasyonluysa yalnızca ilk karesi gönderilir."
+  "attach_sent_as": "Daha küçük bir JPEG olarak gönderildi. Resim animasyonluysa yalnızca ilk karesi gönderilir.",
+  "attach_file_size": "Boyut: {size}",
+  "attach_file_format": "Format: {type}"
  },
  "uk": {
   "boot_loading": "Запуск Nara…",
@@ -4774,7 +4806,9 @@
   "attach_error": "Зображення «{name}» не вдалося прочитати, тому воно не прикріпилося. Твоє повідомлення і вже прикріплене зображення на місці. Вибери інше зображення або натисни «Прикріпити зображення», щоб спробувати те саме ще раз.",
   "attach_unsupported": "«{name}» не вдалося прикріпити як зображення в цьому браузері. Вибери замість нього зображення PNG, JPEG, WebP або GIF. Твоє повідомлення і вже прикріплене зображення на місці.",
   "attach_too_large": "«{name}» занадто велике для прикріплення. Можна прикріплювати зображення до 20 MB. Вибери менше зображення. Твоє повідомлення і вже прикріплене зображення на місці.",
-  "attach_sent_as": "Надіслано як JPEG меншого розміру. Якщо зображення було анімованим, надсилається лише його перший кадр."
+  "attach_sent_as": "Надіслано як JPEG меншого розміру. Якщо зображення було анімованим, надсилається лише його перший кадр.",
+  "attach_file_size": "Розмір: {size}",
+  "attach_file_format": "Формат: {type}"
  },
  "vi": {
   "boot_loading": "Đang khởi động Nara…",
@@ -5055,7 +5089,9 @@
   "attach_error": "Không đọc được hình ảnh \"{name}\" nên hình chưa được đính kèm. Tin nhắn của bạn và hình ảnh đã đính kèm vẫn còn ở đây. Chọn một hình ảnh khác, hoặc chạm vào \"Đính kèm hình ảnh\" để thử lại cùng hình đó.",
   "attach_unsupported": "Không đính kèm được \"{name}\" dưới dạng hình ảnh trong trình duyệt này. Hãy chọn hình ảnh PNG, JPEG, WebP hoặc GIF thay thế. Tin nhắn của bạn và hình ảnh đã đính kèm vẫn còn ở đây.",
   "attach_too_large": "\"{name}\" quá lớn để đính kèm. Có thể đính kèm hình ảnh tối đa 20 MB. Hãy chọn một hình ảnh nhỏ hơn. Tin nhắn của bạn và hình ảnh đã đính kèm vẫn còn ở đây.",
-  "attach_sent_as": "Đã gửi dưới dạng JPEG nhỏ hơn. Nếu hình ảnh là ảnh động, chỉ khung hình đầu tiên của nó được gửi."
+  "attach_sent_as": "Đã gửi dưới dạng JPEG nhỏ hơn. Nếu hình ảnh là ảnh động, chỉ khung hình đầu tiên của nó được gửi.",
+  "attach_file_size": "Kích thước: {size}",
+  "attach_file_format": "Định dạng: {type}"
  },
  "zh": {
   "boot_loading": "正在启动 Nara…",
@@ -5336,6 +5372,8 @@
   "attach_error": "图片“{name}”无法读取，因此没有添加。你的消息和已经添加的图片都还在。请选择另一张图片，或点“添加图片”再试一次同一张图片。",
   "attach_unsupported": "“{name}”无法在此浏览器中作为图片添加。请选择PNG、JPEG、WebP或GIF图片。你的消息和已经添加的图片都还在。",
   "attach_too_large": "“{name}”太大，无法添加。可以添加不超过20 MB的图片。请选择一张更小的图片。你的消息和已经添加的图片都还在。",
-  "attach_sent_as": "已作为更小的JPEG发送。如果图片是动图，只会发送它的第一帧。"
+  "attach_sent_as": "已作为更小的JPEG发送。如果图片是动图，只会发送它的第一帧。",
+  "attach_file_size": "大小：{size}",
+  "attach_file_format": "格式：{type}"
  }
 }
