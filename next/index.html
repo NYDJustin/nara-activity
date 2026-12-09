@@ -147,6 +147,7 @@
   .msg.me.failed .notsent{color:#f2a090; display:flex; align-items:center; gap:6px; margin-top:6px}
   .msg.me.failed .notsent::before{content:"!"; flex:none; display:inline-flex; align-items:center; justify-content:center; width:18px; height:18px; border-radius:50%; background:var(--err); color:#fff; font-size:12px; font-weight:800}
   .msg .notsent{display:block; margin-top:4px; font-size:13px; line-height:1.4; font-weight:700; color:var(--err)}
+  .msg.me.failed .chatretry{display:block; margin-top:8px}
   .chatempty{display:flex; flex-direction:column; gap:10px; align-items:stretch}
   .chatempty[hidden]{display:none}
   #chatlist[hidden]{display:none}
@@ -366,7 +367,7 @@
   select.langsel:active{border-color:var(--accent2); background-color:rgba(201,164,92,.14)}
   .switch:active{background:#2c3444}
   .switch.on:active{background:#b28e46}
-  .chipbtn:disabled, .pickbtn:disabled, .kindbtn:disabled, .toolbtn:disabled, .backbtn:disabled, .libtile:disabled{opacity:.55; cursor:default}
+  .chipbtn:disabled, .pickbtn:disabled, .kindbtn:disabled, .toolbtn:disabled, .backbtn:disabled, .libtile:disabled, .starterbtn:disabled{opacity:.55; cursor:default}
   .chipbtn:disabled, .pickbtn:disabled, .kindbtn:disabled, .toolbtn:disabled, .backbtn:disabled{border-style:dashed}
   .retrybtn:not(:disabled):active{transform:scale(.97); background:rgba(224,108,91,.16)}
   ul.lib li:active{transform:scale(.99); border-color:rgba(201,164,92,.55); background:rgba(201,164,92,.14)}
@@ -711,7 +712,20 @@
     .reel.win{border:2px solid Highlight}
     .note.working::before,.note.working::after{background:Highlight}
     .libempty::before{border:1px solid CanvasText}
-    .tabbtn:disabled,.chipbtn:disabled,.pickbtn:disabled,.kindbtn:disabled,.toolbtn:disabled,.backbtn:disabled,.libtile:disabled,button.hibtn:disabled,button.primary:disabled{opacity:1; color:GrayText}
+    .tabbtn:disabled,.chipbtn:disabled,.pickbtn:disabled,.kindbtn:disabled,.toolbtn:disabled,.backbtn:disabled,.libtile:disabled,button.hibtn:disabled,button.primary:disabled,.modecard:disabled,.retrybtn:disabled,#attachx:disabled,.switch:disabled,select.langsel:disabled,.row input:disabled,.starterbtn:disabled{opacity:1; color:GrayText; background-color:ButtonFace; border-color:GrayText}
+    .modecard:disabled,.libtile:disabled{border:1px solid GrayText; box-shadow:none}
+    .modecard:disabled .num,.modecard:disabled .ttl,.modecard:disabled .sub{color:GrayText}
+    .modecard:disabled .enter,.modecard:disabled .soonpill{color:GrayText; background:ButtonFace; border:1px solid GrayText}
+    .libtile:disabled .lt,.libtile:disabled .lk{color:GrayText}
+    .libtile:disabled .newbadge{color:GrayText; background:ButtonFace; border:1px solid GrayText}
+    .starterbtn:disabled::after{background:ButtonFace; color:GrayText; border:1px solid GrayText}
+    .chipbtn.sel:disabled,.pickbtn.sel:disabled,.kindbtn.active:disabled{background:ButtonFace; color:GrayText; border-color:GrayText; box-shadow:none}
+    .chipbtn.sel:disabled::after,.pickbtn.sel:disabled::after,.kindbtn.active:disabled::after{border-left-color:GrayText; border-bottom-color:GrayText}
+    .tabbtn.active:disabled{border-bottom-color:GrayText; color:GrayText}
+    .switch:disabled i{background:GrayText}
+    .switch.on:disabled{border-color:GrayText}
+    .switch.on:disabled i{background:GrayText}
+    .switch.on:disabled i::after{border-left-color:GrayText; border-bottom-color:GrayText}
     a.dllink{color:LinkText; text-decoration:underline}
     ::selection{background:Highlight; color:HighlightText}
     .row input::placeholder{color:GrayText; opacity:1}
@@ -719,7 +733,11 @@
   }
   @media (prefers-contrast: more){
     :root{--muted:#d3dce8; --border:rgba(255,255,255,.38); --err:#ff9d8f; --ok:#9df0bd}
-    .tabbtn:disabled,.chipbtn:disabled,.pickbtn:disabled,.kindbtn:disabled,.toolbtn:disabled,.backbtn:disabled,.libtile:disabled,button.hibtn:disabled,button.primary:disabled{opacity:.78}
+    .tabbtn:disabled,.chipbtn:disabled,.pickbtn:disabled,.kindbtn:disabled,.toolbtn:disabled,.backbtn:disabled,.libtile:disabled,button.hibtn:disabled,button.primary:disabled,.modecard:disabled,.retrybtn:disabled,#attachx:disabled,.switch:disabled,select.langsel:disabled,.row input:disabled,.starterbtn:disabled{opacity:.55; color:var(--muted); border-style:dashed; border-color:rgba(255,255,255,.38)}
+    .modecard:disabled,.libtile:disabled{border:1px dashed rgba(255,255,255,.38); box-shadow:none}
+    .modecard:disabled .enter,.starterbtn:disabled::after{background:transparent; color:var(--muted)}
+    .switch:disabled i{background:var(--muted)}
+    .switch.on:disabled i::after{border-left-color:var(--muted); border-bottom-color:var(--muted)}
     ul.feats li,.kindbtn,.msg.nara,ul.lib li{background:rgba(255,255,255,.09)}
     .row input{border-color:rgba(255,255,255,.42)}
     .chip{color:var(--text); border-color:rgba(201,164,92,.75); background:rgba(16,18,26,.92)}
@@ -2123,6 +2141,8 @@ async function deliverChat(payload, bubble, failures){
         bubble.classList.remove("failed");
         const tag = bubble.querySelector(".notsent");
         if(tag) tag.remove();
+        const rb = bubble.querySelector(".chatretry");
+        if(rb) rb.remove();
       }
       addMsg("nara", data.reply);
     }
@@ -2135,6 +2155,39 @@ async function deliverChat(payload, bubble, failures){
   }
   document.getElementById("panel-chat").removeAttribute("aria-busy");
 }
+/* One shared Send again action for a failed chat bubble: the note
+   below the list and the button inside the bubble itself call the
+   same handler, so the retry lives with the failed message even
+   after the note has scrolled away. It resends the SAME payload:
+   no duplicate bubble, nothing retyped. */
+/* Shared mutable retry state per failed bubble: both Send again
+   buttons read the CURRENT failure count at click time, so the
+   failed-twice escalation fires whichever button is used. */
+function chatRetryState(payload, bubble, failures){
+  if(bubble){
+    if(!bubble._chatRetryState) bubble._chatRetryState = {payload, failures};
+    else { bubble._chatRetryState.payload = payload; bubble._chatRetryState.failures = failures; }
+    return bubble._chatRetryState;
+  }
+  return {payload, failures};
+}
+function makeChatRetryBtn(state, bubble, extraClass){
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "retrybtn" + (extraClass ? " " + extraClass : "");
+  btn.textContent = tx("retry_send");
+  btn.addEventListener("click", async () => {
+    if(chatBusy) return;
+    chatLock(true);
+    const n = document.getElementById("chatstatus");
+    n.setAttribute("role", "status");
+    setNote("chatstatus", "working", tx("loading"));
+    await deliverChat(state.payload, bubble, state.failures);
+    chatLock(false);
+    document.getElementById("chatinput").focus();
+  });
+  return btn;
+}
 function chatFailNote(payload, bubble, failures, stopped, session){
   failures = failures || 1;
   if(bubble){
@@ -2145,6 +2198,12 @@ function chatFailNote(payload, bubble, failures, stopped, session){
       tag.textContent = tx("chat_not_sent");
       bubble.appendChild(tag);
     }
+    if(!stopped && !session && !bubble.querySelector(".chatretry")){
+      bubble.appendChild(makeChatRetryBtn(chatRetryState(payload, bubble, failures), bubble, "chatretry"));
+    } else if(!stopped && !session){
+      chatRetryState(payload, bubble, failures);
+    }
+    if(bubble.scrollIntoView) bubble.scrollIntoView({block: "nearest"});
   }
   const offline = (typeof navigator !== "undefined" && navigator.onLine === false);
   const msg = session ? tx("session_error") : (stopped ? tx("chat_stopped") : (offline ? tx("offline_error") : (failures >= 2 ? tx("chat_failed_twice") : tx("chat_error"))));
@@ -2161,19 +2220,7 @@ function chatFailNote(payload, bubble, failures, stopped, session){
     n.appendChild(span);
     return;
   }
-  const btn = document.createElement("button");
-  btn.type = "button";
-  btn.className = "retrybtn";
-  btn.textContent = tx("retry_send");
-  btn.addEventListener("click", async () => {
-    if(chatBusy) return;
-    chatLock(true);
-    n.setAttribute("role", "status");
-    setNote("chatstatus", "working", tx("loading"));
-    await deliverChat(payload, bubble, failures);
-    chatLock(false);
-    document.getElementById("chatinput").focus();
-  });
+  const btn = makeChatRetryBtn(chatRetryState(payload, bubble, failures), bubble, "");
   n.appendChild(span);
   n.appendChild(document.createTextNode(" "));
   n.appendChild(btn);
