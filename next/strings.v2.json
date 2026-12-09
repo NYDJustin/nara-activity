@@ -7,7 +7,7 @@
   "create_3d": "نموذج ثلاثي الأبعاد",
   "create_audio": "صوت",
   "create_error": "لم يكتمل ذلك الإنشاء. وصفك ما زال في المربع. حاول مرة أخرى بعد قليل.",
-  "create_example_hint": "عدّل هذا المثال أو استخدمه كما هو",
+  "create_example_hint": "عدّل المثال في المربع، أو اضغط إنشاء لاستخدامه كما هو.",
   "create_generate": "الإنشاء من وصفي",
   "create_generate_desc": "يرسل وصفك إلى Nara للإنشاء. ويستخدم واحدة من إنشاءات اليوم.",
   "create_image": "صورة",
@@ -126,7 +126,14 @@
   "library_example_prompt_1": "كوخ مريح تحت سماء مليئة بالنجوم",
   "library_example_prompt_2": "لحن قصير وهادئ للاسترخاء",
   "library_example_prompt_3": "منارة صغيرة على جزيرة صخرية",
-  "chat_starters_label": "اضغط على واحدة لإرسالها الآن:"
+  "chat_starters_label": "اضغط على واحدة لإرسالها الآن:",
+  "create_prompt_label": "ما تريد إنشاءه",
+  "create_hint_image": "صِف المشهد والأسلوب والأجواء التي تريدها. أضف الإضاءة أو الألوان أو زاوية النظر لنتيجة أقرب لما تريد.",
+  "create_hint_audio": "صِف الصوت أو اللحن الذي تريد سماعه. أضف الآلات أو الإيقاع أو الأجواء إن كانت مهمة.",
+  "create_hint_model3d": "صِف الشيء وشكله. أضف حجمه وأجزاءه ومادته ليكون الشكل واضحًا.",
+  "create_example_filled": "يوجد مثال في المربع. إنه ليس لك بعد.",
+  "create_example_clear": "مسح المثال",
+  "create_example_keep": "الاحتفاظ بالمثال"
  },
  "de": {
   "chat_error": "Nara konnte auf diese Nachricht nicht antworten. Deine Nachricht steht noch oben im Chat. Versuch es gleich noch einmal.",
@@ -136,7 +143,7 @@
   "create_3d": "3D-Modell",
   "create_audio": "Audio",
   "create_error": "Diese Erstellung wurde nicht abgeschlossen. Deine Beschreibung steht noch im Feld. Versuch es gleich noch einmal.",
-  "create_example_hint": "Ändere dieses Beispiel oder nutze es so",
+  "create_example_hint": "Ändere das Beispiel im Feld oder tippe auf Erstellen, um es so zu nutzen.",
   "create_generate": "Aus meiner Beschreibung erstellen",
   "create_generate_desc": "Sendet deine Beschreibung an Nara zum Erstellen. Das verbraucht eine deiner heutigen Kreationen.",
   "create_image": "Bild",
@@ -255,7 +262,14 @@
   "library_example_prompt_1": "Eine gemütliche Hütte unter einem Sternenhimmel",
   "library_example_prompt_2": "Eine kurze, ruhige Melodie zum Entspannen",
   "library_example_prompt_3": "Ein kleiner Leuchtturm auf einer Felseninsel",
-  "chat_starters_label": "Tippe auf eine, um sie direkt zu senden:"
+  "chat_starters_label": "Tippe auf eine, um sie direkt zu senden:",
+  "create_prompt_label": "Was du erstellen möchtest",
+  "create_hint_image": "Beschreibe die Szene, den Stil und die Stimmung, die du möchtest. Ergänze Licht, Farben oder Blickwinkel für ein genaueres Ergebnis.",
+  "create_hint_audio": "Beschreibe den Klang oder die Melodie, die du hören möchtest. Ergänze Instrumente, Tempo oder Stimmung, wenn sie wichtig sind.",
+  "create_hint_model3d": "Beschreibe das Objekt und seine Form. Ergänze Größe, Teile und Material, damit die Form klar wird.",
+  "create_example_filled": "Ein Beispiel steht im Feld. Es ist noch nicht deins.",
+  "create_example_clear": "Beispiel löschen",
+  "create_example_keep": "Beispiel behalten"
  },
  "en": {
   "chat_error": "Nara could not reply to that message. Your message is still in the chat above. Try again in a moment.",
@@ -265,7 +279,7 @@
   "create_3d": "3D model",
   "create_audio": "Audio",
   "create_error": "That creation did not finish. Your description is still in the box. Try again in a moment.",
-  "create_example_hint": "Edit this example or use it as it is",
+  "create_example_hint": "Edit the example in the box, or press Create to use it as it is.",
   "create_generate": "Create from my description",
   "create_generate_desc": "Sends your description to Nara to create. This uses one of today's creations.",
   "create_image": "Image",
@@ -384,7 +398,14 @@
   "library_example_prompt_1": "A cozy cabin under a starry night sky",
   "library_example_prompt_2": "A short, calm melody for relaxing",
   "library_example_prompt_3": "A small lighthouse on a rocky island",
-  "chat_starters_label": "Tap to send one now:"
+  "chat_starters_label": "Tap to send one now:",
+  "create_prompt_label": "What to create",
+  "create_hint_image": "Describe the scene, the style, and the mood. Add lighting, colors, or a point of view for a closer match.",
+  "create_hint_audio": "Describe the sound or melody you want to hear. Add the instruments, tempo, or mood if they matter.",
+  "create_hint_model3d": "Describe the object and its shape. Add its size, parts, and material so the form is clear.",
+  "create_example_filled": "An example is in the box. It is not yours yet.",
+  "create_example_clear": "Clear example",
+  "create_example_keep": "Keep example"
  },
  "es": {
   "chat_error": "Nara no pudo responder a ese mensaje. Tu mensaje sigue en el chat de arriba. Inténtalo de nuevo en un momento.",
@@ -394,7 +415,7 @@
   "create_3d": "Modelo 3D",
   "create_audio": "Audio",
   "create_error": "Esa creación no se terminó. Tu descripción sigue en el cuadro. Inténtalo de nuevo en un momento.",
-  "create_example_hint": "Edita este ejemplo o úsalo tal cual",
+  "create_example_hint": "Edita el ejemplo del cuadro o pulsa Crear para usarlo tal cual.",
   "create_generate": "Crear desde mi descripción",
   "create_generate_desc": "Envía tu descripción a Nara para crear. Usa una de las creaciones de hoy.",
   "create_image": "Imagen",
@@ -513,7 +534,14 @@
   "library_example_prompt_1": "Una cabaña acogedora bajo un cielo estrellado",
   "library_example_prompt_2": "Una melodía corta y tranquila para relajarse",
   "library_example_prompt_3": "Un faro pequeño en una isla rocosa",
-  "chat_starters_label": "Toca una para enviarla ahora:"
+  "chat_starters_label": "Toca una para enviarla ahora:",
+  "create_prompt_label": "Qué quieres crear",
+  "create_hint_image": "Describe la escena, el estilo y el ambiente que quieres. Añade la luz, los colores o el punto de vista para un resultado más fiel.",
+  "create_hint_audio": "Describe el sonido o la melodía que quieres escuchar. Añade los instrumentos, el ritmo o el ambiente si son importantes.",
+  "create_hint_model3d": "Describe el objeto y su forma. Añade su tamaño, sus partes y su material para que la forma quede clara.",
+  "create_example_filled": "Hay un ejemplo en el cuadro. Aún no es tuyo.",
+  "create_example_clear": "Borrar ejemplo",
+  "create_example_keep": "Usar este ejemplo"
  },
  "fr": {
   "chat_error": "Nara n'a pas pu répondre à ce message. Ton message est toujours dans la discussion ci-dessus. Réessaie dans un instant.",
@@ -523,7 +551,7 @@
   "create_3d": "Modèle 3D",
   "create_audio": "Audio",
   "create_error": "Cette création ne s'est pas terminée. Ta description est toujours dans le champ. Réessaie dans un instant.",
-  "create_example_hint": "Modifie cet exemple ou utilise-le tel quel",
+  "create_example_hint": "Modifie l'exemple dans le champ, ou appuie sur Créer pour l'utiliser tel quel.",
   "create_generate": "Créer à partir de ma description",
   "create_generate_desc": "Envoie ta description à Nara pour la création. Cela utilise une de tes créations du jour.",
   "create_image": "Image",
@@ -642,7 +670,14 @@
   "library_example_prompt_1": "Un chalet douillet sous un ciel étoilé",
   "library_example_prompt_2": "Une mélodie courte et calme pour se détendre",
   "library_example_prompt_3": "Un petit phare sur une île rocheuse",
-  "chat_starters_label": "Touche-en une pour l'envoyer tout de suite :"
+  "chat_starters_label": "Touche-en une pour l'envoyer tout de suite :",
+  "create_prompt_label": "Que veux-tu créer",
+  "create_hint_image": "Décris la scène, le style et l'ambiance que tu veux. Ajoute la lumière, les couleurs ou le point de vue pour un résultat plus fidèle.",
+  "create_hint_audio": "Décris le son ou la mélodie que tu veux entendre. Ajoute les instruments, le rythme ou l'ambiance s'ils comptent.",
+  "create_hint_model3d": "Décris l'objet et sa forme. Ajoute sa taille, ses parties et son matériau pour rendre la forme claire.",
+  "create_example_filled": "Un exemple est dans le champ. Ce n'est pas encore le tien.",
+  "create_example_clear": "Effacer l'exemple",
+  "create_example_keep": "Garder l'exemple"
  },
  "hi": {
   "chat_error": "Nara उस संदेश का जवाब नहीं दे सकी। आपका संदेश ऊपर चैट में अभी भी है। थोड़ी देर में फिर कोशिश कीजिए।",
@@ -652,7 +687,7 @@
   "create_3d": "3D मॉडल",
   "create_audio": "ऑडियो",
   "create_error": "वह रचना पूरी नहीं हुई। आपका विवरण अभी भी बॉक्स में है। थोड़ी देर में फिर कोशिश कीजिए।",
-  "create_example_hint": "इस उदाहरण को बदलिए या ऐसे ही इस्तेमाल कीजिए",
+  "create_example_hint": "मربع में दिए उदाहरण को बदलिए, या ऐसे ही इस्तेमाल करने के लिए बनाएँ दबाइए।",
   "create_generate": "मेरे विवरण से बनाएं",
   "create_generate_desc": "आपका विवरण बनाने के लिए Nara को भेजता है। यह आज की रचनाओं में से एक का उपयोग करता है।",
   "create_image": "इमेज",
@@ -771,7 +806,14 @@
   "library_example_prompt_1": "तारों भरे आसमान के नीचे एक आरामदायक झोपड़ी",
   "library_example_prompt_2": "आराम के लिए एक छोटी, शांत धुन",
   "library_example_prompt_3": "एक चट्टानी द्वीप पर छोटा लाइटहाउस",
-  "chat_starters_label": "भेजने के लिए किसी एक पर टैप कीजिए:"
+  "chat_starters_label": "भेजने के लिए किसी एक पर टैप कीजिए:",
+  "create_prompt_label": "आप क्या बनाना चाहते हैं",
+  "create_hint_image": "बताइए कि आप तस्वीर में कौन सा दृश्य, शैली और माहौल चाहते हैं। परिणाम और करीब लाने के लिए रोशनी, रंग या दृष्टिकोण भी जोड़िए।",
+  "create_hint_audio": "बताइए कि आप कौन सी ध्वनि या धुन सुनना चाहते हैं। अगर मायने रखता हो तो वाद्य, गति या माहौल भी जोड़िए।",
+  "create_hint_model3d": "वस्तु और उसके आकार का वर्णन कीजिए। आकार, हिस्से और सामग्री जोड़ने से रूप स्पष्ट होगा।",
+  "create_example_filled": "मربع में एक उदाहरण है। वह अभी आपका नहीं है।",
+  "create_example_clear": "उदाहरण हटाइए",
+  "create_example_keep": "उदाहरण रखिए"
  },
  "id": {
   "chat_error": "Nara tidak bisa membalas pesan itu. Pesanmu masih ada di obrolan di atas. Coba lagi sebentar lagi ya.",
@@ -781,7 +823,7 @@
   "create_3d": "Model 3D",
   "create_audio": "Audio",
   "create_error": "Karya itu tidak selesai dibuat. Deskripsimu masih ada di kotak. Coba lagi sebentar lagi ya.",
-  "create_example_hint": "Ubah contoh ini atau pakai apa adanya",
+  "create_example_hint": "Ubah contoh di kotak, atau tekan Buat untuk memakainya apa adanya.",
   "create_generate": "Buat dari deskripsiku",
   "create_generate_desc": "Mengirim deskripsimu ke Nara untuk dibuat. Ini memakai satu dari jatah pembuatan hari ini.",
   "create_image": "Gambar",
@@ -900,7 +942,14 @@
   "library_example_prompt_1": "Kabin nyaman di bawah langit malam berbintang",
   "library_example_prompt_2": "Melodi pendek yang tenang untuk bersantai",
   "library_example_prompt_3": "Mercusuar kecil di pulau berbatu",
-  "chat_starters_label": "Ketuk untuk langsung mengirim:"
+  "chat_starters_label": "Ketuk untuk langsung mengirim:",
+  "create_prompt_label": "Yang ingin dibuat",
+  "create_hint_image": "Jelaskan adegan, gaya, dan suasana yang kamu mau. Tambahkan pencahayaan, warna, atau sudut pandang agar hasilnya lebih sesuai.",
+  "create_hint_audio": "Jelaskan bunyi atau melodi yang ingin kamu dengar. Tambahkan alat musik, tempo, atau suasana bila itu penting.",
+  "create_hint_model3d": "Jelaskan objek dan bentuknya. Tambahkan ukuran, bagian, dan bahannya agar bentuknya jelas.",
+  "create_example_filled": "Ada contoh di kotak. Itu belum jadi milikmu.",
+  "create_example_clear": "Hapus contoh",
+  "create_example_keep": "Pakai contoh ini"
  },
  "it": {
   "chat_error": "Nara non ha potuto rispondere a quel messaggio. Il tuo messaggio è ancora nella chat qui sopra. Riprova tra un momento.",
@@ -910,7 +959,7 @@
   "create_3d": "Modello 3D",
   "create_audio": "Audio",
   "create_error": "Quella creazione non si è completata. La tua descrizione è ancora nel campo. Riprova tra un momento.",
-  "create_example_hint": "Modifica questo esempio o usalo così com'è",
+  "create_example_hint": "Modifica l'esempio nel campo, oppure premi Crea per usarlo così com'è.",
   "create_generate": "Crea dalla mia descrizione",
   "create_generate_desc": "Invia la tua descrizione a Nara per crearla. Usa una delle creazioni di oggi.",
   "create_image": "Immagine",
@@ -1029,7 +1078,14 @@
   "library_example_prompt_1": "Una baita accogliente sotto un cielo stellato",
   "library_example_prompt_2": "Una melodia breve e tranquilla per rilassarsi",
   "library_example_prompt_3": "Un piccolo faro su un'isola rocciosa",
-  "chat_starters_label": "Tocca una per inviarla subito:"
+  "chat_starters_label": "Tocca una per inviarla subito:",
+  "create_prompt_label": "Cosa vuoi creare",
+  "create_hint_image": "Descrivi la scena, lo stile e l'atmosfera che vuoi. Aggiungi luce, colori o punto di vista per un risultato più fedele.",
+  "create_hint_audio": "Descrivi il suono o la melodia che vuoi ascoltare. Aggiungi strumenti, ritmo o atmosfera se contano.",
+  "create_hint_model3d": "Descrivi l'oggetto e la sua forma. Aggiungi dimensioni, parti e materiale perché la forma sia chiara.",
+  "create_example_filled": "C'è un esempio nel campo. Non è ancora tuo.",
+  "create_example_clear": "Cancella esempio",
+  "create_example_keep": "Tieni l'esempio"
  },
  "ja": {
   "chat_error": "そのメッセージに返信できなかったよ。メッセージは上のチャットに残っているよ。少し待ってからもう一度試してね。",
@@ -1039,7 +1095,7 @@
   "create_3d": "3Dモデル",
   "create_audio": "音声",
   "create_error": "その作品は完成しなかったよ。説明文は入力欄に残っているよ。少し待ってからもう一度試してね。",
-  "create_example_hint": "この例文はそのまま使っても書き換えても大丈夫",
+  "create_example_hint": "入力欄の例文を書き換えても、そのまま使っても大丈夫だよ。",
   "create_generate": "説明から作る",
   "create_generate_desc": "説明をNaraに送って作ってもらうよ。今日の作成枠を1つ使うよ。",
   "create_image": "画像",
@@ -1158,7 +1214,14 @@
   "library_example_prompt_1": "星空の下の居心地のいい小屋",
   "library_example_prompt_2": "リラックスできる短くて穏やかなメロディ",
   "library_example_prompt_3": "岩の島の小さな灯台",
-  "chat_starters_label": "タップするとそのまま送信されるよ:"
+  "chat_starters_label": "タップするとそのまま送信されるよ:",
+  "create_prompt_label": "作りたいもの",
+  "create_hint_image": "ほしい場面とスタイル、雰囲気を書いてね。光や色、視点を足すとイメージに近づくよ。",
+  "create_hint_audio": "聞きたい音やメロディーを書いてね。楽器やテンポ、雰囲気が大事なら足してね。",
+  "create_hint_model3d": "作りたい物とその形を書いてね。大きさや部分、素材を足すと形が伝わりやすいよ。",
+  "create_example_filled": "例文が入力欄に入っているよ。まだ自分の文じゃないよ。",
+  "create_example_clear": "例文を消す",
+  "create_example_keep": "例文のままにする"
  },
  "ko": {
   "chat_error": "그 메시지에 답할 수 없었어요. 메시지는 위쪽 대화에 그대로 있어요. 잠시 후 다시 시도해주세요.",
@@ -1168,7 +1231,7 @@
   "create_3d": "3D 모델",
   "create_audio": "오디오",
   "create_error": "그 작품이 완성되지 않았어요. 설명은 입력란에 그대로 있어요. 잠시 후 다시 시도해주세요.",
-  "create_example_hint": "이 예시를 그대로 쓰거나 고쳐 써도 돼요",
+  "create_example_hint": "입력 칸의 예시를 고쳐 쓰거나, 그대로 쓰려면 만들기를 눌러 주세요.",
   "create_generate": "내 설명으로 만들기",
   "create_generate_desc": "설명을 Nara에게 보내서 만들어요. 오늘의 만들기 횟수 중 하나를 사용해요.",
   "create_image": "이미지",
@@ -1287,7 +1350,14 @@
   "library_example_prompt_1": "별이 빛나는 밤하늘 아래 아늑한 오두막",
   "library_example_prompt_2": "휴식을 위한 짧고 차분한 멜로디",
   "library_example_prompt_3": "바위섬 위의 작은 등대",
-  "chat_starters_label": "탭하면 바로 전송돼요:"
+  "chat_starters_label": "탭하면 바로 전송돼요:",
+  "create_prompt_label": "만들고 싶은 것",
+  "create_hint_image": "원하는 장면과 스타일, 분위기를 설명해 주세요. 빛, 색상, 시점을 더하면 더 가깝게 만들 수 있어요.",
+  "create_hint_audio": "듣고 싶은 소리나 멜로디를 설명해 주세요. 악기, 빠르기, 분위기가 중요하면 함께 적어 주세요.",
+  "create_hint_model3d": "물건과 그 모양을 설명해 주세요. 크기, 부분, 재질을 더하면 형태가 또렷해져요.",
+  "create_example_filled": "예시가 입력 칸에 들어 있어요. 아직 내 문장은 아니에요.",
+  "create_example_clear": "예시 지우기",
+  "create_example_keep": "예시 그대로 두기"
  },
  "nl": {
   "chat_error": "Nara kon niet op dat bericht reageren. Je bericht staat nog in de chat hierboven. Probeer het zo nog eens.",
@@ -1297,7 +1367,7 @@
   "create_3d": "3D-model",
   "create_audio": "Audio",
   "create_error": "Die creatie is niet afgemaakt. Je beschrijving staat nog in het veld. Probeer het zo nog eens.",
-  "create_example_hint": "Pas dit voorbeeld aan of gebruik het zo",
+  "create_example_hint": "Pas het voorbeeld in het veld aan, of tik op Maken om het zo te gebruiken.",
   "create_generate": "Maken van mijn beschrijving",
   "create_generate_desc": "Stuurt je beschrijving naar Nara om te maken. Dit gebruikt een van de creaties van vandaag.",
   "create_image": "Afbeelding",
@@ -1416,7 +1486,14 @@
   "library_example_prompt_1": "Een knusse hut onder een hemel vol sterren",
   "library_example_prompt_2": "Een korte, rustige melodie om te ontspannen",
   "library_example_prompt_3": "Een kleine vuurtoren op een rotsachtig eiland",
-  "chat_starters_label": "Tik op een om deze direct te sturen:"
+  "chat_starters_label": "Tik op een om deze direct te sturen:",
+  "create_prompt_label": "Wat je wilt maken",
+  "create_hint_image": "Beschrijf de scène, de stijl en de sfeer die je wilt. Voeg licht, kleuren of een blikhoek toe voor een resultaat dat beter past.",
+  "create_hint_audio": "Beschrijf het geluid of de melodie die je wilt horen. Voeg instrumenten, tempo of sfeer toe als die belangrijk zijn.",
+  "create_hint_model3d": "Beschrijf het object en de vorm ervan. Voeg grootte, onderdelen en materiaal toe, zodat de vorm duidelijk wordt.",
+  "create_example_filled": "Er staat een voorbeeld in het veld. Het is nog niet van jou.",
+  "create_example_clear": "Voorbeeld wissen",
+  "create_example_keep": "Voorbeeld behouden"
  },
  "pl": {
   "chat_error": "Nara nie mogła odpowiedzieć na tę wiadomość. Twoja wiadomość nadal jest w czacie powyżej. Spróbuj ponownie za chwilę.",
@@ -1426,7 +1503,7 @@
   "create_3d": "Model 3D",
   "create_audio": "Dźwięk",
   "create_error": "Ta praca nie została ukończona. Twój opis nadal jest w polu. Spróbuj ponownie za chwilę.",
-  "create_example_hint": "Zmień ten przykład lub użyj go takiego, jaki jest",
+  "create_example_hint": "Zmień przykład w polu albo naciśnij Utwórz, żeby użyć go takiego, jaki jest.",
   "create_generate": "Utwórz z mojego opisu",
   "create_generate_desc": "Wysyła twój opis do Nary, żeby go utworzyła. Zużywa jedno z dzisiejszych utworzeń.",
   "create_image": "Obraz",
@@ -1545,7 +1622,14 @@
   "library_example_prompt_1": "Przytulna chatka pod gwiaździstym niebem",
   "library_example_prompt_2": "Krótka, spokojna melodia do relaksu",
   "library_example_prompt_3": "Mała latarnia morska na skalistej wyspie",
-  "chat_starters_label": "Stuknij jedną, aby wysłać ją od razu:"
+  "chat_starters_label": "Stuknij jedną, aby wysłać ją od razu:",
+  "create_prompt_label": "Co chcesz stworzyć",
+  "create_hint_image": "Opisz scenę, styl i nastrój, jakie chcesz. Dodaj światło, kolory lub punkt widzenia, żeby wynik był bliższy.",
+  "create_hint_audio": "Opisz dźwięk lub melodię, którą chcesz usłyszeć. Dodaj instrumenty, tempo lub nastrój, jeśli są ważne.",
+  "create_hint_model3d": "Opisz przedmiot i jego kształt. Dodaj rozmiar, części i materiał, żeby kształt był jasny.",
+  "create_example_filled": "W polu jest przykład. Nie jest jeszcze twój.",
+  "create_example_clear": "Wyczyść przykład",
+  "create_example_keep": "Zostaw przykład"
  },
  "pt": {
   "chat_error": "A Nara não conseguiu responder àquela mensagem. Sua mensagem continua no chat acima. Tente de novo daqui a pouco.",
@@ -1555,7 +1639,7 @@
   "create_3d": "Modelo 3D",
   "create_audio": "Áudio",
   "create_error": "Aquela criação não foi concluída. Sua descrição continua no campo. Tente de novo daqui a pouco.",
-  "create_example_hint": "Edite este exemplo ou use-o como está",
+  "create_example_hint": "Edite o exemplo no campo ou toque em Criar para usá-lo como está.",
   "create_generate": "Criar da minha descrição",
   "create_generate_desc": "Envia sua descrição para a Nara criar. Isso usa uma das criações de hoje.",
   "create_image": "Imagem",
@@ -1674,7 +1758,14 @@
   "library_example_prompt_1": "Uma cabana aconchegante sob um céu estrelado",
   "library_example_prompt_2": "Uma melodia curta e calma para relaxar",
   "library_example_prompt_3": "Um farol pequeno em uma ilha rochosa",
-  "chat_starters_label": "Toque em uma para enviar agora:"
+  "chat_starters_label": "Toque em uma para enviar agora:",
+  "create_prompt_label": "O que você quer criar",
+  "create_hint_image": "Descreva a cena, o estilo e o clima que você quer. Adicione luz, cores ou ponto de vista para um resultado mais fiel.",
+  "create_hint_audio": "Descreva o som ou a melodia que você quer ouvir. Adicione instrumentos, ritmo ou clima, se forem importantes.",
+  "create_hint_model3d": "Descreva o objeto e sua forma. Adicione tamanho, partes e material para a forma ficar clara.",
+  "create_example_filled": "Há um exemplo no campo. Ele ainda não é seu.",
+  "create_example_clear": "Apagar exemplo",
+  "create_example_keep": "Manter exemplo"
  },
  "ru": {
   "chat_error": "Nara не смогла ответить на это сообщение. Твоё сообщение осталось в чате выше. Попробуй ещё раз через минуту.",
@@ -1684,7 +1775,7 @@
   "create_3d": "3D-модель",
   "create_audio": "Аудио",
   "create_error": "Эта работа не завершилась. Твоё описание осталось в поле. Попробуй ещё раз через минуту.",
-  "create_example_hint": "Измени этот пример или оставь как есть",
+  "create_example_hint": "Измени пример в поле или нажми «Создать», чтобы использовать его как есть.",
   "create_generate": "Создать по моему описанию",
   "create_generate_desc": "Отправляет твоё описание Nara для создания. Это использует одно из сегодняшних созданий.",
   "create_image": "Изображение",
@@ -1803,7 +1894,14 @@
   "library_example_prompt_1": "Уютный домик под звёздным небом",
   "library_example_prompt_2": "Короткая спокойная мелодия для отдыха",
   "library_example_prompt_3": "Маленький маяк на скалистом острове",
-  "chat_starters_label": "Нажми на одну, чтобы сразу отправить:"
+  "chat_starters_label": "Нажми на одну, чтобы сразу отправить:",
+  "create_prompt_label": "Что ты хочешь создать",
+  "create_hint_image": "Опиши сцену, стиль и настроение, которые хочешь. Добавь свет, цвета или точку зрения, чтобы результат был ближе.",
+  "create_hint_audio": "Опиши звук или мелодию, которую хочешь услышать. Добавь инструменты, темп или настроение, если они важны.",
+  "create_hint_model3d": "Опиши предмет и его форму. Добавь размер, части и материал, чтобы форма была ясной.",
+  "create_example_filled": "В поле стоит пример. Он ещё не твой.",
+  "create_example_clear": "Убрать пример",
+  "create_example_keep": "Оставить пример"
  },
  "th": {
   "chat_error": "ฉันตอบข้อความนั้นไม่ได้ค่ะ ข้อความของคุณยังอยู่ในแชทด้านบน กรุณาลองอีกครั้งในอีกสักครู่นะคะ",
@@ -1813,7 +1911,7 @@
   "create_3d": "โมเดล 3D",
   "create_audio": "เสียง",
   "create_error": "ผลงานนั้นสร้างไม่เสร็จค่ะ คำอธิบายของคุณยังอยู่ในช่อง กรุณาลองอีกครั้งในอีกสักครู่นะคะ",
-  "create_example_hint": "แก้ไขตัวอย่างนี้หรือใช้ตามนี้ได้เลยค่ะ",
+  "create_example_hint": "แก้ไขตัวอย่างในช่อง หรือกดสร้างเพื่อใช้ตามนี้ได้เลยค่ะ",
   "create_generate": "สร้างจากคำอธิบายของฉัน",
   "create_generate_desc": "ส่งคำอธิบายของคุณให้ Nara สร้างค่ะ และใช้สิทธิ์การสร้างของวันนี้หนึ่งครั้งค่ะ",
   "create_image": "รูปภาพ",
@@ -1932,7 +2030,14 @@
   "library_example_prompt_1": "กระท่อมแสนอบอุ่นใต้ท้องฟ้าที่เต็มไปด้วยดาว",
   "library_example_prompt_2": "ทำนองสั้น ๆ ที่สงบสำหรับพักผ่อน",
   "library_example_prompt_3": "ประภาคารเล็ก ๆ บนเกาะหิน",
-  "chat_starters_label": "แตะหนึ่งอันเพื่อส่งทันที:"
+  "chat_starters_label": "แตะหนึ่งอันเพื่อส่งทันที:",
+  "create_prompt_label": "สิ่งที่คุณอยากสร้าง",
+  "create_hint_image": "อธิบายฉาก สไตล์ และบรรยากาศที่คุณอยากได้ในรูปภาพค่ะ เพิ่มแสง สี หรือมุมมองเพื่อให้ใกล้เคียงมากขึ้นค่ะ",
+  "create_hint_audio": "อธิบายเสียงหรือทำนองที่คุณอยากฟังค่ะ เพิ่มเครื่องดนตรี จังหวะ หรือบรรยากาศถ้าสิ่งนั้นสำคัญค่ะ",
+  "create_hint_model3d": "อธิบายวัตถุและรูปร่างของมันค่ะ เพิ่มขนาด ชิ้นส่วน และวัสดุเพื่อให้รูปร่างชัดเจนค่ะ",
+  "create_example_filled": "มีตัวอย่างอยู่ในช่องค่ะ ตัวอย่างนี้ยังไม่ใช่ของคุณค่ะ",
+  "create_example_clear": "ลบตัวอย่าง",
+  "create_example_keep": "ใช้ตัวอย่างนี้ต่อไป"
  },
  "tr": {
   "chat_error": "Nara o mesaja cevap veremedi. Mesajın yukarıdaki sohbette duruyor. Birazdan tekrar dene.",
@@ -1942,7 +2047,7 @@
   "create_3d": "3D model",
   "create_audio": "Ses",
   "create_error": "O eser tamamlanamadı. Açıklaman kutuda duruyor. Birazdan tekrar dene.",
-  "create_example_hint": "Bu örneği düzenle veya böyle kullan",
+  "create_example_hint": "Kutudaki örneği düzenle veya böyle kullanmak için Oluştur'a dokun.",
   "create_generate": "Açıklamamdan oluştur",
   "create_generate_desc": "Açıklamanı oluşturması için Nara'ya gönderir. Bugünkü oluşturma haklarından birini kullanır.",
   "create_image": "Görsel",
@@ -2061,7 +2166,14 @@
   "library_example_prompt_1": "Yıldızlı bir gökyüzünün altında şirin bir kulübe",
   "library_example_prompt_2": "Dinlenmek için kısa ve sakin bir melodi",
   "library_example_prompt_3": "Kayalık bir adada küçük bir deniz feneri",
-  "chat_starters_label": "Hemen göndermek için birine dokun:"
+  "chat_starters_label": "Hemen göndermek için birine dokun:",
+  "create_prompt_label": "Ne oluşturmak istiyorsun",
+  "create_hint_image": "İstediğin sahneyi, tarzı ve havayı anlat. Işığı, renkleri veya bakış açısını eklersen sonuç daha yakın olur.",
+  "create_hint_audio": "Duymak istediğin sesi veya melodiyi anlat. Önemliyse enstrümanları, tempoyu veya havayı ekle.",
+  "create_hint_model3d": "Nesneyi ve şeklini anlat. Boyutunu, parçalarını ve malzemesini eklersen şekli netleşir.",
+  "create_example_filled": "Kutuda bir örnek var. Henüz senin değil.",
+  "create_example_clear": "Örneği temizle",
+  "create_example_keep": "Örneği olduğu gibi bırak"
  },
  "uk": {
   "chat_error": "Nara не змогла відповісти на це повідомлення. Твоє повідомлення залишилося в чаті вище. Спробуй ще раз за хвилину.",
@@ -2071,7 +2183,7 @@
   "create_3d": "3D-модель",
   "create_audio": "Аудіо",
   "create_error": "Ця робота не завершилася. Твій опис залишився в полі. Спробуй ще раз за хвилину.",
-  "create_example_hint": "Зміни цей приклад або залиш як є",
+  "create_example_hint": "Зміни приклад у полі або натисни «Створити», щоб використати його як є.",
   "create_generate": "Створити за моїм описом",
   "create_generate_desc": "Надсилає твій опис Nara для створення. Це використовує одне з сьогоднішніх створень.",
   "create_image": "Зображення",
@@ -2190,7 +2302,14 @@
   "library_example_prompt_1": "Затишна хатинка під зоряним небом",
   "library_example_prompt_2": "Коротка спокійна мелодія для відпочинку",
   "library_example_prompt_3": "Маленький маяк на скелястому острові",
-  "chat_starters_label": "Натисни на одну, щоб одразу надіслати:"
+  "chat_starters_label": "Натисни на одну, щоб одразу надіслати:",
+  "create_prompt_label": "Що ти хочеш створити",
+  "create_hint_image": "Опиши сцену, стиль і настрій, які хочеш. Додай світло, кольори або точку зору, щоб результат був ближчим.",
+  "create_hint_audio": "Опиши звук або мелодію, яку хочеш почути. Додай інструменти, темп або настрій, якщо вони важливі.",
+  "create_hint_model3d": "Опиши предмет і його форму. Додай розмір, частини й матеріал, щоб форма була ясною.",
+  "create_example_filled": "У полі стоїть приклад. Він ще не твій.",
+  "create_example_clear": "Прибрати приклад",
+  "create_example_keep": "Залишити приклад"
  },
  "vi": {
   "chat_error": "Nara không trả lời được tin nhắn đó. Tin nhắn của bạn vẫn ở trong cuộc trò chuyện phía trên. Hãy thử lại sau một lát.",
@@ -2200,7 +2319,7 @@
   "create_3d": "Mô hình 3D",
   "create_audio": "Âm thanh",
   "create_error": "Tác phẩm đó chưa hoàn thành. Mô tả của bạn vẫn còn trong ô nhập. Hãy thử lại sau một lát.",
-  "create_example_hint": "Sửa ví dụ này hoặc dùng nguyên như vậy",
+  "create_example_hint": "Sửa ví dụ trong ô, hoặc nhấn Tạo để dùng nguyên như vậy.",
   "create_generate": "Tạo từ mô tả của tôi",
   "create_generate_desc": "Gửi mô tả của bạn cho Nara để tạo. Việc này dùng một lượt tạo của hôm nay.",
   "create_image": "Hình ảnh",
@@ -2319,7 +2438,14 @@
   "library_example_prompt_1": "Một căn nhà gỗ ấm cúng dưới bầu trời đầy sao",
   "library_example_prompt_2": "Một giai điệu ngắn và êm dịu để thư giãn",
   "library_example_prompt_3": "Một ngọn hải đăng nhỏ trên đảo đá",
-  "chat_starters_label": "Chạm vào một gợi ý để gửi ngay:"
+  "chat_starters_label": "Chạm vào một gợi ý để gửi ngay:",
+  "create_prompt_label": "Bạn muốn tạo gì",
+  "create_hint_image": "Mô tả cảnh, phong cách và không khí bạn muốn. Thêm ánh sáng, màu sắc hoặc góc nhìn để kết quả gần hơn.",
+  "create_hint_audio": "Mô tả âm thanh hoặc giai điệu bạn muốn nghe. Thêm nhạc cụ, nhịp độ hoặc không khí nếu chúng quan trọng.",
+  "create_hint_model3d": "Mô tả vật thể và hình dạng của nó. Thêm kích thước, các phần và chất liệu để hình dạng rõ ràng.",
+  "create_example_filled": "Có một ví dụ trong ô. Nó chưa phải của bạn.",
+  "create_example_clear": "Xóa ví dụ",
+  "create_example_keep": "Giữ nguyên ví dụ"
  },
  "zh": {
   "chat_error": "Nara 没能回复那条消息。你的消息还在上面的聊天里。过一会儿再试试吧。",
@@ -2329,7 +2455,7 @@
   "create_3d": "3D 模型",
   "create_audio": "音频",
   "create_error": "那件作品没有完成。你的描述还在输入框里。过一会儿再试试吧。",
-  "create_example_hint": "修改这个示例或直接使用它",
+  "create_example_hint": "修改输入框里的示例，或者按创作直接使用它。",
   "create_generate": "按我的描述创建",
   "create_generate_desc": "把你的描述发送给 Nara 来创建。这会用掉今天的一个创建名额。",
   "create_image": "图片",
@@ -2448,6 +2574,13 @@
   "library_example_prompt_1": "星空下一间温馨的小木屋",
   "library_example_prompt_2": "一段简短舒缓的放松旋律",
   "library_example_prompt_3": "岩石小岛上的一座小灯塔",
-  "chat_starters_label": "点按一条即可立即发送："
+  "chat_starters_label": "点按一条即可立即发送：",
+  "create_prompt_label": "你想创作的内容",
+  "create_hint_image": "描述你想要的画面、风格和氛围。再加上光线、颜色或视角，结果会更接近你的想法。",
+  "create_hint_audio": "描述你想听到的声音或旋律。如果重要，可以加上乐器、节奏或氛围。",
+  "create_hint_model3d": "描述物体和它的形状。再加上大小、组成部分和材质，形状会更清楚。",
+  "create_example_filled": "输入框里有一段示例。这还不是你自己的描述。",
+  "create_example_clear": "清除示例",
+  "create_example_keep": "保留示例"
  }
 }

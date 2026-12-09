@@ -23,6 +23,10 @@
     --accent:#c9a45c; --accent-ink:#171106; --accent2:#e3c98a;
     --ok:#7be3a8; --err:#e06c5b;
     --font-disp:"Oswald","Plus Jakarta Sans","Segoe UI",sans-serif;
+    --sai-top:var(--discord-safe-area-inset-top, env(safe-area-inset-top, 0px));
+    --sai-right:var(--discord-safe-area-inset-right, env(safe-area-inset-right, 0px));
+    --sai-bottom:var(--discord-safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
+    --sai-left:var(--discord-safe-area-inset-left, env(safe-area-inset-left, 0px));
   }
   *{box-sizing:border-box}
   html,body{margin:0;padding:0}
@@ -32,10 +36,10 @@
     font-family:"Plus Jakarta Sans","Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
     min-height:100vh; display:flex; justify-content:center;
   }
-  main{width:100%; max-width:560px; padding:0 max(18px, env(safe-area-inset-right, 0px)) calc(40px + env(safe-area-inset-bottom, 0px)) max(18px, env(safe-area-inset-left, 0px))}
+  main{width:100%; max-width:560px; padding:0 max(18px, var(--sai-right)) calc(40px + var(--sai-bottom)) max(18px, var(--sai-left))}
   .hero{
     position:relative; overflow:hidden;
-    margin:0 calc(-1 * max(18px, env(safe-area-inset-right, 0px))) 0 calc(-1 * max(18px, env(safe-area-inset-left, 0px))); border-bottom:1px solid rgba(201,164,92,.35);
+    margin:0 calc(-1 * max(18px, var(--sai-right))) 0 calc(-1 * max(18px, var(--sai-left))); border-bottom:1px solid rgba(201,164,92,.35);
     background-color:var(--surface-alt);
     background-image:linear-gradient(180deg, rgba(11,14,19,.06) 45%, rgba(11,14,19,.55) 100%);
     background-position:center 30%; background-size:cover; background-repeat:no-repeat;
@@ -47,13 +51,13 @@
   .hero .spark{position:absolute; width:5px; height:5px; border-radius:50%; background:#ffe9a8; box-shadow:0 0 8px 2px rgba(255,220,140,.75); opacity:0; animation:twinkle var(--d,3s) ease-in-out var(--dl,0s) infinite; z-index:1; pointer-events:none}
   @keyframes twinkle{0%,100%{opacity:0; transform:translateY(0) scale(.7)}50%{opacity:.95; transform:translateY(-10px) scale(1.1)}}
   .heroword{
-    position:absolute; left:max(18px, env(safe-area-inset-left, 0px)); bottom:18px; z-index:2;
+    position:absolute; left:max(18px, var(--sai-left)); bottom:18px; z-index:2;
     font-family:var(--font-disp); font-weight:700; font-size:56px; line-height:.95;
     letter-spacing:.05em; color:#fff; text-transform:uppercase;
     text-shadow:0 3px 22px rgba(0,0,0,.65), 0 1px 3px rgba(0,0,0,.8), 0 0 4px rgba(0,0,0,.9), 0 0 4px rgba(0,0,0,.9);
   }
   .heroword span{color:var(--accent2); text-shadow:0 0 4px rgba(0,0,0,.9), 0 0 4px rgba(0,0,0,.9), 0 1px 3px rgba(0,0,0,.8)}
-  [dir="rtl"] .heroword{left:auto; right:max(18px, env(safe-area-inset-right, 0px))}
+  [dir="rtl"] .heroword{left:auto; right:max(18px, var(--sai-right))}
   .card{
     background:var(--surface);
     border:1px solid var(--border); border-radius:14px; padding:22px 20px; margin-top:16px;
@@ -113,6 +117,7 @@
   [dir="rtl"] .starterbtn::after{transform:scaleX(-1)}
   #chatstarters{display:flex; flex-direction:column; gap:8px}
   #chatstarterslabel{font-family:"Plus Jakarta Sans","Segoe UI",system-ui,sans-serif; font-size:14.5px; font-weight:700; letter-spacing:0; text-transform:none; color:var(--muted); margin:0}
+  #chatstartersendnote{text-align:start; margin-top:2px; line-height:1.45}
   .msg.me{align-self:flex-end; background:rgba(201,164,92,.16); border:1px solid rgba(201,164,92,.35); color:var(--text)}
   .msg.nara{align-self:flex-start; background:var(--surface-alt); border:1px solid var(--border)}
   .msg.thinking{color:var(--muted); animation:notePulse 1.2s ease-in-out infinite}
@@ -160,7 +165,7 @@
     border-radius:12px; padding:10px 14px; margin:7px 0; font-size:15px;
   }
   p.tag, ul.feats li{text-align:start}
-  #lightbox{position:fixed; inset:0; background:rgba(5,6,9,.74); display:flex; align-items:center; justify-content:center; padding:max(18px, env(safe-area-inset-top, 0px)) max(18px, env(safe-area-inset-right, 0px)) max(18px, env(safe-area-inset-bottom, 0px)) max(18px, env(safe-area-inset-left, 0px)); z-index:50}
+  #lightbox{position:fixed; inset:0; background:rgba(5,6,9,.74); display:flex; align-items:center; justify-content:center; padding:max(18px, var(--sai-top)) max(18px, var(--sai-right)) max(18px, var(--sai-bottom)) max(18px, var(--sai-left)); z-index:50}
   #lightbox[hidden]{display:none}
   .lbcard{background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:18px; width:100%; max-width:520px; max-height:88vh; overflow-y:auto}
   #lbtitle{font-weight:700; font-size:17px; margin-bottom:10px}
@@ -219,8 +224,8 @@
   .chipbtn:disabled, .pickbtn:disabled, .kindbtn:disabled, .toolbtn:disabled, .backbtn:disabled, .libtile:disabled{opacity:.55; cursor:default}
   .retrybtn:not(:disabled):active{transform:scale(.97); background:rgba(224,108,91,.16)}
   ul.lib li:active{transform:scale(.99); border-color:rgba(201,164,92,.55)}
-  .playerchip{position:absolute; top:calc(14px + env(safe-area-inset-top, 0px)); inset-inline-end:max(14px, env(safe-area-inset-right, 0px)); z-index:2; display:flex; align-items:center; gap:9px; margin:0; background:rgba(9,10,15,.58); border:1px solid rgba(201,164,92,.45); padding:5px 12px 5px 5px; backdrop-filter:blur(6px); clip-path:polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px)}
-  [dir="rtl"] .playerchip{padding:5px 5px 5px 12px; inset-inline-end:max(14px, env(safe-area-inset-left, 0px))}
+  .playerchip{position:absolute; top:calc(14px + var(--sai-top)); inset-inline-end:max(14px, var(--sai-right)); z-index:2; display:flex; align-items:center; gap:9px; margin:0; background:rgba(9,10,15,.58); border:1px solid rgba(201,164,92,.45); padding:5px 12px 5px 5px; backdrop-filter:blur(6px); clip-path:polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px)}
+  [dir="rtl"] .playerchip{padding:5px 5px 5px 12px; inset-inline-end:max(14px, var(--sai-left))}
   .playerchip img{width:30px; height:30px; border-radius:50%; border:2px solid var(--accent); background:var(--surface-alt)}
   .playerchip .pn{font-weight:700; font-size:16px}
   .playerchip .pp{color:var(--accent2); font-size:12.5px; font-weight:700}
@@ -289,7 +294,8 @@
   .sb-lib{background-image:url('card-library.jpg')}
   .machine{background:linear-gradient(180deg, #151927, #0c0f16); box-shadow:inset 0 0 0 1px rgba(201,164,92,.4); clip-path:polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px); padding:18px 16px; margin-top:16px}
   .machine h3{margin-top:0}
-  .reel{border-radius:0; clip-path:polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); width:88px; height:88px; font-size:50px}
+  .reel{border-radius:0; clip-path:polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); width:min(88px, 24vw); height:min(88px, 24vw); font-size:min(50px, 11vw)}
+  #spinbtn, #joinbtn{width:100%}
   .chipbtn{border-radius:0; clip-path:polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px)}
   #castats{display:flex; gap:0; flex-wrap:wrap; background:var(--surface); box-shadow:inset 0 0 0 1px var(--border); clip-path:polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); padding:10px 14px; font-size:14.5px; color:var(--text)}
   .arenabar{height:6px; background:rgba(255,255,255,.08); margin:8px 0 4px; overflow:hidden}
@@ -339,7 +345,7 @@
     main{max-width:1080px}
     .hero{min-height:272px}
     .hero::before{background-position:center 30%}
-    .heroword{font-size:84px; left:max(26px, env(safe-area-inset-left, 0px)); bottom:24px}
+    .heroword{font-size:84px; left:max(26px, var(--sai-left)); bottom:24px}
     .modecards{gap:14px}
     #card-chat{min-height:300px}
     #card-create{min-height:220px}
@@ -357,6 +363,24 @@
     .tabbtn{font-size:11.5px; letter-spacing:0; padding-left:1px; padding-right:1px}
     .hero{min-height:168px}
     ul.feats li{min-height:58px; padding:9px 12px}
+    #panel-chat .row{flex-wrap:wrap}
+    #chatinput{order:-1; flex:1 1 100%; min-height:48px}
+    .secbanner{height:84px; top:-22px}
+    .secbanner .sectitle{font-size:23px}
+    .hero::before{animation:none}
+    .playerchip{backdrop-filter:none; background:rgba(9,10,15,.92)}
+    .chip{backdrop-filter:none; background:rgba(16,18,26,.92)}
+  }
+  @media (max-width:360px){
+    .modecards{grid-template-columns:1fr}
+    .modecard{min-height:132px}
+    .modecard .ttl{font-size:22px}
+    .reels{gap:8px}
+    .reel{width:72px; height:72px; font-size:42px}
+    .machine{padding:16px 12px}
+    .tabs{overflow-x:auto}
+    .tabbtn{flex:0 0 auto}
+    .libgrid{gap:8px}
   }
   :focus-visible{outline:2px solid var(--accent2); outline-offset:2px}
   .modecard:focus-visible,.libtile:focus-visible,button.hibtn:focus-visible,button.primary:focus-visible,.backbtn:focus-visible,.toolbtn:focus-visible,.chipbtn:focus-visible,.pickbtn:focus-visible,.kindbtn:focus-visible,.switch:focus-visible{outline:none; box-shadow:inset 0 0 0 3px var(--accent2), inset 0 0 0 5px rgba(11,14,19,.85), 0 0 0 2px rgba(227,201,138,.55)}
@@ -517,15 +541,15 @@
 
     <div id="panel-chat" class="panel" role="tabpanel" aria-labelledby="tabbtn-chat" tabindex="-1" hidden>
       <div class="secbanner sb-chat"><div class="secbar"><button class="backbtn" type="button" data-back aria-label="Back">&#8249;</button><span class="sectitle" id="sectitle-chat"></span></div></div>
-      <div id="chatempty" class="note chatempty"><h2 id="chatemptytitle" class="chatemptytitle">What can I help you with?</h2><div id="chatemptytext">No messages yet. Say hi to Nara to start.</div><div id="chatstarters" role="group" aria-labelledby="chatstarterslabel"><h3 id="chatstarterslabel">Tap to send one now:</h3><button type="button" class="chipbtn starterbtn" data-starter="chat_starter_1" aria-describedby="chatstarterslabel">Tell me a short fun fact about the Moon</button><button type="button" class="chipbtn starterbtn" data-starter="chat_starter_2" aria-describedby="chatstarterslabel">Make an image of a starry night</button><button type="button" class="chipbtn starterbtn" data-starter="chat_starter_3" aria-describedby="chatstarterslabel">Start a word chain game with me: you say the first word, then I reply with a word that starts with its last letter</button></div><div id="chatemptycap">Your AI companion for Discord. Chat with me in 19 languages, ask me to create images, audio and 3D models, play games, and I will remember what matters to you, privately in your DMs.</div></div>
+      <div id="chatempty" class="note chatempty"><h2 id="chatemptytitle" class="chatemptytitle">What can I help you with?</h2><div id="chatemptytext">No messages yet. Say hi to Nara to start.</div><div id="chatstarters" role="group" aria-labelledby="chatstarterslabel"><h3 id="chatstarterslabel">Tap to send one now:</h3><button type="button" class="chipbtn starterbtn" data-starter="chat_starter_1" aria-describedby="chatstartersendnote">Tell me a short fun fact about the Moon</button><button type="button" class="chipbtn starterbtn" data-starter="chat_starter_2" aria-describedby="chatstartersendnote">Make an image of a starry night</button><button type="button" class="chipbtn starterbtn" data-starter="chat_starter_3" aria-describedby="chatstartersendnote">Start a word chain game with me</button><div id="chatstartersendnote" class="hint">Choosing a suggestion sends that message to Nara right away. It does not fill the box for editing.</div></div><div id="chatemptycap">Your AI companion for Discord. Chat with me in 19 languages, ask me to create images, audio and 3D models, play games, and I will remember what matters to you, privately in your DMs.</div></div>
       <div id="chatlist" role="log" aria-live="polite" hidden></div>
       <div class="note" id="chatstatus" role="status" aria-live="polite"></div>
       <div id="attachprev" hidden><img id="attachimg" alt=""><button id="attachx" type="button" aria-label="Remove attached image">&#215;</button></div>
       <div class="row">
         <button class="toolbtn" id="attachbtn" type="button" aria-label="Attach image"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
         <button class="toolbtn" id="micbtn" type="button" aria-label="Start voice input" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
-        <input id="chatinput" type="text" autocomplete="off">
-        <button class="primary" id="chatsend" type="button"></button>
+        <input id="chatinput" type="text" autocomplete="off" aria-label="Talk to Nara..." placeholder="Talk to Nara...">
+        <button class="primary" id="chatsend" type="button">Send message</button>
       </div>
       <input id="chatfile" type="file" accept="image/*" hidden>
     </div>
@@ -627,7 +651,7 @@ const LANG_NAMES = {
 // English fallback copy for the v2 keys, used only if strings.json does not carry them yet.
 const FALLBACK_EN = {
   tab_chat:"Chat", tab_create:"Create", tab_me:"Me",
-  chat_placeholder:"Message Nara...", chat_send:"Send",
+  chat_placeholder:"Talk to Nara...", chat_send:"Send message",
   chat_thinking:"Nara is thinking...",
   chat_error:"That message did not go through. Try again.",
   retry:"Try again",
@@ -655,7 +679,7 @@ const FALLBACK_EN = {
   create_first_image:"Create an image", create_first_audio:"Create audio", create_first_model3d:"Create a 3D model",
   library_example_prompt_1:"A cozy cabin under a starry night sky", library_example_prompt_2:"A short, calm melody for relaxing", library_example_prompt_3:"A small lighthouse on a rocky island", create_example_hint:"Edit this example or use it as it is",
   chat_empty:"No messages yet. Say hi to Nara to start.", retry_send:"Send again", session_error:"Your session has expired. Close this activity and open it again from Discord.", offline_error:"You seem to be offline. What you wrote is still here. Reconnect, then try again.",
-  chat_empty_title:"What can I help you with?", chat_starters_label:"Tap to send one now:", chat_starter_1:"Tell me a short fun fact about the Moon", chat_starter_2:"Make an image of a starry night", chat_starter_3:"Start a word chain game with me: you say the first word, then I reply with a word that starts with its last letter", chat_not_sent:"Not sent", chat_cancel:"Stop waiting", chat_failed_twice:"Nara still could not reply after another try. Your message is still in the chat above. Check your connection, or try again later.",
+  chat_empty_title:"What can I help you with?", chat_starters_label:"Tap to send one now:", chat_starter_send_note:"Choosing a suggestion sends that message to Nara right away. It does not fill the box for editing.", chat_starter_1:"Tell me a short fun fact about the Moon", chat_starter_2:"Make an image of a starry night", chat_starter_3:"Start a word chain game with me", chat_not_sent:"Not sent", chat_cancel:"Stop waiting", chat_failed_twice:"Nara still could not reply after another try. Your message is still in the chat above. Check your connection, or try again later.",
   tab_home:"Home", hub_enter:"Enter",
   hub_chat_sub:"Talk with Nara, she remembers you",
   hub_create_sub:"Images, 3D models and voice",
@@ -743,6 +767,7 @@ function applyStrings(){
   document.getElementById("chatemptytext").textContent = tx("chat_empty");
   document.getElementById("chatemptycap").textContent = tx("tagline");
   document.getElementById("chatstarterslabel").textContent = tx("chat_starters_label");
+  document.getElementById("chatstartersendnote").textContent = tx("chat_starter_send_note");
   for(const sb of document.querySelectorAll(".starterbtn")) sb.textContent = tx(sb.getAttribute("data-starter"));
   document.getElementById("prompt").placeholder = tx("create_prompt_placeholder");
   document.getElementById("createexamplehint").textContent = tx("create_example_hint");
