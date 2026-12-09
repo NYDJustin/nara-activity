@@ -90,7 +90,7 @@
   ul.feats{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:1fr 1fr; grid-auto-rows:1fr; gap:8px; counter-reset:feat}
   ul.feats li{
     background:rgba(255,255,255,.03); border:1px solid var(--border);
-    border-radius:12px; padding:11px 12px; margin:0; font-size:15.5px; line-height:1.5;
+    border-radius:12px; padding:11px 12px; margin:0; font-size:15.5px; line-height:1.4;
     display:flex; align-items:flex-start; gap:10px; min-height:52px; text-wrap:balance;
   }
   ul.feats li::before{
@@ -171,7 +171,15 @@
   /* Media echo: an image inside a bubble keeps its uniform 8px card corners by default, which fights the bubble direction; its bottom corner on the sender side tightens to the same 4px so the media reads as part of its bubble, not a pasted card. */
   .msg.me img.chatimg{border-end-end-radius:4px}
   .msg.nara img.chatimg{border-end-start-radius:4px}
-  .msg.thinking{color:var(--muted); animation:notePulse 1.2s ease-in-out infinite}
+  /* Thinking bubble: the whole bubble used to pulse its opacity (.5 to 1) in the muted colour, so the label was the palest text in the chat and faded to half strength again 30 times a minute, hardest to read exactly while a visitor was watching it. AI thinking indicator patterns (Parallel Studio) move the motion off the words and onto a small dot indicator instead, and the fresh-eyes review of the first one-dot pass pushed it the rest of the way: the label now sits at full text strength like a real Nara reply, and the motion is a three dot gold wave in a fixed 32px slot after the label, drawn from the one ::after the bubble has free (its ::before is the avatar). The slot is flex:none and the bubble is flex, so on a narrow frame the label wraps and the three dots stay together on its line instead of being thrown alone onto a second line, and the slot width never changes while the wave runs, so nothing reflows. */
+  .msg.thinking{color:var(--text); display:flex; align-items:center; gap:10px}
+  .msg.thinking::after{content:""; flex:none; width:32px; height:8px; background:radial-gradient(circle at 4px 50%, rgba(227,201,138,1) 3.5px, rgba(227,201,138,0) 4.5px), radial-gradient(circle at 16px 50%, rgba(227,201,138,.35) 3.5px, rgba(227,201,138,0) 4.5px), radial-gradient(circle at 28px 50%, rgba(227,201,138,.35) 3.5px, rgba(227,201,138,0) 4.5px); animation:thinkingWave 1.2s ease-in-out infinite}
+  @keyframes thinkingWave{0%,100%{background:radial-gradient(circle at 4px 50%, rgba(227,201,138,1) 3.5px, rgba(227,201,138,0) 4.5px), radial-gradient(circle at 16px 50%, rgba(227,201,138,.35) 3.5px, rgba(227,201,138,0) 4.5px), radial-gradient(circle at 28px 50%, rgba(227,201,138,.35) 3.5px, rgba(227,201,138,0) 4.5px)}33%{background:radial-gradient(circle at 4px 50%, rgba(227,201,138,.35) 3.5px, rgba(227,201,138,0) 4.5px), radial-gradient(circle at 16px 50%, rgba(227,201,138,1) 3.5px, rgba(227,201,138,0) 4.5px), radial-gradient(circle at 28px 50%, rgba(227,201,138,.35) 3.5px, rgba(227,201,138,0) 4.5px)}66%{background:radial-gradient(circle at 4px 50%, rgba(227,201,138,.35) 3.5px, rgba(227,201,138,0) 4.5px), radial-gradient(circle at 16px 50%, rgba(227,201,138,.35) 3.5px, rgba(227,201,138,0) 4.5px), radial-gradient(circle at 28px 50%, rgba(227,201,138,1) 3.5px, rgba(227,201,138,0) 4.5px)}}
+  /* Reduced motion gets its own written state for this indicator instead of borrowing the global freeze as a side effect: the wave stops and all three dots hold fully lit, so the bubble still says Nara is working. The in-app no-motion toggle (body.nomotion) gets the same still, fully lit dots. */
+  @media (prefers-reduced-motion: reduce){
+    .msg.thinking::after{animation:none; background:radial-gradient(circle at 4px 50%, rgba(227,201,138,1) 3.5px, rgba(227,201,138,0) 4.5px), radial-gradient(circle at 16px 50%, rgba(227,201,138,1) 3.5px, rgba(227,201,138,0) 4.5px), radial-gradient(circle at 28px 50%, rgba(227,201,138,1) 3.5px, rgba(227,201,138,0) 4.5px)}
+  }
+  body.nomotion .msg.thinking::after{animation:none; background:radial-gradient(circle at 4px 50%, rgba(227,201,138,1) 3.5px, rgba(227,201,138,0) 4.5px), radial-gradient(circle at 16px 50%, rgba(227,201,138,1) 3.5px, rgba(227,201,138,0) 4.5px), radial-gradient(circle at 28px 50%, rgba(227,201,138,1) 3.5px, rgba(227,201,138,0) 4.5px)}
   .row{display:flex; gap:8px; margin-top:12px}
   .row input{
     flex:1; padding:12px 14px; font-size:16px; line-height:1.25; color:var(--text);
@@ -189,7 +197,7 @@
   [dir="rtl"] .row input[aria-invalid="true"]{background-position:left 12px center}
   #createinputerror, #chatinputerror{text-align:start}
   button.primary{
-    min-height:48px; box-sizing:border-box; padding:12px 18px; font-size:15.5px; font-weight:700; color:var(--accent-ink); line-height:1.25; text-wrap:balance; hyphens:manual;
+    min-height:48px; box-sizing:border-box; padding:14px 18px; font-size:15.5px; font-weight:700; color:var(--accent-ink); line-height:1.25; text-wrap:balance; hyphens:manual;
     background:var(--accent);
     border:none; border-radius:0; clip-path:polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px); cursor:pointer;
   }
@@ -978,14 +986,14 @@ const FALLBACK_EN = {
   mic_error:"Voice input did not start. Check your microphone permission in your browser or Discord settings, or type your message instead.",
   memory_privacy_note:"Nara saves facts you share in your chats with her, such as your name and your preferences, and that memory stays private to your conversations with her. She only uses it to continue your conversations. There is no memory off switch in this Activity yet.",
   retry:"Try again", retry_profile:"Load profile again", retry_view:"Open this file again", close_viewer:"Close viewer",
-  error_note:"Something went wrong. Try again in a moment.",
+  error_note:"That step did not finish, and nothing you entered was lost. Tap Try again. If it fails again, close this Activity and open it again from Discord, or check your connection. If this was a coin action, check your coin balance before trying again, in case the first try already went through.",
   job_timeout:"Still waiting for Nara's reply. Your message is still in the chat above, marked as not sent yet. Tap \"Keep waiting for this reply\" to keep waiting for this same reply: waiting more does not send your message again. Or tap \"Stop waiting\" to stop waiting here: Nara may still finish the reply, but it will not appear here.",
   job_timeout_create:"This is taking longer than usual. Nothing is lost. Tap \"Keep waiting for this creation\" to keep waiting for the same result: waiting more does not start a new creation. Or tap \"Stop waiting\": your description stays in the box, and this creation may still finish on its own and appear in your Library, so check there before making it again. Making it again uses another one of today's creations.",
   create_prompt_placeholder:"Describe what to make...",
   create_image:"Image", create_3d:"3D model", create_audio:"Audio",
   create_generate:"Create", create_working:"Working on it...",
   create_error:"That creation did not finish on this screen, and its result is not known yet. Your description is still in the box. It may still finish on its own and appear in your Library, so check there before making it again. Making it again uses another one of today's creations. Tap Create again to try again.",
-  retry_wait:"Keep waiting for this result", retry_wait_chat:"Keep waiting for this reply", retry_wait_create:"Keep waiting for this creation", retry_wait_claim:"Keep waiting for this claim", retry_wait_slots:"Keep waiting for this spin", retry_wait_arena:"Keep waiting for this arena entry", retry_create:"Create again",
+  retry_wait:"Keep waiting for this result", retry_wait_chat:"Keep waiting for this reply", retry_wait_create:"Keep waiting for this creation", retry_wait_claim:"Keep waiting for this claim", retry_wait_slots:"Keep waiting for this spin", retry_wait_arena:"Keep waiting for this arena entry", retry_wait_view:"Keep waiting for this creation", retry_create:"Create again",
   create_stopped:"You stopped waiting. Your description is still in the box. This creation may still finish on its own and appear in your Library, so check there before making it again. Making it again uses another one of today's creations.",
   create_connection_error:"Nara could not be reached, so this creation's result is not known yet. Your description is still in the box. Check your connection. It may still finish on its own and appear in your Library, so check there before making it again. Making it again uses another one of today's creations.",
   me_language:"Language", me_language_mode:"Language mode: {mode}", me_language_mode_auto:"Language mode: Auto ({name})", me_usage:"Chats today",
@@ -998,7 +1006,7 @@ const FALLBACK_EN = {
   slots_stopped:"You stopped waiting. This page is no longer waiting for this spin, but the spin may still finish on its own. Waiting again or reloading does not spin again or place a second bet. Check your coin balance in the Casino before spinning again.", arena_stopped:"You stopped waiting. This page is no longer waiting for your arena entry, but your entry may still go through on its own. Waiting again or reloading does not join again or stake more coins. Check the arena in the Casino before joining again.", claim_stopped:"You stopped waiting. This page is no longer waiting for this claim, but the claim may still finish on its own. Waiting again or reloading does not claim a second time. Check your coin balance in the Me panel before claiming again.",
   job_timeout_slots:"Still waiting for this spin. Tap \"Keep waiting for this spin\" to keep waiting for the same spin: waiting more does not spin again or place a second bet. Or tap \"Stop waiting\": the spin may still finish on its own, so check your coin balance in the Casino before spinning again.", job_timeout_arena:"Still waiting for your arena entry. Tap \"Keep waiting for this arena entry\" to keep waiting for the same entry: waiting more does not join again or stake more coins. Or tap \"Stop waiting\": your entry may still go through on its own, so check the arena in the Casino before joining again.", job_timeout_claim:"Still waiting for this claim. Tap \"Keep waiting for this claim\" to keep waiting for the same claim: waiting more does not claim a second time. Or tap \"Stop waiting\": the claim may still finish on its own, so check your coin balance in the Me panel before claiming again.",
   job_recovered_note:"Nara found this unfinished result and is checking it again. This reconnects to the same result: nothing was sent, spun, joined, or claimed a second time.", slots_wait_note:"Your spin is running. The \"Stop waiting\" button only stops this page waiting: the spin may still finish on its own, and stopping does not place a second bet. Check your coin balance in the Casino before spinning again.", arena_wait_note:"Your arena entry is running. The \"Stop waiting\" button only stops this page waiting: your entry may still go through on its own, and stopping does not stake more coins. Check the arena in the Casino before joining again.", claim_wait_note:"Your claim is running. The \"Stop waiting\" button only stops this page waiting: the claim may still finish on its own, and stopping does not claim a second time. Check your coin balance in the Me panel before claiming again.", working_resumed_slots:"Welcome back. This is the spin you started with a {stake} coin bet. Nara is checking that same spin again now, and you do not need to do anything. Waiting here does not spin again or place a second bet. If this check cannot confirm the result, check your coin balance in the Casino before spinning again.", working_resumed_arena:"Welcome back. This is your arena entry for round {n}: {pick} with {stake} coins. The round timer kept running while you were away, so this entry may already be finished. Nara is checking its result now. Waiting here does not join again or stake more coins.", working_resumed_claim:"Welcome back. This is your daily claim of {n} coins. Nara is checking that same claim again now, and you do not need to do anything. Waiting here does not claim a second time. If this check cannot confirm it, check your coin balance in the Me panel before claiming again.", casino_spin_error_unknown:"This spin did not finish on this screen, and its result is not known yet. Your bet may already have been placed, so do not spin again yet. Check your coin balance in the Casino first, and wait for this spin to show a final result there. A lower balance alone does not prove the spin is finished, because the bet is taken before the result is final.", arena_join_error_unknown:"Your arena entry did not finish on this screen, and its result is not known yet. Your stake may already have been taken, so do not join again yet. Check the arena in the Casino first. If your name is in the player list, your entry went through.",
-  view_error:"That file could not be opened.",
+  view_error:"This creation did not open, but it is still saved in your library. Tap Open this creation again, or close and try a different creation.",
   library_empty:"No creations yet. Create your first image, audio or 3D model with Nara and it will show up here.",
   library_error_heading:"Your library could not be loaded",
   library_error_detail:"Your creations are safe. Try loading your library again.",
@@ -1010,9 +1018,9 @@ const FALLBACK_EN = {
   create_first_image:"Create an image", create_first_audio:"Create audio", create_first_model3d:"Create a 3D model",
   library_example_prompt_1:"A cozy cabin under a starry night sky", library_example_prompt_2:"A short, calm melody for relaxing", library_example_prompt_3:"A small lighthouse on a rocky island", create_example_hint:"Edit this example or use it as it is", create_empty_prompt:"Write what you want to make first, or keep the example and tap Create to use it as it is.", create_empty_prompt_short:"Write what you want to make first.", create_use_example:"Use this example", create_use_example_named:"Use this example: {example}", create_kind_label:"Type to create", create_prompt_label:"What to create", create_hint_image:"Describe the scene, the style, and the mood. Add lighting, colors, or a point of view for a closer match.", create_hint_audio:"Describe the sound or melody you want to hear. Add the instruments, tempo, or mood if they matter.", create_hint_model3d:"Describe the object and its shape. Add its size, parts, and material so the form is clear.",
   chat_empty:"No messages yet. Say hi to Nara to start.", chat_empty_input:"Write a message first, or tap one of the suggestions above to send it right away.", retry_send:"Send again", session_error:"Your session has expired. Close this activity and open it again from Discord.", offline_error:"You seem to be offline. What you wrote is still here. Reconnect, then try again.",
-  chat_empty_title:"What can I help you with?", chat_starters_label:"Tap to send one now:", chat_starter_send_note:"Choosing a suggestion sends that message to Nara right away. It does not fill the box for editing.", chat_starter_1_desc:"Sends right away. Nara replies with a short fun fact about the Moon.", chat_starter_2_desc:"Sends right away. Nara makes an image of a starry night in the chat.", chat_starter_3_desc:"Sends right away. Nara starts a word chain game with you.", chat_starter_1:"Tell me a short fun fact about the Moon", chat_starter_2:"Make an image of a starry night", chat_starter_3:"Start a word chain game with me", chat_not_sent:"Not sent", chat_cancel:"Stop waiting", chat_failed_twice:"Nara still could not reply after another try. Your message is still in the chat above. Check your connection, or try again later.",
+  chat_empty_title:"What can I help you with?", chat_starters_label:"Tap to send one now:", chat_starter_send_note:"Choosing a suggestion sends that message to Nara right away. It does not fill the box for editing.", chat_starter_1_desc:"Sends right away. Nara replies with a short fun fact about the Moon.", chat_starter_2_desc:"Sends right away. Nara makes an image of a starry night in the chat.", chat_starter_3_desc:"Sends right away. Nara starts a word chain game with you.", chat_starter_1:"Tell me a short fun fact about the Moon", chat_starter_2:"Make an image of a starry night", chat_starter_3:"Start a word chain game with me", chat_not_sent:"Not sent", chat_stopped:"You stopped waiting. Nara may still finish this reply, but it will not appear here. Your message is still in the chat above. Send again only if you want to ask a second time.", chat_cancel:"Stop waiting", chat_failed_twice:"Nara still could not reply after another try. Your message is still in the chat above. Check your connection, or try again later.",
   mic_error_blocked:"Voice input is blocked. Allow microphone access in your browser or Discord settings, then tap the microphone again, or type your message instead.", mic_error_audio:"No microphone could be used. Check that a microphone is connected and not in use by another app, or type your message instead.", mic_error_network:"Voice input needs a connection to its speech service. Reconnect, then try again, or type your message instead.", mic_error_language:"Voice input does not work in this language yet, even though the rest of this screen does. Type your message instead, or switch language and try the microphone again.", mic_error_service:"Voice input is not allowed by this browser or device, even though your microphone permission is on. Type your message instead.", mic_error_aborted:"Voice input stopped before anything was written. Tap the microphone to try again, or type your message instead.", mic_no_speech:"Nothing was heard. Check that your microphone is not muted and is the one selected, move a little closer, and try again, or type your message instead.", mic_listening:"Listening. Speak now.", mic_unsupported:"Voice input is not available in this browser. Type your message instead.", mic_ready:"Stopped. Your words are in the box. Check them, fix anything that looks wrong, then tap Send message. Nothing was sent yet.", mic_prompt:"Your browser is asking about the microphone. Tap Allow, then speak.", mic_error:"Voice input did not start. Check your microphone permission in your browser or Discord settings, or type your message instead.", mic_error_grammar:"Voice input could not process that phrasing. Try a shorter sentence, or type your message instead.", mic_error_unknown:"Voice input did not start. Tap the microphone to try again, or type your message instead.",
-  working_resumed_checking:"Welcome back. Nara is still working on the reply to your message above, and she is checking on it again now. The time you were away does not count toward the wait, your message is still here, and you do not need to do anything.", working_resumed_create:"Welcome back. Nara is still working on your {kind} from your description, and she is checking on it again now. You do not need to do anything. The finished result will be saved in your Library.", working_resumed_view:"Welcome back. Nara is checking on your creation again now. The time you were away does not count toward the wait, and you do not need to do anything. Your creation is still saved in your Library.", chat_background_note:"You can open another tab or minimise Discord now. Your message stays in the chat above. Come back to this tab to see the reply here: if you stop waiting, a finished reply will not appear here.", create_background_note:"You can open another tab now. This creation keeps running, and the finished result will be saved in your Library.",
+  working_resumed_checking:"Welcome back. Nara is still working on the reply to your message above, and she is checking on it again now. The time you were away does not count toward the wait, your message is still here, and you do not need to do anything.", working_resumed_create:"Welcome back. Nara is still working on your {kind} from your description, and she is checking on it again now. You do not need to do anything. The finished result will be saved in your Library.", working_resumed_view:"Welcome back. Nara is checking on your creation again now. The time you were away does not count toward the wait, and you do not need to do anything. Your creation is still saved in your Library.", job_timeout_view:"This opening did not finish in time, so this page is no longer waiting. Nothing is lost: your creation is still saved in your Library. Tap \"Keep waiting for this creation\" to keep waiting for the same creation to open: waiting more does not use any of today's creations. Or tap \"Stop waiting\": you can open this creation again later from your Library.", view_stopped:"You stopped waiting. This page is no longer waiting to open this creation. Your creation is still saved in your Library, and opening it again does not use any of today's creations.", job_expired_note:"This wait has ended and Nara cannot reconnect to it. Nothing here was sent, spun, joined, or claimed a second time. For coins, your balance is the final record: check it in the Casino or the Me panel before trying again.", chat_background_note:"You can open another tab or minimise Discord now. Your message stays in the chat above. Come back to this tab to see the reply here: if you stop waiting, a finished reply will not appear here.", create_background_note:"You can open another tab now. This creation keeps running, and the finished result will be saved in your Library.",
   tab_home:"Home", hub_enter:"Enter", hub_open:"Open {screen}",
   hub_chat_sub:"Talk with Nara, she remembers you",
   hub_create_sub:"Images, 3D models and voice",
@@ -1439,6 +1447,7 @@ function waitRetryKey(kind){
   if(kind === "slots") return "retry_wait_slots";
   if(kind === "arena_join") return "retry_wait_arena";
   if(kind === "claim") return "retry_wait_claim";
+  if(kind === "view") return "retry_wait_view";
   return "retry_wait";
 }
 function recoveryWait(rec){
@@ -1449,7 +1458,7 @@ function recoveryWait(rec){
   if(kind === "slots") return {tab: "casino", noteId: "slotsnote", working: tx("casino_spinning") + (ctx.bet !== undefined ? " " + tx("casino_bet_option", {n: fmtNum(ctx.bet)}) : ""), stuck: tx("job_timeout_slots"), stopped: tx("slots_stopped"), retryLabel: tx("retry_wait_slots"), waitKey: "slots_wait_note", resumed: ctx.bet !== undefined ? tx("working_resumed_slots", {stake: fmtNum(ctx.bet)}) : ""};
   if(kind === "arena_join") return {tab: "casino", noteId: "arenanote", working: (ctx.pick !== undefined && ctx.stake !== undefined) ? tx("arena_joined", {pick: ctx.pick, stake: fmtNum(ctx.stake)}) : tx("loading_casino"), stuck: tx("job_timeout_arena"), stopped: tx("arena_stopped"), retryLabel: tx("retry_wait_arena"), waitKey: "arena_wait_note"};
   if(kind === "claim") return {tab: "", noteId: "homenote", working: tx("claim_working"), stuck: tx("job_timeout_claim"), stopped: tx("claim_stopped"), retryLabel: tx("retry_wait_claim"), waitKey: "claim_wait_note"};
-  if(kind === "view") return {tab: "", noteId: "homenote", working: tx("loading_file"), stuck: tx("working_elapsed_note"), stopped: tx("working_elapsed_note"), resumed: tx("working_resumed_view")};
+  if(kind === "view") return {tab: "", noteId: "homenote", working: tx("loading_file"), stuck: tx("job_timeout_view"), stopped: tx("view_stopped"), retryLabel: tx("retry_wait_view"), resumed: tx("working_resumed_view")};
   return null;
 }
 function recoverySpin(rec, on){
@@ -1464,9 +1473,10 @@ async function recoverPendingJob(){
   pendingRecovered = true;
   const map = readPendingJobs();
   const ids = Object.keys(map).sort((a, b) => (map[a].t || 0) - (map[b].t || 0));
+  let expiredWait = false;
   for(const id of ids){
     const rec = map[id];
-    if(!rec || !rec.t || Date.now() - rec.t > 20 * 60000){ clearPendingJob(id); continue; }
+    if(!rec || !rec.t || Date.now() - rec.t > 20 * 60000){ if(rec && rec.t) expiredWait = true; clearPendingJob(id); continue; }
     const wait = recoveryWait(rec);
     let stop = null;
     if(wait){
@@ -1513,6 +1523,14 @@ async function recoverPendingJob(){
     recoverySpin(rec, false);
     clearPendingJob(id);
     routeRecoveredJob(rec, result);
+  }
+  if(expiredWait){
+    /* An expired wait must not vanish silently: the Home note says
+       the wait ended, that nothing was duplicated, and where the
+       final record lives, unless a live recovery already claimed
+       that note in this same pass. */
+    const hn = document.getElementById("homenote");
+    if(hn && !hn.textContent.trim()) setNote("homenote", "err", tx("job_expired_note"));
   }
   /* Whatever was recovered, cached panels may now be stale. */
   meLoaded = false; homeLoaded = false; profileCache = null; libCache = null;
@@ -2078,7 +2096,7 @@ function chatFailNote(payload, bubble, failures, stopped, session){
     }
   }
   const offline = (typeof navigator !== "undefined" && navigator.onLine === false);
-  const msg = session ? tx("session_error") : (stopped ? tx("chat_not_sent") : (offline ? tx("offline_error") : (failures >= 2 ? tx("chat_failed_twice") : tx("chat_error"))));
+  const msg = session ? tx("session_error") : (stopped ? tx("chat_stopped") : (offline ? tx("offline_error") : (failures >= 2 ? tx("chat_failed_twice") : tx("chat_error"))));
   const n = document.getElementById("chatstatus");
   n.className = session ? "note err" : (stopped ? "note withretry" : "note err withretry");
   n.setAttribute("role", stopped ? "status" : "alert");
@@ -2785,7 +2803,9 @@ let _thumbObs = null;
 function _lazyThumb(tile, f){
   const load = async () => {
     try{
-      const r = await runJob("view", {id: f.id});
+      const r = await runJob("view", {id: f.id},
+      () => seq === lbSeq,
+      () => stuckNote("lbnote", tx("job_timeout_view"), tx("chat_cancel"), tx("retry_wait_view"), "", tx("loading_file")));
       if(!r || !r.b64) return;
       const url = URL.createObjectURL(b64ToBlob(r.b64, r.mime || "image/png"));
       const img = document.createElement("img");
@@ -3126,6 +3146,24 @@ async function openView(f){
     if(isSessionErr(e)){
       n.className = "note err";
       n.textContent = tx("session_error");
+      return;
+    }
+    if(e && e.code === "timeout"){
+      /* Stop waiting in the view stuck note lands here: the wait
+         ended by choice, not by failure, so the note is the
+         stopped copy (status, not error) with the same reopen
+         action. Reopening is a read, so it uses no quota. */
+      n.className = "note withretry";
+      n.textContent = "";
+      const tspan = document.createElement("span");
+      tspan.textContent = tx("view_stopped");
+      const tbtn = document.createElement("button");
+      tbtn.type = "button";
+      tbtn.className = "retrybtn";
+      tbtn.textContent = tx("retry_view");
+      tbtn.addEventListener("click", () => { openView(f); });
+      n.appendChild(tspan);
+      n.appendChild(tbtn);
       return;
     }
     n.className = "note err withretry";

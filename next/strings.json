@@ -244,7 +244,13 @@
   "resumebar_dismiss": "إخفاء هذا الإشعار",
   "retry_wait_view": "متابعة انتظار هذا العمل",
   "job_timeout_view": "لم يكتمل هذا الفتح في الوقت المحدد، لذا لم تعد هذه الصفحة تنتظر. لم يضع شيء: عملك ما زال محفوظا في مكتبتك. اضغط على \"متابعة انتظار هذا العمل\" لمتابعة انتظار فتح العمل نفسه: الانتظار أكثر لا يستخدم أي عمل من أعمال اليوم. أو اضغط على \"إيقاف الانتظار\": يمكنك فتح هذا العمل مرة أخرى لاحقا من مكتبتك.",
-  "view_stopped": "لقد توقفت عن الانتظار. لم تعد هذه الصفحة تنتظر فتح هذا العمل. عملك ما زال محفوظا في مكتبتك، وفتحه مرة أخرى لا يستخدم أي عمل من أعمال اليوم."
+  "view_stopped": "لقد توقفت عن الانتظار. لم تعد هذه الصفحة تنتظر فتح هذا العمل. عملك ما زال محفوظا في مكتبتك، وفتحه مرة أخرى لا يستخدم أي عمل من أعمال اليوم.",
+  "create_check_library": "ابحث في مكتبتي عن هذا {kind}",
+  "create_check_found": "تم العثور عليه في مكتبتك: {title}. لا تحتاج إلى إنشاء هذا {kind} مرة أخرى.",
+  "create_check_not_found": "ليس في مكتبتك بعد: لم يتم العثور على {kind} من هذا الوصف. قد يكتمل من تلقاء نفسه، لذا انتظر قليلا ثم تحقق مرة أخرى. إنشاؤه مرة أخرى يستخدم واحدة أخرى من أعمال اليوم.",
+  "create_confirm_cost": "إنشاء هذا {kind} مرة أخرى؟ هذا عمل جديد، وليس إعادة محاولة للعمل الأول. يستخدم واحدة أخرى من أعمال اليوم. وصفك ما زال في المربع أعلاه: تحقق منه، غيّره إذا احتجت، ثم أكّد.",
+  "create_check_view_found": "عرض {kind} الذي تم العثور عليه: {title}",
+  "create_check_again": "تحقق من مكتبتي مرة أخرى عن هذا {kind}"
  },
  "de": {
   "boot_loading": "Nara startet...",
@@ -491,7 +497,13 @@
   "resumebar_dismiss": "Diesen Hinweis ausblenden",
   "retry_wait_view": "Weiter auf dieses Werk warten",
   "job_timeout_view": "Dieses Öffnen wurde nicht rechtzeitig fertig, daher wartet diese Seite nicht mehr. Nichts ist verloren: Dein Werk ist weiterhin in deiner Bibliothek gespeichert. Tippe auf \"Weiter auf dieses Werk warten\", um weiter darauf zu warten, dass sich dasselbe Werk öffnet: Weiter warten verbraucht keins deiner heutigen Werke. Oder tippe auf \"Warten abbrechen\": Du kannst dieses Werk später erneut aus deiner Bibliothek öffnen.",
-  "view_stopped": "Du hast das Warten abgebrochen. Diese Seite wartet nicht mehr darauf, dieses Werk zu öffnen. Dein Werk ist weiterhin in deiner Bibliothek gespeichert, und es erneut zu öffnen verbraucht keins deiner heutigen Werke."
+  "view_stopped": "Du hast das Warten abgebrochen. Diese Seite wartet nicht mehr darauf, dieses Werk zu öffnen. Dein Werk ist weiterhin in deiner Bibliothek gespeichert, und es erneut zu öffnen verbraucht keins deiner heutigen Werke.",
+  "create_check_library": "Prüfe meine Bibliothek nach diesem {kind}",
+  "create_check_found": "Gefunden in deiner Bibliothek: {title}. Du musst dieses {kind} nicht erneut erstellen.",
+  "create_check_not_found": "Noch nicht in deiner Bibliothek: Kein {kind} aus dieser Beschreibung wurde gefunden. Es kann trotzdem von selbst fertig werden, also warte kurz und prüfe dann noch einmal. Erneutes Erstellen verbraucht ein weiteres deiner heutigen Werke.",
+  "create_confirm_cost": "Dieses {kind} erneut erstellen? Das ist ein neues Werk, keine Wiederholung des ersten. Es verbraucht ein weiteres deiner heutigen Werke. Deine Beschreibung steht noch oben im Feld: prüfe sie, ändere sie bei Bedarf, und bestätige dann.",
+  "create_check_view_found": "Das gefundene {kind} ansehen: {title}",
+  "create_check_again": "Prüfe meine Bibliothek noch einmal nach diesem {kind}"
  },
  "en": {
   "boot_loading": "Starting Nara...",
@@ -738,7 +750,13 @@
   "resumebar_dismiss": "Hide this notice",
   "retry_wait_view": "Keep waiting for this creation",
   "job_timeout_view": "This opening did not finish in time, so this page is no longer waiting. Nothing is lost: your creation is still saved in your Library. Tap \"Keep waiting for this creation\" to keep waiting for the same creation to open: waiting more does not use any of today's creations. Or tap \"Stop waiting\": you can open this creation again later from your Library.",
-  "view_stopped": "You stopped waiting. This page is no longer waiting to open this creation. Your creation is still saved in your Library, and opening it again does not use any of today's creations."
+  "view_stopped": "You stopped waiting. This page is no longer waiting to open this creation. Your creation is still saved in your Library, and opening it again does not use any of today's creations.",
+  "create_check_library": "Check my Library for this {kind}",
+  "create_check_found": "Found in your Library: {title}. You do not need to create this {kind} again.",
+  "create_check_not_found": "Not in your Library yet: no {kind} from this description was found. It may still finish on its own, so wait a little, then check again. Creating it again uses another one of today's creations.",
+  "create_confirm_cost": "Create this {kind} again? This is a new creation, not a retry of the first one. It uses another one of today's creations. Your description is still in the box above: check it, change it if you need to, then confirm.",
+  "create_check_view_found": "View the found {kind}: {title}",
+  "create_check_again": "Check my Library again for this {kind}"
  },
  "es": {
   "boot_loading": "Iniciando Nara...",
@@ -985,7 +1003,13 @@
   "resumebar_dismiss": "Ocultar este aviso",
   "retry_wait_view": "Seguir esperando esta creación",
   "job_timeout_view": "Esta apertura no terminó a tiempo, así que esta página ya no está esperando. Nada se perdió: tu creación sigue guardada en tu Biblioteca. Toca \"Seguir esperando esta creación\" para seguir esperando a que se abra la misma creación: esperar más no usa ninguna de tus creaciones de hoy. O toca \"Dejar de esperar\": puedes abrir esta creación de nuevo más tarde desde tu Biblioteca.",
-  "view_stopped": "Dejaste de esperar. Esta página ya no está esperando para abrir esta creación. Tu creación sigue guardada en tu Biblioteca, y abrirla de nuevo no usa ninguna de tus creaciones de hoy."
+  "view_stopped": "Dejaste de esperar. Esta página ya no está esperando para abrir esta creación. Tu creación sigue guardada en tu Biblioteca, y abrirla de nuevo no usa ninguna de tus creaciones de hoy.",
+  "create_check_library": "Busca este {kind} en mi Biblioteca",
+  "create_check_found": "Encontrado en tu Biblioteca: {title}. No necesitas crear este {kind} otra vez.",
+  "create_check_not_found": "Aún no está en tu Biblioteca: no se encontró ningún {kind} de esta descripción. Todavía puede terminar por sí sola, así que espera un poco y revisa de nuevo. Crearlo otra vez usa otra de tus creaciones de hoy.",
+  "create_confirm_cost": "¿Crear este {kind} otra vez? Es una creación nueva, no un reintento de la primera. Usa otra de tus creaciones de hoy. Tu descripción sigue en el cuadro de arriba: revísala, cámbiala si lo necesitas y luego confirma.",
+  "create_check_view_found": "Ver el {kind} encontrado: {title}",
+  "create_check_again": "Revisar mi Biblioteca de nuevo para buscar este {kind}"
  },
  "fr": {
   "boot_loading": "Nara démarre...",
@@ -1232,7 +1256,13 @@
   "resumebar_dismiss": "Masquer cet avis",
   "retry_wait_view": "Continuer d'attendre cette création",
   "job_timeout_view": "Cette ouverture ne s'est pas terminée à temps, donc cette page n'attend plus. Rien n'est perdu : ta création est toujours enregistrée dans ta Bibliothèque. Touche \"Continuer d'attendre cette création\" pour continuer d'attendre que la même création s'ouvre : attendre plus n'utilise aucune de tes créations du jour. Ou touche \"Arrêter d'attendre\" : tu pourras rouvrir cette création plus tard depuis ta Bibliothèque.",
-  "view_stopped": "Tu as arrêté d'attendre. Cette page n'attend plus d'ouvrir cette création. Ta création est toujours enregistrée dans ta Bibliothèque, et la rouvrir n'utilise aucune de tes créations du jour."
+  "view_stopped": "Tu as arrêté d'attendre. Cette page n'attend plus d'ouvrir cette création. Ta création est toujours enregistrée dans ta Bibliothèque, et la rouvrir n'utilise aucune de tes créations du jour.",
+  "create_check_library": "Chercher ce {kind} dans ma Bibliothèque",
+  "create_check_found": "Trouvé dans ta Bibliothèque : {title}. Tu n'as pas besoin de créer ce {kind} à nouveau.",
+  "create_check_not_found": "Pas encore dans ta Bibliothèque : aucun {kind} de cette description n'a été trouvé. Elle peut encore se terminer toute seule, alors attends un peu, puis vérifie à nouveau. Créer à nouveau utilise une autre de tes créations du jour.",
+  "create_confirm_cost": "Créer ce {kind} à nouveau ? C'est une nouvelle création, pas une relance de la première. Elle utilise une autre de tes créations du jour. Ta description est toujours dans le champ ci-dessus : vérifie-la, change-la si besoin, puis confirme.",
+  "create_check_view_found": "Voir le {kind} trouvé : {title}",
+  "create_check_again": "Chercher à nouveau ce {kind} dans ma Bibliothèque"
  },
  "hi": {
   "boot_loading": "Nara शुरू हो रही है...",
@@ -1479,7 +1509,13 @@
   "resumebar_dismiss": "इस सूचना को छिपाइए",
   "retry_wait_view": "इस रचना की प्रतीक्षा जारी रखें",
   "job_timeout_view": "यह खुलना समय पर पूरा नहीं हुआ, इसलिए यह पृष्ठ अब प्रतीक्षा नहीं कर रहा है। कुछ भी नहीं खोया है: आपकी रचना आपकी लाइब्रेरी में सुरक्षित है। उसी रचना के खुलने की प्रतीक्षा जारी रखने के लिए \"इस रचना की प्रतीक्षा जारी रखें\" दबाइए: अधिक प्रतीक्षा करने से आज की कोई रचना खर्च नहीं होती। या \"प्रतीक्षा रोकिए\" दबाइए: आप इस रचना को बाद में अपनी लाइब्रेरी से फिर खोल सकते हैं।",
-  "view_stopped": "आपने प्रतीक्षा रोक दी। यह पृष्ठ अब इस रचना के खुलने की प्रतीक्षा नहीं कर रहा है। आपकी रचना आपकी लाइब्रेरी में सुरक्षित है, और इसे फिर खोलने से आज की कोई रचना खर्च नहीं होती।"
+  "view_stopped": "आपने प्रतीक्षा रोक दी। यह पृष्ठ अब इस रचना के खुलने की प्रतीक्षा नहीं कर रहा है। आपकी रचना आपकी लाइब्रेरी में सुरक्षित है, और इसे फिर खोलने से आज की कोई रचना खर्च नहीं होती।",
+  "create_check_library": "मेरी लाइब्रेरी में यह {kind} जांचें",
+  "create_check_found": "आपकी लाइब्रेरी में मिला: {title}. आपको यह {kind} फिर से बनाने की आवश्यकता नहीं है।",
+  "create_check_not_found": "अभी आपकी लाइब्रेरी में नहीं है: इस विवरण से कोई {kind} नहीं मिला। यह रचना फिर भी अपने आप पूरी हो सकती है, इसलिए थोड़ी प्रतीक्षा करें, फिर फिर से जांचें। इसे फिर से बनाने से आज की एक और रचना खर्च होगी।",
+  "create_confirm_cost": "यह {kind} फिर से बनाएं? यह एक नई रचना है, पहली वाली का पुनः प्रयास नहीं। इससे आज की एक और रचना खर्च होगी। आपका विवरण अभी भी ऊपर के बॉक्स में है: उसे जांचें, आवश्यकता हो तो बदलें, फिर पुष्टि करें।",
+  "create_check_view_found": "मिला हुआ {kind} देखें: {title}",
+  "create_check_again": "मेरी लाइब्रेरी में यह {kind} फिर से जांचें"
  },
  "id": {
   "boot_loading": "Memulai Nara...",
@@ -1726,7 +1762,13 @@
   "resumebar_dismiss": "Sembunyikan pemberitahuan ini",
   "retry_wait_view": "Lanjut menunggu karya ini",
   "job_timeout_view": "Pembukaan ini tidak selesai tepat waktu, jadi halaman ini tidak lagi menunggu. Tidak ada yang hilang: karyamu tetap tersimpan di Perpustakaanmu. Ketuk \"Lanjut menunggu karya ini\" untuk lanjut menunggu karya yang sama terbuka: menunggu lebih lama tidak memakai jatah karyamu hari ini. Atau ketuk \"Berhenti menunggu\": kamu bisa membuka karya ini lagi nanti dari Perpustakaanmu.",
-  "view_stopped": "Kamu berhenti menunggu. Halaman ini tidak lagi menunggu untuk membuka karya ini. Karyamu tetap tersimpan di Perpustakaanmu, dan membukanya lagi tidak memakai jatah karyamu hari ini."
+  "view_stopped": "Kamu berhenti menunggu. Halaman ini tidak lagi menunggu untuk membuka karya ini. Karyamu tetap tersimpan di Perpustakaanmu, dan membukanya lagi tidak memakai jatah karyamu hari ini.",
+  "create_check_library": "Cek Perpustakaanku untuk {kind} ini",
+  "create_check_found": "Ditemukan di Perpustakaanmu: {title}. Kamu tidak perlu membuat {kind} ini lagi.",
+  "create_check_not_found": "Belum ada di Perpustakaanmu: tidak ditemukan {kind} dari deskripsi ini. Karya ini mungkin tetap selesai sendiri, jadi tunggu sebentar, lalu cek lagi. Membuatnya lagi memakai satu lagi karyamu hari ini.",
+  "create_confirm_cost": "Buat {kind} ini lagi? Ini karya baru, bukan pengulangan karya pertama. Ini memakai satu lagi karyamu hari ini. Deskripsimu masih ada di kotak di atas: periksa dulu, ubah bila perlu, lalu konfirmasi.",
+  "create_check_view_found": "Lihat {kind} yang ditemukan: {title}",
+  "create_check_again": "Cek Perpustakaanku lagi untuk {kind} ini"
  },
  "it": {
   "boot_loading": "Avvio di Nara...",
@@ -1973,7 +2015,13 @@
   "resumebar_dismiss": "Nascondi questo avviso",
   "retry_wait_view": "Continua ad attendere questa creazione",
   "job_timeout_view": "Questa apertura non è terminata in tempo, quindi questa pagina non sta più aspettando. Nulla è andato perso: la tua creazione è ancora salvata nella tua Libreria. Tocca \"Continua ad attendere questa creazione\" per continuare ad attendere che si apra la stessa creazione: attendere ancora non usa nessuna delle tue creazioni di oggi. Oppure tocca \"Smetti di aspettare\": potrai aprire di nuovo questa creazione più tardi dalla tua Libreria.",
-  "view_stopped": "Hai smesso di aspettare. Questa pagina non sta più aspettando di aprire questa creazione. La tua creazione è ancora salvata nella tua Libreria, e aprirla di nuovo non usa nessuna delle tue creazioni di oggi."
+  "view_stopped": "Hai smesso di aspettare. Questa pagina non sta più aspettando di aprire questa creazione. La tua creazione è ancora salvata nella tua Libreria, e aprirla di nuovo non usa nessuna delle tue creazioni di oggi.",
+  "create_check_library": "Cerca questo {kind} nella mia Biblioteca",
+  "create_check_found": "Trovato nella tua Biblioteca: {title}. Non devi creare di nuovo questo {kind}.",
+  "create_check_not_found": "Non è ancora nella tua Biblioteca: nessun {kind} da questa descrizione è stato trovato. Può comunque finire da sola, quindi aspetta un poco e controlla di nuovo. Crearlo di nuovo usa un'altra delle tue creazioni di oggi.",
+  "create_confirm_cost": "Creare di nuovo questo {kind}? È una creazione nuova, non un nuovo tentativo della prima. Usa un'altra delle tue creazioni di oggi. La tua descrizione è ancora nel campo sopra: controllala, cambiala se serve, poi conferma.",
+  "create_check_view_found": "Vedi il {kind} trovato: {title}",
+  "create_check_again": "Cerca di nuovo questo {kind} nella mia Biblioteca"
  },
  "ja": {
   "boot_loading": "Naraを起動中...",
@@ -2220,7 +2268,13 @@
   "resumebar_dismiss": "このお知らせを非表示にする",
   "retry_wait_view": "この作品を待ち続ける",
   "job_timeout_view": "この表示は時間内に終わらなかったよ。だからこのページはもう待っていないよ。何も消えていないよ: 作品はライブラリに保存されているよ。「この作品を待ち続ける」を押すと同じ作品が開くのを待ち続けられるよ: 待ち続けても今日の作品は使わないよ。「待つのをやめる」を押すと、あとでライブラリからこの作品をもう一度開けるよ。",
-  "view_stopped": "待つのをやめたよ。このページはもうこの作品が開くのを待っていないよ。作品はライブラリに保存されているよ。もう一度開いても今日の作品は使わないよ。"
+  "view_stopped": "待つのをやめたよ。このページはもうこの作品が開くのを待っていないよ。作品はライブラリに保存されているよ。もう一度開いても今日の作品は使わないよ。",
+  "create_check_library": "この{kind}をライブラリで確認する",
+  "create_check_found": "ライブラリで見つけたよ: {title}。この{kind}をもう一度作る必要はないよ。",
+  "create_check_not_found": "まだライブラリにないよ: この説明から作られた{kind}は見つからなかったよ。それでも自動で終わることがあるから、少し待ってからもう一度確認してね。もう一度作ると今日の作品をもう1つ使うよ。",
+  "create_confirm_cost": "この{kind}をもう一度作る？これは新しい作品で、最初の作品の再試行ではないよ。今日の作品をもう1つ使うよ。説明文は上の入力欄に残っているよ: 確認して、必要なら変えてから、確定してね。",
+  "create_check_view_found": "見つかった{kind}を見る: {title}",
+  "create_check_again": "この{kind}をライブラリでもう一度確認する"
  },
  "ko": {
   "boot_loading": "Nara를 시작하는 중이에요...",
@@ -2467,7 +2521,13 @@
   "resumebar_dismiss": "이 알림 숨기기",
   "retry_wait_view": "이 작품 계속 기다리기",
   "job_timeout_view": "이 열기가 시간 안에 끝나지 않아서 이 페이지는 더 이상 기다리지 않아요. 잃은 것은 없어요: 작품은 라이브러리에 그대로 저장되어 있어요. \"이 작품 계속 기다리기\"를 누르면 같은 작품이 열리기를 계속 기다릴 수 있어요: 더 기다려도 오늘의 작품을 쓰지 않아요. \"기다리기 중단\"를 누르면 나중에 라이브러리에서 이 작품을 다시 열 수 있어요.",
-  "view_stopped": "기다리기를 중단했어요. 이 페이지는 더 이상 이 작품이 열리기를 기다리지 않아요. 작품은 라이브러리에 그대로 저장되어 있고, 다시 열어도 오늘의 작품을 쓰지 않아요."
+  "view_stopped": "기다리기를 중단했어요. 이 페이지는 더 이상 이 작품이 열리기를 기다리지 않아요. 작품은 라이브러리에 그대로 저장되어 있고, 다시 열어도 오늘의 작품을 쓰지 않아요.",
+  "create_check_library": "이 {kind}가 있는지 내 라이브러리 확인하기",
+  "create_check_found": "라이브러리에서 찾았어요: {title}. 이 {kind}를 다시 만들 필요가 없어요.",
+  "create_check_not_found": "아직 라이브러리에 없어요: 이 설명으로 만든 {kind}를 찾지 못했어요. 그래도 스스로 완성될 수 있으니, 조금 기다린 뒤 다시 확인해 주세요. 다시 만들면 오늘의 작품 중 하나를 더 사용해요.",
+  "create_confirm_cost": "이 {kind}를 다시 만들까요? 이것은 첫 작품의 재시도가 아니라 새 작품이에요. 오늘의 작품 중 하나를 더 사용해요. 설명은 위 입력란에 그대로 있어요: 확인하고, 필요하면 바꾼 뒤, 확정해 주세요.",
+  "create_check_view_found": "찾은 {kind} 보기: {title}",
+  "create_check_again": "이 {kind}가 있는지 내 라이브러리 다시 확인하기"
  },
  "nl": {
   "boot_loading": "Nara wordt gestart...",
@@ -2714,7 +2774,13 @@
   "resumebar_dismiss": "Deze melding verbergen",
   "retry_wait_view": "Blijf wachten op deze creatie",
   "job_timeout_view": "Dit openen is niet op tijd voltooid, dus deze pagina wacht niet meer. Er is niets verloren: je creatie is nog steeds opgeslagen in je Bibliotheek. Tik op \"Blijf wachten op deze creatie\" om te blijven wachten tot dezelfde creatie opent: langer wachten gebruikt geen van je creaties van vandaag. Of tik op \"Stop met wachten\": je kunt deze creatie later opnieuw openen vanuit je Bibliotheek.",
-  "view_stopped": "Je bent gestopt met wachten. Deze pagina wacht niet meer tot deze creatie opent. Je creatie is nog steeds opgeslagen in je Bibliotheek, en haar opnieuw openen gebruikt geen van je creaties van vandaag."
+  "view_stopped": "Je bent gestopt met wachten. Deze pagina wacht niet meer tot deze creatie opent. Je creatie is nog steeds opgeslagen in je Bibliotheek, en haar opnieuw openen gebruikt geen van je creaties van vandaag.",
+  "create_check_library": "Zoek deze {kind} in mijn Bibliotheek",
+  "create_check_found": "Gevonden in je Bibliotheek: {title}. Je hoeft deze {kind} niet opnieuw te maken.",
+  "create_check_not_found": "Nog niet in je Bibliotheek: er is geen {kind} van deze beschrijving gevonden. Deze creatie kan alsnog vanzelf af worden, dus wacht even en controleer dan opnieuw. Opnieuw maken gebruikt nog een van je creaties van vandaag.",
+  "create_confirm_cost": "Deze {kind} opnieuw maken? Dit is een nieuwe creatie, geen nieuwe poging van de eerste. Het gebruikt nog een van je creaties van vandaag. Je beschrijving staat nog in het veld hierboven: controleer haar, wijzig haar indien nodig, en bevestig dan.",
+  "create_check_view_found": "Bekijk de gevonden {kind}: {title}",
+  "create_check_again": "Zoek opnieuw naar deze {kind} in mijn Bibliotheek"
  },
  "pl": {
   "boot_loading": "Uruchamianie Nara...",
@@ -2961,7 +3027,13 @@
   "resumebar_dismiss": "Ukryj to powiadomienie",
   "retry_wait_view": "Czekaj dalej na tę pracę",
   "job_timeout_view": "To otwieranie nie zakończyło się na czas, więc ta strona już nie czeka. Nic nie zginęło: twoja praca jest nadal zapisana w twojej Bibliotece. Dotknij \"Czekaj dalej na tę pracę\", aby dalej czekać na otwarcie tej samej pracy: dalsze czekanie nie zużywa żadnej z twoich dzisiejszych prac. Albo dotknij \"Przestań czekać\": możesz otworzyć tę pracę ponownie później ze swojej Biblioteki.",
-  "view_stopped": "Przestałeś czekać. Ta strona nie czeka już na otwarcie tej pracy. Twoja praca jest nadal zapisana w twojej Bibliotece, a jej ponowne otwarcie nie zużywa żadnej z twoich dzisiejszych prac."
+  "view_stopped": "Przestałeś czekać. Ta strona nie czeka już na otwarcie tej pracy. Twoja praca jest nadal zapisana w twojej Bibliotece, a jej ponowne otwarcie nie zużywa żadnej z twoich dzisiejszych prac.",
+  "create_check_library": "Sprawdź w mojej Bibliotece: {kind}",
+  "create_check_found": "Znaleziono w twojej Bibliotece: {title}. Nie musisz tworzyć tego {kind} ponownie.",
+  "create_check_not_found": "Nie ma jej jeszcze w twojej Bibliotece: nie znaleziono {kind} z tego opisu. Ta praca może mimo to sama się dokończyć, więc poczekaj chwilę, a potem sprawdź ponownie. Ponowne utworzenie używa kolejnej z twoich dzisiejszych prac.",
+  "create_confirm_cost": "Utworzyć {kind} ponownie? To nowa praca, a nie ponowienie pierwszej. Zużywa kolejną z twoich dzisiejszych prac. Twój opis nadal jest w polu powyżej: sprawdź go, zmień w razie potrzeby, a potem potwierdź.",
+  "create_check_view_found": "Zobacz znaleziony {kind}: {title}",
+  "create_check_again": "Sprawdź ponownie w mojej Bibliotece: {kind}"
  },
  "pt": {
   "boot_loading": "Iniciando Nara...",
@@ -3208,7 +3280,13 @@
   "resumebar_dismiss": "Ocultar este aviso",
   "retry_wait_view": "Continuar esperando esta criação",
   "job_timeout_view": "Esta abertura não terminou a tempo, então esta página não está mais esperando. Nada foi perdido: sua criação continua salva na sua Biblioteca. Toque em \"Continuar esperando esta criação\" para continuar esperando a mesma criação abrir: esperar mais não usa nenhuma das suas criações de hoje. Ou toque em \"Parar de esperar\": você pode abrir esta criação de novo mais tarde pela sua Biblioteca.",
-  "view_stopped": "Você parou de esperar. Esta página não está mais esperando para abrir esta criação. Sua criação continua salva na sua Biblioteca, e abri-la de novo não usa nenhuma das suas criações de hoje."
+  "view_stopped": "Você parou de esperar. Esta página não está mais esperando para abrir esta criação. Sua criação continua salva na sua Biblioteca, e abri-la de novo não usa nenhuma das suas criações de hoje.",
+  "create_check_library": "Procurar este {kind} na minha Biblioteca",
+  "create_check_found": "Encontrado na sua Biblioteca: {title}. Você não precisa criar este {kind} novamente.",
+  "create_check_not_found": "Ainda não está na sua Biblioteca: nenhum {kind} desta descrição foi encontrado. Esta criação ainda pode terminar sozinha, então espere um pouco e verifique de novo. Criar novamente usa outra das suas criações de hoje.",
+  "create_confirm_cost": "Criar este {kind} novamente? É uma criação nova, não uma nova tentativa da primeira. Usa outra das suas criações de hoje. Sua descrição continua no campo acima: verifique-a, altere-a se precisar e depois confirme.",
+  "create_check_view_found": "Ver o {kind} encontrado: {title}",
+  "create_check_again": "Procurar este {kind} na minha Biblioteca de novo"
  },
  "ru": {
   "boot_loading": "Запуск Nara...",
@@ -3455,7 +3533,13 @@
   "resumebar_dismiss": "Скрыть это уведомление",
   "retry_wait_view": "Продолжить ждать эту работу",
   "job_timeout_view": "Это открытие не завершилось вовремя, поэтому эта страница больше не ждёт. Ничего не потеряно: твоя работа по-прежнему сохранена в твоей Библиотеке. Нажми \"Продолжить ждать эту работу\", чтобы продолжить ждать открытия той же работы: ожидание дольше не тратит ни одной из твоих сегодняшних работ. Или нажми \"Отменить ожидание\": ты сможешь открыть эту работу снова позже из своей Библиотеки.",
-  "view_stopped": "Ты отменил ожидание. Эта страница больше не ждёт открытия этой работы. Твоя работа по-прежнему сохранена в твоей Библиотеке, и её повторное открытие не тратит ни одной из твоих сегодняшних работ."
+  "view_stopped": "Ты отменил ожидание. Эта страница больше не ждёт открытия этой работы. Твоя работа по-прежнему сохранена в твоей Библиотеке, и её повторное открытие не тратит ни одной из твоих сегодняшних работ.",
+  "create_check_library": "Проверить в моей Библиотеке: {kind}",
+  "create_check_found": "Найдено в твоей Библиотеке: {title}. Создавать {kind} снова не нужно.",
+  "create_check_not_found": "Ещё нет в твоей Библиотеке: {kind} по этому описанию не найден. Эта работа всё равно может завершиться сама, поэтому подожди немного, а потом проверь ещё раз. Повторное создание использует ещё одну из твоих сегодняшних работ.",
+  "create_confirm_cost": "Создать {kind} снова? Это новая работа, а не повтор первой. Она использует ещё одну из твоих сегодняшних работ. Твоё описание всё ещё в поле выше: проверь его, измени при необходимости, а потом подтверди.",
+  "create_check_view_found": "Открыть найденный {kind}: {title}",
+  "create_check_again": "Проверить в моей Библиотеке ещё раз: {kind}"
  },
  "th": {
   "boot_loading": "กำลังเริ่ม Nara อยู่ค่ะ...",
@@ -3702,7 +3786,13 @@
   "resumebar_dismiss": "ซ่อนประกาศนี้",
   "retry_wait_view": "รอผลงานนี้ต่อไป",
   "job_timeout_view": "การเปิดครั้งนี้ไม่เสร็จทันเวลา หน้านี้จึงไม่รออีกต่อไปค่ะ ไม่ได้สูญเสียอะไรเลยค่ะ: ผลงานของคุณยังบันทึกอยู่ในไลบรารีของคุณ แตะ \"รอผลงานนี้ต่อไป\" เพื่อรอผลงานชิ้นเดิมเปิดต่อไป: การรอต่อไม่ใช้ผลงานของวันนี้เลย หรือแตะ \"ไม่รอแล้ว\": คุณสามารถเปิดผลงานชิ้นนี้อีกครั้งภายหลังจากไลบรารีของคุณค่ะ",
-  "view_stopped": "คุณหยุดรอแล้วค่ะ หน้านี้ไม่รอเปิดผลงานชิ้นนี้อีกต่อไป ผลงานของคุณยังบันทึกอยู่ในไลบรารีของคุณ และการเปิดอีกครั้งไม่ใช้ผลงานของวันนี้เลยค่ะ"
+  "view_stopped": "คุณหยุดรอแล้วค่ะ หน้านี้ไม่รอเปิดผลงานชิ้นนี้อีกต่อไป ผลงานของคุณยังบันทึกอยู่ในไลบรารีของคุณ และการเปิดอีกครั้งไม่ใช้ผลงานของวันนี้เลยค่ะ",
+  "create_check_library": "ตรวจห้องสมุดของฉันหา{kind}นี้",
+  "create_check_found": "พบในห้องสมุดของคุณแล้ว: {title} คุณไม่จำเป็นต้องสร้าง{kind}นี้อีกค่ะ",
+  "create_check_not_found": "ยังไม่มีในห้องสมุดของคุณ: ไม่พบ{kind}จากคำอธิบายนี้ ผลงานชิ้นนี้อาจเสร็จเองได้ โปรดรอสักครู่แล้วตรวจอีกครั้ง การสร้างใหม่จะใช้ผลงานวันนี้ของคุณอีกหนึ่งชิ้น",
+  "create_confirm_cost": "สร้าง{kind}นี้ใหม่อีกครั้งไหมคะ นี่คือผลงานใหม่ ไม่ใช่การลองซ้ำผลงานแรกค่ะ จะใช้ผลงานวันนี้ของคุณอีกหนึ่งชิ้นค่ะ คำอธิบายของคุณยังอยู่ในช่องด้านบน: โปรดตรวจดู เปลี่ยนหากจำเป็น แล้วจึงยืนยันค่ะ",
+  "create_check_view_found": "ดู{kind}ที่พบ: {title}",
+  "create_check_again": "ตรวจห้องสมุดของฉันหา{kind}นี้อีกครั้ง"
  },
  "tr": {
   "boot_loading": "Nara başlatılıyor...",
@@ -3949,7 +4039,13 @@
   "resumebar_dismiss": "Bu bildirimi gizle",
   "retry_wait_view": "Bu eseri beklemeye devam et",
   "job_timeout_view": "Bu açılış zamanında bitmedi, bu yüzden bu sayfa artık beklemiyor. Hiçbir şey kaybolmadı: eserin Kitaplığında kayıtlı duruyor. Aynı eserin açılmasını beklemeye devam etmek için \"Bu eseri beklemeye devam et\" düğmesine dokun: daha fazla beklemek bugünkü eserlerinden hiçbirini kullanmaz. Ya da \"Beklemeyi durdur\" düğmesine dokun: bu eseri daha sonra Kitaplığından tekrar açabilirsin.",
-  "view_stopped": "Beklemeyi durdurdun. Bu sayfa artık bu eserin açılmasını beklemiyor. Eserin Kitaplığında kayıtlı duruyor ve onu tekrar açmak bugünkü eserlerinden hiçbirini kullanmaz."
+  "view_stopped": "Beklemeyi durdurdun. Bu sayfa artık bu eserin açılmasını beklemiyor. Eserin Kitaplığında kayıtlı duruyor ve onu tekrar açmak bugünkü eserlerinden hiçbirini kullanmaz.",
+  "create_check_library": "Kütüphanemi bu {kind} için kontrol et",
+  "create_check_found": "Kütüphanende bulundu: {title}. Bu {kind} zaten var, yeniden oluşturmana gerek yok.",
+  "create_check_not_found": "Henüz Kütüphanende yok: bu açıklamadan bir {kind} bulunamadı. Bu eser yine de kendi kendine tamamlanabilir, bu yüzden biraz bekle, sonra tekrar kontrol et. Yeniden oluşturmak bugünkü eserlerinden birini daha kullanır.",
+  "create_confirm_cost": "Bu {kind} yeniden oluşturulsun mu? Bu yeni bir eser, ilkinin tekrar denemesi değil. Bugünkü eserlerinden birini daha kullanır. Açıklaman hâlâ yukarıdaki kutuda: kontrol et, gerekirse değiştir, sonra onayla.",
+  "create_check_view_found": "Bulunan {kind} öğesini görüntüle: {title}",
+  "create_check_again": "Kütüphanemi bu {kind} için tekrar kontrol et"
  },
  "uk": {
   "boot_loading": "Запуск Nara...",
@@ -4196,7 +4292,13 @@
   "resumebar_dismiss": "Сховати це сповіщення",
   "retry_wait_view": "Продовжити чекати цю роботу",
   "job_timeout_view": "Це відкриття не завершилося вчасно, тому ця сторінка більше не чекає. Нічого не втрачено: твоя робота й далі збережена у твоїй Бібліотеці. Натисни \"Продовжити чекати цю роботу\", щоб продовжити чекати відкриття тієї самої роботи: довше очікування не витрачає жодної з твоїх сьогоднішніх робіт. Або натисни \"Скасувати очікування\": ти зможеш відкрити цю роботу знову пізніше зі своєї Бібліотеки.",
-  "view_stopped": "Ти скасував очікування. Ця сторінка більше не чекає відкриття цієї роботи. Твоя робота й далі збережена у твоїй Бібліотеці, і її повторне відкриття не витрачає жодної з твоїх сьогоднішніх робіт."
+  "view_stopped": "Ти скасував очікування. Ця сторінка більше не чекає відкриття цієї роботи. Твоя робота й далі збережена у твоїй Бібліотеці, і її повторне відкриття не витрачає жодної з твоїх сьогоднішніх робіт.",
+  "create_check_library": "Перевірити в моїй Бібліотеці: {kind}",
+  "create_check_found": "Знайдено у твоїй Бібліотеці: {title}. Створювати {kind} знову не потрібно.",
+  "create_check_not_found": "Ще немає у твоїй Бібліотеці: {kind} за цим описом не знайдено. Ця робота все одно може завершитися сама, тож зачекай трохи, а потім перевір ще раз. Повторне створення використовує ще одну з твоїх сьогоднішніх робіт.",
+  "create_confirm_cost": "Створити {kind} знову? Це нова робота, а не повтор першої. Вона використовує ще одну з твоїх сьогоднішніх робіт. Твій опис досі в полі вище: перевір його, зміни за потреби, а потім підтвердь.",
+  "create_check_view_found": "Переглянути знайдений {kind}: {title}",
+  "create_check_again": "Перевірити в моїй Бібліотеці ще раз: {kind}"
  },
  "vi": {
   "boot_loading": "Đang khởi động Nara...",
@@ -4443,7 +4545,13 @@
   "resumebar_dismiss": "Ẩn thông báo này",
   "retry_wait_view": "Tiếp tục chờ tác phẩm này",
   "job_timeout_view": "Lần mở này không hoàn thành kịp thời gian, nên trang này không chờ nữa. Không mất gì cả: tác phẩm của bạn vẫn được lưu trong Thư viện của bạn. Chạm vào \"Tiếp tục chờ tác phẩm này\" để tiếp tục chờ cùng tác phẩm đó mở: chờ thêm không dùng bất kỳ tác phẩm nào của hôm nay. Hoặc chạm vào \"Dừng chờ\": bạn có thể mở lại tác phẩm này sau từ Thư viện của bạn.",
-  "view_stopped": "Bạn đã dừng chờ. Trang này không chờ mở tác phẩm này nữa. Tác phẩm của bạn vẫn được lưu trong Thư viện của bạn, và mở lại nó không dùng bất kỳ tác phẩm nào của hôm nay."
+  "view_stopped": "Bạn đã dừng chờ. Trang này không chờ mở tác phẩm này nữa. Tác phẩm của bạn vẫn được lưu trong Thư viện của bạn, và mở lại nó không dùng bất kỳ tác phẩm nào của hôm nay.",
+  "create_check_library": "Kiểm tra Thư viện của tôi tìm {kind} này",
+  "create_check_found": "Đã tìm thấy trong Thư viện của bạn: {title}. Bạn không cần tạo lại {kind} này.",
+  "create_check_not_found": "Chưa có trong Thư viện của bạn: không tìm thấy {kind} nào từ mô tả này. Tác phẩm này vẫn có thể tự hoàn thành, vì vậy hãy đợi một chút, rồi kiểm tra lại. Tạo lại sẽ dùng thêm một tác phẩm hôm nay của bạn.",
+  "create_confirm_cost": "Tạo lại {kind} này? Đây là tác phẩm mới, không phải lần thử lại của tác phẩm đầu tiên. Nó sẽ dùng thêm một tác phẩm hôm nay của bạn. Mô tả của bạn vẫn còn trong ô phía trên: hãy kiểm tra, thay đổi nếu cần, rồi xác nhận.",
+  "create_check_view_found": "Xem {kind} đã tìm thấy: {title}",
+  "create_check_again": "Kiểm tra lại Thư viện của tôi tìm {kind} này"
  },
  "zh": {
   "boot_loading": "正在启动 Nara...",
@@ -4690,6 +4798,12 @@
   "resumebar_dismiss": "隐藏此通知",
   "retry_wait_view": "继续等待这个作品",
   "job_timeout_view": "这次打开没有及时完成，所以这个页面不再等待。什么都没有丢失：你的作品仍保存在你的作品库中。点按“继续等待这个作品”可继续等待同一个作品打开：多等一会儿不会用掉你今天的任何作品。或点按“停止等待”：你以后可以从作品库中再次打开这个作品。",
-  "view_stopped": "你已停止等待。这个页面不再等待打开这个作品。你的作品仍保存在你的作品库中，再次打开它不会用掉你今天的任何作品。"
+  "view_stopped": "你已停止等待。这个页面不再等待打开这个作品。你的作品仍保存在你的作品库中，再次打开它不会用掉你今天的任何作品。",
+  "create_check_library": "在我的作品库中查找这个{kind}",
+  "create_check_found": "已在你的作品库中找到：{title}。你不需要再创建这个{kind}。",
+  "create_check_not_found": "你的作品库里还没有：没有找到来自这个描述的{kind}。这个作品仍可能自行完成，所以先等一会儿，然后再检查一次。重新创建会再用掉你今天的一个作品额度。",
+  "create_confirm_cost": "再创建这个{kind}吗？这是一个新作品，不是第一次的重试。它会再用掉你今天的一个作品额度。你的描述还在上面的输入框里：先检查，需要时修改，然后确认。",
+  "create_check_view_found": "查看找到的{kind}：{title}",
+  "create_check_again": "在我的作品库中再次查找这个{kind}"
  }
 }
