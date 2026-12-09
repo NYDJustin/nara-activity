@@ -180,10 +180,13 @@
   }
   .row input{caret-color:var(--accent2)}
   .row input::placeholder{color:#9fb0c6; opacity:1; font-style:normal}
-  .row input:placeholder-shown{border-style:dashed}
-  .row input:not(:placeholder-shown){border-style:solid}
+  /* One container in every state: the empty text fields used to switch their border to dashed while empty and solid once filled, but dashed is this file's disabled language (the disabled chip, pick, kind, tool, back and tile buttons all go dashed), so the Chat composer and Create prompt, the two fields a first time visitor is invited to type into, read as disabled exactly when they are empty and waiting. Material 3 text fields keep one container outline for the empty and populated states and let colour carry the state change instead, so the border stays solid here too; focus gold and the error outline below still mark focus and invalid, and the placeholder text itself already says the field is empty. */
+  .row input{border-style:solid}
   .row input:focus{border-color:var(--accent)}
   .row input[aria-invalid="true"]{border-color:var(--err); box-shadow:0 0 0 1px var(--err)}
+  /* The invalid state was colour alone: a red border and ring on a field whose error note sits elsewhere on the panel, so a visitor who cannot separate the red from the gold focus colour got no second signal inside the field itself. Material 3 text fields strongly recommend an error icon as that second indicator. The invalid field now carries a filled error disc at its inline end with room reserved for it, so typed text never runs under the icon; the disc mirrors in RTL like the select chevron does. */
+  .row input[aria-invalid="true"]{padding-inline-end:40px; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='10' fill='%23e06c5b'/%3E%3Cpath d='M12 7v6M12 16.5v.5' stroke='white' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 12px center; background-size:20px 20px}
+  [dir="rtl"] .row input[aria-invalid="true"]{background-position:left 12px center}
   #createinputerror, #chatinputerror{text-align:start}
   button.primary{
     min-height:48px; box-sizing:border-box; padding:12px 18px; font-size:15.5px; font-weight:700; color:var(--accent-ink); line-height:1.25; text-wrap:balance; hyphens:manual;
@@ -764,7 +767,7 @@
       <span id="resumebartext"></span>
       <div class="barbtns">
         <button id="resumebarbtn" type="button" class="retrybtn"></button>
-        <button id="resumebardismiss" type="button" class="retrybtn">Close</button>
+        <button id="resumebardismiss" type="button" class="retrybtn">Hide this notice</button>
       </div>
     </div>
 
@@ -978,7 +981,7 @@ const FALLBACK_EN = {
   create_connection_error:"Nara could not be reached. Your description is still in the box. Check your connection, then tap Create again.",
   me_language:"Language", me_language_mode:"Language mode: {mode}", me_language_mode_auto:"Language mode: Auto ({name})", me_usage:"Chats today",
   download:"Download", download_named:"Download {name}", library_view:"View in Library", view3d_hint:"Drag to spin, scroll to zoom.",
-  create_done_image:"Your image is ready and saved in your Library.", create_done_audio:"Your audio is ready and saved in your Library.", create_done_model3d:"Your 3D model is ready and saved in your Library.", create_another:"Create another", create_generate_desc:"Sends your description to Nara to create. This uses one of today's creations.",
+  create_done_image:"Your image is ready and saved in your Library.", create_done_audio:"Your audio is ready and saved in your Library.", create_done_model3d:"Your 3D model is ready and saved in your Library.", create_another:"Create another", create_another_named:"Create another {kind}", library_view_named:"View your {kind} in the Library", resumebar_dismiss:"Hide this notice", create_generate_desc:"Sends your description to Nara to create. This uses one of today's creations.",
   me_coins:"Coins", me_moonstones:"Moonstones", me_coins_value:"Coins: {n}", me_moonstones_value:"Moonstones: {n}", me_usage_value:"Chats today: {n}",
   me_premium:"Nara Premium member", claim:"Claim daily coins",
   claim_done:"Daily coins claimed", claim_got:"You got", claim_got_amount:"Coins received: {n}", claim_button_amount:"Claim daily coins · {n}", spin_button_amount:"Spin · Bet {n} coins", arena_join_button_detail:"Join · Guess {pick} · {stake} coins",
@@ -1000,7 +1003,7 @@ const FALLBACK_EN = {
   chat_empty:"No messages yet. Say hi to Nara to start.", chat_empty_input:"Write a message first, or tap one of the suggestions above to send it right away.", retry_send:"Send again", session_error:"Your session has expired. Close this activity and open it again from Discord.", offline_error:"You seem to be offline. What you wrote is still here. Reconnect, then try again.",
   chat_empty_title:"What can I help you with?", chat_starters_label:"Tap to send one now:", chat_starter_send_note:"Choosing a suggestion sends that message to Nara right away. It does not fill the box for editing.", chat_starter_1_desc:"Sends right away. Nara replies with a short fun fact about the Moon.", chat_starter_2_desc:"Sends right away. Nara makes an image of a starry night in the chat.", chat_starter_3_desc:"Sends right away. Nara starts a word chain game with you.", chat_starter_1:"Tell me a short fun fact about the Moon", chat_starter_2:"Make an image of a starry night", chat_starter_3:"Start a word chain game with me", chat_not_sent:"Not sent", chat_cancel:"Stop waiting", chat_failed_twice:"Nara still could not reply after another try. Your message is still in the chat above. Check your connection, or try again later.",
   mic_error_blocked:"Voice input is blocked. Allow microphone access in your browser or Discord settings, then tap the microphone again, or type your message instead.", mic_error_audio:"No microphone could be used. Check that a microphone is connected and not in use by another app, or type your message instead.", mic_error_network:"Voice input needs a connection to its speech service. Reconnect, then try again, or type your message instead.", mic_error_language:"Voice input does not work in this language yet, even though the rest of this screen does. Type your message instead, or switch language and try the microphone again.", mic_error_service:"Voice input is not allowed by this browser or device, even though your microphone permission is on. Type your message instead.", mic_error_aborted:"Voice input stopped before anything was written. Tap the microphone to try again, or type your message instead.", mic_no_speech:"Nothing was heard. Check that your microphone is not muted and is the one selected, move a little closer, and try again, or type your message instead.", mic_listening:"Listening. Speak now.", mic_unsupported:"Voice input is not available in this browser. Type your message instead.", mic_ready:"Stopped. Your words are in the box. Check them, fix anything that looks wrong, then tap Send message. Nothing was sent yet.", mic_prompt:"Your browser is asking about the microphone. Tap Allow, then speak.", mic_error:"Voice input did not start. Check your microphone permission in your browser or Discord settings, or type your message instead.", mic_error_grammar:"Voice input could not process that phrasing. Try a shorter sentence, or type your message instead.", mic_error_unknown:"Voice input did not start. Tap the microphone to try again, or type your message instead.",
-  working_resumed_checking:"Welcome back. Nara is still working on the reply to your message above, and she is checking on it again now. The time you were away does not count toward the wait, your message is still here, and you do not need to do anything.", chat_background_note:"You can open another tab or minimise Discord now. Your message stays in the chat above. Come back to this tab to see the reply here: if you stop waiting, a finished reply will not appear here.", create_background_note:"You can open another tab now. This creation keeps running, and the finished result will be saved in your Library.",
+  working_resumed_checking:"Welcome back. Nara is still working on the reply to your message above, and she is checking on it again now. The time you were away does not count toward the wait, your message is still here, and you do not need to do anything.", working_resumed_create:"Welcome back. Nara is still working on your {kind} from your description, and she is checking on it again now. You do not need to do anything. The finished result will be saved in your Library.", chat_background_note:"You can open another tab or minimise Discord now. Your message stays in the chat above. Come back to this tab to see the reply here: if you stop waiting, a finished reply will not appear here.", create_background_note:"You can open another tab now. This creation keeps running, and the finished result will be saved in your Library.",
   tab_home:"Home", hub_enter:"Enter", hub_open:"Open {screen}",
   hub_chat_sub:"Talk with Nara, she remembers you",
   hub_create_sub:"Images, 3D models and voice",
@@ -1415,7 +1418,7 @@ function recoveryWait(rec){
   const kind = rec.kind || "";
   const ctx = rec.ctx || {};
   if(kind === "chat") return {tab: "chat", noteId: "chatstatus", working: tx("chat_thinking") + " " + tx("chat_wait_note"), stuck: tx("job_timeout"), stopped: tx("chat_stopped")};
-  if(kind === "image" || kind === "audio" || kind === "model3d") return {tab: "create", noteId: "createstatus", working: tx("create_working_" + kind) + " " + tx("create_wait_note_" + kind), stuck: tx("job_timeout_create"), stopped: tx("create_stopped")};
+  if(kind === "image" || kind === "audio" || kind === "model3d") return {tab: "create", noteId: "createstatus", working: tx("create_working_" + kind) + " " + tx("create_wait_note_" + kind), stuck: tx("job_timeout_create"), stopped: tx("create_stopped"), resumed: tx("working_resumed_create", {kind: tx(createKindLabelKey(kind))})};
   if(kind === "slots") return {tab: "casino", noteId: "slotsnote", working: tx("casino_spinning") + (ctx.bet !== undefined ? " " + tx("casino_bet_option", {n: fmtNum(ctx.bet)}) : ""), stuck: tx("job_timeout_slots"), stopped: tx("slots_stopped"), waitKey: "slots_wait_note", resumed: ctx.bet !== undefined ? tx("working_resumed_slots", {stake: fmtNum(ctx.bet)}) : ""};
   if(kind === "arena_join") return {tab: "casino", noteId: "arenanote", working: (ctx.pick !== undefined && ctx.stake !== undefined) ? tx("arena_joined", {pick: ctx.pick, stake: fmtNum(ctx.stake)}) : tx("loading_casino"), stuck: tx("job_timeout_arena"), stopped: tx("arena_stopped"), waitKey: "arena_wait_note"};
   if(kind === "claim") return {tab: "", noteId: "homenote", working: tx("claim_working"), stuck: tx("job_timeout_claim"), stopped: tx("claim_stopped"), waitKey: "claim_wait_note"};
@@ -1662,6 +1665,9 @@ function stuckNote(noteId, msg, cancelLabel, retryLabel, noteKind, workingMsg){
    it as Not sent with a Send again path, Create treats it with the
    existing create_stopped copy (the creation may still finish and
    appear in Library). */
+function createKindLabelKey(kind){
+  return kind === "audio" ? "create_audio" : kind === "model3d" ? "create_3d" : "create_image";
+}
 function armWaitStop(noteId, msg, opts){
   const token = {stopped: false};
   const n = document.getElementById(noteId);
@@ -1745,7 +1751,7 @@ function showResumeBar(noteId, entry){
   document.getElementById("resumebartext").textContent = entry.resumed;
   document.getElementById("resumebarbtn").textContent =
     tx("hub_open", {screen: tx(BACK_TITLES[panel] || "tab_home")});
-  document.getElementById("resumebardismiss").textContent = tx("close");
+  document.getElementById("resumebardismiss").textContent = tx("resumebar_dismiss");
   resumeBarNoteId = noteId;
   bar.hidden = false;
   if(resumeBarTimer) clearInterval(resumeBarTimer);
@@ -2174,19 +2180,19 @@ function addDownload(url, filename){
    invalidates the profile and library caches, but the libLoaded flag
    itself is not reset by onGenerate, so without this the Me panel
    could show the pre-creation list. */
-function addLibraryButton(){
+function addLibraryButton(kindKey){
   const btn = document.createElement("button");
   btn.type = "button";
   btn.className = "primary wide";
-  btn.textContent = tx("library_view");
+  btn.textContent = kindKey ? tx("library_view_named", {kind: tx(kindKey)}) : tx("library_view");
   btn.addEventListener("click", () => { libLoaded = false; showTab("me"); });
   document.getElementById("result").appendChild(btn);
 }
-function addCreateAnotherButton(){
+function addCreateAnotherButton(kindKey){
   const btn = document.createElement("button");
   btn.type = "button";
   btn.className = "chipbtn";
-  btn.textContent = tx("create_another");
+  btn.textContent = kindKey ? tx("create_another_named", {kind: tx(kindKey)}) : tx("create_another");
   btn.addEventListener("click", () => {
     lastCreateDoneKey = null;
     clearResult();
@@ -2312,8 +2318,8 @@ function renderCreateResult(kind, result){
     show3D(view, url);
     addDownload(url, creationFilename("model", "glb"));
   }
-  addLibraryButton();
-  addCreateAnotherButton();
+  addLibraryButton(kindKey);
+  addCreateAnotherButton(kindKey);
   try{ title.focus({preventScroll:true}); }catch(e){ try{ title.focus(); }catch(e2){} }
   try{ box.scrollIntoView({block:"nearest"}); }catch(e){}
 }
@@ -2458,14 +2464,14 @@ async function onGenerate(){
   setNote("createstatus", "working", tx("create_working_" + kind)); showCreateBar(kind);
   const payload = (kind === "audio") ? {text: prompt} : {prompt};
   let stoppedWaiting = false;
-  let stop = armWaitStop("createstatus", tx("create_working_" + kind));
+  let stop = armWaitStop("createstatus", tx("create_working_" + kind), {resumed: tx("working_resumed_create", {kind: tx(createKindLabelKey(kind))})});
   try{
     const result = await runJob(kind, payload, () => seq === createSeq && !stop.stopped, async () => {
       if(seq !== createSeq) return false;
       hideCreateBar();
       const keep = await stuckNote("createstatus", tx("job_timeout_create"), tx("chat_cancel"), tx("retry_wait"), "", tx("create_working_" + kind));
       if(!keep) stoppedWaiting = true;
-      if(keep && seq === createSeq){ showCreateBar(kind); stop = armWaitStop("createstatus", tx("create_working_" + kind)); }
+      if(keep && seq === createSeq){ showCreateBar(kind); stop = armWaitStop("createstatus", tx("create_working_" + kind), {resumed: tx("working_resumed_create", {kind: tx(createKindLabelKey(kind))})}); }
       return keep;
     });
     if(seq !== createSeq) return;
