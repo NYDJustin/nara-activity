@@ -65,7 +65,7 @@
     background-position:center 30%; background-size:cover; background-repeat:no-repeat;
     min-height:112px;
   }
-  .hero::after{content:""; position:absolute; left:0; right:0; bottom:0; height:90px; background:radial-gradient(440px 190px at 10% 100%, rgba(6,6,10,.78), rgba(6,6,10,0) 72%), linear-gradient(180deg, rgba(11,14,19,0), var(--bg)); pointer-events:none; z-index:1}
+  .hero::after{content:""; position:absolute; left:0; right:0; bottom:0; height:170px; background:linear-gradient(180deg, rgba(6,6,10,0) 0, rgba(6,6,10,.88) 34%, rgba(6,6,10,.96) 72%, var(--bg) 100%); pointer-events:none; z-index:1}
   .hero::before{content:""; position:absolute; inset:0; background:url('hero-nara.jpg') 72% 30%/cover no-repeat; animation:heroDrift 26s ease-in-out infinite alternate; z-index:0}
   @keyframes heroDrift{from{transform:scale(1) translateY(0)}to{transform:scale(1.09) translateY(-8px)}}
   .hero .spark{position:absolute; width:5px; height:5px; border-radius:50%; background:#ffe9a8; box-shadow:0 0 8px 2px rgba(255,220,140,.75); opacity:0; animation:twinkle var(--d,3s) ease-in-out var(--dl,0s) infinite; z-index:1; pointer-events:none}
@@ -91,7 +91,7 @@
   ul.feats li{
     background:rgba(255,255,255,.03); border:1px solid var(--border);
     border-radius:12px; padding:11px 12px; margin:0; font-size:15.5px; line-height:1.4;
-    display:flex; align-items:flex-start; gap:10px; min-height:52px; text-wrap:balance;
+    display:flex; align-items:center; gap:10px; min-height:52px; text-wrap:balance;
   }
   ul.feats li::before{
     counter-increment:feat; content:counter(feat, decimal-leading-zero);
@@ -332,7 +332,7 @@
   .modecard.wide{grid-column:1/-1}
   #card-chat{min-height:224px}
   #card-create{min-height:176px}
-  .modecard .shade{position:absolute; inset:0; background:linear-gradient(0deg, rgba(6,6,10,.96) 0, rgba(6,6,10,.88) 38%, rgba(6,6,10,.35) 68%, rgba(6,6,10,.08) 88%)}
+  .modecard .shade{position:absolute; inset:0; background:linear-gradient(0deg, rgba(6,6,10,.96) 0, rgba(6,6,10,.90) 55%, rgba(6,6,10,.45) 80%, rgba(6,6,10,.10) 100%)}
   .modecard .mc{position:absolute; left:0; right:0; bottom:0; display:block; padding:14px 16px}
   .modecard .num{display:block; color:var(--accent); font-family:var(--font-disp); font-weight:700; font-size:14px; letter-spacing:.18em}
   .modecard .ttl{display:block; font-family:var(--font-disp); text-transform:uppercase; font-size:25px; line-height:1.15; font-weight:600; letter-spacing:.03em; margin:2px 0 1px; text-shadow:0 2px 10px rgba(0,0,0,.6)}
@@ -345,9 +345,9 @@
   .modecard.wide .enter,.modecard.wide .soonpill{bottom:auto; top:12px}
   .modecard .soonpill{max-width:calc(100% - 28px); overflow:hidden; text-overflow:ellipsis; box-sizing:border-box; white-space:nowrap; position:absolute; bottom:14px; inset-inline-end:14px; background:rgba(10,11,16,.94); color:var(--accent2); border:1px solid var(--accent); padding:10px 12px; font-size:15px; line-height:1.2; font-weight:700; clip-path:polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%)}
   .modecard.soon{cursor:default; box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
-  .modecard.soon .shade{background:linear-gradient(0deg, rgba(6,6,10,.88) 6%, rgba(6,6,10,.55) 52%, rgba(6,6,10,.18) 82%); backdrop-filter:saturate(.45) brightness(.92); -webkit-backdrop-filter:saturate(.45) brightness(.92)}
+  .modecard.soon .shade{background:linear-gradient(0deg, rgba(6,6,10,.96) 0, rgba(6,6,10,.90) 55%, rgba(6,6,10,.45) 80%, rgba(6,6,10,.10) 100%); backdrop-filter:saturate(.45) brightness(.92); -webkit-backdrop-filter:saturate(.45) brightness(.92)}
   .modecard.soon .num{color:var(--muted)}
-  .modecard.soon .ttl{opacity:.85}
+  .modecard.soon .ttl{opacity:1}
   .modecard.soon .sub{color:#eef2f8}
   .modecard.soon .soonpill{top:12px; bottom:auto; padding:10px 10px; font-size:15px; line-height:1.2; background:rgba(10,11,16,.92); color:var(--text); border-color:rgba(255,255,255,.35)}
   /* Soon lock joins the round 72 icon set: same 24 grid, stroke 2, round caps, drawn as a mask so its paint follows the pill state instead of the platform emoji font, whose lock renders in a different style and colour on every platform. */
@@ -707,7 +707,7 @@
   .row input:focus-visible,select.langsel:focus-visible{outline:2px solid var(--accent2); outline-offset:1px; border-color:var(--accent2)}
   /* The select is clipped to a diagonal polygon, so the rectangular outline above would disagree with its cut corners; it takes the same inset ring as the other clipped controls instead. */
   select.langsel:focus-visible{outline:none; box-shadow:inset 0 0 0 2px var(--accent2), inset 0 0 0 4px rgba(11,14,19,.85)}
-  [dir="rtl"] .hero::after{background:radial-gradient(440px 190px at 90% 100%, rgba(6,6,10,.78), rgba(6,6,10,0) 72%), linear-gradient(180deg, rgba(11,14,19,0), var(--bg))}
+  [dir="rtl"] .hero::after{background:linear-gradient(180deg, rgba(6,6,10,0) 0, rgba(6,6,10,.88) 34%, rgba(6,6,10,.96) 72%, var(--bg) 100%)}
   [dir="rtl"] .modecard,[dir="rtl"] .libtile{text-align:right}
   [dir="rtl"] .libtile::after{right:auto; left:11px}
   [dir="rtl"] .msg.nara{margin-left:0; margin-right:40px}
@@ -1178,7 +1178,7 @@ const LANG_NAMES = {
 // English fallback copy for the v2 keys, used only if strings.json does not carry them yet.
 const FALLBACK_EN = {
   tab_chat:"Chat", tab_create:"Create", tab_me:"Me",
-  chat_placeholder:"Talk to Nara...", chat_input_label:"Your message to Nara", chat_send:"Send message",
+  chat_placeholder:"Talk to Nara...", chat_input_label:"Your message to Nara", chat_send:"Send message", chat_send_with_image:"Send message with image", sent_image_caption:"Image you sent",
   attach_image_caption:"Attach image", voice_input_caption:"Voice input", chat_placeholder_example:"Example: \"Tell me a short fun fact about the Moon\"",
   chat_thinking:"Nara is thinking...",
   chat_error:"Nara could not reply to that message. Your message is still in the chat above. Tap Send again to resend it.",
@@ -1350,7 +1350,7 @@ function applyStrings(){
   document.getElementById("langsel2").setAttribute("aria-labelledby", "setlanglabel");
   renderLibCount();
   document.getElementById("chatinput").placeholder = chatPlaceholderText();
-  document.getElementById("chatsend").textContent = tx("chat_send");
+  updateSendLabel();
   document.getElementById("memorynote").textContent = tx("memory_privacy_note");
   document.getElementById("chatemptytitle").textContent = tx("chat_empty_title");
   document.getElementById("chatemptytext").textContent = tx("chat_empty");
@@ -2234,6 +2234,14 @@ function chatLock(v){
      box, where it could go out later as an unintended second send. */
   for(const sb of document.querySelectorAll(".starterbtn")) sb.disabled = v;
 }
+/* The Send button names the action it will actually take: with an
+   image attached it sends that image too, so its name says so, in
+   the visitor language, and it follows the attachment state and any
+   language change (applyStrings calls this too). */
+function updateSendLabel(){
+  const b = document.getElementById("chatsend");
+  if(b) b.textContent = tx(pendingImg ? "chat_send_with_image" : "chat_send");
+}
 function addMsg(cls, text, imgUrl){
   const list = document.getElementById("chatlist");
   const empty = document.getElementById("chatempty");
@@ -2246,7 +2254,7 @@ function addMsg(cls, text, imgUrl){
   d.textContent = text;
   if(imgUrl){
     const im = document.createElement("img");
-    im.className = "chatimg"; im.src = imgUrl; im.alt = "";
+    im.className = "chatimg"; im.src = imgUrl; im.alt = cls === "me" && imgUrl ? tx("sent_image_caption") : "";
     d.appendChild(im);
   }
   list.appendChild(d);
@@ -2293,6 +2301,7 @@ function clearPendingImg(){
   pendingAttachMeta = null;
   pendingSendMeta = null;
   renderAttachMeta();
+  updateSendLabel();
 }
 /* Attaching an image used to fail silently: a file the browser
    could not decode (a corrupt image, or a format this browser
@@ -3102,7 +3111,11 @@ function renderCreateResult(kind, result){
     const url = URL.createObjectURL(blob);
     const img = document.createElement("img");
     img.src = url;
-    img.alt = tx(kindKey);
+    /* Kind alone is a category, not a description: when the prompt
+       that made this image is still in the box, the alternative is
+       kind plus that prompt, the closest truthful description. */
+    const promptTxt = (document.getElementById("prompt") || {}).value || "";
+    img.alt = promptTxt.trim() ? tx(kindKey) + ": " + promptTxt.trim() : tx(kindKey);
     img.addEventListener("error", () => { setNote("createstatus", "err", tx("create_error")); });
     box.appendChild(img);
     addDownload(url, creationFilename("image", extFromMime(result.mime, "png")));
@@ -3988,7 +4001,10 @@ function renderViewMedia(kind, r){
   if(kind === "image"){
     const url = URL.createObjectURL(b64ToBlob(r.b64, r.mime || "image/png"));
     const img = document.createElement("img");
-    img.src = url; img.alt = "";
+    /* The viewer image is the content of this dialog, not decoration:
+       its alternative is the file title the dialog itself is labelled
+       by, never empty and never just a filename. */
+    img.src = url; img.alt = document.getElementById("lbtitle").textContent || tx("viewer_untitled");
     box.appendChild(img);
     addLbDownload(box, url, r.filename || "nara-image.png");
   }else if(kind === "audio"){
@@ -4613,12 +4629,13 @@ async function init(){
       clearAttachError();
       clearChatEmptyError();
       document.getElementById("attachimg").src = pendingImg;
-      document.getElementById("attachimg").alt = f.name || "";
+      document.getElementById("attachimg").alt = ""; /* filename lives in the visible attachname caption beside the preview; it is not a description of the photo */
       pendingAttachMeta = {size: f.size || 0, type: attachTypeLabel(f)};
       renderAttachMeta();
       const nm = document.getElementById("attachname");
       if(nm) nm.textContent = f.name || "";
       document.getElementById("attachprev").hidden = false;
+      updateSendLabel();
     }catch(err){ showAttachError("attach_error", f.name); }
     finally{
       abtn.disabled = false;
