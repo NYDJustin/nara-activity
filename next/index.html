@@ -423,11 +423,11 @@
   .chipsel{display:flex; gap:8px; flex-wrap:wrap; margin:10px 0}
   .chipbtn{min-height:48px; box-sizing:border-box; padding:8px 14px; border-radius:999px; border:1px solid var(--border); background:var(--surface-alt); color:var(--text); font:inherit; font-weight:700; cursor:pointer}
   .chipbtn.sel{position:relative; background:var(--accent); color:var(--accent-ink); border-color:transparent; font-weight:800; box-shadow:inset 0 0 0 2px var(--accent-ink)}
-  .chipbtn.sel::after{content:""; position:absolute; top:7px; inset-inline-end:9px; width:11px; height:6px; border-left:3.5px solid var(--accent-ink); border-bottom:3.5px solid var(--accent-ink); transform:rotate(-45deg)}
+  .chipbtn.sel::after{content:""; position:absolute; top:50%; transform:translateY(-50%); inset-inline-end:8px; width:20px; height:20px; background:var(--accent-ink); -webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20d%3D%27M5%2013l4%204L19%207%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%2F%3E%3C%2Fsvg%3E"); mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20d%3D%27M5%2013l4%204L19%207%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%2F%3E%3C%2Fsvg%3E"); -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat; -webkit-mask-position:center; mask-position:center; -webkit-mask-size:contain; mask-size:contain}
   .pickrow{display:flex; gap:8px; margin:10px 0}
   .pickbtn{flex:1; min-height:48px; box-sizing:border-box; padding:12px 0; border-radius:12px; border:1px solid var(--border); background:var(--surface-alt); color:var(--text); font:inherit; font-size:18px; font-weight:800; cursor:pointer}
   .pickbtn.sel{position:relative; background:var(--accent); color:var(--accent-ink); border-color:transparent; font-weight:800; box-shadow:inset 0 0 0 2px var(--accent-ink)}
-  .pickbtn.sel::after{content:""; position:absolute; top:7px; inset-inline-end:9px; width:11px; height:6px; border-left:3.5px solid var(--accent-ink); border-bottom:3.5px solid var(--accent-ink); transform:rotate(-45deg)}
+  .pickbtn.sel::after{content:""; position:absolute; top:50%; transform:translateY(-50%); inset-inline-end:8px; width:20px; height:20px; background:var(--accent-ink); -webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20d%3D%27M5%2013l4%204L19%207%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%2F%3E%3C%2Fsvg%3E"); mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20d%3D%27M5%2013l4%204L19%207%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%2F%3E%3C%2Fsvg%3E"); -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat; -webkit-mask-position:center; mask-position:center; -webkit-mask-size:contain; mask-size:contain}
   .plist{margin:8px 0; font-size:14.5px; line-height:1.55}
   .plist div{display:flex; justify-content:space-between; padding:5px 0; border-bottom:1px solid var(--border)}
   .chip.skel{min-width:92px; min-height:30px}
@@ -543,10 +543,10 @@
   .switch{width:64px; height:40px; flex:none; background:#232936; border:1px solid var(--border); border-radius:999px; position:relative; cursor:pointer; padding:0; transition:background-color .15s ease, box-shadow .15s ease}
   .switch::before{content:""; position:absolute; inset:-6px}
   .switch i{position:absolute; top:4px; left:4px; width:32px; height:32px; border-radius:50%; background:#8b93a5; transition:left .18s ease, background .18s ease, transform .1s ease}
-  .switch i::after{content:""; position:absolute; left:11px; top:14px; width:10px; height:3px; border-radius:2px; background:#232936}
+  .switch i::after{content:""; position:absolute; left:6px; top:6px; width:20px; height:20px; border-radius:0; background:#232936; -webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20d%3D%27M5%2012h14%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%2F%3E%3C%2Fsvg%3E"); mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20d%3D%27M5%2012h14%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%2F%3E%3C%2Fsvg%3E"); -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat; -webkit-mask-position:center; mask-position:center; -webkit-mask-size:contain; mask-size:contain}
   .switch.on{background:var(--accent); border-color:var(--accent)}
   .switch.on i{left:28px; background:var(--accent-ink)}
-  .switch.on i::after{left:10px; top:10px; width:10px; height:6px; border-radius:0; background:transparent; border-left:3.5px solid var(--accent2); border-bottom:3.5px solid var(--accent2); transform:rotate(-45deg)}
+  .switch.on i::after{left:6px; top:6px; width:20px; height:20px; border-radius:0; background:var(--accent2); -webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20d%3D%27M5%2013l4%204L19%207%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%2F%3E%3C%2Fsvg%3E"); mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20d%3D%27M5%2013l4%204L19%207%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%2F%3E%3C%2Fsvg%3E"); -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat; -webkit-mask-position:center; mask-position:center; -webkit-mask-size:contain; mask-size:contain}
   body.nomotion *, body.nomotion *::before, body.nomotion *::after{animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important}
   body.nomotion .note.working::after{left:50%; transform:translateX(-50%); width:88px}
   body.nomotion #createbar i{transform:none; width:40%}
@@ -594,6 +594,7 @@
     #card-chat .ttl{font-size:38px}
     ul.feats li{min-height:60px}
     ul.feats{grid-template-columns:repeat(4,1fr)}
+    p.tag{max-width:85ch}
     .machine{max-width:640px; margin-inline:auto}
   }
   @media (max-height:760px){
@@ -742,6 +743,9 @@
     .kindbtn.active::after{background:HighlightText}
     .kindbtn.active:disabled::after{background:GrayText}
     .libtile::after{background:ButtonText}
+    .libtile:disabled::after{background:GrayText}
+    .starterbtn::after{background:ButtonFace; color:ButtonText; border:1px solid ButtonText}
+    .switch i::after{background:ButtonFace}
     .tabbtn.active{border-bottom:2px solid Highlight; color:Highlight}
     .msg.me{border:2px solid Highlight}
     /* The two Chat delivery states built after this forced-colors system (failed in round 62, stopped in round 65) paint their distinction in author colours and a halo: a red fill, solid error border, and red halo for a real failure, a gold fill, dashed gold border, and gold halo for a stopped wait whose outcome is unknown. Forced colors strips all of that at paint time (author colours are replaced from the system palette and box-shadow is forced to none), and the generic own-bubble rule above then gives a failed bubble the exact same solid Highlight border as a normal sent bubble, so failure is carried only by its label text. Each state is remapped to system colours the author names explicitly, which forced colors honours as written: failure takes a solid CanvasText border with its warning disc inverted (CanvasText disc, Canvas mark), and the stopped bubble keeps its one surviving signal, the dashed style, now in explicit Highlight with its question disc in Highlight and HighlightText, so sent, failed, and stopped stay three visibly different shapes in this mode too. */
@@ -764,8 +768,8 @@
     .note.ok:not(:empty)::before{background:Highlight; color:HighlightText}
     .note.err:not(:empty)::before{background:CanvasText; color:Canvas}
     .note.err{border:1px solid CanvasText}
-    .chipbtn.sel::after,.pickbtn.sel::after{border-left-color:HighlightText; border-bottom-color:HighlightText}
-    .switch.on i::after{border-left-color:Highlight; border-bottom-color:Highlight}
+    .chipbtn.sel::after,.pickbtn.sel::after{background:HighlightText}
+    .switch.on i::after{background:HighlightText}
     .row input[aria-invalid="true"]{border:2px solid CanvasText; box-shadow:none}
     .toolbtn.rec{border:2px solid CanvasText; color:CanvasText; box-shadow:none; animation:none}
     .toolbtn.rec::after{color:CanvasText}
@@ -804,12 +808,12 @@
     .libtile:disabled .newbadge{color:GrayText; background:ButtonFace; border:1px solid GrayText}
     .starterbtn:disabled::after{background:ButtonFace; color:GrayText; border:1px solid GrayText}
     .chipbtn.sel:disabled,.pickbtn.sel:disabled,.kindbtn.active:disabled{background:ButtonFace; color:GrayText; border-color:GrayText; box-shadow:none}
-    .chipbtn.sel:disabled::after,.pickbtn.sel:disabled::after{border-left-color:GrayText; border-bottom-color:GrayText}
+    .chipbtn.sel:disabled::after,.pickbtn.sel:disabled::after{background:GrayText}
     .tabbtn.active:disabled{border-bottom-color:GrayText; color:GrayText}
     .switch:disabled i{background:GrayText}
     .switch.on:disabled{border-color:GrayText}
     .switch.on:disabled i{background:GrayText}
-    .switch.on:disabled i::after{border-left-color:GrayText; border-bottom-color:GrayText}
+    .switch.on:disabled i::after{background:ButtonFace}
     a.dllink{color:LinkText; text-decoration:underline}
     ::selection{background:Highlight; color:HighlightText}
     .row input::placeholder{color:GrayText; opacity:1}
@@ -823,7 +827,7 @@
     .modecard:disabled,.libtile:disabled{border:1px dashed rgba(255,255,255,.38); box-shadow:none}
     .modecard:disabled .enter,.starterbtn:disabled::after{background:transparent; color:var(--muted)}
     .switch:disabled i{background:var(--muted)}
-    .switch.on:disabled i::after{border-left-color:var(--muted); border-bottom-color:var(--muted)}
+    .switch.on:disabled i::after{background:var(--bg)}
     ul.feats li,.kindbtn,.msg.nara,ul.lib li{background:rgba(255,255,255,.09)}
     .row input{border-color:rgba(255,255,255,.42)}
     .chip{color:var(--text); border-color:rgba(201,164,92,.75); background:rgba(16,18,26,.92)}
