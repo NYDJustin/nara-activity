@@ -63,7 +63,7 @@
     background-color:var(--surface-alt);
     background-image:linear-gradient(180deg, rgba(11,14,19,.06) 45%, rgba(11,14,19,.55) 100%);
     background-position:center 30%; background-size:cover; background-repeat:no-repeat;
-    min-height:216px;
+    min-height:150px;
   }
   .hero::after{content:""; position:absolute; left:0; right:0; bottom:0; height:90px; background:radial-gradient(440px 190px at 10% 100%, rgba(6,6,10,.78), rgba(6,6,10,0) 72%), linear-gradient(180deg, rgba(11,14,19,0), var(--bg)); pointer-events:none; z-index:1}
   .hero::before{content:""; position:absolute; inset:0; background:url('hero-nara.jpg') 72% 30%/cover no-repeat; animation:heroDrift 26s ease-in-out infinite alternate; z-index:0}
@@ -91,7 +91,7 @@
   ul.feats li{
     background:rgba(255,255,255,.03); border:1px solid var(--border);
     border-radius:12px; padding:11px 12px; margin:0; font-size:15.5px; line-height:1.5;
-    display:flex; align-items:flex-start; gap:10px; min-height:66px; text-wrap:balance;
+    display:flex; align-items:flex-start; gap:10px; min-height:52px; text-wrap:balance;
   }
   ul.feats li::before{
     counter-increment:feat; content:counter(feat, decimal-leading-zero);
@@ -99,20 +99,20 @@
     letter-spacing:.18em; color:var(--accent); flex:none;
   }
   button.hibtn{
-    width:100%; margin-top:22px; padding:15px 18px; font-size:17px; font-weight:700;
+    width:100%; margin-top:16px; padding:15px 18px; font-size:17px; font-weight:700;
     color:var(--accent-ink); background:var(--accent);
     border:none; border-radius:0; clip-path:polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px); cursor:pointer;
   }
   .btnseg{white-space:nowrap}
   button.hibtn:disabled{opacity:.55; cursor:default}
-  .note{margin-top:14px; font-size:14px; line-height:1.5; color:var(--muted); min-height:20px; text-align:center}
+  .note{margin-top:14px; font-size:14px; line-height:1.5; color:#c3cedd; min-height:20px; text-align:center}
   .note.ok{color:var(--ok)} .note.err{color:var(--err)}
   .note.ok,.note.err{font-weight:700}
   .note.ok:not(:empty)::before{content:"\2713"; display:inline-flex; align-items:center; justify-content:center; width:18px; height:18px; margin-inline-end:7px; border-radius:50%; background:var(--ok, #7be3a8); color:var(--accent-ink); font-weight:800; vertical-align:-3px}
   .note.err:not(:empty)::before{content:"!"; display:inline-flex; align-items:center; justify-content:center; width:18px; height:18px; margin-inline-end:7px; border-radius:50%; background:var(--err, #e06c5b); color:#fff; font-weight:800; vertical-align:-3px}
   .note.working{position:relative; color:var(--text); font-size:15px; font-weight:600; padding-bottom:15px}
-  .note.working::before{content:""; position:absolute; left:50%; bottom:3px; width:176px; height:4px; transform:translateX(-50%); background:rgba(227,201,138,.22)}
-  .note.working::after{content:""; position:absolute; left:50%; bottom:3px; width:58px; height:4px; background:var(--accent2, #e3c98a); animation:workingBar 1.1s ease-in-out infinite alternate}
+  .note.working::before{content:""; position:absolute; left:50%; bottom:3px; width:176px; height:4px; border-radius:99px; transform:translateX(-50%); background:rgba(255,255,255,.08)}
+  .note.working::after{content:""; position:absolute; left:50%; bottom:3px; width:58px; height:4px; border-radius:99px; background:var(--accent2, #e3c98a); animation:workingBar 1.1s ease-in-out infinite alternate}
   @keyframes workingBar{from{transform:translateX(-88px)}to{transform:translateX(30px)}}
   .retrybtn{margin-left:10px; min-width:48px; min-height:48px; padding:4px 14px; display:inline-flex; align-items:center; justify-content:center; box-sizing:border-box; border-radius:999px; border:1px solid var(--err); background:transparent; color:var(--err); font-size:13px; cursor:pointer}
   .note.err.withretry,.note.withretry{display:flex; flex-direction:column; align-items:center; gap:12px}
@@ -219,8 +219,8 @@
   audio::-webkit-media-controls-enclosure{border-radius:12px}
   audio::-webkit-media-controls-timeline{background-color:rgba(227,201,138,.55); border-radius:99px}
   audio::-webkit-media-controls-volume-slider{background-color:rgba(227,201,138,.55)}
-  #createbar{height:4px; border-radius:99px; background:rgba(255,255,255,.07); overflow:hidden; margin-top:12px}
-  #createbar i{display:block; height:100%; width:40%; border-radius:99px; background:var(--accent, #c9a45c); animation:barSlide 1.1s ease-in-out infinite}
+  #createbar{height:4px; border-radius:99px; background:rgba(255,255,255,.08); overflow:hidden; margin-top:12px}
+  #createbar i{display:block; height:100%; width:40%; border-radius:99px; background:var(--accent2, #e3c98a); animation:barSlide 1.1s ease-in-out infinite}
   @keyframes barSlide{0%{transform:translateX(-110%)}100%{transform:translateX(280%)}}
   .viewer{
     width:100%; height:320px; border-radius:12px; overflow:hidden;
@@ -390,7 +390,7 @@
   .chip.skel{min-width:92px; min-height:30px}
   .skel{position:relative; overflow:hidden; color:transparent !important; pointer-events:none}
   .skel *{visibility:hidden}
-  .skel::after{content:""; position:absolute; inset:0; background:linear-gradient(100deg, rgba(227,201,138,.04) 30%, rgba(227,201,138,.16) 50%, rgba(227,201,138,.04) 70%); animation:shimmer 1.2s infinite}
+  .skel::after{content:""; position:absolute; inset:0; background:linear-gradient(100deg, rgba(227,201,138,.04) 30%, rgba(227,201,138,.16) 50%, rgba(227,201,138,.04) 70%); animation:shimmer 1.1s infinite}
   @keyframes shimmer{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
   .modecard{animation:cardIn .55s cubic-bezier(.16,1,.3,1) backwards}
   .modecards .modecard:nth-child(1){animation-delay:.05s}
@@ -461,8 +461,8 @@
   #spinbtn, #joinbtn{width:100%}
   .chipbtn{border-radius:0; clip-path:polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px)}
   #castats{display:flex; gap:0; flex-wrap:wrap; background:var(--surface); box-shadow:inset 0 0 0 1px var(--border); clip-path:polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); padding:10px 14px; font-size:14.5px; line-height:1.55; color:var(--text)}
-  .arenabar{height:6px; background:rgba(255,255,255,.08); margin:8px 0 4px; overflow:hidden}
-  .arenabar i{display:block; height:100%; background:linear-gradient(90deg, var(--accent2, #e3c98a), var(--accent, #c9a45c)); transition:width 1s linear; transform-origin:left center}
+  .arenabar{height:6px; border-radius:99px; background:rgba(255,255,255,.08); margin:8px 0 4px; overflow:hidden}
+  .arenabar i{display:block; height:100%; border-radius:99px; background:var(--accent2, #e3c98a); transition:width 1s linear; transform-origin:left center}
   .kindbtn{flex-direction:column; gap:5px; padding:13px 6px 11px; border-radius:0; clip-path:polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); font-size:14px}
   #kind-image::before{content:"\1F5BC"; font-size:25px}
   #kind-model3d::before{content:"\1F9CA"; font-size:25px}
@@ -532,7 +532,7 @@
     .modecard{min-height:200px}
     .modecard .ttl{font-size:30px}
     #card-chat .ttl{font-size:38px}
-    ul.feats li{min-height:84px}
+    ul.feats li{min-height:60px}
     ul.feats{grid-template-columns:repeat(4,1fr)}
     .machine{max-width:640px; margin-inline:auto}
   }
@@ -597,7 +597,7 @@
   @media (max-width:480px){
     .tabs{gap:4px}
     .tabbtn{font-size:13px; letter-spacing:0; padding-left:1px; padding-right:1px}
-    .hero{min-height:168px}
+    .hero{min-height:132px}
     ul.feats li{min-height:58px; padding:9px 12px}
     #panel-chat .row{flex-wrap:wrap}
     #chatinput{order:-1; flex:1 1 100%; min-height:48px}
@@ -659,7 +659,7 @@
   /* Skeleton shimmer is a linear time sweep, so in RTL it mirrors like the Create bar above: same Nara gold and same strength as LTR (.04 to .16), gradient angled the mirrored way, and its own keyframes travelling right to left. Before this the RTL rule kept the LTR travel direction and downgraded the sweep to a weaker white (.03 to .10), so Arabic visitors got a dimmer, wrong-way loading signal than everyone else. */
   [dir="rtl"] .skel::after{background:linear-gradient(260deg, rgba(227,201,138,.04) 30%, rgba(227,201,138,.16) 50%, rgba(227,201,138,.04) 70%); animation-name:shimmerRtl}
   @keyframes shimmerRtl{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
-  [dir="rtl"] .arenabar i{background:linear-gradient(270deg, var(--accent2, #e3c98a), var(--accent, #c9a45c)); transform-origin:right center}
+  [dir="rtl"] .arenabar i{transform-origin:right center}
   [dir="rtl"] .claimcard{background:linear-gradient(240deg, rgba(201,164,92,.16), rgba(201,164,92,.05) 60%)}
   [dir="rtl"] .mestrip{background-image:linear-gradient(270deg, rgba(9,10,15,.9) 25%, rgba(9,10,15,.45)), url('card-library.jpg')}
   @media (forced-colors: active){
@@ -984,17 +984,17 @@ const FALLBACK_EN = {
   create_prompt_placeholder:"Describe what to make...",
   create_image:"Image", create_3d:"3D model", create_audio:"Audio",
   create_generate:"Create", create_working:"Working on it...",
-  create_error:"That did not work. Try again.",
+  create_error:"That creation did not finish on this screen, and its result is not known yet. Your description is still in the box. It may still finish on its own and appear in your Library, so check there before making it again. Making it again uses another one of today's creations. Tap Create again to try again.",
   retry_wait:"Keep waiting for this result", retry_wait_chat:"Keep waiting for this reply", retry_wait_create:"Keep waiting for this creation", retry_wait_claim:"Keep waiting for this claim", retry_wait_slots:"Keep waiting for this spin", retry_wait_arena:"Keep waiting for this arena entry", retry_create:"Create again",
-  create_stopped:"You stopped waiting. Your description is still in the box. This creation may still finish on its own and appear in your Library, so check there before making it again.",
-  create_connection_error:"Nara could not be reached. Your description is still in the box. Check your connection, then tap Create again.",
+  create_stopped:"You stopped waiting. Your description is still in the box. This creation may still finish on its own and appear in your Library, so check there before making it again. Making it again uses another one of today's creations.",
+  create_connection_error:"Nara could not be reached, so this creation's result is not known yet. Your description is still in the box. Check your connection. It may still finish on its own and appear in your Library, so check there before making it again. Making it again uses another one of today's creations.",
   me_language:"Language", me_language_mode:"Language mode: {mode}", me_language_mode_auto:"Language mode: Auto ({name})", me_usage:"Chats today",
   download:"Download", download_named:"Download {name}", library_view:"View in Library", view3d_hint:"Drag to spin, scroll to zoom.",
   create_done_image:"Your image is ready and saved in your Library.", create_done_audio:"Your audio is ready and saved in your Library.", create_done_model3d:"Your 3D model is ready and saved in your Library.", create_another:"Create another", create_another_named:"Create another {kind}", library_view_named:"View your {kind} in the Library", resumebar_dismiss:"Hide this notice", create_generate_desc:"Sends your description to Nara to create. This uses one of today's creations.",
   me_coins:"Coins", me_moonstones:"Moonstones", me_coins_value:"Coins: {n}", me_moonstones_value:"Moonstones: {n}", me_usage_value:"Chats today: {n}",
   me_premium:"Nara Premium member", claim:"Claim daily coins",
   claim_done:"Daily coins claimed", claim_got:"You got", claim_got_amount:"Coins received: {n}", claim_button_amount:"Claim daily coins · {n}", spin_button_amount:"Spin · Bet {n} coins", arena_join_button_detail:"Join · Guess {pick} · {stake} coins",
-  loading:"Loading...", loading_library:"Loading your library...", loading_profile:"Loading your profile...", loading_file:"Opening your file...", loading_casino:"Loading Casino...", claim_working:"Claiming daily coins...", claim_error:"Your daily coins were not claimed. Your coin total is unchanged. Tap Try again to claim them.", create_working_image:"Creating your image...", create_working_audio:"Creating your audio...", create_working_model3d:"Creating your 3D model...", close:"Close",
+  loading:"Loading...", loading_library:"Loading your library...", loading_profile:"Loading your profile...", loading_file:"Opening your file...", loading_casino:"Loading Casino...", claim_working:"Claiming daily coins...", claim_error:"This claim did not finish on this screen, and its result is not known yet. Do not claim again yet. Check your coin balance in the Me panel first: if the daily amount was added, the claim went through.", create_working_image:"Creating your image...", create_working_audio:"Creating your audio...", create_working_model3d:"Creating your 3D model...", close:"Close",
   slots_stopped:"You stopped waiting. This page is no longer waiting for this spin, but the spin may still finish on its own. Waiting again or reloading does not spin again or place a second bet. Check your coin balance in the Casino before spinning again.", arena_stopped:"You stopped waiting. This page is no longer waiting for your arena entry, but your entry may still go through on its own. Waiting again or reloading does not join again or stake more coins. Check the arena in the Casino before joining again.", claim_stopped:"You stopped waiting. This page is no longer waiting for this claim, but the claim may still finish on its own. Waiting again or reloading does not claim a second time. Check your coin balance in the Me panel before claiming again.",
   job_timeout_slots:"Still waiting for this spin. Tap \"Keep waiting for this spin\" to keep waiting for the same spin: waiting more does not spin again or place a second bet. Or tap \"Stop waiting\": the spin may still finish on its own, so check your coin balance in the Casino before spinning again.", job_timeout_arena:"Still waiting for your arena entry. Tap \"Keep waiting for this arena entry\" to keep waiting for the same entry: waiting more does not join again or stake more coins. Or tap \"Stop waiting\": your entry may still go through on its own, so check the arena in the Casino before joining again.", job_timeout_claim:"Still waiting for this claim. Tap \"Keep waiting for this claim\" to keep waiting for the same claim: waiting more does not claim a second time. Or tap \"Stop waiting\": the claim may still finish on its own, so check your coin balance in the Me panel before claiming again.",
   job_recovered_note:"Nara found this unfinished result and is checking it again. This reconnects to the same result: nothing was sent, spun, joined, or claimed a second time.", slots_wait_note:"Your spin is running. The \"Stop waiting\" button only stops this page waiting: the spin may still finish on its own, and stopping does not place a second bet. Check your coin balance in the Casino before spinning again.", arena_wait_note:"Your arena entry is running. The \"Stop waiting\" button only stops this page waiting: your entry may still go through on its own, and stopping does not stake more coins. Check the arena in the Casino before joining again.", claim_wait_note:"Your claim is running. The \"Stop waiting\" button only stops this page waiting: the claim may still finish on its own, and stopping does not claim a second time. Check your coin balance in the Me panel before claiming again.", working_resumed_slots:"Welcome back. This is the spin you started with a {stake} coin bet. Nara is checking that same spin again now, and you do not need to do anything. Waiting here does not spin again or place a second bet. If this check cannot confirm the result, check your coin balance in the Casino before spinning again.", working_resumed_arena:"Welcome back. This is your arena entry for round {n}: {pick} with {stake} coins. The round timer kept running while you were away, so this entry may already be finished. Nara is checking its result now. Waiting here does not join again or stake more coins.", working_resumed_claim:"Welcome back. This is your daily claim of {n} coins. Nara is checking that same claim again now, and you do not need to do anything. Waiting here does not claim a second time. If this check cannot confirm it, check your coin balance in the Me panel before claiming again.", casino_spin_error_unknown:"This spin did not finish on this screen, and its result is not known yet. Your bet may already have been placed, so do not spin again yet. Check your coin balance in the Casino first, and wait for this spin to show a final result there. A lower balance alone does not prove the spin is finished, because the bet is taken before the result is final.", arena_join_error_unknown:"Your arena entry did not finish on this screen, and its result is not known yet. Your stake may already have been taken, so do not join again yet. Check the arena in the Casino first. If your name is in the player list, your entry went through.",
@@ -2438,21 +2438,43 @@ function clearCreateEmptyError(){
    Create again (retry_create). Tapping it resubmits the preserved
    prompt through onGenerate, the same recovery pattern the timeout
    and Library notes already use, instead of text-only advice. */
-function createFailNote(msg){
+function createFailNote(msg, kindKey){
   const n = document.getElementById("createstatus");
   if(!n) return;
   n.className = "note err withretry";
   n.textContent = "";
   const span = document.createElement("span");
   span.textContent = msg;
+  span.tabIndex = -1;
+  /* The failure text itself advises checking the Library before
+     making the creation again, because making it again spends
+     another of today's creations and the first attempt may still
+     finish on its own. Until this round the note offered only the
+     costly action and even moved focus onto it, so the advised
+     safe recovery existed as words but not as a control. The
+     Library button now comes first as the primary action; Create again
+     stays available second for visitors who have checked. */
+  const lib = document.createElement("button");
+  lib.type = "button";
+  lib.className = "primary";
+  lib.textContent = kindKey ? tx("library_view_named", {kind: tx(kindKey)}) : tx("library_view");
+  lib.addEventListener("click", () => { libLoaded = false; showTab("me"); });
   const btn = document.createElement("button");
   btn.type = "button";
   btn.className = "retrybtn";
   btn.textContent = tx("retry_create");
   btn.addEventListener("click", () => { onGenerate(); });
   n.appendChild(span);
+  n.appendChild(lib);
   n.appendChild(btn);
-  try{ btn.focus(); }catch(e){}
+  /* Focus lands on the summary text first, not on a button, so a
+     keyboard or screen reader visitor hears what happened and what
+     it costs before meeting either action, the same attention
+     treatment the success heading already gets. The note is also
+     scrolled into view, because a failure below the fold otherwise
+     shows nothing visible at all. */
+  try{ n.scrollIntoView({block: "nearest"}); }catch(e){}
+  try{ span.focus({preventScroll: true}); }catch(e){ try{ span.focus(); }catch(e2){} }
 }
 let lastCreateDoneKey = null;
 async function onGenerate(){
@@ -2520,8 +2542,8 @@ async function onGenerate(){
       hideCreateBar();
       if(stoppedWaiting) setNote("createstatus", "", tx("create_stopped"));
       else if(isSessionErr(e)) setNote("createstatus", "err", tx("session_error"));
-      else if(msg === "job network") createFailNote(tx("create_connection_error"));
-      else createFailNote(tx("create_error"));
+      else if(msg === "job network") createFailNote(tx("create_connection_error"), kind === "audio" ? "create_audio" : kind === "model3d" ? "create_3d" : "create_image");
+      else createFailNote(tx("create_error"), kind === "audio" ? "create_audio" : kind === "model3d" ? "create_3d" : "create_image");
       if(submittedExample && document.getElementById("prompt").value.trim() === submittedExample)
         showCreateExampleHint(submittedExample);
     }
