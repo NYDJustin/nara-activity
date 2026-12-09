@@ -215,10 +215,18 @@
   .row input::placeholder{color:#9fb0c6; opacity:1; font-style:normal}
   /* One container in every state: the empty text fields used to switch their border to dashed while empty and solid once filled, but dashed is this file's disabled language (the disabled chip, pick, kind, tool, back and tile buttons all go dashed), so the Chat composer and Create prompt, the two fields a first time visitor is invited to type into, read as disabled exactly when they are empty and waiting. Material 3 text fields keep one container outline for the empty and populated states and let colour carry the state change instead, so the border stays solid here too; focus gold and the error outline below still mark focus and invalid, and the placeholder text itself already says the field is empty. */
   .row input{border-style:solid}
+  /* Terminal lock is not the busy lock: while a send is in flight
+     the row fades to .55 and recovers on its own, but a session
+     locked field never recovers in place, so it keeps full opacity,
+     takes the dashed slate border and bright placeholder of the
+     session bubble paint, and its placeholder stays fully legible
+     because that text is the only instruction inside the field. */
+  .row input.sessionlocked{opacity:1; border:2px dashed #aab3c5; background:rgba(139,147,165,.16)}
+  .row input.sessionlocked::placeholder{color:#e6ecf4; opacity:1}
   .row input:focus{border-color:var(--accent)}
   .row input[aria-invalid="true"]{border-color:var(--err); box-shadow:0 0 0 1px var(--err)}
   /* The invalid state was colour alone: a red border and ring on a field whose error note sits elsewhere on the panel, so a visitor who cannot separate the red from the gold focus colour got no second signal inside the field itself. Material 3 text fields strongly recommend an error icon as that second indicator. The invalid field now carries a filled error disc at its inline end with room reserved for it, so typed text never runs under the icon; the disc mirrors in RTL like the select chevron does. */
-  .row input[aria-invalid="true"]{padding-inline-end:40px; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='10' fill='%23e06c5b'/%3E%3Cpath d='M12 7v6M12 16.5v.5' stroke='white' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 12px center; background-size:20px 20px}
+  .row input[aria-invalid="true"]{padding-inline-end:40px; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='10' fill='%23e06c5b'/%3E%3Cpath d='M12 7v6M12 16.5v.5' stroke='white' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 12px center; background-size:20px 20px}
   [dir="rtl"] .row input[aria-invalid="true"]{background-position:left 12px center}
   #createinputerror, #chatinputerror{text-align:start}
   button.primary{
@@ -234,7 +242,7 @@
     border-radius:12px; cursor:pointer;
   }
   .kindbtn.active{position:relative; color:var(--accent-ink); border-color:var(--accent); background:var(--accent); box-shadow:inset 0 0 0 2px var(--accent-ink); font-weight:800}
-  .kindbtn.active::after{content:""; position:absolute; top:8px; inset-inline-end:9px; width:13px; height:7px; border-left:3.5px solid var(--accent-ink); border-bottom:3.5px solid var(--accent-ink); transform:rotate(-45deg)}
+  .kindbtn.active::after{content:""; position:absolute; top:6px; inset-inline-end:8px; width:20px; height:20px; background:var(--accent-ink); -webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20d%3D%27M5%2013l4%204L19%207%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%2F%3E%3C%2Fsvg%3E"); mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20d%3D%27M5%2013l4%204L19%207%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%2F%3E%3C%2Fsvg%3E"); -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat; -webkit-mask-position:center; mask-position:center; -webkit-mask-size:contain; mask-size:contain}
   #result{margin-top:14px}
   #result .rs-title{height:22px; width:55%; border-radius:6px; background:var(--surface-alt); margin:4px 0 12px}
   #result .rs-box{width:100%; border-radius:12px; background:var(--surface-alt); border:1px solid var(--border)}
@@ -474,7 +482,7 @@
   .mestrip img{width:56px; height:56px; border-radius:50%; border:2px solid var(--accent); background:var(--surface-alt); flex:none; object-fit:cover; object-position:50% 30%; display:block}
   .libgrid{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:14px}
   .libempty{align-items:center; justify-content:center; text-align:center; min-height:300px; padding:40px 22px 44px; background:radial-gradient(320px 180px at 50% 28%, rgba(201,164,92,.13), rgba(201,164,92,0) 70%), linear-gradient(160deg, var(--surface-alt), var(--panel2)); box-shadow:inset 0 0 0 1px rgba(201,164,92,.35); clip-path:polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px)}
-  .libempty::before{content:"\1F5BC  \1F9CA  \1F50A"; display:block; width:148px; height:64px; border-radius:999px; background:rgba(201,164,92,.08); box-shadow:inset 0 0 0 1px rgba(201,164,92,.35); font-size:26px; line-height:64px; text-align:center; letter-spacing:.18em; text-indent:.18em; opacity:.9; filter:saturate(.55) sepia(.35)}
+  .libempty::before{content:""; display:block; width:148px; height:64px; border-radius:999px; background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23e3c98a%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Crect%20x%3D%273%27%20y%3D%275%27%20width%3D%2718%27%20height%3D%2714%27%20rx%3D%272%27%2F%3E%3Ccircle%20cx%3D%279%27%20cy%3D%2710%27%20r%3D%271.6%27%2F%3E%3Cpath%20d%3D%27M3%2017l5-5%204%204%203-3%206%206%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"), url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23e3c98a%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M12%203l8%204.5v9L12%2021l-8-4.5v-9L12%203z%27%2F%3E%3Cpath%20d%3D%27M4%207.5l8%204.5%208-4.5%27%2F%3E%3Cpath%20d%3D%27M12%2012v9%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"), url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23e3c98a%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M4%209v6h4l5%204V5L8%209H4z%27%2F%3E%3Cpath%20d%3D%27M16%209a4%204%200%20010%206%27%2F%3E%3Cpath%20d%3D%27M18.5%206.5a8%208%200%20010%2011%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"), linear-gradient(rgba(201,164,92,.08), rgba(201,164,92,.08)); background-repeat:no-repeat; background-size:32px 32px, 32px 32px, 32px 32px, 100% 100%; background-position:calc(50% - 44px) center, center, calc(50% + 44px) center, center; box-shadow:inset 0 0 0 1px rgba(201,164,92,.35); opacity:.9}
   .libempty span{max-width:60ch; color:var(--text); font-size:16.5px; line-height:1.6; text-wrap:pretty}
   .libempty button.primary{flex:none; padding:14px 24px; font-size:16px; margin-top:6px}
   .libtile{position:relative; min-height:104px; padding:12px; text-align:start; color:var(--text); font:inherit; cursor:pointer; background:linear-gradient(150deg, var(--surface-alt), var(--panel2)); border:none; box-shadow:inset 0 0 0 1px rgba(201,164,92,.3); clip-path:polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px); overflow:hidden; display:flex; flex-direction:column; justify-content:flex-end; gap:2px}
@@ -512,9 +520,12 @@
   .arenabar{height:6px; border-radius:99px; background:rgba(255,255,255,.08); margin:8px 0 4px; overflow:hidden}
   .arenabar i{display:block; height:100%; border-radius:99px; background:var(--accent2, #e3c98a); transition:width 1s linear; transform-origin:left center}
   .kindbtn{flex-direction:column; gap:5px; padding:13px 6px 11px; border-radius:0; clip-path:polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); font-size:14px}
-  #kind-image::before{content:"\1F5BC"; font-size:25px}
-  #kind-model3d::before{content:"\1F9CA"; font-size:25px}
-  #kind-audio::before{content:"\1F50A"; font-size:25px}
+  /* Create kind icons are one drawn set now, not three emoji: emoji are a different icon set on every platform (the 3D cube renders blue on several of them, outside the indigo and gold palette), they cannot take the button's state colours, and their stroke weights and corner logic differ glyph to glyph. Material 3 icon guidance is one consistent visual style throughout a set, a 24dp grid, and a consistent 2dp stroke. The three kinds are therefore drawn once on that grid with the same 2dp round capped stroke and carried as masks, so the paint itself follows the button state from tokens the file already has: accent2 gold at rest, accent ink on the solid gold active button, and the forced colours mapping below. The file already trusts data URL art for its error disc and select chevron; a mask keeps that pattern but lets one drawing serve every state. Set rule for this file, stated once here so later rounds do not drift: functional icons are drawn on the 24 grid at stroke 2 with round caps and joins and radius 2 inside the drawing, displayed at 24 (or the 20, 40 and 48 steps), coloured only from a state token through a mask background or currentColor, and the same category always uses the same drawing on every surface, which is why the Library tile marks and the empty Library medallion below reuse these exact three mask URLs. */
+  #kind-image::before, #kind-model3d::before, #kind-audio::before{content:""; display:block; width:24px; height:24px; margin:0 auto; background:var(--accent2); -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat; -webkit-mask-position:center; mask-position:center; -webkit-mask-size:contain; mask-size:contain}
+  #kind-image::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Crect%20x%3D%273%27%20y%3D%275%27%20width%3D%2718%27%20height%3D%2714%27%20rx%3D%272%27%2F%3E%3Ccircle%20cx%3D%279%27%20cy%3D%2710%27%20r%3D%271.6%27%2F%3E%3Cpath%20d%3D%27M3%2017l5-5%204%204%203-3%206%206%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"); mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Crect%20x%3D%273%27%20y%3D%275%27%20width%3D%2718%27%20height%3D%2714%27%20rx%3D%272%27%2F%3E%3Ccircle%20cx%3D%279%27%20cy%3D%2710%27%20r%3D%271.6%27%2F%3E%3Cpath%20d%3D%27M3%2017l5-5%204%204%203-3%206%206%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E")}
+  #kind-model3d::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M12%203l8%204.5v9L12%2021l-8-4.5v-9L12%203z%27%2F%3E%3Cpath%20d%3D%27M4%207.5l8%204.5%208-4.5%27%2F%3E%3Cpath%20d%3D%27M12%2012v9%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"); mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M12%203l8%204.5v9L12%2021l-8-4.5v-9L12%203z%27%2F%3E%3Cpath%20d%3D%27M4%207.5l8%204.5%208-4.5%27%2F%3E%3Cpath%20d%3D%27M12%2012v9%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E")}
+  #kind-audio::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M4%209v6h4l5%204V5L8%209H4z%27%2F%3E%3Cpath%20d%3D%27M16%209a4%204%200%20010%206%27%2F%3E%3Cpath%20d%3D%27M18.5%206.5a8%208%200%20010%2011%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"); mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M4%209v6h4l5%204V5L8%209H4z%27%2F%3E%3Cpath%20d%3D%27M16%209a4%204%200%20010%206%27%2F%3E%3Cpath%20d%3D%27M18.5%206.5a8%208%200%20010%2011%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E")}
+  #kind-image.active::before, #kind-model3d.active::before, #kind-audio.active::before{background:var(--accent-ink)}
   .msg.nara{margin-left:40px; position:relative}
   .msg.nara::before{content:""; position:absolute; left:-40px; top:2px; width:31px; height:31px; border-radius:50%; background:url('card-chat.jpg') 68% 30%/cover; border:1.5px solid var(--accent)}
   /* Chat images are the one result image surface without the shared frame: the Create result and Library viewer images sit in a panel2 box with a 1px border at radius 12px, while a chat image letterboxed on surface-alt, the exact colour of the Nara bubble it sits in, with no border at all, so a dark or transparent edged image blends into the bubble and its edges disappear. It takes the same frame tokens, panel2 letterbox plus the 1px border token; the radius stays 8px because radius scales with container size and at 230px wide this is the small image of the family, nested inside a 14px bubble corner. */
@@ -539,10 +550,10 @@
   body.nomotion .note.working::after{left:50%; transform:translateX(-50%); width:88px}
   body.nomotion #createbar i{transform:none; width:40%}
   .mestrip{background-image:linear-gradient(90deg, rgba(9,10,15,.9) 25%, rgba(9,10,15,.45)), url('card-library.jpg'); background-size:cover; background-position:center; min-height:98px}
-  .libtile::after{position:absolute; top:8px; right:11px; font-size:29px; opacity:.26; z-index:0}
-  .libtile.k-image::after{content:"\1F5BC"}
-  .libtile.k-model3d::after{content:"\1F9CA"}
-  .libtile.k-audio::after{content:"\1F50A"}
+  .libtile::after{position:absolute; top:8px; right:11px; width:24px; height:24px; opacity:.55; z-index:0; background:var(--accent2); -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat; -webkit-mask-position:center; mask-position:center; -webkit-mask-size:contain; mask-size:contain}
+  .libtile.k-image::after{content:""; -webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Crect%20x%3D%273%27%20y%3D%275%27%20width%3D%2718%27%20height%3D%2714%27%20rx%3D%272%27%2F%3E%3Ccircle%20cx%3D%279%27%20cy%3D%2710%27%20r%3D%271.6%27%2F%3E%3Cpath%20d%3D%27M3%2017l5-5%204%204%203-3%206%206%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"); mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Crect%20x%3D%273%27%20y%3D%275%27%20width%3D%2718%27%20height%3D%2714%27%20rx%3D%272%27%2F%3E%3Ccircle%20cx%3D%279%27%20cy%3D%2710%27%20r%3D%271.6%27%2F%3E%3Cpath%20d%3D%27M3%2017l5-5%204%204%203-3%206%206%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E")}
+  .libtile.k-model3d::after{content:""; -webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M12%203l8%204.5v9L12%2021l-8-4.5v-9L12%203z%27%2F%3E%3Cpath%20d%3D%27M4%207.5l8%204.5%208-4.5%27%2F%3E%3Cpath%20d%3D%27M12%2012v9%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"); mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M12%203l8%204.5v9L12%2021l-8-4.5v-9L12%203z%27%2F%3E%3Cpath%20d%3D%27M4%207.5l8%204.5%208-4.5%27%2F%3E%3Cpath%20d%3D%27M12%2012v9%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E")}
+  .libtile.k-audio::after{content:""; -webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M4%209v6h4l5%204V5L8%209H4z%27%2F%3E%3Cpath%20d%3D%27M16%209a4%204%200%20010%206%27%2F%3E%3Cpath%20d%3D%27M18.5%206.5a8%208%200%20010%2011%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"); mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M4%209v6h4l5%204V5L8%209H4z%27%2F%3E%3Cpath%20d%3D%27M16%209a4%204%200%20010%206%27%2F%3E%3Cpath%20d%3D%27M18.5%206.5a8%208%200%20010%2011%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E")}
   .libtile.hasthumb::after{display:none}
   .lbcard{border-radius:0; clip-path:polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px); box-shadow:inset 0 0 0 1px rgba(201,164,92,.4)}
   #lbtitle{font-family:var(--font-disp); text-transform:uppercase; letter-spacing:.05em; font-size:20px; margin-bottom:10px}
@@ -724,6 +735,12 @@
     #createbar{border:1px solid CanvasText}
     #createbar i{background:Highlight}
     .chipbtn.sel,.pickbtn.sel,.kindbtn.active{background:Highlight; color:HighlightText; border-color:Highlight}
+    #kind-image::before, #kind-model3d::before, #kind-audio::before{background:ButtonText}
+    #kind-image.active::before, #kind-model3d.active::before, #kind-audio.active::before{background:HighlightText}
+    #kind-image:disabled::before, #kind-model3d:disabled::before, #kind-audio:disabled::before{background:GrayText}
+    .kindbtn.active::after{background:HighlightText}
+    .kindbtn.active:disabled::after{background:GrayText}
+    .libtile::after{background:ButtonText}
     .tabbtn.active{border-bottom:2px solid Highlight; color:Highlight}
     .msg.me{border:2px solid Highlight}
     /* The two Chat delivery states built after this forced-colors system (failed in round 62, stopped in round 65) paint their distinction in author colours and a halo: a red fill, solid error border, and red halo for a real failure, a gold fill, dashed gold border, and gold halo for a stopped wait whose outcome is unknown. Forced colors strips all of that at paint time (author colours are replaced from the system palette and box-shadow is forced to none), and the generic own-bubble rule above then gives a failed bubble the exact same solid Highlight border as a normal sent bubble, so failure is carried only by its label text. Each state is remapped to system colours the author names explicitly, which forced colors honours as written: failure takes a solid CanvasText border with its warning disc inverted (CanvasText disc, Canvas mark), and the stopped bubble keeps its one surviving signal, the dashed style, now in explicit Highlight with its question disc in Highlight and HighlightText, so sent, failed, and stopped stay three visibly different shapes in this mode too. */
@@ -746,7 +763,7 @@
     .note.ok:not(:empty)::before{background:Highlight; color:HighlightText}
     .note.err:not(:empty)::before{background:CanvasText; color:Canvas}
     .note.err{border:1px solid CanvasText}
-    .chipbtn.sel::after,.pickbtn.sel::after,.kindbtn.active::after{border-left-color:HighlightText; border-bottom-color:HighlightText}
+    .chipbtn.sel::after,.pickbtn.sel::after{border-left-color:HighlightText; border-bottom-color:HighlightText}
     .switch.on i::after{border-left-color:Highlight; border-bottom-color:Highlight}
     .row input[aria-invalid="true"]{border:2px solid CanvasText; box-shadow:none}
     .toolbtn.rec{border:2px solid CanvasText; color:CanvasText; box-shadow:none; animation:none}
@@ -784,7 +801,7 @@
     .libtile:disabled .newbadge{color:GrayText; background:ButtonFace; border:1px solid GrayText}
     .starterbtn:disabled::after{background:ButtonFace; color:GrayText; border:1px solid GrayText}
     .chipbtn.sel:disabled,.pickbtn.sel:disabled,.kindbtn.active:disabled{background:ButtonFace; color:GrayText; border-color:GrayText; box-shadow:none}
-    .chipbtn.sel:disabled::after,.pickbtn.sel:disabled::after,.kindbtn.active:disabled::after{border-left-color:GrayText; border-bottom-color:GrayText}
+    .chipbtn.sel:disabled::after,.pickbtn.sel:disabled::after{border-left-color:GrayText; border-bottom-color:GrayText}
     .tabbtn.active:disabled{border-bottom-color:GrayText; color:GrayText}
     .switch:disabled i{background:GrayText}
     .switch.on:disabled{border-color:GrayText}
@@ -1012,8 +1029,8 @@
       <div class="note err" id="chatinputerror" role="alert" hidden></div>
       <div id="attachprev" hidden><img id="attachimg" alt="" width="94" height="94" loading="lazy" decoding="async"><button id="attachx" type="button" aria-label="Remove attached image">&#215;</button></div>
       <div class="row">
-        <button class="toolbtn" id="attachbtn" type="button" aria-label="Attach image"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
-        <button class="toolbtn" id="micbtn" type="button" aria-label="Start voice input" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+        <button class="toolbtn" id="attachbtn" type="button" aria-label="Attach image"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+        <button class="toolbtn" id="micbtn" type="button" aria-label="Start voice input" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
         <input id="chatinput" type="text" autocomplete="off" aria-required="true" aria-label="Talk to Nara..." aria-describedby="memorynote" placeholder="Talk to Nara...">
         <button class="primary" id="chatsend" type="button">Send message</button>
       </div>
@@ -1195,6 +1212,22 @@ function setCardPill(id, titleKey){
   el.classList.toggle("long", el.textContent.length > 16);
 }
 function settingsSubText(){ return [tx("me_language"), tx("set_sound"), tx("set_motion")].join(", "); }
+/* The Chat composer has two mutually exclusive states and its
+   placeholder and accessible name must say which one it is in.
+   Material Design text fields: a field should indicate its state,
+   enabled or disabled, with clear label, input and assistive text,
+   and a disabled field is uneditable. When the session is dead the
+   field is locked, so its text is the session reason, not the
+   invitation to type. Every re-render of strings (language change,
+   profile load, auth locale) goes through this one helper, so a
+   re-render can never silently restore the enabled invitation on
+   top of the locked field. typeof guard: applyStrings can run
+   before the sessionDead declaration is evaluated. */
+function chatPlaceholderText(){
+  return (typeof sessionDead !== "undefined" && sessionDead)
+    ? tx("chat_session_tag") + ". " + tx("chat_reopen_tag")
+    : tx("chat_placeholder");
+}
 function applyStrings(){
   document.documentElement.lang = lang;
   document.documentElement.dir = (lang === "ar") ? "rtl" : "ltr";
@@ -1260,10 +1293,10 @@ function applyStrings(){
   updateMicLabel();
   document.getElementById("sw-sound").setAttribute("aria-labelledby", "setsoundlabel");
   document.getElementById("sw-motion").setAttribute("aria-labelledby", "setmotionlabel");
-  document.getElementById("chatinput").setAttribute("aria-label", tx("chat_placeholder"));
+  document.getElementById("chatinput").setAttribute("aria-label", chatPlaceholderText());
   document.getElementById("langsel2").setAttribute("aria-labelledby", "setlanglabel");
   renderLibCount();
-  document.getElementById("chatinput").placeholder = tx("chat_placeholder");
+  document.getElementById("chatinput").placeholder = chatPlaceholderText();
   document.getElementById("chatsend").textContent = tx("chat_send");
   document.getElementById("memorynote").textContent = tx("memory_privacy_note");
   document.getElementById("chatemptytitle").textContent = tx("chat_empty_title");
@@ -1281,6 +1314,22 @@ function applyStrings(){
   document.getElementById("createkinds").setAttribute("aria-label", tx("create_kind_label"));
   document.getElementById("createbar").setAttribute("aria-label", tx("create_working"));
   if(createEmptyErr) document.getElementById("createinputerror").textContent = tx("create_empty_prompt_short");
+  /* The Chat empty error is re-rendered too: without this line a
+     language change left the one visible error on the panel in the
+     previous language while its field stayed aria-invalid. */
+  if(typeof chatEmptyErr !== "undefined" && chatEmptyErr) document.getElementById("chatinputerror").textContent = tx("chat_empty_input");
+  /* Session surfaces were written once, in the language of the
+     moment the session died. A language change re-renders them as
+     well, so the recovery instruction, the bubble tag and the
+     reopen pill all follow the visitor to the new language. */
+  if(typeof sessionDead !== "undefined" && sessionDead){
+    const sn = document.getElementById("chatstatus");
+    if(sn && sn.classList.contains("session")) sn.textContent = tx("session_error");
+    for(const t of document.querySelectorAll(".msg.session .notsent")) t.textContent = tx("chat_session_tag");
+    for(const t of document.querySelectorAll(".msg.session .reopentag")) t.textContent = tx("chat_reopen_tag");
+    const ci = document.getElementById("chatinput");
+    if(ci && !ci.classList.contains("sessionlocked")) ci.classList.add("sessionlocked");
+  }
   updateCreateKindHint();
   document.getElementById("kind-image").textContent = tx("create_image");
   document.getElementById("kind-model3d").textContent = tx("create_3d");
@@ -1556,6 +1605,25 @@ const FAIL_STATES = ["error","failed","failure","cancelled","canceled"];
    caller can show the session copy (close and reopen the Activity)
    instead of a retry button that is guaranteed to fail again. */
 let sessionDead = false;
+/* One owner for the terminal composer state. Every path that
+   learns the session is dead must end in the same place: the
+   placeholder and accessible name state the session reason, the
+   field carries the sessionlocked class so its paint can differ
+   from the temporary busy fade, and the whole row locks. Before
+   this helper the lock lived only inside chatFailNote, so a
+   session that died on another panel, or on the early sendChat
+   branch, or inside a retry, left a live looking composer, and
+   the retry handler could even unlock and focus it again. */
+function lockSessionComposer(){
+  const el = document.getElementById("chatinput");
+  if(el){
+    el.placeholder = chatPlaceholderText();
+    el.setAttribute("aria-label", chatPlaceholderText());
+    el.setAttribute("aria-describedby", "chatstatus");
+    el.classList.add("sessionlocked");
+  }
+  chatLock(true);
+}
 function sessionErr(){
   /* Once any call sees a 401 the token is dead for every surface:
      mark it so later calls short circuit locally instead of each
@@ -1563,6 +1631,7 @@ function sessionErr(){
      arena poll, the one timer that would keep firing requests. */
   sessionDead = true;
   try{ stopArenaPoll(); }catch(e){}
+  try{ lockSessionComposer(); }catch(e){}
   const e = new Error("session expired"); e.code = "session"; return e;
 }
 function isSessionErr(e){ return !!e && e.code === "session"; }
@@ -2285,7 +2354,7 @@ function showChatEmptyError(){
   const inp = document.getElementById("chatinput");
   chatEmptyErr = true;
   inp.setAttribute("aria-invalid", "true");
-  inp.setAttribute("aria-describedby", "chatinputerror");
+  inp.setAttribute("aria-describedby", "memorynote chatinputerror");
   const e = document.getElementById("chatinputerror");
   e.textContent = tx("chat_empty_input");
   e.hidden = false;
@@ -2296,7 +2365,10 @@ function clearChatEmptyError(){
   chatEmptyErr = false;
   const inp = document.getElementById("chatinput");
   inp.removeAttribute("aria-invalid");
-  inp.removeAttribute("aria-describedby");
+  /* Restore the original link instead of removing it: the field
+     started out described by the memory note, and deleting the
+     attribute left it described by nothing after one empty submit. */
+  inp.setAttribute("aria-describedby", "memorynote");
   const e = document.getElementById("chatinputerror");
   e.textContent = "";
   e.hidden = true;
@@ -2314,6 +2386,7 @@ async function sendChat(){
     n.className = "note session";
     n.setAttribute("role", "alert");
     n.textContent = tx("session_error");
+    lockSessionComposer();
     return;
   }
   if(chatBusy) return;
@@ -2412,8 +2485,13 @@ function makeChatRetryBtn(state, bubble, extraClass, labelKey){
     n.setAttribute("role", "status");
     setNote("chatstatus", "working", tx("loading"));
     await deliverChat(state.payload, bubble, state.failures);
-    chatLock(false);
-    document.getElementById("chatinput").focus();
+    /* If this retry is the call that discovered the dead session,
+       chatFailNote locked the composer inside deliverChat; opening
+       it again here would resurrect a terminal field and focus it. */
+    if(!sessionDead){
+      chatLock(false);
+      document.getElementById("chatinput").focus();
+    }
   });
   return btn;
 }
@@ -2514,9 +2592,7 @@ function chatFailNote(payload, bubble, failures, stopped, session){
        also states the reason inline, so the locked input is not a
        grey box without explanation: its placeholder becomes the
        session tag plus the reopen action, both existing keys. */
-    const chatInputEl = document.getElementById("chatinput");
-    if(chatInputEl) chatInputEl.placeholder = tx("chat_session_tag") + ". " + tx("chat_reopen_tag");
-    chatLock(true);
+    lockSessionComposer();
     return;
   }
   const btn = makeChatRetryBtn(chatRetryState(payload, bubble, failures), bubble, "", stopped ? "chat_ask_again_new" : "");
