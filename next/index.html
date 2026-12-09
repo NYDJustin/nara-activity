@@ -345,7 +345,8 @@
   .modecard.soon .ttl{opacity:.85}
   .modecard.soon .sub{color:#eef2f8}
   .modecard.soon .soonpill{top:12px; bottom:auto; padding:5px 10px; font-size:12.5px; background:rgba(10,11,16,.92); color:var(--text); border-color:rgba(255,255,255,.35)}
-  .modecard.soon .soonpill::before{content:"\1F512"; margin-inline-end:6px; font-size:13px}
+  /* Soon lock joins the round 72 icon set: same 24 grid, stroke 2, round caps, drawn as a mask so its paint follows the pill state instead of the platform emoji font, whose lock renders in a different style and colour on every platform. */
+  .modecard.soon .soonpill::before{content:""; display:inline-block; width:20px; height:20px; margin-inline-end:6px; vertical-align:-5px; background:var(--accent2); -webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Crect%20x%3D%275%27%20y%3D%2711%27%20width%3D%2714%27%20height%3D%279%27%20rx%3D%272%27%2F%3E%3Cpath%20d%3D%27M8%2011V7a4%204%200%200%201%208%200v4%27%2F%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2715.5%27%20r%3D%271.5%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"); mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Crect%20x%3D%275%27%20y%3D%2711%27%20width%3D%2714%27%20height%3D%279%27%20rx%3D%272%27%2F%3E%3Cpath%20d%3D%27M8%2011V7a4%204%200%200%201%208%200v4%27%2F%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2715.5%27%20r%3D%271.5%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"); -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat; -webkit-mask-position:center; mask-position:center; -webkit-mask-size:contain; mask-size:contain}
   .modecard.wide .sub{padding-inline-end:118px}
   .claimcard{background:linear-gradient(120deg, rgba(201,164,92,.16), rgba(201,164,92,.05) 60%); border:1px solid rgba(201,164,92,.5); padding:15px 16px; margin:0 0 14px; clip-path:polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px)}
   .claimcard .ct{font-family:var(--font-disp); font-weight:600; letter-spacing:.06em; text-transform:uppercase; font-size:16px}
@@ -783,6 +784,8 @@
     .mestrip img{border:2px solid CanvasText}
     .modecard.soon{border:1px dashed GrayText}
     .modecard.soon .num,.modecard.soon .ttl,.modecard.soon .sub{color:GrayText}
+    .modecard.soon .soonpill{border:1px solid GrayText}
+    .modecard.soon .soonpill::before{background:GrayText}
     .chipbtn,.pickbtn,.starterbtn,.machine,.reel,#attachprev img{clip-path:none}
     .chipbtn,.pickbtn,.starterbtn{border:1px solid ButtonText}
     .reel{border:1px solid CanvasText}
@@ -1142,6 +1145,8 @@ const FALLBACK_EN = {
   chat_placeholder:"Talk to Nara...", chat_send:"Send message",
   chat_thinking:"Nara is thinking...",
   chat_error:"Nara could not reply to that message. Your message is still in the chat above. Tap Send again to resend it.",
+  chat_fallback_reply:"No reply from Nara arrived, so this note is standing in for one. Your message is still in the chat above. Tap Send again to resend it.",
+  chat_low_confidence:"Nara does not have a clear answer to that question yet. Your message is still in the chat above. Add one detail, such as a name, a date, or what you want the answer for, then send it again. Or tap one of the suggestions above to see the kind of question Nara can answer.",
   mic_error:"Voice input did not start. Check your microphone permission in your browser or Discord settings, or type your message instead.",
   memory_privacy_note:"Nara saves facts you share in your chats with her, such as your name and your preferences, and that memory stays private to your conversations with her. She only uses it to continue your conversations. There is no memory off switch in this Activity yet.",
   retry:"Try again", retry_profile:"Load profile again", retry_view:"Open this file again", close_viewer:"Close viewer",
@@ -1318,6 +1323,10 @@ function applyStrings(){
      language change left the one visible error on the panel in the
      previous language while its field stayed aria-invalid. */
   if(typeof chatEmptyErr !== "undefined" && chatEmptyErr) document.getElementById("chatinputerror").textContent = tx("chat_empty_input");
+  /* A fallback bubble is conversation history, not a transient
+     note: a language change re-renders it too, or the one Nara-side
+     item in the list stays in the previous language. */
+  for(const fb of document.querySelectorAll(".msg.fallback")) fb.textContent = tx("chat_fallback_reply");
   /* Session surfaces were written once, in the language of the
      moment the session died. A language change re-renders them as
      well, so the recovery instruction, the bubble tag and the
@@ -2442,6 +2451,7 @@ async function deliverChat(payload, bubble, failures){
         if(tag) tag.remove();
         const rb = bubble.querySelector(".chatretry");
         if(rb) rb.remove();
+        removeChatFallback(bubble);
       }
       addMsg("nara", data.reply);
     }
@@ -2494,6 +2504,39 @@ function makeChatRetryBtn(state, bubble, extraClass, labelKey){
     }
   });
   return btn;
+}
+/* Honest placeholder for a reply that never arrived: Apple HIG
+   feedback guidance puts status feedback in the interface, near the
+   item it describes. Until this round a plain failure lived only in
+   the transient note below the list and a tag inside the visitor own
+   bubble, so the conversation itself dangled with no Nara-side item
+   and, once the note was overwritten, no trace that a reply was ever
+   owed. The fallback bubble is that item: it says plainly that no
+   reply arrived and that this note is standing in for one (it never
+   invents reply content), and its Send again wording matches the
+   retry button the failed bubble already carries. Exactly one per
+   failed bubble, tracked on the bubble itself, removed when a retry
+   finally succeeds, and never added for stopped (a reply may still
+   arrive) or session (there is no Send again) states. */
+function ensureChatFallback(bubble){
+  if(!bubble) return null;
+  let fb = bubble._chatFallback;
+  if(fb && fb.isConnected){ fb.textContent = tx("chat_fallback_reply"); return fb; }
+  fb = addMsg("nara fallback", tx("chat_fallback_reply"));
+  if(fb){
+    fb.setAttribute("data-fallbackreply", "1");
+    /* Announced once, by the role alert note below the list: the
+       list itself is aria-live polite, so an unhidden fallback
+       would make a screen reader hear the same failure twice in
+       different words. Like the thinking bubble, it is visual
+       history, not a second announcement channel. */
+    fb.setAttribute("aria-hidden", "true");
+    bubble._chatFallback = fb;
+  }
+  return fb;
+}
+function removeChatFallback(bubble){
+  if(bubble && bubble._chatFallback){ bubble._chatFallback.remove(); bubble._chatFallback = null; }
 }
 function chatFailNote(payload, bubble, failures, stopped, session){
   failures = failures || 1;
@@ -2566,6 +2609,8 @@ function chatFailNote(payload, bubble, failures, stopped, session){
       chatRetryState(payload, bubble, failures);
     }
     if(bubble.scrollIntoView) bubble.scrollIntoView({block: "nearest"});
+    if(!stopped && !session) ensureChatFallback(bubble);
+    else removeChatFallback(bubble);
   }
   const offline = (typeof navigator !== "undefined" && navigator.onLine === false);
   const msg = session ? tx("session_error") : (stopped ? tx("chat_stopped") : (offline ? tx("offline_error") : (failures >= 2 ? tx("chat_failed_twice") : tx("chat_error"))));
