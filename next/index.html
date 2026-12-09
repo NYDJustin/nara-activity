@@ -147,12 +147,16 @@
   .msg.me.failed .notsent{color:#f2a090; display:flex; align-items:center; gap:6px; margin-top:6px}
   .msg.me.failed .notsent::before{content:"!"; flex:none; display:inline-flex; align-items:center; justify-content:center; width:18px; height:18px; border-radius:50%; background:var(--err); color:#fff; font-size:12px; font-weight:800}
   .msg .notsent{display:block; margin-top:4px; font-size:13px; line-height:1.4; font-weight:700; color:var(--err)}
+  .msg .stoppedtag{display:block; margin-top:4px; font-size:13px; line-height:1.4; font-weight:700; color:var(--accent2)}
+  .msg.me.failed.stopped .stoppedtag{color:var(--accent2); display:flex; align-items:center; gap:6px; margin-top:6px}
+  .msg.me.failed.stopped .stoppedtag::before{content:"?"; flex:none; display:inline-flex; align-items:center; justify-content:center; width:18px; height:18px; border-radius:50%; background:var(--accent2); color:var(--accent-ink); font-size:12px; font-weight:800}
   .msg.me.failed .chatretry{display:block; margin-top:8px}
   /* The retry button inside a failed bubble is the one element its visitor must find and tap, but it inherited the plain var(--err) text and border on a transparent background over the failed fill, the same combination this file already measured below the 4.5 to 1 floor for the not-sent label and lifted to #f2a090. The button now meets the standard its own label set: text and border in #f2a090, bold, a 2px border matching the bubble own failure border (the shared retry pill is border-box with a 48px floor, so the thicker border does not grow it), and a dark translucent backing that lifts the contrast further. Its display returns to the pill inline-flex centering the shared class defines everywhere else, instead of a full width block stretch, and the shared 10px side margin is zeroed so the pill aligns with the label row above it. This rule only paints the in-bubble button; the same action in the note under the list sits on the page surface, where the plain error colour already passes. */
   .msg.me.failed .chatretry{display:inline-flex; margin-top:8px; margin-left:0; margin-inline-start:0; color:#f2a090; border:2px solid #f2a090; font-weight:700; background:rgba(11,14,19,.35)}
   /* Stopped waiting is not a failed send: chatFailNote adds the failed class for the stopped state too, but no not-sent tag (the message did go through, and its own copy says Nara may still finish the reply, it just will not appear here), so the red fill, solid error border, and red halo above claim a certainty the state does not have and make a stopped bubble indistinguishable from a real failure in a scan down the list. Delivery-state systems give every state its own visibly different mark (sending gets a clock, failure gets the error treatment, never the same paint for both). The stopped bubble is selected exactly, a failed bubble carrying no not-sent tag, and repainted as outcome unknown: the gold fill drops to .10, deliberately below the normal own-message .16 so the stopped bubble never shares the exact success paint at scanning distance, the border becomes a 2px dashed gold (dashed reads as provisional where the solid error border reads as final, and the padding compensation from the failed rule already fits the same 2px width), the red halo is replaced by a soft gold one, and a gold question disc in the same 18px disc language as the error disc sits under the text, so the state reads by shape and symbol, not by red alone. No wording is added here: the stopped note under the list already carries the explanation in the visitor language. */
   .msg.me.failed:not(:has(.notsent)){background:rgba(201,164,92,.10); border:2px dashed var(--accent2); box-shadow:0 0 0 3px rgba(227,201,138,.18)}
-  .msg.me.failed:not(:has(.notsent))::after{content:"?"; display:flex; align-items:center; justify-content:center; width:18px; height:18px; margin-top:6px; border-radius:50%; background:var(--accent2); color:var(--accent-ink); font-size:12px; font-weight:800}
+  .msg.me.failed.stopped{background:rgba(201,164,92,.10); border:2px dashed var(--accent2); box-shadow:0 0 0 3px rgba(227,201,138,.18)}
+  .msg.me.failed:not(:has(.notsent)):not(:has(.stoppedtag))::after{content:"?"; display:flex; align-items:center; justify-content:center; width:18px; height:18px; margin-top:6px; border-radius:50%; background:var(--accent2); color:var(--accent-ink); font-size:12px; font-weight:800}
   .chatempty{display:flex; flex-direction:column; gap:10px; align-items:stretch}
   .chatempty[hidden]{display:none}
   #chatlist[hidden]{display:none}
@@ -311,10 +315,11 @@
   #card-chat .ttl{font-size:31px}
   .modecard .sub{display:block; color:#eef2f8; font-size:14.5px; line-height:1.45; text-shadow:0 1px 6px rgba(0,0,0,.85), 0 0 2px rgba(0,0,0,.9)}
   .modecard:not(.wide) .sub{display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
-  .modecard .enter{position:absolute; white-space:nowrap;
-  .modecard .enter.long{font-size:11px; letter-spacing:.06em} bottom:14px; inset-inline-end:14px; background:var(--accent); color:var(--accent-ink); padding:7px 17px 7px 12px; font-family:var(--font-disp); font-size:13px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; clip-path:polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%)}
+  .modecard .enter{position:absolute; white-space:nowrap; max-width:calc(100% - 28px); overflow:hidden; text-overflow:ellipsis; box-sizing:border-box; bottom:14px; inset-inline-end:14px; background:var(--accent); color:var(--accent-ink); padding:7px 17px 7px 12px; font-family:var(--font-disp); font-size:13px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; clip-path:polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%)}
   .modecard:not(.wide) .enter{bottom:auto; top:12px}
-  .modecard .soonpill{position:absolute; bottom:14px; inset-inline-end:14px; background:rgba(10,11,16,.78); color:var(--accent2); border:1px solid var(--accent); padding:6px 12px; font-size:12.5px; font-weight:700; clip-path:polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%)}
+  .modecard .enter.long{font-size:11px; letter-spacing:.06em}
+  .modecard.wide .enter,.modecard.wide .soonpill{bottom:auto; top:12px}
+  .modecard .soonpill{max-width:calc(100% - 28px); overflow:hidden; text-overflow:ellipsis; box-sizing:border-box; white-space:nowrap; position:absolute; bottom:14px; inset-inline-end:14px; background:rgba(10,11,16,.78); color:var(--accent2); border:1px solid var(--accent); padding:6px 12px; font-size:12.5px; font-weight:700; clip-path:polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%)}
   .modecard.soon{cursor:default; box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
   .modecard.soon .shade{background:linear-gradient(0deg, rgba(6,6,10,.88) 6%, rgba(6,6,10,.55) 52%, rgba(6,6,10,.18) 82%); backdrop-filter:saturate(.45) brightness(.92); -webkit-backdrop-filter:saturate(.45) brightness(.92)}
   .modecard.soon .num{color:var(--muted)}
@@ -715,6 +720,8 @@
     .msg.me.failed .notsent::before{background:CanvasText; color:Canvas}
     .msg.me.failed:not(:has(.notsent)){border:2px dashed Highlight}
     .msg.me.failed:not(:has(.notsent))::after{background:Highlight; color:HighlightText}
+    .msg.me.failed.stopped{border:2px dashed Highlight}
+    .msg.me.failed.stopped .stoppedtag::before{background:Highlight; color:HighlightText}
     /* Fresh-eyes follow-through in the same block: every other state or indicator that was painted only with author colours, gradients, opacity, filters, or a halo loses its signal in this mode the same way, so the same explicit system remap is extended to them here. The thinking dots are three radial-gradients (a non-URL background-image, forced to none), so the slot keeps its fixed 32px width and shows three system glyphs instead; the skeleton shimmer is a gradient too, so a skeleton keeps a dashed CanvasText edge as its loading marker. The success and error notes keep their glyphs but their discs are remapped (Highlight for ok, inverted CanvasText for err, matching the failed disc above) and the error note gains the border its colour used to supply. A selected check and the switch-on check are drawn with author-coloured borders on a Highlight ground, so they are redrawn in the ground's own text colour. The invalid input keeps its data-URL icon (URL images survive) and gains a real 2px CanvasText border to replace the halo that is forced to none. The record button and the in-bubble retry keep their shapes in explicit system colours. Casino dimming is neutralised exactly as the reduced-motion block already neutralises it, because state in this mode must not be carried by fading, and a spinning reel takes a dashed Highlight border as its still marker. */
     .msg.thinking::after{content:"\25CF \25CF \25CF"; background:none; width:auto; height:auto; font-size:9px; letter-spacing:2px; color:Highlight; animation:none}
     .skel{border:1px dashed CanvasText}
@@ -1095,7 +1102,7 @@ const FALLBACK_EN = {
   create_first_image:"Create an image", create_first_audio:"Create audio", create_first_model3d:"Create a 3D model",
   library_example_prompt_1:"A cozy cabin under a starry night sky", library_example_prompt_2:"A short, calm melody for relaxing", library_example_prompt_3:"A small lighthouse on a rocky island", create_example_hint:"Edit this example or use it as it is", create_empty_prompt:"Write what you want to make first, or keep the example and tap Create to use it as it is.", create_empty_prompt_short:"Write what you want to make first.", create_use_example:"Use this example", create_use_example_named:"Use this example: {example}", create_kind_label:"Type to create", create_prompt_label:"What to create", create_hint_image:"Describe the scene, the style, and the mood. Add lighting, colors, or a point of view for a closer match.", create_hint_audio:"Describe the sound or melody you want to hear. Add the instruments, tempo, or mood if they matter.", create_hint_model3d:"Describe the object and its shape. Add its size, parts, and material so the form is clear.",
   chat_empty:"No messages yet. Say hi to Nara to start.", chat_empty_input:"Write a message first, or tap one of the suggestions above to send it right away.", retry_send:"Send again", session_error:"Your session has expired. Close this activity and open it again from Discord.", offline_error:"You seem to be offline. What you wrote is still here. Reconnect, then try again.",
-  chat_empty_title:"What can I help you with?", chat_starters_label:"Tap to send one now:", chat_starter_send_note:"Choosing a suggestion sends that message to Nara right away. It does not fill the box for editing.", chat_starter_1_desc:"Sends right away. Nara replies with a short fun fact about the Moon.", chat_starter_2_desc:"Sends right away. Nara makes an image of a starry night in the chat.", chat_starter_3_desc:"Sends right away. Nara starts a word chain game with you.", chat_starter_1:"Tell me a short fun fact about the Moon", chat_starter_2:"Make an image of a starry night", chat_starter_3:"Start a word chain game with me", chat_not_sent:"Not sent", chat_stopped:"You stopped waiting. Nara may still finish this reply, but it will not appear here. Your message is still in the chat above. Send again only if you want to ask a second time.", chat_cancel:"Stop waiting", chat_failed_twice:"Nara still could not reply after another try. Your message is still in the chat above. Check your connection, or try again later.",
+  chat_empty_title:"What can I help you with?", chat_starters_label:"Tap to send one now:", chat_starter_send_note:"Choosing a suggestion sends that message to Nara right away. It does not fill the box for editing.", chat_starter_1_desc:"Sends right away. Nara replies with a short fun fact about the Moon.", chat_starter_2_desc:"Sends right away. Nara makes an image of a starry night in the chat.", chat_starter_3_desc:"Sends right away. Nara starts a word chain game with you.", chat_starter_1:"Tell me a short fun fact about the Moon", chat_starter_2:"Make an image of a starry night", chat_starter_3:"Start a word chain game with me", chat_not_sent:"Not sent", chat_stopped_tag:"Stopped waiting", chat_stopped:"You stopped waiting. Nara may still finish this reply, but it will not appear here. Your message is still in the chat above. Send again only if you want to ask a second time.", chat_cancel:"Stop waiting", chat_failed_twice:"Nara still could not reply after another try. Your message is still in the chat above. Check your connection, or try again later.",
   mic_error_blocked:"Voice input is blocked. Allow microphone access in your browser or Discord settings, then tap the microphone again, or type your message instead.", mic_error_audio:"No microphone could be used. Check that a microphone is connected and not in use by another app, or type your message instead.", mic_error_network:"Voice input needs a connection to its speech service. Reconnect, then try again, or type your message instead.", mic_error_language:"Voice input does not work in this language yet, even though the rest of this screen does. Type your message instead, or switch language and try the microphone again.", mic_error_service:"Voice input is not allowed by this browser or device, even though your microphone permission is on. Type your message instead.", mic_error_aborted:"Voice input stopped before anything was written. Tap the microphone to try again, or type your message instead.", mic_no_speech:"Nothing was heard. Check that your microphone is not muted and is the one selected, move a little closer, and try again, or type your message instead.", mic_listening:"Listening. Speak now.", mic_unsupported:"Voice input is not available in this browser. Type your message instead.", mic_ready:"Stopped. Your words are in the box. Check them, fix anything that looks wrong, then tap Send message. Nothing was sent yet.", mic_prompt:"Your browser is asking about the microphone. Tap Allow, then speak.", mic_error:"Voice input did not start. Check your microphone permission in your browser or Discord settings, or type your message instead.", mic_error_grammar:"Voice input could not process that phrasing. Try a shorter sentence, or type your message instead.", mic_error_unknown:"Voice input did not start. Tap the microphone to try again, or type your message instead.",
   working_resumed_checking:"Welcome back. Nara is still working on the reply to your message above, and she is checking on it again now. The time you were away does not count toward the wait, your message is still here, and you do not need to do anything.", working_resumed_create:"Welcome back. Nara is still working on your {kind} from your description, and she is checking on it again now. You do not need to do anything. The finished result will be saved in your Library.", working_resumed_view:"Welcome back. Nara is checking on your creation again now. The time you were away does not count toward the wait, and you do not need to do anything. Your creation is still saved in your Library.", job_timeout_view:"This opening did not finish in time, so this page is no longer waiting. Nothing is lost: your creation is still saved in your Library. Tap \"Keep waiting for this creation\" to keep waiting for the same creation to open: waiting more does not use any of today's creations. Or tap \"Stop waiting\": you can open this creation again later from your Library.", view_stopped:"You stopped waiting. This page is no longer waiting to open this creation. Your creation is still saved in your Library, and opening it again does not use any of today's creations.", job_expired_note:"This wait has ended and Nara cannot reconnect to it. Nothing here was sent, spun, joined, or claimed a second time. For coins, your balance is the final record: check it in the Casino or the Me panel before trying again.", chat_background_note:"You can open another tab or minimise Discord now. Your message stays in the chat above. Come back to this tab to see the reply here: if you stop waiting, a finished reply will not appear here.", create_background_note:"You can open another tab now. This creation keeps running, and the finished result will be saved in your Library.",
   tab_home:"Home", hub_enter:"Enter", hub_open:"Open {screen}",
@@ -2260,6 +2267,10 @@ async function deliverChat(payload, bubble, failures){
     if(data && data.reply){
       if(bubble){
         bubble.classList.remove("failed");
+        bubble.classList.remove("stopped");
+        bubble.classList.remove("session");
+        const stopTag = bubble.querySelector(".stoppedtag");
+        if(stopTag) stopTag.remove();
         const tag = bubble.querySelector(".notsent");
         if(tag) tag.remove();
         const rb = bubble.querySelector(".chatretry");
@@ -2316,6 +2327,33 @@ function chatFailNote(payload, bubble, failures, stopped, session){
   failures = failures || 1;
   if(bubble){
     bubble.classList.add("failed");
+    if(session) bubble.classList.add("session");
+    else bubble.classList.remove("session");
+    if(stopped){
+      /* Stopped is a positive state of its own, not the absence of a
+         failure tag: the bubble gets the stopped class and its own
+         stoppedtag span carrying chat_stopped_tag, and any stale
+         not-sent tag or in-bubble retry left by an earlier failure of
+         this same bubble is removed, because a bubble that failed,
+         was retried, and then stopped would otherwise keep the red
+         failure children and never match the stopped treatment. */
+      bubble.classList.add("stopped");
+      const staleTag = bubble.querySelector(".notsent");
+      if(staleTag) staleTag.remove();
+      const staleBtn = bubble.querySelector(".chatretry");
+      if(staleBtn) staleBtn.remove();
+      let stopTag = bubble.querySelector(".stoppedtag");
+      if(!stopTag){
+        stopTag = document.createElement("span");
+        stopTag.className = "stoppedtag";
+        bubble.appendChild(stopTag);
+      }
+      stopTag.textContent = tx("chat_stopped_tag");
+    } else {
+      bubble.classList.remove("stopped");
+      const oldStopTag = bubble.querySelector(".stoppedtag");
+      if(oldStopTag) oldStopTag.remove();
+    }
     if(!stopped && !bubble.querySelector(".notsent")){
       const tag = document.createElement("span");
       tag.className = "notsent";
