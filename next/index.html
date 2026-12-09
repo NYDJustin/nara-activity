@@ -710,6 +710,42 @@
     .chipbtn.sel,.pickbtn.sel,.kindbtn.active{background:Highlight; color:HighlightText; border-color:Highlight}
     .tabbtn.active{border-bottom:2px solid Highlight; color:Highlight}
     .msg.me{border:2px solid Highlight}
+    /* The two Chat delivery states built after this forced-colors system (failed in round 62, stopped in round 65) paint their distinction in author colours and a halo: a red fill, solid error border, and red halo for a real failure, a gold fill, dashed gold border, and gold halo for a stopped wait whose outcome is unknown. Forced colors strips all of that at paint time (author colours are replaced from the system palette and box-shadow is forced to none), and the generic own-bubble rule above then gives a failed bubble the exact same solid Highlight border as a normal sent bubble, so failure is carried only by its label text. Each state is remapped to system colours the author names explicitly, which forced colors honours as written: failure takes a solid CanvasText border with its warning disc inverted (CanvasText disc, Canvas mark), and the stopped bubble keeps its one surviving signal, the dashed style, now in explicit Highlight with its question disc in Highlight and HighlightText, so sent, failed, and stopped stay three visibly different shapes in this mode too. */
+    .msg.me.failed{border:2px solid CanvasText}
+    .msg.me.failed .notsent::before{background:CanvasText; color:Canvas}
+    .msg.me.failed:not(:has(.notsent)){border:2px dashed Highlight}
+    .msg.me.failed:not(:has(.notsent))::after{background:Highlight; color:HighlightText}
+    /* Fresh-eyes follow-through in the same block: every other state or indicator that was painted only with author colours, gradients, opacity, filters, or a halo loses its signal in this mode the same way, so the same explicit system remap is extended to them here. The thinking dots are three radial-gradients (a non-URL background-image, forced to none), so the slot keeps its fixed 32px width and shows three system glyphs instead; the skeleton shimmer is a gradient too, so a skeleton keeps a dashed CanvasText edge as its loading marker. The success and error notes keep their glyphs but their discs are remapped (Highlight for ok, inverted CanvasText for err, matching the failed disc above) and the error note gains the border its colour used to supply. A selected check and the switch-on check are drawn with author-coloured borders on a Highlight ground, so they are redrawn in the ground's own text colour. The invalid input keeps its data-URL icon (URL images survive) and gains a real 2px CanvasText border to replace the halo that is forced to none. The record button and the in-bubble retry keep their shapes in explicit system colours. Casino dimming is neutralised exactly as the reduced-motion block already neutralises it, because state in this mode must not be carried by fading, and a spinning reel takes a dashed Highlight border as its still marker. */
+    .msg.thinking::after{content:"\25CF \25CF \25CF"; background:none; width:auto; height:auto; font-size:9px; letter-spacing:2px; color:Highlight; animation:none}
+    .skel{border:1px dashed CanvasText}
+    .skel::after{display:none}
+    .hero .spark{display:none}
+    .note.ok:not(:empty)::before{background:Highlight; color:HighlightText}
+    .note.err:not(:empty)::before{background:CanvasText; color:Canvas}
+    .note.err{border:1px solid CanvasText}
+    .chipbtn.sel::after,.pickbtn.sel::after,.kindbtn.active::after{border-left-color:HighlightText; border-bottom-color:HighlightText}
+    .switch.on i::after{border-left-color:Highlight; border-bottom-color:Highlight}
+    .row input[aria-invalid="true"]{border:2px solid CanvasText; box-shadow:none}
+    .toolbtn.rec{border:2px solid CanvasText; color:CanvasText; box-shadow:none; animation:none}
+    .toolbtn.rec::after{color:CanvasText}
+    .msg.me.failed .chatretry{background:ButtonFace; color:ButtonText; border:2px solid ButtonText}
+    .reels:has(.reel.win) .reel:not(.win){opacity:1; filter:none}
+    .machine:has(.reel.spinning) #paytable{opacity:1}
+    .machine:has(.reel.spinning) #spinbtn{filter:none}
+    .reel.spinning{filter:none; border:2px dashed Highlight}
+    /* Text that sits on a surviving URL photo while its gradient shade and text-shadow are stripped gets the same Canvas backing the mode cards already get: the hero word, the player chip, the Library tile labels, and the Me strip. The locked Soon card borrows the disabled language (dashed GrayText) because it is a div that can never be disabled, so without this it reads as fully available in this mode. The clipped families the first forced-colors pass missed lose their clip so their system borders close on every side. */
+    .heroword{background:Canvas; color:CanvasText; text-shadow:none}
+    .heroword span{color:Highlight; text-shadow:none}
+    .playerchip{background:Canvas; color:CanvasText; border:1px solid CanvasText; clip-path:none; backdrop-filter:none; -webkit-backdrop-filter:none}
+    .libtile .lt,.libtile .lk{background:Canvas}
+    .libtile .newbadge{background:Highlight; color:HighlightText; border:1px solid Highlight}
+    .mestrip{background:Canvas; border:1px solid CanvasText; clip-path:none}
+    .mestrip img{border:2px solid CanvasText}
+    .modecard.soon{border:1px dashed GrayText}
+    .modecard.soon .num,.modecard.soon .ttl,.modecard.soon .sub{color:GrayText}
+    .chipbtn,.pickbtn,.starterbtn,.machine,.reel,#attachprev img{clip-path:none}
+    .chipbtn,.pickbtn,.starterbtn{border:1px solid ButtonText}
+    .reel{border:1px solid CanvasText}
     .switch{border:2px solid ButtonText}
     .switch i{background:ButtonText}
     .switch.on{border-color:Highlight}
@@ -1033,13 +1069,13 @@ const FALLBACK_EN = {
   create_prompt_placeholder:"Describe what to make...",
   create_image:"Image", create_3d:"3D model", create_audio:"Audio",
   create_generate:"Create", create_working:"Working on it...",
-  create_error:"That creation did not finish on this screen, and its result is not known yet. Your description is still in the box. It may still finish on its own and appear in your Library, so check there before making it again. Making it again uses another one of today's creations. Tap Create again to try again.",
+  create_error:"That creation did not finish on this screen, and its result is not known yet. Your description is still in the box. It may still finish on its own and appear in your Library, so check there before making it again. Making it again uses another one of today's creations.",
   retry_wait:"Keep waiting for this result", retry_wait_chat:"Keep waiting for this reply", retry_wait_create:"Keep waiting for this creation", retry_wait_claim:"Keep waiting for this claim", retry_wait_slots:"Keep waiting for this spin", retry_wait_arena:"Keep waiting for this arena entry", retry_wait_view:"Keep waiting for this creation", retry_create:"Create again",
   create_stopped:"You stopped waiting. Your description is still in the box. This creation may still finish on its own and appear in your Library, so check there before making it again. Making it again uses another one of today's creations.",
   create_connection_error:"Nara could not be reached, so this creation's result is not known yet. Your description is still in the box. Check your connection. It may still finish on its own and appear in your Library, so check there before making it again. Making it again uses another one of today's creations.",
   me_language:"Language", me_language_mode:"Language mode: {mode}", me_language_mode_auto:"Language mode: Auto ({name})", me_usage:"Chats today",
   download:"Download", download_named:"Download {name}", library_view:"View in Library", view3d_hint:"Drag to spin, scroll to zoom.",
-  create_done_image:"Your image is ready and saved in your Library.", create_done_audio:"Your audio is ready and saved in your Library.", create_done_model3d:"Your 3D model is ready and saved in your Library.", create_another:"Create another", create_another_named:"Create another {kind}", library_view_named:"View your {kind} in the Library", create_check_library:"Check my Library for this {kind}", create_check_found:"Found in your Library: {title}. You do not need to create this {kind} again.", create_check_not_found:"Not in your Library yet: no {kind} from this description was found. It may still finish on its own, so wait a little, then check again. Creating it again uses another one of today's creations.", create_confirm_cost:"Create this {kind} again? This is a new creation, not a retry of the first one. It uses another one of today's creations. Your description is still in the box above: check it, change it if you need to, then confirm.", create_check_view_found:"View the found {kind}: {title}", create_check_again:"Check my Library again for this {kind}", resumebar_dismiss:"Hide this notice", create_generate_desc:"Sends your description to Nara to create. This uses one of today's creations.",
+  create_done_image:"Your image is ready and saved in your Library.", create_done_audio:"Your audio is ready and saved in your Library.", create_done_model3d:"Your 3D model is ready and saved in your Library.", create_another:"Create another", create_another_named:"Create another {kind}", library_view_named:"View your {kind} in the Library", create_check_library:"Check my Library for this {kind}", create_check_found:"Found in your Library: {title}. You do not need to create this {kind} again.", create_check_not_found:"Not in your Library yet: no {kind} from this description was found. It may still finish on its own, so wait a little, then check again. Creating it again uses another one of today's creations.", create_confirm_cost:"Create this {kind} again? This is a new creation, not a retry of the first one. It uses another one of today's creations. Your description is still in the box above: check it, change it if you need to, then tap the new creation button below.", create_check_view_found:"View the found {kind}: {title}", create_check_again:"Check my Library again for this {kind}", confirm_create_costly:"Create a new {kind}, using 1 more of today's creations", confirm_back_safe:"Go back without creating again", resumebar_dismiss:"Hide this notice", create_generate_desc:"Sends your description to Nara to create. This uses one of today's creations.",
   me_coins:"Coins", me_moonstones:"Moonstones", me_coins_value:"Coins: {n}", me_moonstones_value:"Moonstones: {n}", me_usage_value:"Chats today: {n}",
   me_premium:"Nara Premium member", claim:"Claim daily coins",
   claim_done:"Daily coins claimed", claim_got:"You got", claim_got_amount:"Coins received: {n}", claim_button_amount:"Claim daily coins · {n}", spin_button_amount:"Spin · Bet {n} coins", arena_join_button_detail:"Join · Guess {pick} · {stake} coins",
@@ -2664,6 +2700,7 @@ function findCreatedFile(files, rawKind, promptText){
 function createFailNote(msg, kindKey, promptText){
   const n = document.getElementById("createstatus");
   if(!n) return;
+  n.setAttribute("role", "status");
   const rawKind = kindKey === "create_audio" ? "audio" : kindKey === "create_3d" ? "model3d" : "image";
   const kindName = kindKey ? tx(kindKey) : "";
   n.className = "note err withretry";
@@ -2690,19 +2727,38 @@ function createFailNote(msg, kindKey, promptText){
   function showConfirm(){
     /* The safe option comes first, carries the primary styling, and
        receives focus, so the costly action is never the default a
-       habitual second tap lands on. Its label is the existing Back
-       string, not Stop waiting: nothing is being waited on in this
-       state, and the button only returns to the failure note. The
+       habitual second tap lands on. Its label is confirm_back_safe
+       (Go back without creating again), not a generic Back and not
+       Stop waiting: nothing is being waited on in this state, and
+       the button only returns to the failure note. The confirming
+       button names its cost in its own label
+       (confirm_create_costly, with the kind), instead of repeating
+       the same Create again wording as the button that opened this
+       step, so the choice reads from the buttons alone. The
        confirmation also freezes the failed snapshot: if the visitor
        edited the description box since the failure, the edited text
        is a different creation, so the confirmation is abandoned and
        the failure note returns instead of spending a creation on a
        text that was never confirmed. */
-    const back = makeBtn("primary", tx("a11y_back"), () => { createFailNote(msg, kindKey, promptText); });
-    const confirm = makeBtn("retrybtn", tx("retry_create"), () => {
+    /* The confirmation is a decision, not a status update, so the
+       note raises its role to alert for this step (createFailNote
+       resets it to status when the failure note returns). */
+    n.setAttribute("role", "alert");
+    const back = makeBtn("primary", tx("confirm_back_safe"), () => { createFailNote(msg, kindKey, promptText); });
+    const confirm = makeBtn("retrybtn", tx("confirm_create_costly", {kind: kindName}), () => {
       const box = document.getElementById("prompt");
       const current = box ? String(box.value || "").trim() : "";
-      if(current !== String(promptText || "").trim()){ createFailNote(msg, kindKey, promptText); return; }
+      if(current !== String(promptText || "").trim()){
+        /* The edited text is a different creation than the one this
+           confirmation covered, so nothing is spent. The failure
+           note returns, and focus moves to the box itself: the edit
+           is now the live text, and the visitor can see and act on
+           it there instead of wondering where the step went. */
+        createFailNote(msg, kindKey, promptText);
+        const pb = document.getElementById("prompt");
+        if(pb){ try{ pb.focus({preventScroll: false}); }catch(e){ try{ pb.focus(); }catch(e2){} } }
+        return;
+      }
       onGenerate();
     });
     render(tx("create_confirm_cost", {kind: kindName}), [back, confirm], back);
