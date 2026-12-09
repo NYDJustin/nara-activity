@@ -281,7 +281,9 @@
   .playerchip .pn{font-weight:700; font-size:16px}
   .playerchip .pp{color:var(--accent2); font-size:12.5px; font-weight:700}
   h3{margin:20px 0 4px; font-size:18px; font-family:var(--font-disp); font-weight:600; letter-spacing:.07em; text-transform:uppercase}
-  .bigcoins{font-size:23px; font-weight:600; font-family:var(--font-disp); letter-spacing:.04em; color:var(--accent2); margin-top:4px}
+  .bigcoins{font-size:23px; font-weight:600; font-family:var(--font-disp); letter-spacing:0; color:var(--accent2); margin-top:4px}
+  .chip, .bigcoins, #castats, #paytable, .plist, #arenaplayers, #arenapot, .claimcard, .mestrip .muted, .chipbtn, .pickbtn, .note, .playerchip .pp, .modecard .num{font-variant-numeric:tabular-nums lining-nums}
+  .chipsel .chipbtn{min-width:64px; text-align:center}
   .reels{display:flex; gap:10px; justify-content:center; margin:14px 0 8px}
   .reel{width:74px; height:74px; border-radius:14px; background:var(--surface-alt); border:1px solid var(--border); display:flex; align-items:center; justify-content:center; font-size:38px}
   .reel.spinning{animation:reelshake .5s ease-in-out infinite; filter:blur(1px) saturate(.7) brightness(1.12); background:linear-gradient(180deg, rgba(227,201,138,.14), var(--surface-alt) 45%, rgba(227,201,138,.10))}
@@ -352,7 +354,7 @@
   .machine{background:linear-gradient(180deg, #151927, #0c0f16); box-shadow:inset 0 0 0 1px rgba(201,164,92,.4); clip-path:polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px); padding:18px 16px; margin-top:16px}
   .machine h3{margin-top:0}
   .reel{border-radius:0; clip-path:polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); width:min(88px, 24vw); height:min(88px, 24vw); font-size:min(50px, 11vw)}
-  #paytable{font-size:14.5px; line-height:1.55; color:#c3cedd}
+  #paytable{font-size:14.5px; line-height:1.6; color:#c3cedd; text-align:start; max-width:44ch; margin-inline:auto}
   #spinbtn, #joinbtn{width:100%}
   .chipbtn{border-radius:0; clip-path:polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px)}
   #castats{display:flex; gap:0; flex-wrap:wrap; background:var(--surface); box-shadow:inset 0 0 0 1px var(--border); clip-path:polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); padding:10px 14px; font-size:14.5px; color:var(--text)}
@@ -658,7 +660,8 @@
         <button class="kindbtn" id="kind-audio" type="button" data-kind="audio" aria-pressed="false">Audio</button>
       </div>
       <button class="chipbtn" id="createuseexample" type="button" style="margin-top:8px">Use this example</button>
-      <button class="primary wide" id="generate" type="button">Create from my description</button>
+      <button class="primary wide" id="generate" type="button" aria-describedby="creategendesc">Create from my description</button>
+      <div class="hint" id="creategendesc">Sends your description to Nara to create. This uses one of today's creations.</div>
       <div class="note" id="createstatus" role="status" aria-live="polite"></div>
       <div id="createbar" hidden><i></i></div>
       <div id="result"></div>
@@ -760,6 +763,7 @@ const FALLBACK_EN = {
   create_connection_error:"Nara could not be reached. Your description is still in the box. Check your connection, then tap Create again.",
   me_language:"Language", me_usage:"Chats today",
   download:"Download", library_view:"View in Library", view3d_hint:"Drag to spin, scroll to zoom.",
+  create_done_image:"Your image is ready and saved in your Library.", create_done_audio:"Your audio is ready and saved in your Library.", create_done_model3d:"Your 3D model is ready and saved in your Library.", create_another:"Create another", create_generate_desc:"Sends your description to Nara to create. This uses one of today's creations.",
   me_coins:"Coins", me_moonstones:"Moonstones",
   me_premium:"Nara Premium member", claim:"Claim daily coins",
   claim_done:"Daily coins claimed", claim_got:"You got",
@@ -880,6 +884,7 @@ function applyStrings(){
   document.getElementById("kind-model3d").textContent = tx("create_3d");
   document.getElementById("kind-audio").textContent = tx("create_audio");
   document.getElementById("generate").textContent = tx("create_generate");
+  document.getElementById("creategendesc").textContent = tx("create_generate_desc");
   document.getElementById("lbclose").textContent = tx("close");
   try{ if(claimState) updateClaim(claimState); }catch(e){ }
   try{
@@ -1418,6 +1423,19 @@ function addLibraryButton(){
   btn.addEventListener("click", () => { libLoaded = false; showTab("me"); });
   document.getElementById("result").appendChild(btn);
 }
+function addCreateAnotherButton(){
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "chipbtn";
+  btn.textContent = tx("create_another");
+  btn.addEventListener("click", () => {
+    lastCreateDoneKey = null;
+    clearResult();
+    const p = document.getElementById("prompt");
+    if(p){ try{ p.focus(); }catch(e){} }
+  });
+  document.getElementById("result").appendChild(btn);
+}
 function extFromMime(mime, fallback){
   if(!mime) return fallback;
   const sub = String(mime).split("/")[1] || "";
@@ -1474,9 +1492,11 @@ async function show3D(container, url){
       controls.update();
     }, undefined, () => {
       container.textContent = tx("create_error");
+      setNote("createstatus", "err", tx("create_error"));
     });
   }catch(e){
     container.textContent = tx("create_error");
+    setNote("createstatus", "err", tx("create_error"));
   }
 }
 function renderCreateResult(kind, result){
@@ -1489,13 +1509,15 @@ function renderCreateResult(kind, result){
      label keys, the artefact carries that label as its accessible
      name, and focus plus scroll land on the heading when rendering
      finishes, so success gets the same attention treatment failure
-     already had. A per kind success sentence still needs new strings
-     keys from the language lane (recorded in the wheel log). */
+     already had. The heading itself is the per kind success sentence
+     (create_done_* keys, all 19 languages), so the element focus lands
+     on announces the outcome and the saved Library destination, not
+     just the kind label; the kind label stays as the artefact name. */
   const kindKey = kind === "audio" ? "create_audio" : kind === "model3d" ? "create_3d" : "create_image";
   const title = document.createElement("h3");
   title.id = "resulttitle";
   title.tabIndex = -1;
-  title.textContent = tx(kindKey);
+  title.textContent = tx("create_done_" + kind);
   box.appendChild(title);
   if(kind === "image"){
     const blob = b64ToBlob(result.image_b64, result.mime || "image/png");
@@ -1503,6 +1525,7 @@ function renderCreateResult(kind, result){
     const img = document.createElement("img");
     img.src = url;
     img.alt = tx(kindKey);
+    img.addEventListener("error", () => { setNote("createstatus", "err", tx("create_error")); });
     box.appendChild(img);
     addDownload(url, "nara-image." + extFromMime(result.mime, "png"));
   }else if(kind === "audio"){
@@ -1529,6 +1552,7 @@ function renderCreateResult(kind, result){
     addDownload(url, "nara-model.glb");
   }
   addLibraryButton();
+  addCreateAnotherButton();
   try{ title.focus({preventScroll:true}); }catch(e){ try{ title.focus(); }catch(e2){} }
   try{ box.scrollIntoView({block:"nearest"}); }catch(e){}
 }
@@ -1636,6 +1660,7 @@ function createFailNote(msg){
   n.appendChild(btn);
   try{ btn.focus(); }catch(e){}
 }
+let lastCreateDoneKey = null;
 async function onGenerate(){
   const promptEl = document.getElementById("prompt");
   const prompt = promptEl.value.trim();
@@ -1645,6 +1670,12 @@ async function onGenerate(){
     return;
   }
   if(createBusy) return;
+  if(lastCreateDoneKey === createKind + "\n" + prompt && document.getElementById("result").children.length){
+    setNote("createstatus", "ok", tx("create_done_" + createKind));
+    const t = document.getElementById("resulttitle");
+    if(t){ try{ t.focus({preventScroll:true}); }catch(e){} }
+    return;
+  }
   if(!accessToken){ setNote("createstatus", "err", tx("session_error")); return; }
   clearCreateEmptyError();
   createBusy = true;
@@ -1667,7 +1698,8 @@ async function onGenerate(){
       return keep;
     });
     if(seq !== createSeq) return;
-    setNote("createstatus", "", "");
+    setNote("createstatus", "ok", tx("create_done_" + createKind));
+    lastCreateDoneKey = createKind + "\n" + prompt;
     document.getElementById("createbar").hidden = true;
     renderCreateResult(createKind, result);
     meLoaded = false; homeLoaded = false; profileCache = null; libCache = null;
@@ -2479,6 +2511,7 @@ async function init(){
       const holdsExample = exampleHintText && promptEl && promptEl.value.trim() === exampleHintText;
       if(!holdsExample) hideCreateExampleHint();
       clearCreateEmptyError();
+      lastCreateDoneKey = null;
       createKind = kb.dataset.kind;
       updateCreateKindHint();
       for(const o of document.querySelectorAll(".kindbtn")){
@@ -2487,6 +2520,7 @@ async function init(){
       }
     });
   document.getElementById("prompt").addEventListener("input", (e) => {
+    lastCreateDoneKey = null;
     updateUseExampleBtn();
     if(e.target.value.trim()) clearCreateEmptyError();
     if(!e.target.value.trim()) hideCreateExampleHint();
