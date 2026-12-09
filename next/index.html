@@ -252,7 +252,8 @@
     border-radius:12px; padding:10px 14px; margin:7px 0; font-size:15px;
   }
   p.tag, ul.feats li{text-align:start}
-  #lightbox{position:fixed; inset:0; overscroll-behavior:none; height:100vh; height:100dvh; background:rgba(5,6,9,.74); display:flex; align-items:center; justify-content:center; padding:max(18px, var(--sai-top)) max(18px, var(--sai-right)) max(18px, var(--sai-bottom)) max(18px, var(--sai-left)); z-index:50}
+  /* The lightbox scrim was a flat .74 dim and nothing else: on a page that is already near black, dimming alone barely separates the dialog from the content behind it, so the page stays almost as legible and prominent as the card. Material 3 dialog guidance gives the scrim one job, making the surfaces behind the container less prominent so attention lands on the dialog. The house already uses backdrop blur for exactly this separation on the floating chip and player chip (6px), so the scrim takes a 7px blur, a saturate of .6, and a deeper .85 dim (fresh-eyes review measured the first 3px pass and found the hero text behind still readable word by word, which is exactly what a scrim must prevent): the page behind keeps only its block silhouettes as context and stops competing with the dialog. The prefers-reduced-transparency block below already strips every backdrop filter and makes this background solid, so reduced-transparency visitors keep a flat opaque scrim. */
+  #lightbox{position:fixed; inset:0; overscroll-behavior:none; height:100vh; height:100dvh; background:rgba(5,6,9,.85); backdrop-filter:blur(7px) saturate(.6); -webkit-backdrop-filter:blur(7px) saturate(.6); display:flex; align-items:center; justify-content:center; padding:max(18px, var(--sai-top)) max(18px, var(--sai-right)) max(18px, var(--sai-bottom)) max(18px, var(--sai-left)); z-index:50}
   #lightbox[hidden]{display:none}
   /* Dialog entry: the viewer toggles from display:none, so without a starting style it snaps in at full opacity while every panel eases in with panelIn. The backdrop fades and the card rises a few px from the starting values below; @starting-style supplies the from state for an element with no previous rendered state (MDN). Browsers without it keep the previous instant appearance, and the global reduced-motion rule collapses both transitions. */
   #lightbox{opacity:1; transition:opacity .22s ease-out}
@@ -292,7 +293,8 @@
   #card-chat .ttl{font-size:31px}
   .modecard .sub{display:block; color:#eef2f8; font-size:14.5px; line-height:1.45; text-shadow:0 1px 6px rgba(0,0,0,.85), 0 0 2px rgba(0,0,0,.9)}
   .modecard:not(.wide) .sub{display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
-  .modecard .enter{position:absolute; bottom:14px; inset-inline-end:14px; background:var(--accent); color:var(--accent-ink); padding:7px 17px 7px 12px; font-family:var(--font-disp); font-size:13px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; clip-path:polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%)}
+  .modecard .enter{position:absolute; white-space:nowrap;
+  .modecard .enter.long{font-size:11px; letter-spacing:.06em} bottom:14px; inset-inline-end:14px; background:var(--accent); color:var(--accent-ink); padding:7px 17px 7px 12px; font-family:var(--font-disp); font-size:13px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; clip-path:polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%)}
   .modecard:not(.wide) .enter{bottom:auto; top:12px}
   .modecard .soonpill{position:absolute; bottom:14px; inset-inline-end:14px; background:rgba(10,11,16,.78); color:var(--accent2); border:1px solid var(--accent); padding:6px 12px; font-size:12.5px; font-weight:700; clip-path:polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%)}
   .modecard.soon{cursor:default; box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
@@ -499,7 +501,8 @@
   #chatlist{background:rgba(255,255,255,.02); box-shadow:inset 0 0 0 1px var(--border); padding:12px 10px; min-height:180px}
   #chatlist, .lbcard{background-image:linear-gradient(var(--surface) 30%, rgba(20,24,31,0)), linear-gradient(rgba(20,24,31,0), var(--surface) 70%), radial-gradient(farthest-side at 50% 0, rgba(0,0,0,.85), rgba(0,0,0,0)), radial-gradient(farthest-side at 50% 100%, rgba(0,0,0,.85), rgba(0,0,0,0)); background-repeat:no-repeat; background-position:50% 0, 50% 100%, 50% 0, 50% 100%; background-size:100% 40px, 100% 40px, 100% 16px, 100% 16px; background-attachment:local, local, scroll, scroll; overscroll-behavior:contain; scrollbar-gutter:stable; scrollbar-width:auto; scrollbar-color:rgba(227,201,138,.85) rgba(255,255,255,.10)}
   #chatlist{box-shadow:inset 0 0 0 1px var(--border), inset 0 -18px 18px -12px rgba(227,201,138,.55); scroll-padding-top:12px}
-  .lbcard{box-shadow:inset 0 0 0 1px rgba(201,164,92,.4), inset 0 -14px 14px -14px rgba(227,201,138,.45); scroll-padding-top:12px; scroll-padding-bottom:72px}
+  /* The dialog card shares its surface colour with the ordinary cards behind it, so its only depth cues were the scrim and the inset gold ring: fresh-eyes review found the card edge easy to lose against the page cards, above all at the top where the bright hero sits behind it. It now also carries a real drop shadow (0 24px 60px at .65 black) and the inset ring rises .4 to .55, so the card reads as a raised window even where the scrim blur is not rendered. The card background itself stays var(--surface) on purpose: the scroll fade gradients painted on this same card are keyed to that token, and lifting the background alone would leave the fades visibly mismatched. */
+  .lbcard{box-shadow:0 24px 60px rgba(0,0,0,.65), inset 0 0 0 1px rgba(201,164,92,.55), inset 0 -14px 14px -14px rgba(227,201,138,.45); scroll-padding-top:12px; scroll-padding-bottom:72px}
   #chatlist::-webkit-scrollbar, .lbcard::-webkit-scrollbar{width:14px; height:14px}
   #chatlist::-webkit-scrollbar-track, .lbcard::-webkit-scrollbar-track{background:rgba(255,255,255,.09); border-radius:99px}
   #chatlist::-webkit-scrollbar-thumb, .lbcard::-webkit-scrollbar-thumb{background:rgba(227,201,138,.80); border-radius:99px; border:1px solid rgba(11,14,19,.9); background-clip:padding-box}
@@ -788,28 +791,28 @@
             <span class="num">01</span>
             <span class="ttl" id="cardchat-t"></span>
             <span class="sub" id="cardchat-s"></span>
-          </span><span class="enter" id="cardchat-e"></span>
+          </span><span class="enter" id="cardchat-e">Open Chat</span>
         </button>
         <button class="modecard wide" id="card-create" type="button" style="background-image:url('card-create.jpg')">
           <span class="shade"></span><span class="mc">
             <span class="num">02</span>
             <span class="ttl" id="cardcreate-t"></span>
             <span class="sub" id="cardcreate-s"></span>
-          </span><span class="enter" id="cardcreate-e"></span>
+          </span><span class="enter" id="cardcreate-e">Open Create</span>
         </button>
         <button class="modecard" id="card-casino" type="button" style="background-image:url('card-casino.jpg')">
           <span class="shade"></span><span class="mc">
             <span class="num">03</span>
             <span class="ttl" id="cardcasino-t"></span>
             <span class="sub" id="cardcasino-s"></span>
-          </span><span class="enter" id="cardcasino-e"></span>
+          </span><span class="enter" id="cardcasino-e">Open Casino</span>
         </button>
         <button class="modecard" id="card-lib" type="button" style="background-image:url('card-library.jpg')">
           <span class="shade"></span><span class="mc">
             <span class="num">04</span>
             <span class="ttl" id="cardlib-t"></span>
             <span class="sub" id="cardlib-s"></span>
-          </span><span class="enter" id="cardlib-e"></span>
+          </span><span class="enter" id="cardlib-e">Open Library</span>
         </button>
         <div class="modecard soon wide" style="background-image:url('card-adventure.jpg')">
           <span class="shade"></span><span class="mc">
@@ -822,7 +825,8 @@
           <span class="shade"></span><span class="mc">
             <span class="num">06</span>
             <span class="ttl" id="cardset-t"></span>
-          </span><span class="enter" id="cardset-e"></span>
+            <span class="sub" id="cardset-s"></span>
+          </span><span class="enter" id="cardset-e">Open Settings</span>
         </button>
       </div>
       <div class="langrow">
@@ -1030,6 +1034,12 @@ function tx(k, vars){
   if(vars) for(const name of Object.keys(vars)) out = out.split("{" + name + "}").join(String(vars[name]));
   return out;
 }
+function setCardPill(id, titleKey){
+  const el = document.getElementById(id); if(!el) return;
+  el.textContent = tx("hub_open", {screen: tx(titleKey)});
+  el.classList.toggle("long", el.textContent.length > 16);
+}
+function settingsSubText(){ return [tx("me_language"), tx("set_sound"), tx("set_motion")].join(", "); }
 function applyStrings(){
   document.documentElement.lang = lang;
   document.documentElement.dir = (lang === "ar") ? "rtl" : "ltr";
@@ -1044,14 +1054,14 @@ function applyStrings(){
   document.getElementById("tabbtn-home").textContent = tx("tab_home");
   document.getElementById("cardchat-t").textContent = tx("tab_chat");
   document.getElementById("cardchat-s").textContent = tx("hub_chat_sub");
-  document.getElementById("cardchat-e").textContent = tx("hub_enter");
+  setCardPill("cardchat-e", "tab_chat");
   document.getElementById("cardcreate-t").textContent = tx("tab_create");
   document.getElementById("cardcreate-s").textContent = tx("hub_create_sub");
-  document.getElementById("cardcreate-e").textContent = tx("hub_enter");
+  setCardPill("cardcreate-e", "tab_create");
   document.getElementById("tabbtn-casino").textContent = tx("tab_casino");
   document.getElementById("cardcasino-t").textContent = tx("hub_casino");
   document.getElementById("cardcasino-s").textContent = tx("hub_casino_sub");
-  document.getElementById("cardcasino-e").textContent = tx("hub_enter");
+  setCardPill("cardcasino-e", "hub_casino");
   document.getElementById("slotbetslabel").textContent = tx("casino_bet_label");
   document.getElementById("arenastakeslabel").textContent = tx("arena_stake_label");
   document.getElementById("pickrowlabel").textContent = tx("arena_pick_label");
@@ -1070,20 +1080,24 @@ function applyStrings(){
   document.getElementById("sectitle-casino").textContent = tx("tab_casino");
   document.getElementById("sectitle-lib").textContent = tx("hub_library");
   document.getElementById("cardset-t").textContent = tx("hub_settings");
-  document.getElementById("cardset-e").textContent = tx("hub_enter");
+  document.getElementById("cardset-s").textContent = settingsSubText();
+  setCardPill("cardset-e", "hub_settings");
   document.getElementById("sectitle-set").textContent = tx("hub_settings");
   document.getElementById("setlanglabel").textContent = tx("me_language");
   document.getElementById("setsoundlabel").textContent = tx("set_sound");
   document.getElementById("setmotionlabel").textContent = tx("set_motion");
-  document.getElementById("cardlib-e").textContent = tx("hub_enter");
+  setCardPill("cardlib-e", "hub_library");
   document.getElementById("cardadv-t").textContent = tx("hub_adventure");
   document.getElementById("cardadv-s").textContent = tx("hub_adventure_sub");
   document.getElementById("cardadv-p").textContent = tx("hub_soon");
   document.getElementById("langlabel").textContent = tx("me_language");
   document.getElementById("claimtitle").textContent = tx("claim");
   document.getElementById("tabs").setAttribute("aria-label", tx("tablist_label"));
-  for(const [cardId, titleKey] of [["card-chat", "tab_chat"], ["card-create", "tab_create"], ["card-casino", "hub_casino"], ["card-lib", "hub_library"], ["card-settings", "hub_settings"]])
-    document.getElementById(cardId).setAttribute("aria-label", tx("hub_open", {screen: tx(titleKey)}));
+  const cardSubs = {"card-chat": tx("hub_chat_sub"), "card-create": tx("hub_create_sub"), "card-casino": tx("hub_casino_sub"), "card-lib": (libCount === null ? "" : tx("hub_library_sub", {n: fmtNum(libCount)})), "card-settings": settingsSubText()};
+  for(const [cardId, titleKey] of [["card-chat", "tab_chat"], ["card-create", "tab_create"], ["card-casino", "hub_casino"], ["card-lib", "hub_library"], ["card-settings", "hub_settings"]]){
+    const open = tx("hub_open", {screen: tx(titleKey)}); const sub = cardSubs[cardId];
+    document.getElementById(cardId).setAttribute("aria-label", sub ? open + ": " + sub : open);
+  }
   updateBackLabels();
   document.getElementById("attachx").setAttribute("aria-label", tx("a11y_remove_attachment"));
   document.getElementById("attachbtn").setAttribute("aria-label", tx("a11y_attach_image"));
