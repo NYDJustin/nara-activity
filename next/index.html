@@ -468,7 +468,9 @@
     .reels:has(.reel.win) .reel:not(.win){opacity:1; filter:none}
     .modecard.soon .shade{backdrop-filter:none; -webkit-backdrop-filter:none}
     .modecard.soon .ttl{opacity:1}
+    .toolbtn.rec::before{animation:none; opacity:1}
   }
+  body.nomotion .toolbtn.rec::before{animation:none; opacity:1}
   body.nomotion .reel.spinning{filter:none}
   body.nomotion .machine:has(.reel.spinning) #paytable{opacity:1}
   body.nomotion .machine:has(.reel.spinning) #spinbtn{filter:none}
@@ -540,8 +542,11 @@
   .toolbtn{width:48px; height:48px; flex:none; display:flex; align-items:center; justify-content:center; color:var(--accent2); background:var(--surface); border:1px solid var(--border); cursor:pointer; clip-path:polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px)}
   .toolwrap{display:flex; flex-direction:column; align-items:center; gap:4px; flex:none}
   .toolcap{font-size:13px; line-height:1.25; color:var(--text); text-align:center; max-width:84px}
-  .toolbtn.rec{position:relative; color:#ff8585; border:2px solid #ff8585; box-shadow:inset 0 0 0 1px rgba(11,14,19,.85); animation:claimPulse 1.1s ease-in-out infinite}
-  .toolbtn.rec::after{content:"REC"; position:absolute; left:50%; bottom:2px; transform:translateX(-50%); font-size:10px; font-weight:800; letter-spacing:.08em; line-height:1; color:#ff8585}
+  /* Recording is never carried by colour or by a flashing button: the Monarch RecordingIndicator pattern pairs the word REC with a pulsing dot, keeps the badge itself readable at full strength, and stops the pulse under reduced motion. This button used to pulse its whole brightness through claimPulse, so the microphone icon flickered with the border and the only recording mark was red text. The button and the REC word now stay static at full strength, and the motion moves onto an 8px dot at the left of the word, the pair centred as one 38px badge inside the 48px button, lifted off the bottom border (word bottom 4px, dot bottom 6px) and backed by a red wash fill so the state reads by fill, word, and dot together, not by outline alone. Fresh-eyes review in this same round asked for a separate badge with an elapsed clock, a separate stop button, and a paused state: those are new elements, timing logic, and new strings, so they are recorded in the wheel log as a handoff to the FUNGSI and BAHASA lanes, not built here. */
+  .toolbtn.rec{position:relative; color:#ff8585; border:2px solid #ff8585; background:rgba(224,108,91,.16); box-shadow:inset 0 0 0 1px rgba(11,14,19,.85)}
+  .toolbtn.rec::before{content:""; position:absolute; left:calc(50% - 19px); bottom:6px; width:8px; height:8px; border-radius:50%; background:#ff8585; animation:recPulse 1.2s ease-in-out infinite}
+  @keyframes recPulse{0%,100%{opacity:1}50%{opacity:.3}}
+  .toolbtn.rec::after{content:"REC"; position:absolute; left:50%; bottom:4px; transform:translateX(calc(-50% + 6px)); font-size:11px; font-weight:800; letter-spacing:.08em; line-height:1; color:#ff8585}
   #attachprev{position:relative; margin:10px 0 2px; width:max-content; max-width:240px}
   /* The attachment preview was the one image surface with no frame layer at all: no background token and no stroke, so a dark or transparent edged upload sat undefined on the card, its only boundary the corner cut. It takes the family letterbox token behind the image and an inset stroke in the same border token its sibling image surfaces use; the inset shadow follows the clip-path cut corners where a plain border would be clipped away. */
   #attachprev img{width:94px; height:94px; object-fit:cover; object-position:50% 30%; display:block; background:var(--panel2); box-shadow:inset 0 0 0 1px var(--border); clip-path:polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px)}
@@ -786,6 +791,7 @@
     .switch.on i::after{background:HighlightText}
     .row input[aria-invalid="true"]{border:2px solid CanvasText; box-shadow:none}
     .toolbtn.rec{border:2px solid CanvasText; color:CanvasText; box-shadow:none; animation:none}
+    .toolbtn.rec::before{background:CanvasText; animation:none; opacity:1}
     .toolbtn.rec::after{color:CanvasText}
     .msg.me.failed .chatretry{background:ButtonFace; color:ButtonText; border:2px solid ButtonText}
     .reels:has(.reel.win) .reel:not(.win){opacity:1; filter:none}
@@ -1049,18 +1055,20 @@
       <div id="chatempty" class="note chatempty"><h2 id="chatemptytitle" class="chatemptytitle">What can I help you with?</h2><div id="chatemptytext">No messages yet. Say hi to Nara to start.</div><div id="chatstarters" role="group" aria-labelledby="chatstarterslabel" aria-describedby="chatstartersendnote"><h3 id="chatstarterslabel">Tap to send one now:</h3><button type="button" class="chipbtn starterbtn" data-starter="chat_starter_1" aria-describedby="chatstarterdesc1">Tell me a short fun fact about the Moon</button><span class="sr-only" id="chatstarterdesc1" data-desc="chat_starter_1_desc">Sends right away. Nara replies with a short fun fact about the Moon.</span><button type="button" class="chipbtn starterbtn" data-starter="chat_starter_2" aria-describedby="chatstarterdesc2">Make an image of a starry night</button><span class="sr-only" id="chatstarterdesc2" data-desc="chat_starter_2_desc">Sends right away. Nara makes an image of a starry night in the chat.</span><button type="button" class="chipbtn starterbtn" data-starter="chat_starter_3" aria-describedby="chatstarterdesc3">Start a word chain game with me</button><span class="sr-only" id="chatstarterdesc3" data-desc="chat_starter_3_desc">Sends right away. Nara starts a word chain game with you.</span><div id="chatstartersendnote" class="hint">Choosing a suggestion sends that message to Nara right away. It does not fill the box for editing.</div></div><div id="chatemptycap">Your AI companion for Discord. Chat with me in 19 languages, ask me to create images, audio and 3D models, play games, and I will remember what matters to you, privately in your DMs.</div></div>
       <div id="chatlist" role="log" aria-live="polite" hidden></div>
       <div class="note" id="chatstatus" role="status" aria-live="polite"></div>
-      <div id="attachprev" role="group" aria-labelledby="attachname" aria-describedby="attachsize attachformat attachsentas" hidden><img id="attachimg" alt="" width="94" height="94" loading="lazy" decoding="async"><button id="attachx" type="button" aria-label="Remove attached image">&#215;</button><div id="attachname" style="margin-top:6px; font-size:12px; line-height:1.35; color:var(--muted); max-width:220px; overflow-wrap:anywhere"></div><div id="attachsize" style="margin-top:2px; font-size:12px; line-height:1.35; color:var(--muted); max-width:220px"></div><div id="attachformat" style="margin-top:2px; font-size:12px; line-height:1.35; color:var(--muted); max-width:220px"></div><div id="attachsentas" style="margin-top:4px; font-size:12px; line-height:1.35; color:var(--muted); max-width:220px">Sent as a smaller JPEG. If the image was animated, only its first frame is sent.</div><div class="toolcap" id="attachxcap" style="text-align:start; margin-top:4px">Remove attached image</div></div>
+      <div id="attachprev" role="group" aria-labelledby="attachname" aria-describedby="attachsize attachformat attachsentas" hidden><img id="attachimg" alt="" width="94" height="94" loading="lazy" decoding="async"><button id="attachx" type="button" aria-label="Remove attached image">&#215;</button><div id="attachname" style="margin-top:6px; font-size:12px; line-height:1.35; color:var(--muted); max-width:220px; overflow-wrap:anywhere"></div><div id="attachsize" style="margin-top:2px; font-size:12px; line-height:1.35; color:var(--muted); max-width:220px"></div><div id="attachformat" style="margin-top:2px; font-size:12px; line-height:1.35; color:var(--muted); max-width:220px"></div><div id="attachsentas" style="margin-top:4px; font-size:12px; line-height:1.35; color:var(--muted); max-width:220px">Will be sent as a smaller JPEG. If the image is animated, only its first frame will be sent.</div><div class="toolcap" id="attachxcap" style="text-align:start; margin-top:4px">Remove attached image</div></div>
       <label class="createlabel" id="chatinputlabel" for="chatinput">Your message to Nara</label>
+      <div class="hint" id="attachhint" style="text-align:start">Images: PNG, JPEG, WebP or GIF, up to 20 MB.</div>
       <div class="row" style="margin-top:0">
         <!-- Attach is image only here, unlike the Discord composer plus that attaches any file, so its glyph is a picture (frame, sun, ridge) in the same inline 24 grid stroke 2 as the microphone beside it, matching its Attach image caption, not a plus that reads as add or create. -->
-        <span class="toolwrap"><button class="toolbtn" id="attachbtn" type="button" aria-label="Attach image"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M20 15l-3.2-3.2L9 19"/><path d="M18.5 15.5v5M16 18h5"/></svg></button><span class="toolcap" id="attachcap">Attach image</span></span>
+        <span class="toolwrap"><button class="toolbtn" id="attachbtn" type="button" aria-label="Attach image" aria-describedby="attachhint"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M20 15l-3.2-3.2L9 19"/><path d="M18.5 15.5v5M16 18h5"/></svg></button><span class="toolcap" id="attachcap">Attach image</span></span>
         <span class="toolwrap"><button class="toolbtn" id="micbtn" type="button" aria-label="Start voice input" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><span class="toolcap" id="miccap">Voice input</span></span>
         <input id="chatinput" type="text" autocomplete="off" aria-required="true" aria-describedby="chatexamplehint memorynote" placeholder="Talk to Nara...">
         <button class="primary" id="chatsend" type="button">Send message</button>
       </div>
+      <div class="note err" id="attacherror" role="alert" hidden></div>
       <div class="note err" id="chatinputerror" role="alert" hidden></div>
       <div class="hint" id="chatexamplehint" style="text-align:start" hidden></div>
-      <input id="chatfile" type="file" accept=".png,.jpg,.jpeg,.webp,.gif,image/png,image/jpeg,image/webp,image/gif" hidden>
+      <input id="chatfile" type="file" accept=".png,.jpg,.jpeg,.webp,.gif,image/png,image/jpeg,image/webp,image/gif" aria-describedby="attachhint" hidden>
     </div>
 
     <div id="panel-create" class="panel" role="tabpanel" aria-labelledby="tabbtn-create" tabindex="-1" hidden>
@@ -1208,7 +1216,7 @@ const FALLBACK_EN = {
   chat_empty:"No messages yet. Say hi to Nara to start.", chat_empty_input:"Write a message first, or tap one of the suggestions above to send it right away.", retry_send:"Send again", session_error:"Your session has expired. A message you were sending did not go through. Copy anything you typed before you close, so you do not lose it. Your coins and creations are safe. Then close this Activity and open it again from Discord.", offline_error:"You seem to be offline. What you wrote is still here. Reconnect, then try again.",
   chat_empty_title:"What can I help you with?", chat_starters_label:"Tap to send one now:", chat_starter_send_note:"Choosing a suggestion sends that message to Nara right away. It does not fill the box for editing.", chat_starter_1_desc:"Sends right away. Nara replies with a short fun fact about the Moon.", chat_starter_2_desc:"Sends right away. Nara makes an image of a starry night in the chat.", chat_starter_3_desc:"Sends right away. Nara starts a word chain game with you.", chat_starter_1:"Tell me a short fun fact about the Moon", chat_starter_2:"Make an image of a starry night", chat_starter_3:"Start a word chain game with me", chat_not_sent:"Not sent yet. Tap Send again to resend this message.", chat_session_tag:"Session ended", chat_reopen_tag:"Close and reopen", chat_session_safe:"This message was not sent. Copy it before you close, so you do not lose it.", chat_stopped_tag:"Stopped waiting", chat_stopped:"You stopped waiting. Nara may still finish this reply, but it will not appear here. Your message is still in the chat above. Send again only if you want to ask a second time.", chat_cancel:"Stop waiting", chat_failed_twice:"Nara still could not reply after another try. Your message is still in the chat above. Check your connection, or try again later.",
   mic_error_blocked:"Voice input is blocked. Allow microphone access in your browser or Discord settings, then tap the microphone again, or type your message instead.", mic_error_audio:"No microphone could be used. Check that a microphone is connected and not in use by another app, or type your message instead.", mic_error_network:"Voice input needs a connection to its speech service. Reconnect, then try again, or type your message instead.", mic_error_language:"Voice input does not work in this language yet, even though the rest of this screen does. Type your message instead, or switch language and try the microphone again.", mic_error_service:"Voice input is not allowed by this browser or device, even though your microphone permission is on. Type your message instead.", mic_error_aborted:"Voice input stopped before anything was written. Tap the microphone to try again, or type your message instead.", mic_no_speech:"Nothing was heard. Check that your microphone is not muted and is the one selected, move a little closer, and try again, or type your message instead.", mic_listening:"Listening. Speak now.", mic_unsupported:"Voice input is not available in this browser. Type your message instead.", mic_ready:"Stopped. Your words are in the box. Check them, fix anything that looks wrong, then tap Send message. Nothing was sent yet.", mic_prompt:"Your browser is asking about the microphone. Tap Allow, then speak.", mic_error:"Voice input did not start. Check your microphone permission in your browser or Discord settings, or type your message instead.", mic_error_grammar:"Voice input could not process that phrasing. Try a shorter sentence, or type your message instead.", mic_error_unknown:"Voice input did not start. Tap the microphone to try again, or type your message instead.",
-  attach_error:"The image \"{name}\" could not be read, so it was not attached. Your message and any image already attached are still here. Pick a different image, or tap \"Attach image\" to try the same one again.", attach_unsupported:"\"{name}\" could not be attached as an image in this browser. Pick a PNG, JPEG, WebP, or GIF image instead. Your message and any image already attached are still here.", attach_sent_as:"Sent as a smaller JPEG. If the image was animated, only its first frame is sent.", attach_file_size:"Size: {size}", attach_file_format:"Format: {type}", attach_too_large:"\"{name}\" is too large to attach. Images up to 20 MB can be attached. Pick a smaller image. Your message and any image already attached are still here.",
+  attach_error:"The image \"{name}\" could not be read, so it was not attached. Your message and any image already attached are still here. Pick a different image, or tap \"Attach image\" to try the same one again.", attach_unsupported:"\"{name}\" could not be attached as an image in this browser. Pick a PNG, JPEG, WebP, or GIF image instead. Your message and any image already attached are still here.", attach_hint:"Images: PNG, JPEG, WebP or GIF, up to 20 MB.", attach_sent_as:"Will be sent as a smaller JPEG. If the image is animated, only its first frame will be sent.", attach_file_size:"Size: {size}", attach_file_format:"Format: {type}", attach_too_large:"\"{name}\" is too large to attach. Images up to 20 MB can be attached. Pick a smaller image. Your message and any image already attached are still here.",
   working_resumed_checking:"Welcome back. Nara is still working on the reply to your message above, and she is checking on it again now. The time you were away does not count toward the wait, your message is still here, and you do not need to do anything.", working_resumed_create:"Welcome back. Nara is still working on your {kind} from your description, and she is checking on it again now. You do not need to do anything. The finished result will be saved in your Library.", working_resumed_view:"Welcome back. Nara is checking on your creation again now. The time you were away does not count toward the wait, and you do not need to do anything. Your creation is still saved in your Library.", job_timeout_view:"This opening did not finish in time, so this page is no longer waiting. Nothing is lost: your creation is still saved in your Library. Tap \"Keep waiting for this creation\" to keep waiting for the same creation to open: waiting more does not use any of today's creations. Or tap \"Stop waiting\": you can open this creation again later from your Library.", view_stopped:"You stopped waiting. This page is no longer waiting to open this creation. Your creation is still saved in your Library, and opening it again does not use any of today's creations.", job_expired_note:"This wait has ended and Nara cannot reconnect to it. Nothing here was sent, spun, joined, or claimed a second time. For coins, your balance is the final record: check it in the Casino or the Me panel before trying again.", chat_background_note:"You can open another tab or minimise Discord now. Your message stays in the chat above. Come back to this tab to see the reply here: if you stop waiting, a finished reply will not appear here.", create_background_note:"You can open another tab now. This creation keeps running, and the finished result will be saved in your Library.",
   tab_home:"Home", hub_enter:"Enter", hub_open:"Open {screen}",
   hub_chat_sub:"Talk with Nara, she remembers you",
@@ -1320,8 +1328,9 @@ function applyStrings(){
   document.getElementById("attachx").setAttribute("aria-label", tx("a11y_remove_attachment"));
   document.getElementById("attachxcap").textContent = tx("a11y_remove_attachment");
   document.getElementById("attachsentas").textContent = tx("attach_sent_as");
+  document.getElementById("attachhint").textContent = tx("attach_hint");
   renderAttachMeta();
-  if(lastAttachError){ const n2 = document.getElementById("chatstatus"); if(n2){ n2.setAttribute("role", "alert"); setNote("chatstatus", "err", tx(lastAttachError.kind, {name: lastAttachError.name})); } }
+  if(lastAttachError){ const n2 = document.getElementById("attacherror"); if(n2){ n2.hidden = false; n2.textContent = tx(lastAttachError.kind, {name: lastAttachError.name}); } }
   document.getElementById("attachbtn").setAttribute("aria-label", tx("a11y_attach_image"));
   document.getElementById("attachcap").textContent = tx("attach_image_caption");
   document.getElementById("miccap").textContent = tx("voice_input_caption");
@@ -2285,8 +2294,8 @@ function clearPendingImg(){
    visitor could not tell whether anything was attached. Per the
    MDN File API pattern the selection is checked before it is
    read (a named non-image type is refused up front), and a failed
-   read now lands in the same status note and alert role the mic
-   errors use. Nothing already in the composer is touched: the
+   read now lands in its own alert element under the composer row,
+   bound to the attach button. Nothing already in the composer is touched: the
    typed draft and any earlier successful attachment stay exactly
    as they were, so the visitor can pick a different image or try
    the same one again. */
@@ -2305,19 +2314,19 @@ function attachKindFor(f){
 function showAttachError(kind, name){
   attachErr = true;
   lastAttachError = {kind: kind || "attach_error", name: name || ""};
-  const n = document.getElementById("chatstatus");
-  n.setAttribute("role", "alert");
-  setNote("chatstatus", "err", tx(kind || "attach_error", {name: name || ""}));
+  const n = document.getElementById("attacherror");
+  if(n){ n.hidden = false; n.textContent = tx(kind || "attach_error", {name: name || ""}); }
   const btn = document.getElementById("attachbtn");
-  if(btn) btn.focus();
+  if(btn){ btn.setAttribute("aria-invalid", "true"); btn.setAttribute("aria-describedby", "attachhint attacherror"); btn.focus(); }
 }
 function clearAttachError(){
   lastAttachError = null;
   if(!attachErr) return;
   attachErr = false;
-  const n = document.getElementById("chatstatus");
-  n.setAttribute("role", "status");
-  setNote("chatstatus", "", "");
+  const n = document.getElementById("attacherror");
+  if(n){ n.hidden = true; n.textContent = ""; }
+  const btn = document.getElementById("attachbtn");
+  if(btn){ btn.removeAttribute("aria-invalid"); btn.setAttribute("aria-describedby", "attachhint"); }
 }
 let pendingAttachMeta = null;
 /* The preview identity lines (size and format of the file the
@@ -2539,6 +2548,11 @@ async function sendChat(){
   if(chatBusy) return;
   chatLock(true);
   attachErr = false;
+  const ae = document.getElementById("attacherror");
+  if(ae){ ae.hidden = true; ae.textContent = ""; }
+  const ab2 = document.getElementById("attachbtn");
+  if(ab2){ ab2.removeAttribute("aria-invalid"); ab2.setAttribute("aria-describedby", "attachhint"); }
+  lastAttachError = null;
   setNote("chatstatus", "", "");
   const img = pendingImg;
   const bubble = addMsg("me", text, img || undefined);
