@@ -131,7 +131,7 @@
     background:transparent; border:none; border-bottom:2px solid transparent;
     border-radius:0; cursor:pointer;
   }
-  .tabbtn.active{color:var(--accent2); background:rgba(201,164,92,.07); border-bottom-color:var(--accent)}
+  .tabbtn.active{color:var(--accent2); background:rgba(201,164,92,.07); border-bottom-color:var(--accent); font-weight:700; box-shadow:inset 0 -2px 0 var(--accent)}
   .tabbtn:disabled{opacity:.55; cursor:default}
   /* One disabled language: every interactive family that can be disabled sits at the same .55 and stays flat, including the families that had no disabled rule at all (mode cards, retry, attach close, switch, language select, text input), so a faded control never still lifts or glows on hover. */
   .modecard:disabled, .retrybtn:disabled, #attachx:disabled, .switch:disabled, select.langsel:disabled, .row input:disabled{opacity:.55; cursor:default}
@@ -334,16 +334,16 @@
   #card-create{min-height:176px}
   .modecard .shade{position:absolute; inset:0; background:linear-gradient(0deg, rgba(6,6,10,.96) 0, rgba(6,6,10,.88) 38%, rgba(6,6,10,.35) 68%, rgba(6,6,10,.08) 88%)}
   .modecard .mc{position:absolute; left:0; right:0; bottom:0; display:block; padding:14px 16px}
-  .modecard .num{display:block; color:var(--accent); font-family:var(--font-disp); font-weight:600; font-size:13px; letter-spacing:.18em}
+  .modecard .num{display:block; color:var(--accent); font-family:var(--font-disp); font-weight:700; font-size:14px; letter-spacing:.18em}
   .modecard .ttl{display:block; font-family:var(--font-disp); text-transform:uppercase; font-size:25px; line-height:1.15; font-weight:600; letter-spacing:.03em; margin:2px 0 1px; text-shadow:0 2px 10px rgba(0,0,0,.6)}
   #card-chat .ttl{font-size:31px}
-  .modecard .sub{display:block; color:#eef2f8; font-size:14.5px; line-height:1.45; text-shadow:0 1px 6px rgba(0,0,0,.85), 0 0 2px rgba(0,0,0,.9)}
+  .modecard .sub{display:block; color:#eef2f8; font-size:15.5px; font-weight:600; line-height:1.5; text-shadow:0 1px 6px rgba(0,0,0,.85), 0 0 2px rgba(0,0,0,.9)}
   .modecard:not(.wide) .sub{display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
   .modecard .enter{position:absolute; white-space:nowrap; max-width:calc(100% - 28px); overflow:hidden; text-overflow:ellipsis; box-sizing:border-box; bottom:14px; inset-inline-end:14px; background:var(--accent); color:var(--accent-ink); padding:11px 17px 11px 12px; font-family:var(--font-disp); font-size:15px; line-height:1.2; font-weight:600; letter-spacing:.12em; text-transform:uppercase; clip-path:polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%)}
   .modecard:not(.wide) .enter{bottom:auto; top:12px}
   .modecard .enter.long{font-size:15px; letter-spacing:.03em}
   .modecard.wide .enter,.modecard.wide .soonpill{bottom:auto; top:12px}
-  .modecard .soonpill{max-width:calc(100% - 28px); overflow:hidden; text-overflow:ellipsis; box-sizing:border-box; white-space:nowrap; position:absolute; bottom:14px; inset-inline-end:14px; background:rgba(10,11,16,.78); color:var(--accent2); border:1px solid var(--accent); padding:10px 12px; font-size:15px; line-height:1.2; font-weight:700; clip-path:polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%)}
+  .modecard .soonpill{max-width:calc(100% - 28px); overflow:hidden; text-overflow:ellipsis; box-sizing:border-box; white-space:nowrap; position:absolute; bottom:14px; inset-inline-end:14px; background:rgba(10,11,16,.94); color:var(--accent2); border:1px solid var(--accent); padding:10px 12px; font-size:15px; line-height:1.2; font-weight:700; clip-path:polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%)}
   .modecard.soon{cursor:default; box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
   .modecard.soon .shade{background:linear-gradient(0deg, rgba(6,6,10,.88) 6%, rgba(6,6,10,.55) 52%, rgba(6,6,10,.18) 82%); backdrop-filter:saturate(.45) brightness(.92); -webkit-backdrop-filter:saturate(.45) brightness(.92)}
   .modecard.soon .num{color:var(--muted)}
@@ -406,11 +406,11 @@
   .chipbtn:disabled, .pickbtn:disabled, .kindbtn:disabled, .toolbtn:disabled, .backbtn:disabled{border-style:dashed}
   .retrybtn:not(:disabled):active{transform:scale(.97); background:rgba(224,108,91,.16)}
   ul.lib li:active{transform:scale(.99); border-color:rgba(201,164,92,.55); background:rgba(201,164,92,.14)}
-  .playerchip{position:absolute; top:calc(14px + var(--sai-top)); inset-inline-end:max(14px, var(--sai-right)); z-index:2; display:flex; align-items:center; gap:9px; margin:0; background:rgba(9,10,15,.58); border:1px solid rgba(201,164,92,.45); padding:5px 12px 5px 5px; backdrop-filter:blur(6px); clip-path:polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px)}
+  .playerchip{position:absolute; top:calc(14px + var(--sai-top)); inset-inline-end:max(14px, var(--sai-right)); z-index:2; display:flex; align-items:center; gap:9px; margin:0; background:rgba(9,10,15,.88); border:1px solid rgba(201,164,92,.45); padding:5px 12px 5px 5px; backdrop-filter:blur(6px); clip-path:polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px)}
   [dir="rtl"] .playerchip{padding:5px 5px 5px 12px; inset-inline-end:max(14px, var(--sai-left))}
   .playerchip img{width:30px; height:30px; border-radius:50%; border:2px solid var(--accent); background:var(--surface-alt); object-fit:cover; object-position:50% 30%; flex:none; display:block}
   .playerchip .pn{font-weight:700; font-size:16px}
-  .playerchip .pp{color:var(--accent2); font-size:13px; font-weight:700}
+  .playerchip .pp{color:var(--accent2); font-size:13.5px; font-weight:700}
   h3{margin:20px 0 4px; font-size:18px; font-family:var(--font-disp); font-weight:600; letter-spacing:.07em; text-transform:uppercase}
   .bigcoins{font-size:23px; font-weight:600; font-family:var(--font-disp); letter-spacing:0; color:var(--accent2); margin-top:4px}
   .chip, .bigcoins, #castats, #paytable, .plist, #arenaplayers, #arenapot, .claimcard, .mestrip .muted, .chipbtn, .pickbtn, .note, .playerchip .pp, .modecard .num{font-variant-numeric:tabular-nums lining-nums}
@@ -496,11 +496,12 @@
   .libempty span{max-width:60ch; color:var(--text); font-size:16.5px; line-height:1.6; text-wrap:pretty}
   .libempty button.primary{flex:none; padding:14px 24px; font-size:16px; margin-top:6px}
   .libtile{position:relative; min-height:104px; padding:12px; text-align:start; color:var(--text); font:inherit; cursor:pointer; background:linear-gradient(150deg, var(--surface-alt), var(--panel2)); border:none; box-shadow:inset 0 0 0 1px rgba(201,164,92,.3); clip-path:polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px); overflow:hidden; display:flex; flex-direction:column; justify-content:flex-end; gap:2px}
-  .libtile .lt{font-weight:700; font-size:14.5px; line-height:1.35; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; position:relative; z-index:1}
-  .libtile .lk{font-family:"Plus Jakarta Sans","Jakarta Fallback",sans-serif; font-size:12px; line-height:16px; letter-spacing:.08em; text-transform:uppercase; color:var(--accent2); position:relative; z-index:1}
+  .libtile .lt{font-weight:700; font-size:15px; line-height:1.35; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; position:relative; z-index:1}
+  /* Library tile kind is text over a busy thumbnail, not text on a solid surface: it was the smallest informational text in the file (12px, regular weight) sitting on a scrim that had already faded to .12 by 60 percent, so the busiest part of the artwork could still fight the label. Text-over-image guidance (CoreReflex legibility tips) is that the type must beat the busiest part of the picture in contrast, weight, and size, and that a gradient scrim must reach its strength where the words land. The kind therefore rises to the 13.5px secondary floor this file uses for hints, at weight 700 with slightly tighter tracking so longer localised kind words still fit the tile, and the scrim below is strengthened in the text zone only. */
+  .libtile .lk{font-family:"Plus Jakarta Sans","Jakarta Fallback",sans-serif; font-size:14px; line-height:19px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--accent2); position:relative; z-index:1}
   .libtile .newbadge{position:absolute; top:8px; inset-inline-start:8px; z-index:2; background:var(--accent2); color:#14100a; font-size:12px; font-weight:700; letter-spacing:.04em; padding:2px 8px; border-radius:999px; pointer-events:none}
   .libtile img.thumb{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 30%; opacity:.9; background:var(--surface-alt)}
-  .libtile .scrim{position:absolute; inset:0; background:linear-gradient(0deg, rgba(6,6,10,.88) 18%, rgba(6,6,10,.12) 60%)}
+  .libtile .scrim{position:absolute; inset:0; background:linear-gradient(0deg, rgba(6,6,10,.97) 0, rgba(6,6,10,.97) 45%, rgba(6,6,10,.72) 68%, rgba(6,6,10,.45) 100%)}
   .secbanner{min-height:110px; margin:0 0 16px; background-color:#0d1017; background-size:cover; background-position:center 35%; position:sticky; top:-48px; z-index:6; display:flex; align-items:flex-end; padding:12px 14px; box-shadow:inset 0 0 0 1px rgba(201,164,92,.35), inset 0 -16px 16px -16px rgba(0,0,0,.9); clip-path:polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px)}
   .secbanner::after{content:""; position:absolute; inset:0; background:linear-gradient(0deg, rgba(6,6,10,.95) 0, rgba(6,6,10,.9) 34%, rgba(6,6,10,0) 64%)}
   .secbanner .secbar{margin:0; position:relative; z-index:1}
@@ -674,10 +675,10 @@
   }
   @media (max-width:480px){
     /* Narrow frames used to shrink the tab labels to 13px so all five would fit, which is exactly the density the tab guidance warns against: labels get smaller precisely where frames are smallest and labels in several languages are longest. The band under 360px already solves the same problem the scrollable way. This band now does the same: labels keep their full 14.5px size and base padding, each tab takes the width its text needs, and the row scrolls sideways with snap instead of compressing. */
-    .tabs{overflow-x:auto; scroll-snap-type:x proximity}
+    .tabs{overflow-x:auto; scroll-snap-type:x proximity; -webkit-mask-image:linear-gradient(90deg,#000 88%,transparent); mask-image:linear-gradient(90deg,#000 88%,transparent)}
     .tabbtn{flex:0 0 auto; scroll-snap-align:start; min-width:max-content; white-space:nowrap; overflow-wrap:normal; padding-left:16px; padding-right:16px}
     .hero{min-height:132px}
-    ul.feats li{min-height:58px; padding:9px 12px}
+    ul.feats li{min-height:58px; padding:9px 12px; align-items:center}
     #panel-chat .row{flex-wrap:wrap}
     #chatinput{order:-1; flex:1 1 100%; min-height:48px}
     .secbanner{min-height:84px; top:-22px}
@@ -1057,7 +1058,7 @@
       <div class="note" id="memorynote" style="text-align:start; margin-top:10px">Nara saves facts you share in your chats with her, such as your name and your preferences, and that memory stays private to your conversations with her. She only uses it to continue your conversations. There is no memory off switch in this Activity yet.</div>
       <div id="chatempty" class="note chatempty"><h2 id="chatemptytitle" class="chatemptytitle">What can I help you with?</h2><div id="chatemptytext">No messages yet. Say hi to Nara to start.</div><div id="chatstarters" role="group" aria-labelledby="chatstarterslabel" aria-describedby="chatstartersendnote"><h3 id="chatstarterslabel">Tap to send one now:</h3><button type="button" class="chipbtn starterbtn" data-starter="chat_starter_1" aria-describedby="chatstarterdesc1">Tell me a short fun fact about the Moon</button><span class="sr-only" id="chatstarterdesc1" data-desc="chat_starter_1_desc">Sends right away. Nara replies with a short fun fact about the Moon.</span><button type="button" class="chipbtn starterbtn" data-starter="chat_starter_2" aria-describedby="chatstarterdesc2">Make an image of a starry night</button><span class="sr-only" id="chatstarterdesc2" data-desc="chat_starter_2_desc">Sends right away. Nara makes an image of a starry night in the chat.</span><button type="button" class="chipbtn starterbtn" data-starter="chat_starter_3" aria-describedby="chatstarterdesc3">Start a word chain game with me</button><span class="sr-only" id="chatstarterdesc3" data-desc="chat_starter_3_desc">Sends right away. Nara starts a word chain game with you.</span><div id="chatstartersendnote" class="hint">Choosing a suggestion sends that message to Nara right away. It does not fill the box for editing.</div></div><div id="chatemptycap">Your AI companion for Discord. Chat with me in 19 languages, ask me to create images, audio and 3D models, play games, and I will remember what matters to you, privately in your DMs.</div></div>
       <div id="chatlist" role="log" aria-live="polite" hidden></div>
-      <div class="note" id="chatstatus" role="status" aria-live="polite"></div>
+      <div class="note" id="chatstatus" role="status" aria-live="polite" aria-atomic="true"></div>
       <div id="attachprev" role="group" aria-labelledby="attachname" aria-describedby="attachwillsend attachoriginal attachsentas" hidden><img id="attachimg" alt="" width="94" height="94" loading="lazy" decoding="async"><button id="attachx" type="button" aria-label="Remove attached image">&#215;</button><div id="attachname" style="margin-top:8px; font-size:16px; line-height:1.5; color:var(--muted); max-width:320px; overflow-wrap:anywhere"></div><div id="attachwillsend" style="margin-top:4px; font-size:16px; line-height:1.5; color:var(--text); max-width:320px"></div><div id="attachoriginal" style="margin-top:4px; font-size:16px; line-height:1.5; color:var(--muted); max-width:320px"></div><div id="attachsentas" style="margin-top:8px; font-size:16px; line-height:1.5; font-weight:600; color:var(--muted); max-width:320px">Will be sent as a JPEG with its longest side at most 1024 pixels. If the image is animated, only its first frame will be sent.</div><div class="toolcap" id="attachxcap" style="text-align:start; margin-top:6px; font-size:16px; line-height:1.5">Remove attached image</div></div>
       <label class="createlabel" id="chatinputlabel" for="chatinput">Your message to Nara</label>
       <div class="hint" id="attachhint" style="text-align:start">Attach one image: PNG, JPEG, WebP or GIF. The 20 MB limit applies to the original file, before it is processed. It will be sent as a JPEG with its longest side at most 1024 pixels, and an animated image will be sent as its first frame only.</div>
@@ -1219,8 +1220,8 @@ const FALLBACK_EN = {
   library_example_prompt_1:"A cozy cabin under a starry night sky", library_example_prompt_2:"A short, calm melody for relaxing", library_example_prompt_3:"A small lighthouse on a rocky island", create_example_hint:"Edit this example or use it as it is", create_empty_prompt:"Write what you want to make first, or keep the example and tap Create to use it as it is.", create_empty_prompt_short:"Write what you want to make first.", create_use_example:"Use this example", create_use_example_named:"Use this example: {example}", create_kind_label:"Type to create", create_prompt_label:"What to create", create_hint_image:"Describe the scene, the style, and the mood. Add lighting, colors, or a point of view for a closer match.", create_hint_audio:"Describe the sound or melody you want to hear. Add the instruments, tempo, or mood if they matter.", create_hint_model3d:"Describe the object and its shape. Add its size, parts, and material so the form is clear.",
   chat_empty:"No messages yet. Say hi to Nara to start.", chat_empty_input:"Write a message first, or tap one of the suggestions above to send it right away.", retry_send:"Send again", session_error:"Your session has expired. A message you were sending did not go through. Copy anything you typed before you close, so you do not lose it. Your coins and creations are safe. Then close this Activity and open it again from Discord.", offline_error:"You seem to be offline. What you wrote is still here. Reconnect, then try again.",
   chat_empty_title:"What can I help you with?", chat_starters_label:"Tap to send one now:", chat_starter_send_note:"Choosing a suggestion sends that message to Nara right away. It does not fill the box for editing.", chat_starter_1_desc:"Sends right away. Nara replies with a short fun fact about the Moon.", chat_starter_2_desc:"Sends right away. Nara makes an image of a starry night in the chat.", chat_starter_3_desc:"Sends right away. Nara starts a word chain game with you.", chat_starter_1:"Tell me a short fun fact about the Moon", chat_starter_2:"Make an image of a starry night", chat_starter_3:"Start a word chain game with me", chat_not_sent:"Not sent yet. Tap Send again to resend this message.", chat_session_tag:"Session ended", chat_reopen_tag:"Close and reopen", chat_session_safe:"This message was not sent. Copy it before you close, so you do not lose it.", chat_stopped_tag:"Stopped waiting", chat_stopped:"You stopped waiting. Nara may still finish this reply, but it will not appear here. Your message is still in the chat above. Send again only if you want to ask a second time.", chat_cancel:"Stop waiting", chat_failed_twice:"Nara still could not reply after another try. Your message is still in the chat above. Check your connection, or try again later.",
-  mic_error_blocked:"Voice input is blocked. Allow microphone access in your browser or Discord settings, then tap the microphone again, or type your message instead.", mic_error_audio:"No microphone could be used. Check that a microphone is connected and not in use by another app, or type your message instead.", mic_error_network:"Voice input needs a connection to its speech service. Reconnect, then try again, or type your message instead.", mic_error_language:"Voice input does not work in this language yet, even though the rest of this screen does. Type your message instead, or switch language and try the microphone again.", mic_error_service:"Voice input is not allowed by this browser or device, even though your microphone permission is on. Type your message instead.", mic_error_aborted:"Voice input stopped before anything was written. Tap the microphone to try again, or type your message instead.", mic_no_speech:"Nothing was heard. Check that your microphone is not muted and is the one selected, move a little closer, and try again, or type your message instead.", mic_listening:"Listening. Speak now.", mic_unsupported:"Voice input is not available in this browser. Type your message instead.", mic_ready:"Stopped. Your words are in the box. Check them, fix anything that looks wrong, then tap Send message. Nothing was sent yet.", mic_pause_recording:"Pause recording", mic_paused:"Paused", mic_paused_note:"Paused. Your words so far are in the box and stay there. Tap Resume recording to keep speaking, or Stop recording to finish.", mic_resume_recording:"Resume recording", mic_stop_recording:"Stop recording", mic_prompt:"Your browser is asking about the microphone. Tap Allow, then speak.", mic_error:"Voice input did not start. Check your microphone permission in your browser or Discord settings, or type your message instead.", mic_error_grammar:"Voice input could not process that phrasing. Try a shorter sentence, or type your message instead.", mic_error_unknown:"Voice input did not start. Tap the microphone to try again, or type your message instead.",
-  attach_error:"The image \"{name}\" could not be read, so it was not attached. Your message and any image already attached are still here. Pick a different image, or tap \"Attach image\" to try the same one again.", attach_unsupported:"\"{name}\" could not be attached as an image in this browser. Pick a PNG, JPEG, WebP, or GIF image instead. Your message and any image already attached are still here.", attach_hint:"Images: PNG, JPEG, WebP or GIF, up to {limit}.", attach_will_send:"Will send: {size}, JPEG, {dims}", attach_original:"Original: {size}, {type}", attach_sent_as:"Will be sent as a JPEG. If it is large, it will be made smaller first. If the image is animated, only its first frame will be sent.", attach_sent_as_deterministic:"Will be sent as a JPEG with its longest side at most 1024 pixels. If the image is animated, only its first frame will be sent.", attach_hint_full:"Attach one image: PNG, JPEG, WebP or GIF. The {limit} limit applies to the original file, before it is processed. It will be sent as a JPEG with its longest side at most 1024 pixels, and an animated image will be sent as its first frame only.", attach_file_size:"Size: {size}", attach_file_format:"Format: {type}", attach_too_large:"\"{name}\" is too large to attach. Images up to {limit} can be attached. Pick a smaller image. Your message and any image already attached are still here.",
+  mic_error_blocked:"Voice input is blocked. Allow microphone access in your browser or Discord settings, then tap the microphone again, or type your message instead.", mic_error_audio:"No microphone could be used. Check that a microphone is connected and not in use by another app, or type your message instead.", mic_error_network:"Voice input needs a connection to its speech service. Reconnect, then try again, or type your message instead.", mic_error_language:"Voice input does not work in this language yet, even though the rest of this screen does. Type your message instead, or switch language and try the microphone again.", mic_error_service:"Voice input is not allowed by this browser or device, even though your microphone permission is on. Type your message instead.", mic_error_aborted:"Voice input stopped before anything was written. Tap the microphone to try again, or type your message instead.", mic_no_speech:"Nothing was heard. Check that your microphone is not muted and is the one selected, move a little closer, and try again, or type your message instead.", mic_listening:"Listening. Speak now.", mic_unsupported:"Voice input is not available in this browser. Type your message instead.", mic_ready:"Stopped. Your words are in the box. Check them, fix anything that looks wrong, then tap Send message. Nothing was sent yet.", mic_pause_recording:"Pause recording", mic_paused:"Paused", mic_paused_note:"Paused. Your words so far are in the box and stay there. Tap Resume recording to keep speaking, or Stop recording to finish.", mic_resume_recording:"Resume recording", mic_stop_recording:"Stop recording", mic_finishing:"Finishing\u2026 Your last words are still being written into the box. Do not send or record again yet.", mic_prompt:"Your browser is asking about the microphone. Tap Allow, then speak.", mic_error:"Voice input did not start. Check your microphone permission in your browser or Discord settings, or type your message instead.", mic_error_grammar:"Voice input could not process that phrasing. Try a shorter sentence, or type your message instead.", mic_error_unknown:"Voice input did not start. Tap the microphone to try again, or type your message instead.",
+  attach_error:"The image \"{name}\" could not be read, so it was not attached. Your message and any image already attached are still here. Pick a different image, or tap \"Attach image\" to try the same one again.", attach_unsupported:"\"{name}\" could not be attached as an image in this browser. Pick a PNG, JPEG, WebP, or GIF image instead. Your message and any image already attached are still here.", attach_hint:"Images: PNG, JPEG, WebP or GIF, up to {limit}.", attach_will_send:"Will send: {size}, JPEG, {dims}", attach_original:"Original: {size}, {type}", attach_replaced:"\"{name}\" is now attached instead. The image that was attached before has been replaced, and your message is still here.", attach_sent_as:"Will be sent as a JPEG. If it is large, it will be made smaller first. If the image is animated, only its first frame will be sent.", attach_sent_as_deterministic:"Will be sent as a JPEG with its longest side at most 1024 pixels. If the image is animated, only its first frame will be sent.", attach_hint_full:"Attach one image: PNG, JPEG, WebP or GIF. The {limit} limit applies to the original file, before it is processed. It will be sent as a JPEG with its longest side at most 1024 pixels, and an animated image will be sent as its first frame only.", attach_file_size:"Size: {size}", attach_file_format:"Format: {type}", attach_too_large:"\"{name}\" is too large to attach. Images up to {limit} can be attached. Pick a smaller image. Your message and any image already attached are still here.",
   working_resumed_checking:"Welcome back. Nara is still working on the reply to your message above, and she is checking on it again now. The time you were away does not count toward the wait, your message is still here, and you do not need to do anything.", working_resumed_create:"Welcome back. Nara is still working on your {kind} from your description, and she is checking on it again now. You do not need to do anything. The finished result will be saved in your Library.", working_resumed_view:"Welcome back. Nara is checking on your creation again now. The time you were away does not count toward the wait, and you do not need to do anything. Your creation is still saved in your Library.", job_timeout_view:"This opening did not finish in time, so this page is no longer waiting. Nothing is lost: your creation is still saved in your Library. Tap \"Keep waiting for this creation\" to keep waiting for the same creation to open: waiting more does not use any of today's creations. Or tap \"Stop waiting\": you can open this creation again later from your Library.", view_stopped:"You stopped waiting. This page is no longer waiting to open this creation. Your creation is still saved in your Library, and opening it again does not use any of today's creations.", job_expired_note:"This wait has ended and Nara cannot reconnect to it. Nothing here was sent, spun, joined, or claimed a second time. For coins, your balance is the final record: check it in the Casino or the Me panel before trying again.", chat_background_note:"You can open another tab or minimise Discord now. Your message stays in the chat above. Come back to this tab to see the reply here: if you stop waiting, a finished reply will not appear here.", create_background_note:"You can open another tab now. This creation keeps running, and the finished result will be saved in your Library.",
   tab_home:"Home", hub_enter:"Enter", hub_open:"Open {screen}",
   hub_chat_sub:"Talk with Nara, she remembers you",
@@ -2501,10 +2502,10 @@ function initMic(){
   const btn = document.getElementById("micbtn");
   if(!SR){ btn.disabled = true; btn.setAttribute("aria-disabled", "true"); btn.title = tx("mic_unsupported"); micNoteState = "info"; setNote("chatstatus", "", tx("mic_unsupported")); return; }
   const pbtn = document.getElementById("micpausebtn");
-  function startRecog(){
+  function startRecog(resume){
     if(micStopping) return;
     clearMicError();
-    micNoteState = "info"; setNote("chatstatus", "", tx("mic_prompt")); btn.disabled = true;
+    micNoteState = "info"; setNote("chatstatus", "", tx(resume ? "mic_listening" : "mic_prompt")); btn.disabled = true;
     try{
       recog = new SR();
       recog.lang = MIC_LANGS[lang] || "en-US";
@@ -2564,12 +2565,12 @@ function initMic(){
       /* Stop is a finishing state, not an instant toggle: stop()
          still delivers a result from the audio captured so far,
          so both mic controls lock and the status line shows the
-         loading note until onend lands the final transcript and
+         finishing note until onend lands the final transcript and
          only then flips labels and shows the ready note. A re-tap
          inside that window cannot start a session on a stale
          base text. */
       micStopping = true; btn.disabled = true; if(pbtn) pbtn.disabled = true;
-      micNoteState = "stopping"; setNote("chatstatus", "", tx("loading"));
+      micNoteState = "stopping"; setNote("chatstatus", "", tx("mic_finishing"));
       if(recog) recog.stop();
       return;
     }
@@ -2580,13 +2581,13 @@ function initMic(){
     if(recOn && recog){
       micPaused = true; micStopping = true; updateMicPauseLabel();
       btn.disabled = true; pbtn.disabled = true;
-      micNoteState = "stopping"; setNote("chatstatus", "", tx("loading"));
+      micNoteState = "stopping"; setNote("chatstatus", "", tx("mic_finishing"));
       recog.stop();
       return;
     }
     if(micPaused){
       micPaused = false; updateMicPauseLabel();
-      startRecog();
+      startRecog(true);
     }
   });
 }
@@ -2739,7 +2740,7 @@ function makeChatRetryBtn(state, bubble, extraClass, labelKey){
     chatLock(true);
     const n = document.getElementById("chatstatus");
     n.setAttribute("role", "status");
-    setNote("chatstatus", "working", tx("loading"));
+    setNote("chatstatus", "working", tx("chat_thinking"));
     await deliverChat(state.payload, bubble, state.failures);
     /* If this retry is the call that discovered the dead session,
        chatFailNote locked the composer inside deliverChat; opening
@@ -4587,8 +4588,10 @@ async function init(){
   document.getElementById("chatsend").addEventListener("click", sendChat);
   document.getElementById("attachbtn").addEventListener("click", () =>
     document.getElementById("chatfile").click());
-  document.getElementById("attachx").addEventListener("click",
-    clearPendingImg);
+  document.getElementById("attachx").addEventListener("click", () => {
+    clearPendingImg();
+    document.getElementById("attachbtn").focus();
+  });
   document.getElementById("chatfile").addEventListener("change", async (e) => {
     const f = e.target.files && e.target.files[0];
     /* Reset the input value at once: leaving the picked value in
@@ -4603,9 +4606,10 @@ async function init(){
     abtn.disabled = true;
     abtn.setAttribute("aria-busy", "true");
     setNote("chatstatus", "working", tx("loading"));
+    const hadPrev = !!pendingImg;
     try{
       pendingImg = await downscaleImage(f);
-      setNote("chatstatus", "", "");
+      setNote("chatstatus", "", hadPrev ? tx("attach_replaced", {name: f.name || ""}) : "");
       clearAttachError();
       clearChatEmptyError();
       document.getElementById("attachimg").src = pendingImg;
