@@ -133,6 +133,7 @@
     border-radius:12px; outline:none; min-width:0;
   }
   .row input:focus{border-color:var(--accent)}
+  .row input[aria-invalid="true"]{border-color:var(--err); box-shadow:0 0 0 1px var(--err)}
   button.primary{
     min-height:48px; box-sizing:border-box; padding:12px 18px; font-size:15.5px; font-weight:700; color:var(--accent-ink);
     background:var(--accent);
@@ -145,7 +146,8 @@
     background:rgba(255,255,255,.04); border:1px solid var(--border);
     border-radius:12px; cursor:pointer;
   }
-  .kindbtn.active{color:var(--text); border-color:var(--accent); background:rgba(201,164,92,.14)}
+  .kindbtn.active{position:relative; color:var(--accent-ink); border-color:var(--accent); background:var(--accent); box-shadow:inset 0 0 0 2px var(--accent-ink); font-weight:800}
+  .kindbtn.active::after{content:""; position:absolute; top:8px; inset-inline-end:9px; width:13px; height:7px; border-left:3.5px solid var(--accent-ink); border-bottom:3.5px solid var(--accent-ink); transform:rotate(-45deg)}
   #result{margin-top:14px}
   #result img{width:100%; border-radius:12px; border:1px solid var(--border)}
   #result audio{width:100%}
@@ -392,6 +394,7 @@
     .hero::before{animation:none}
     .playerchip{backdrop-filter:none; background:rgba(9,10,15,.92)}
     .chip{backdrop-filter:none; background:rgba(16,18,26,.92)}
+    .kindbtn{font-size:13.5px; white-space:nowrap}
   }
   @media (max-width:360px){
     .modecards{grid-template-columns:1fr}
@@ -509,7 +512,7 @@
       <div class="claimcard" id="claimcard" hidden>
         <div class="ct" id="claimtitle"></div>
         <button class="primary wide" id="homeclaim" type="button" style="margin-top:10px"></button>
-        <div class="note" id="homenote"></div>
+        <div class="note" id="homenote" role="status" aria-live="polite"></div>
       </div>
       <div class="modecards">
         <button class="modecard wide" id="card-chat" type="button" style="background-image:url('card-chat.jpg')">
@@ -578,11 +581,12 @@
       <div id="chatempty" class="note chatempty"><h2 id="chatemptytitle" class="chatemptytitle">What can I help you with?</h2><div id="chatemptytext">No messages yet. Say hi to Nara to start.</div><div id="chatstarters" role="group" aria-labelledby="chatstarterslabel" aria-describedby="chatstartersendnote"><h3 id="chatstarterslabel">Tap to send one now:</h3><button type="button" class="chipbtn starterbtn" data-starter="chat_starter_1" aria-describedby="chatstarterdesc1">Tell me a short fun fact about the Moon</button><span class="sr-only" id="chatstarterdesc1" data-desc="chat_starter_1_desc">Sends right away. Nara replies with a short fun fact about the Moon.</span><button type="button" class="chipbtn starterbtn" data-starter="chat_starter_2" aria-describedby="chatstarterdesc2">Make an image of a starry night</button><span class="sr-only" id="chatstarterdesc2" data-desc="chat_starter_2_desc">Sends right away. Nara makes an image of a starry night in the chat.</span><button type="button" class="chipbtn starterbtn" data-starter="chat_starter_3" aria-describedby="chatstarterdesc3">Start a word chain game with me</button><span class="sr-only" id="chatstarterdesc3" data-desc="chat_starter_3_desc">Sends right away. Nara starts a word chain game with you.</span><div id="chatstartersendnote" class="hint">Choosing a suggestion sends that message to Nara right away. It does not fill the box for editing.</div></div><div id="chatemptycap">Your AI companion for Discord. Chat with me in 19 languages, ask me to create images, audio and 3D models, play games, and I will remember what matters to you, privately in your DMs.</div></div>
       <div id="chatlist" role="log" aria-live="polite" hidden></div>
       <div class="note" id="chatstatus" role="status" aria-live="polite"></div>
+      <div class="note err" id="chatinputerror" role="alert" hidden></div>
       <div id="attachprev" hidden><img id="attachimg" alt=""><button id="attachx" type="button" aria-label="Remove attached image">&#215;</button></div>
       <div class="row">
         <button class="toolbtn" id="attachbtn" type="button" aria-label="Attach image"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
         <button class="toolbtn" id="micbtn" type="button" aria-label="Start voice input" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
-        <input id="chatinput" type="text" autocomplete="off" aria-label="Talk to Nara..." placeholder="Talk to Nara...">
+        <input id="chatinput" type="text" autocomplete="off" aria-required="true" aria-label="Talk to Nara..." placeholder="Talk to Nara...">
         <button class="primary" id="chatsend" type="button">Send message</button>
       </div>
       <input id="chatfile" type="file" accept="image/*" hidden>
@@ -594,16 +598,17 @@
       <label class="createlabel" id="createpromptlabel" for="prompt">What to create</label>
       <div class="hint" id="createkindhint" aria-live="polite" style="text-align:start; margin:0 0 8px">Describe the scene, the style, and the mood. Add lighting, colors, or a point of view for a closer match.</div>
       <div class="row" style="margin-top:0">
-        <input id="prompt" type="text" autocomplete="off" aria-describedby="createkindhint">
+        <input id="prompt" type="text" autocomplete="off" aria-required="true" aria-describedby="createkindhint">
       </div>
+      <div class="note err" id="createinputerror" role="alert" hidden></div>
       <div class="hint" id="createexamplehint" hidden></div>
-      <div class="row kinds">
+      <div class="row kinds" id="createkinds" role="group" aria-label="Type to create">
         <button class="kindbtn active" id="kind-image" type="button" data-kind="image" aria-pressed="true">Image</button>
         <button class="kindbtn" id="kind-model3d" type="button" data-kind="model3d" aria-pressed="false">3D model</button>
         <button class="kindbtn" id="kind-audio" type="button" data-kind="audio" aria-pressed="false">Audio</button>
       </div>
       <button class="primary wide" id="generate" type="button">Create from my description</button>
-      <div class="note" id="createstatus"></div>
+      <div class="note" id="createstatus" role="status" aria-live="polite"></div>
       <div id="createbar" hidden><i></i></div>
       <div id="result"></div>
       </div>
@@ -612,7 +617,7 @@
     <div id="panel-casino" class="panel" role="tabpanel" aria-labelledby="tabbtn-casino" tabindex="-1" hidden>
       <div class="secbanner sb-casino"><div class="secbar"><button class="backbtn" type="button" data-back aria-label="Back">&#8249;</button><span class="sectitle" id="sectitle-casino"></span></div></div>
       <div class="bigcoins"><span id="cacoinslabel"></span>: <span id="cacoins">...</span></div>
-      <p class="note" id="castats"></p>
+      <p class="note" id="castats" role="status" aria-live="polite"></p>
       <div class="machine">
       <h3 id="caslotstitle"></h3>
       <div class="reels"><div class="reel" id="reel0">🍒</div><div class="reel" id="reel1">🍋</div><div class="reel" id="reel2">🔔</div></div>
@@ -649,7 +654,7 @@
         </div>
       </div>
       <button class="primary wide" id="claimbtn" type="button" hidden></button>
-      <div class="note" id="claimnote"></div>
+      <div class="note" id="claimnote" role="status" aria-live="polite"></div>
       <div class="note" id="profilenote" role="status" aria-live="polite"></div>
       <div class="note" id="libnote" role="status" aria-live="polite"></div>
       <div class="libgrid" id="liblist"></div>
@@ -702,7 +707,7 @@ const FALLBACK_EN = {
   me_coins:"Coins", me_moonstones:"Moonstones",
   me_premium:"Nara Premium member", claim:"Claim daily coins",
   claim_done:"Daily coins claimed", claim_got:"You got",
-  loading:"Loading...", close:"Close",
+  loading:"Loading...", loading_library:"Loading your library...", loading_profile:"Loading your profile...", loading_file:"Opening your file...", loading_casino:"Loading Casino...", claim_working:"Claiming daily coins...", claim_error:"Your daily coins were not claimed. Your coin total is unchanged. Tap Try again to claim them.", create_working_image:"Creating your image...", create_working_audio:"Creating your audio...", create_working_model3d:"Creating your 3D model...", close:"Close",
   view_error:"That file could not be opened.",
   library_empty:"No creations yet. Create your first image, audio or 3D model with Nara and it will show up here.",
   library_error_heading:"Your library could not be loaded",
@@ -713,8 +718,8 @@ const FALLBACK_EN = {
   a11y_voice_start:"Start voice input", a11y_voice_stop:"Stop voice input", tablist_label:"Main navigation",
   retry_load_library:"Load library again", library_create_first:"Create your first work",
   create_first_image:"Create an image", create_first_audio:"Create audio", create_first_model3d:"Create a 3D model",
-  library_example_prompt_1:"A cozy cabin under a starry night sky", library_example_prompt_2:"A short, calm melody for relaxing", library_example_prompt_3:"A small lighthouse on a rocky island", create_example_hint:"Edit this example or use it as it is", create_prompt_label:"What to create", create_hint_image:"Describe the scene, the style, and the mood. Add lighting, colors, or a point of view for a closer match.", create_hint_audio:"Describe the sound or melody you want to hear. Add the instruments, tempo, or mood if they matter.", create_hint_model3d:"Describe the object and its shape. Add its size, parts, and material so the form is clear.",
-  chat_empty:"No messages yet. Say hi to Nara to start.", retry_send:"Send again", session_error:"Your session has expired. Close this activity and open it again from Discord.", offline_error:"You seem to be offline. What you wrote is still here. Reconnect, then try again.",
+  library_example_prompt_1:"A cozy cabin under a starry night sky", library_example_prompt_2:"A short, calm melody for relaxing", library_example_prompt_3:"A small lighthouse on a rocky island", create_example_hint:"Edit this example or use it as it is", create_empty_prompt:"Write what you want to make first, or keep the example and tap Create to use it as it is.", create_kind_label:"Type to create", create_prompt_label:"What to create", create_hint_image:"Describe the scene, the style, and the mood. Add lighting, colors, or a point of view for a closer match.", create_hint_audio:"Describe the sound or melody you want to hear. Add the instruments, tempo, or mood if they matter.", create_hint_model3d:"Describe the object and its shape. Add its size, parts, and material so the form is clear.",
+  chat_empty:"No messages yet. Say hi to Nara to start.", chat_empty_input:"Write a message first, or tap one of the suggestions above to send it right away.", retry_send:"Send again", session_error:"Your session has expired. Close this activity and open it again from Discord.", offline_error:"You seem to be offline. What you wrote is still here. Reconnect, then try again.",
   chat_empty_title:"What can I help you with?", chat_starters_label:"Tap to send one now:", chat_starter_send_note:"Choosing a suggestion sends that message to Nara right away. It does not fill the box for editing.", chat_starter_1_desc:"Sends right away. Nara replies with a short fun fact about the Moon.", chat_starter_2_desc:"Sends right away. Nara makes an image of a starry night in the chat.", chat_starter_3_desc:"Sends right away. Nara starts a word chain game with you.", chat_starter_1:"Tell me a short fun fact about the Moon", chat_starter_2:"Make an image of a starry night", chat_starter_3:"Start a word chain game with me", chat_not_sent:"Not sent", chat_cancel:"Stop waiting", chat_failed_twice:"Nara still could not reply after another try. Your message is still in the chat above. Check your connection, or try again later.",
   tab_home:"Home", hub_enter:"Enter",
   hub_chat_sub:"Talk with Nara, she remembers you",
@@ -807,6 +812,8 @@ function applyStrings(){
   for(const sb of document.querySelectorAll(".starterbtn")) sb.textContent = tx(sb.getAttribute("data-starter"));
   document.getElementById("createexamplehint").textContent = tx("create_example_hint");
   document.getElementById("createpromptlabel").textContent = tx("create_prompt_label");
+  document.getElementById("createkinds").setAttribute("aria-label", tx("create_kind_label"));
+  if(createEmptyErr) document.getElementById("createinputerror").textContent = tx("create_empty_prompt");
   updateCreateKindHint();
   document.getElementById("kind-image").textContent = tx("create_image");
   document.getElementById("kind-model3d").textContent = tx("create_3d");
@@ -1128,10 +1135,39 @@ function initMic(){
     }catch(e){ btn.hidden = true; }
   });
 }
+/* Empty submit used to be a silent no-op: no message, no error, no
+   focus change, so a tap on Send or Enter looked like a dead button.
+   The empty error follows the Create pattern and WCAG ARIA21: mark
+   the field invalid only at submit, link the error text to the field
+   with aria-describedby, announce it as an alert, and keep focus on
+   the field so the visitor can fix it right away. Typing a message
+   or attaching an image clears the whole error state again. */
+let chatEmptyErr = false;
+function showChatEmptyError(){
+  const inp = document.getElementById("chatinput");
+  chatEmptyErr = true;
+  inp.setAttribute("aria-invalid", "true");
+  inp.setAttribute("aria-describedby", "chatinputerror");
+  const e = document.getElementById("chatinputerror");
+  e.textContent = tx("chat_empty_input");
+  e.hidden = false;
+  inp.focus();
+}
+function clearChatEmptyError(){
+  if(!chatEmptyErr) return;
+  chatEmptyErr = false;
+  const inp = document.getElementById("chatinput");
+  inp.removeAttribute("aria-invalid");
+  inp.removeAttribute("aria-describedby");
+  const e = document.getElementById("chatinputerror");
+  e.textContent = "";
+  e.hidden = true;
+}
 async function sendChat(){
   const inp = document.getElementById("chatinput");
   const text = inp.value.trim();
-  if(!text && !pendingImg) return;
+  if(!text && !pendingImg){ showChatEmptyError(); return; }
+  clearChatEmptyError();
   if(!accessToken){
     const n = document.getElementById("chatstatus");
     n.setAttribute("role", "alert");
@@ -1361,6 +1397,8 @@ function updateCreateDescribedBy(){
   const ids = ["createkindhint"];
   const ex = document.getElementById("createexamplehint");
   if(ex && !ex.hidden) ids.push("createexamplehint");
+  const er = document.getElementById("createinputerror");
+  if(er && !er.hidden) ids.push("createinputerror");
   promptEl.setAttribute("aria-describedby", ids.join(" "));
 }
 function showCreateExampleHint(text){
@@ -1375,17 +1413,44 @@ function hideCreateExampleHint(){
   if(hint) hint.hidden = true;
   updateCreateDescribedBy();
 }
+/* Empty Create submit used to mark the field invalid and focus it
+   with no message at all (round 15), so the visitor got a red ring
+   and no instruction. The dedicated error element follows the W3C
+   WAI form notifications pattern: an inline role=alert message at
+   the field itself, linked with aria-describedby, naming how to fix
+   it (write a description, or keep the example that is already
+   there). Typing a real description clears the whole error state. */
+let createEmptyErr = false;
+function showCreateEmptyError(){
+  const promptEl = document.getElementById("prompt");
+  createEmptyErr = true;
+  promptEl.setAttribute("aria-invalid", "true");
+  const e = document.getElementById("createinputerror");
+  e.textContent = tx("create_empty_prompt");
+  e.hidden = false;
+  updateCreateDescribedBy();
+  promptEl.focus();
+}
+function clearCreateEmptyError(){
+  if(!createEmptyErr) return;
+  createEmptyErr = false;
+  const promptEl = document.getElementById("prompt");
+  promptEl.removeAttribute("aria-invalid");
+  const e = document.getElementById("createinputerror");
+  e.textContent = "";
+  e.hidden = true;
+  updateCreateDescribedBy();
+}
 async function onGenerate(){
   const promptEl = document.getElementById("prompt");
   const prompt = promptEl.value.trim();
   if(!prompt){
-    if(createBusy || !accessToken) return;
-    promptEl.setAttribute("aria-invalid", "true");
-    promptEl.focus();
+    if(createBusy) return;
+    showCreateEmptyError();
     return;
   }
   if(createBusy || !accessToken) return;
-  promptEl.removeAttribute("aria-invalid");
+  clearCreateEmptyError();
   createBusy = true;
   const submittedExample = exampleHintText;
   hideCreateExampleHint();
@@ -1393,12 +1458,15 @@ async function onGenerate(){
   const btn = document.getElementById("generate");
   btn.disabled = true;
   clearResult();
-  setNote("createstatus", "working", tx("create_working")); document.getElementById("createbar").hidden = false;
+  setNote("createstatus", "working", tx("create_working_" + createKind)); document.getElementById("createbar").hidden = false;
   const payload = (createKind === "audio") ? {text: prompt} : {prompt};
   try{
     const result = await runJob(createKind, payload, () => seq === createSeq, async () => {
       if(seq !== createSeq) return false;
-      return stuckNote("createstatus", tx("job_timeout"));
+      document.getElementById("createbar").hidden = true;
+      const keep = await stuckNote("createstatus", tx("job_timeout"), tx("chat_cancel"));
+      if(keep && seq === createSeq) document.getElementById("createbar").hidden = false;
+      return keep;
     });
     if(seq !== createSeq) return;
     setNote("createstatus", "", "");
@@ -1445,7 +1513,7 @@ async function loadMe(){
   meLoading = true;
   const strip = document.getElementById("mestrip");
   if(strip) strip.classList.add("skel");
-  setNote("profilenote", "working", tx("loading"));
+  setNote("profilenote", "working", tx("loading_profile"));
   let meOk = false;
   try{
     const p = await getProfile();
@@ -1479,7 +1547,7 @@ async function loadLibraryList(){
   libLoading = true;
   const noteEl = document.getElementById("libnote");
   noteEl.setAttribute("role", "status"); noteEl.setAttribute("aria-live", "polite");
-  setNote("libnote", "working", tx("loading"));
+  setNote("libnote", "working", tx("loading_library"));
   const listEl = document.getElementById("liblist");
   listEl.innerHTML = "";
   listEl.setAttribute("aria-busy", "true");
@@ -1742,8 +1810,8 @@ async function doClaim(){
   const btn = document.getElementById("claimbtn");
   const hbtn = document.getElementById("homeclaim");
   btn.disabled = true; hbtn.disabled = true;
-  setNote("claimnote", "working", tx("create_working"));
-  setNote("homenote", "working", tx("create_working"));
+  setNote("claimnote", "working", tx("claim_working"));
+  setNote("homenote", "working", tx("claim_working"));
   try{
     const r = await runJob("claim", {});
     if(r && r.claimed_now){
@@ -1761,12 +1829,12 @@ async function doClaim(){
       setNote("homenote", "", tx("claim_done"));
       if(claimState) claimState.claimed = true;
     }else{
-      setNote("claimnote", "err", tx("create_error"));
-      setNote("homenote", "err", tx("create_error"));
+      setNote("claimnote", "err", tx("claim_error"));
+      setNote("homenote", "err", tx("claim_error"));
     }
   }catch(e){
-    setNote("claimnote", "err", tx("create_error"));
-    setNote("homenote", "err", tx("create_error"));
+    setNote("claimnote", "err", tx("claim_error"));
+    setNote("homenote", "err", tx("claim_error"));
   }
   updateClaim(claimState);
 }
@@ -1809,7 +1877,7 @@ async function openView(f){
   if(lb.hidden) lbReturnFocus = document.activeElement;
   document.getElementById("lbtitle").textContent = f.title || tx("viewer_untitled");
   document.getElementById("lbbody").innerHTML = "";
-  setNote("lbnote", "working", tx("loading"));
+  setNote("lbnote", "working", tx("loading_file"));
   lb.hidden = false;
   document.getElementById("lbtitle").focus();
   try{
@@ -1906,18 +1974,19 @@ async function loadCasino(){
   if(profileCache && profileCache.coins !== undefined && profileCache.coins !== null
      && document.getElementById("cacoins").textContent === "...")
     document.getElementById("cacoins").textContent = fmtNum(profileCache.coins);
-  if(!statsEl.textContent) statsEl.textContent = tx("loading");
+  if(!statsEl.textContent) setNote("castats", "working", tx("loading_casino"));
   let c = null;
   for(let attempt = 0; attempt < 3 && !c; attempt++){
     try{ c = await runJob("casino", {}); }
     catch(e){ if(attempt < 2) await sleep(4000); }
   }
   casinoLoading = false;
-  if(!c){ statsEl.textContent = tx("error"); return; }
+  if(!c){ setNote("castats", "err", tx("error")); return; }
   casinoLoaded = true;
   try{ document.getElementById("cacoins").textContent = fmtNum(c.coins); }catch(e){}
   window._caStats = c;
   try{
+    statsEl.className = "note";
     statsEl.textContent =
       tx("casino_stats").replace("{w}", c.wins).replace("{l}", c.losses)
         .replace("{b}", fmtNum(c.biggest_win));
@@ -2126,6 +2195,7 @@ async function init(){
     if(!f) return;
     try{
       pendingImg = await downscaleImage(f);
+      clearChatEmptyError();
       document.getElementById("attachimg").src = pendingImg;
       document.getElementById("attachprev").hidden = false;
     }catch(err){ /* file unreadable: no attachment */ }
@@ -2142,6 +2212,9 @@ async function init(){
   document.getElementById("chatinput").addEventListener("keydown", (e) => {
     if(e.key === "Enter" && !e.shiftKey){ e.preventDefault(); sendChat(); }
   });
+  document.getElementById("chatinput").addEventListener("input", (e) => {
+    if(e.target.value.trim()) clearChatEmptyError();
+  });
   for(const kb of document.querySelectorAll(".kindbtn"))
     kb.addEventListener("click", () => {
       const promptEl = document.getElementById("prompt");
@@ -2155,7 +2228,7 @@ async function init(){
       }
     });
   document.getElementById("prompt").addEventListener("input", (e) => {
-    if(e.target.value.trim()) e.target.removeAttribute("aria-invalid");
+    if(e.target.value.trim()) clearCreateEmptyError();
     if(!e.target.value.trim()) hideCreateExampleHint();
     else if(exampleHintText && e.target.value.trim() !== exampleHintText) hideCreateExampleHint();
   });
