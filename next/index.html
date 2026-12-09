@@ -425,7 +425,21 @@
     *{animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important}
     .note.working::after{left:50%; transform:translateX(-50%); width:88px}
     #createbar i{transform:none; width:40%}
+    /* The spinning reel blur is a filter, not an animation, so the global freeze above never touched it: a reduced-motion visitor watched blurred, unreadable symbols for the whole spin. The blur is removed and the gold spinning wash stays as the static state signal. */
+    .reel.spinning{filter:none}
+    /* The same miss covered the other static state fades: in the still modes, state must not be carried by dimming alone, so the paytable, losing reels, spin button, and the locked Soon card all return to full strength and their status is read from the existing status text, lock pill, and gold washes instead. */
+    .machine:has(.reel.spinning) #paytable{opacity:1}
+    .machine:has(.reel.spinning) #spinbtn{filter:none}
+    .reels:has(.reel.win) .reel:not(.win){opacity:1; filter:none}
+    .modecard.soon .shade{backdrop-filter:none; -webkit-backdrop-filter:none}
+    .modecard.soon .ttl{opacity:1}
   }
+  body.nomotion .reel.spinning{filter:none}
+  body.nomotion .machine:has(.reel.spinning) #paytable{opacity:1}
+  body.nomotion .machine:has(.reel.spinning) #spinbtn{filter:none}
+  body.nomotion .reels:has(.reel.win) .reel:not(.win){opacity:1; filter:none}
+  body.nomotion .modecard.soon .shade{backdrop-filter:none; -webkit-backdrop-filter:none}
+  body.nomotion .modecard.soon .ttl{opacity:1}
   body.app #tabs{display:none}
   body.app #headblock{display:none}
   body.app section.card{background:transparent; border:none; box-shadow:none; padding:0; margin-top:14px}
@@ -1016,7 +1030,7 @@ const FALLBACK_EN = {
   library_error_detail:"Your creations are safe. Try loading your library again.",
   profile_error:"Your profile could not be loaded. Try again in a moment.",
   viewer_untitled:"Untitled creation",
-  a11y_back:"Back", back_to:"Back to {screen}", a11y_remove_attachment:"Remove attached image", a11y_attach_image:"Attach image",
+  a11y_back:"Back", back_to:"Back to {screen}", go_to_place:"Go to {place}", a11y_remove_attachment:"Remove attached image", a11y_attach_image:"Attach image",
   a11y_voice_start:"Start voice input", a11y_voice_stop:"Stop voice input", tablist_label:"Main navigation",
   retry_load_library:"Load library again", library_create_first:"Create your first work", library_new_badge:"New", library_new_count:"New creations: {n}",
   create_first_image:"Create an image", create_first_audio:"Create audio", create_first_model3d:"Create a 3D model",
@@ -1192,6 +1206,36 @@ function setNote(id, kind, text){
   const n = document.getElementById(id);
   n.className = "note" + (kind ? " " + kind : "");
   n.textContent = text || "";
+}
+/* A stopped wait note whose copy names a place to verify the
+   outcome (Library, Me, Casino) must carry that place as a real
+   button, not only as words: the button text is go_to_place with
+   the destination name itself, so its purpose is clear from the
+   button alone (WCAG link purpose pattern), and the same
+   destination always carries the same label. */
+function stoppedGoNote(id, text, target, placeKey){
+  const n = document.getElementById(id);
+  if(!n) return;
+  n.className = "note withretry";
+  n.textContent = "";
+  const span = document.createElement("span");
+  span.textContent = text || "";
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "retrybtn";
+  /* One destination, one label: the place name is derived from
+     the target here, never from the caller, so two stopped notes
+     pointing at the same panel can never name it differently
+     (fresh-eyes critic, this round). */
+  const canonicalPlace = (target === "me") ? "hub_library" : (target === "casino") ? "tab_casino" : placeKey;
+  btn.textContent = tx("go_to_place", {place: tx(canonicalPlace)});
+  btn.addEventListener("click", () => {
+    if(target === "me"){ libLoaded = false; libCache = null; meLoaded = false; }
+    showTab(target);
+  });
+  n.appendChild(span);
+  n.appendChild(document.createTextNode(" "));
+  n.appendChild(btn);
 }
 function sleep(ms){ return new Promise(res => setTimeout(res, ms)); }
 
@@ -1515,7 +1559,10 @@ async function recoverPendingJob(){
            timeout, and the row says so where a stopped copy
            exists for this kind. */
         if(wait){
-          setNote(wait.noteId, "", wait.stopped || "");
+          const dest = (rec.kind === "claim" && wait.noteId !== "claimnote") ? ["me", "hub_library"]
+            : (rec.kind === "view" || rec.kind === "image" || rec.kind === "audio" || rec.kind === "model3d") ? ["me", "hub_library"] : null;
+          if(dest && wait.stopped) stoppedGoNote(wait.noteId, wait.stopped, dest[0], dest[1]);
+          else setNote(wait.noteId, "", wait.stopped || "");
           if(rec.kind === "claim") setNote("claimnote", "", wait.stopped || "");
         }
         continue;
@@ -2618,12 +2665,12 @@ async function onGenerate(){
     if(msg === "superseded" && stop.stopped){
       clearResult();
       hideCreateBar();
-      setNote("createstatus", "", tx("create_stopped"));
+      stoppedGoNote("createstatus", tx("create_stopped"), "me", "hub_library");
     }
     else if(msg !== "superseded"){
       clearResult();
       hideCreateBar();
-      if(stoppedWaiting) setNote("createstatus", "", tx("create_stopped"));
+      if(stoppedWaiting) stoppedGoNote("createstatus", tx("create_stopped"), "me", "hub_library");
       else if(isSessionErr(e)) setNote("createstatus", "err", tx("session_error"));
       else if(msg === "job network") createFailNote(tx("create_connection_error"), kind === "audio" ? "create_audio" : kind === "model3d" ? "create_3d" : "create_image", prompt);
       else createFailNote(tx("create_error"), kind === "audio" ? "create_audio" : kind === "model3d" ? "create_3d" : "create_image", prompt);
@@ -3134,7 +3181,7 @@ async function doClaim(){
     delete activeWaitNotes["homenote"];
     if(claimStop.stopped || claimStopHome.stopped || claimStoppedWaiting){
       setNote("claimnote", "", tx("claim_stopped"));
-      setNote("homenote", "", tx("claim_stopped"));
+      stoppedGoNote("homenote", tx("claim_stopped"), "me", "hub_library");
     }else if(isSessionErr(e)){
       claimSession = true;
       setNote("claimnote", "err", tx("session_error"));
