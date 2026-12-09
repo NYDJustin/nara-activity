@@ -16,8 +16,16 @@
 </script>
 <link rel="preload" as="image" href="hero-nara.jpg" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="dns-prefetch" href="https://cdn.discordapp.com">
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
+  /* Metric-matched local fallbacks: while the Google fonts are still loading (or blocked), text renders in a local face adjusted to occupy the web font box, so the swap changes letter shapes, not layout. Values measured from the actual font files (Oswald 600 and Plus Jakarta Sans latin subsets vs Arial and Roboto metrics): Oswald size-adjust follows its condensed average advance, Jakarta follows its x-height; ascent, descent and line-gap overrides follow the same ratios. The Roboto faces carry their own ratios for Android, where Arial is absent; a face whose local source is missing is skipped and the next face in the family is used. */
+  @font-face{font-family:"Oswald Fallback"; src:local("Arial"), local("Liberation Sans"); size-adjust:80.06%; ascent-override:149.01%; descent-override:36.10%; line-gap-override:0%}
+  @font-face{font-family:"Oswald Fallback"; src:local("Roboto"); size-adjust:88.57%; ascent-override:134.70%; descent-override:32.63%; line-gap-override:0%}
+  @font-face{font-family:"Jakarta Fallback"; src:local("Arial"), local("Liberation Sans"); size-adjust:101.45%; ascent-override:102.31%; descent-override:21.88%; line-gap-override:0%}
+  @font-face{font-family:"Jakarta Fallback"; src:local("Roboto"); size-adjust:101.45%; ascent-override:102.31%; descent-override:21.88%; line-gap-override:0%}
   [hidden]{display:none !important}
   :root{
     color-scheme:dark; scrollbar-width:auto; scrollbar-color:rgba(227,201,138,.85) rgba(255,255,255,.10);
@@ -25,7 +33,7 @@
     --border:rgba(255,255,255,.09); --text:#edf0f5; --muted:#a9b5c6; --placeholder:#8595ad;
     --accent:#c9a45c; --accent-ink:#171106; --accent2:#e3c98a;
     --ok:#7be3a8; --err:#e06c5b;
-    --font-disp:"Oswald","Plus Jakarta Sans","Segoe UI",sans-serif;
+    --font-disp:"Oswald","Oswald Fallback","Plus Jakarta Sans","Jakarta Fallback","Segoe UI",sans-serif;
     --sai-top:var(--discord-safe-area-inset-top, env(safe-area-inset-top, 0px));
     --sai-right:var(--discord-safe-area-inset-right, env(safe-area-inset-right, 0px));
     --sai-bottom:var(--discord-safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
@@ -33,17 +41,20 @@
     --sec-strip:62px;
   }
   *{box-sizing:border-box}
+  html.pagehidden *, html.pagehidden *::before, html.pagehidden *::after{animation-play-state:paused !important}
   ::selection{background:var(--accent); color:var(--accent-ink); text-shadow:none}
   button.hibtn::selection, button.primary::selection, .chipbtn.sel::selection, .pickbtn.sel::selection, .kindbtn.active::selection, .modecard .enter::selection, #attachx::selection{background:var(--accent-ink); color:var(--accent2)}
   .row input::selection{background:var(--accent2); color:var(--accent-ink)}
   html,body{margin:0;padding:0}
-  html{background:#0b0e13; -webkit-text-size-adjust:100%; text-size-adjust:100%; -webkit-tap-highlight-color:transparent; touch-action:manipulation; scroll-padding-top:calc(var(--sec-strip) + 16px + var(--sai-top))}
+  /* Embedded frame: the Activity document lives in an iframe, which is not a scroll container, so overscroll must be stopped on both html and body (MDN). none keeps a scroll at the top or bottom of the page from chaining to the Discord host, bouncing, or triggering pull-to-refresh that would reload the Activity and lose its place. Inner scrollers keep their own contain rules. */
+  html{background:#0b0e13; -webkit-text-size-adjust:100%; text-size-adjust:100%; -webkit-tap-highlight-color:transparent; touch-action:manipulation; scroll-padding-top:calc(var(--sec-strip) + 16px + var(--sai-top)); overscroll-behavior:none; scrollbar-gutter:stable both-edges}
   select, input, textarea, audio{color-scheme:dark}
+  input, select, textarea{font-size:max(16px, 1rem)}
   body{
     background:radial-gradient(900px 480px at 50% -10%, rgba(201,164,92,.07) 0%, rgba(11,14,19,0) 55%) fixed, var(--bg);
     color:var(--text);
-    font-family:"Plus Jakarta Sans","Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
-    min-height:100vh; min-height:100svh; display:flex; justify-content:center;
+    font-family:"Plus Jakarta Sans","Jakarta Fallback","Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+    min-height:100vh; min-height:100svh; display:flex; justify-content:center; overscroll-behavior:none;
   }
   main{width:100%; max-width:560px; padding:0 max(18px, var(--sai-right)) calc(40px + var(--sai-bottom)) max(18px, var(--sai-left))}
   .hero{
@@ -95,9 +106,12 @@
   button.hibtn:disabled{opacity:.55; cursor:default}
   .note{margin-top:14px; font-size:14px; line-height:1.5; color:var(--muted); min-height:20px; text-align:center}
   .note.ok{color:var(--ok)} .note.err{color:var(--err)}
+  .note.ok,.note.err{font-weight:700}
+  .note.ok:not(:empty)::before{content:"\2713"; display:inline-flex; align-items:center; justify-content:center; width:18px; height:18px; margin-inline-end:7px; border-radius:50%; background:var(--ok, #7be3a8); color:var(--accent-ink); font-weight:800; vertical-align:-3px}
+  .note.err:not(:empty)::before{content:"!"; display:inline-flex; align-items:center; justify-content:center; width:18px; height:18px; margin-inline-end:7px; border-radius:50%; background:var(--err, #e06c5b); color:#fff; font-weight:800; vertical-align:-3px}
   .note.working{position:relative; color:var(--text); font-size:15px; font-weight:600; padding-bottom:15px}
   .note.working::before{content:""; position:absolute; left:50%; bottom:3px; width:176px; height:4px; transform:translateX(-50%); background:rgba(227,201,138,.22)}
-  .note.working::after{content:""; position:absolute; left:50%; bottom:3px; width:58px; height:4px; background:var(--accent2); animation:workingBar 1.1s ease-in-out infinite alternate}
+  .note.working::after{content:""; position:absolute; left:50%; bottom:3px; width:58px; height:4px; background:var(--accent2, #e3c98a); animation:workingBar 1.1s ease-in-out infinite alternate}
   @keyframes workingBar{from{transform:translateX(-88px)}to{transform:translateX(30px)}}
   .retrybtn{margin-left:10px; min-width:48px; min-height:48px; padding:4px 14px; display:inline-flex; align-items:center; justify-content:center; box-sizing:border-box; border-radius:999px; border:1px solid var(--err); background:transparent; color:var(--err); font-size:13px; cursor:pointer}
   .note.err.withretry,.note.withretry{display:flex; flex-direction:column; align-items:center; gap:12px}
@@ -105,7 +119,7 @@
   @keyframes notePulse{0%,100%{opacity:.5}50%{opacity:1}}
   .tabs{display:flex; gap:8px; margin-top:18px; border-bottom:1px solid var(--border)}
   .tabbtn{
-    flex:1; min-width:0; min-height:48px; box-sizing:border-box; padding:11px 4px 9px; font-family:var(--font-disp); font-size:14.5px; font-weight:600; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+    flex:1; min-width:0; min-height:48px; box-sizing:border-box; padding:11px 4px 9px; font-family:var(--font-disp); font-size:14.5px; font-weight:600; letter-spacing:.09em; line-height:1.2; text-transform:uppercase; color:var(--muted); overflow-wrap:break-word;
     background:transparent; border:none; border-bottom:2px solid transparent;
     border-radius:0; cursor:pointer;
   }
@@ -114,7 +128,7 @@
   .panel{margin-top:16px; scroll-margin-top:calc(-1 * (var(--sec-strip) + 16px + var(--sai-top)))}
   #chatlist{display:flex; flex-direction:column; gap:8px; max-height:46vh; max-height:46svh; overflow-y:auto; padding:4px 2px}
   .msg{
-    max-width:85%; padding:10px 13px; border-radius:14px; font-size:15.5px;
+    max-width:min(85%, 66ch); padding:10px 13px; border-radius:14px; font-size:15.5px;
     line-height:1.45; white-space:pre-wrap; word-break:break-word;
   }
   .msg.me.failed{opacity:.55}
@@ -128,16 +142,18 @@
   .starterbtn::after{content:"\2192"; flex:none; display:flex; align-items:center; justify-content:center; width:30px; height:30px; border-radius:50%; background:var(--accent); color:var(--accent-ink); font-size:16px; font-weight:800; line-height:1}
   [dir="rtl"] .starterbtn::after{transform:scaleX(-1)}
   #chatstarters{display:flex; flex-direction:column; gap:8px}
-  #chatstarterslabel{font-family:"Plus Jakarta Sans","Segoe UI",system-ui,sans-serif; font-size:14.5px; font-weight:700; letter-spacing:0; text-transform:none; color:var(--muted); margin:0}
+  #chatstarterslabel{font-family:"Plus Jakarta Sans","Jakarta Fallback","Segoe UI",system-ui,sans-serif; font-size:14.5px; font-weight:700; letter-spacing:0; text-transform:none; color:var(--muted); margin:0}
   #chatstartersendnote{text-align:start; margin-top:2px; line-height:1.45}
   /* Screen-reader-only text: clip technique on purpose. Never switch this to display:none, visibility:hidden, or the hidden attribute, or screen readers lose the text. */
   .sr-only{position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(1px,1px,1px,1px); clip-path:inset(50%); white-space:nowrap; border:0}
+  /* Reading measure: long-form text caps at the same 66ch as chat bubbles, so a wider frame never stretches a line past a comfortable read. */
+  p.tag, #memorynote, .note, #chatemptycap, .modecard .sub{max-width:66ch}
   .msg.me{align-self:flex-end; background:rgba(201,164,92,.16); border:1px solid rgba(201,164,92,.35); color:var(--text)}
   .msg.nara{align-self:flex-start; background:var(--surface-alt); border:1px solid var(--border)}
   .msg.thinking{color:var(--muted); animation:notePulse 1.2s ease-in-out infinite}
   .row{display:flex; gap:8px; margin-top:12px}
   .row input{
-    flex:1; padding:12px 14px; font-size:15.5px; color:var(--text);
+    flex:1; padding:12px 14px; font-size:16px; line-height:1.25; color:var(--text);
     background:var(--panel2); border:1px solid rgba(255,255,255,.12);
     border-radius:12px; outline:none; min-width:0;
   }
@@ -163,10 +179,19 @@
   .kindbtn.active{position:relative; color:var(--accent-ink); border-color:var(--accent); background:var(--accent); box-shadow:inset 0 0 0 2px var(--accent-ink); font-weight:800}
   .kindbtn.active::after{content:""; position:absolute; top:8px; inset-inline-end:9px; width:13px; height:7px; border-left:3.5px solid var(--accent-ink); border-bottom:3.5px solid var(--accent-ink); transform:rotate(-45deg)}
   #result{margin-top:14px}
-  #result img{width:100%; border-radius:12px; border:1px solid var(--border)}
+  #result .rs-title{height:22px; width:55%; border-radius:6px; background:var(--surface-alt); margin:4px 0 12px}
+  #result .rs-box{width:100%; border-radius:12px; background:var(--surface-alt); border:1px solid var(--border)}
+  #result .rs-box.rs-image{aspect-ratio:4/3}
+  #result .rs-box.rs-model3d{height:320px}
+  #result .rs-box.rs-audio{height:54px}
+  #result .rs-hint{height:18px; width:70%; border-radius:6px; background:var(--surface-alt); margin-top:10px}
+  #result .rs-link{height:20px; width:34%; border-radius:6px; background:var(--surface-alt); margin-top:12px}
+  #result .rs-btn{height:48px; width:100%; border-radius:12px; background:var(--surface-alt); margin-top:12px}
+  #result .rs-chip{height:48px; width:42%; border-radius:999px; background:var(--surface-alt); margin-top:12px}
+  #result img{width:100%; aspect-ratio:4/3; object-fit:contain; background:var(--panel2); border-radius:12px; border:1px solid var(--border)}
   #result audio{width:100%}
   #createbar{height:4px; border-radius:99px; background:rgba(255,255,255,.07); overflow:hidden; margin-top:12px}
-  #createbar i{display:block; height:100%; width:40%; border-radius:99px; background:var(--accent); animation:barSlide 1.1s ease-in-out infinite}
+  #createbar i{display:block; height:100%; width:40%; border-radius:99px; background:var(--accent, #c9a45c); animation:barSlide 1.1s ease-in-out infinite}
   @keyframes barSlide{0%{transform:translateX(-110%)}100%{transform:translateX(280%)}}
   .viewer{
     width:100%; height:320px; border-radius:12px; overflow:hidden;
@@ -175,14 +200,15 @@
   .viewer canvas{display:block}
   .viewer, .viewer canvas{touch-action:none; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none}
   #chatlist, .lbcard{touch-action:pan-y}
-  .tabs{touch-action:pan-x; overscroll-behavior-x:contain}
+  .tabs{touch-action:pan-x; overscroll-behavior:contain}
   button, .modecard, .libtile, .chipbtn, .pickbtn, .kindbtn, .switch, .reel, .starterbtn, ul.lib li, .heroword{user-select:none; -webkit-user-select:none; -webkit-touch-callout:none}
   .msg, .note, .hint, p.tag{user-select:text; -webkit-user-select:text}
   .row input, textarea{user-select:text; -webkit-user-select:text}
   .kindbtn{min-height:48px; box-sizing:border-box}
   .hint{color:var(--muted); font-size:13.5px; text-align:center; margin-top:8px}
   .createlabel{display:block; font-weight:700; font-size:15px; margin:0 0 8px; text-align:start}
-  a.dllink{display:inline-flex; align-items:center; min-height:48px; margin-top:10px; color:var(--accent2); font-weight:600; font-size:15px; transition:color .15s ease, background-color .15s ease}
+  a.dllink{display:inline-flex; align-items:center; min-height:48px; margin-top:10px; color:var(--accent2); font-weight:600; font-size:15px; transition:color .15s ease, background-color .15s ease; text-decoration:underline; text-decoration-color:rgba(227,201,138,.65); text-decoration-thickness:2px; text-underline-offset:4px}
+  a.dllink:hover{text-decoration-color:var(--accent2); text-decoration-thickness:3px}
   .mehead{display:flex; gap:14px; align-items:center}
   .mehead img{width:64px; height:64px; border-radius:50%; border:2px solid var(--accent); background:var(--surface-alt); object-fit:cover; object-position:50% 30%; flex:none; display:block}
   #mename{font-size:19px; font-weight:700}
@@ -194,21 +220,34 @@
     border-radius:12px; padding:10px 14px; margin:7px 0; font-size:15px;
   }
   p.tag, ul.feats li{text-align:start}
-  #lightbox{position:fixed; inset:0; height:100vh; height:100dvh; background:rgba(5,6,9,.74); display:flex; align-items:center; justify-content:center; padding:max(18px, var(--sai-top)) max(18px, var(--sai-right)) max(18px, var(--sai-bottom)) max(18px, var(--sai-left)); z-index:50}
+  #lightbox{position:fixed; inset:0; overscroll-behavior:none; height:100vh; height:100dvh; background:rgba(5,6,9,.74); display:flex; align-items:center; justify-content:center; padding:max(18px, var(--sai-top)) max(18px, var(--sai-right)) max(18px, var(--sai-bottom)) max(18px, var(--sai-left)); z-index:50}
   #lightbox[hidden]{display:none}
+  /* Dialog entry: the viewer toggles from display:none, so without a starting style it snaps in at full opacity while every panel eases in with panelIn. The backdrop fades and the card rises a few px from the starting values below; @starting-style supplies the from state for an element with no previous rendered state (MDN). Browsers without it keep the previous instant appearance, and the global reduced-motion rule collapses both transitions. */
+  #lightbox{opacity:1; transition:opacity .22s ease-out}
+  @starting-style{#lightbox{opacity:0}}
+  .lbcard{transform:none; transition:transform .22s ease-out}
+  @starting-style{.lbcard{transform:translateY(10px)}}
   .lbcard{background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:18px; width:100%; max-width:520px; max-height:88vh; max-height:88dvh; overflow-y:auto}
   #lbtitle{font-weight:700; font-size:17px; margin-bottom:10px}
+  /* Running text only hyphenates by the page language (lang is set per user); headings, buttons, labels and short status notes stay whole, explicitly, so inheritance never decides */
+  p.tag, .msg, .libempty span, #memorynote, #paytable{hyphens:auto; -webkit-hyphens:auto; hyphenate-limit-chars:7 3 3}
+  h1, h2, h3, .sectitle, .heroword, .tabbtn, .modecard .ttl, .modecard .num, .modecard .enter, .modecard .soonpill, .claimcard .ct, #lbtitle, .chip, .kindbtn, .libtile .lk, .note, .hint, ul.feats li, .modecard .sub{hyphens:manual; -webkit-hyphens:manual}
+  #memorynote, #paytable{hyphens:auto; -webkit-hyphens:auto}
+  @media (min-width:920px){p.tag, .msg, .libempty span{hyphens:manual; -webkit-hyphens:manual}}
+  @media (max-width:480px){p.tag, .msg{text-wrap:pretty}}
   /* Long unbroken user content (file names, display names) wraps instead of overflowing the frame */
   #lbtitle, ul.lib li, .libtile .lt, #mename, .playerchip .pn{overflow-wrap:anywhere}
-  .msg, #who, .note, .hint, #castats, .chip, .muted, .modecard .ttl, .modecard .sub, a.dllink, .playerchip .pp, .sectitle, .claimcard .ct, #arenaplayers>div>span, .plist div>span{overflow-wrap:anywhere}
+  #who, a.dllink, .playerchip .pp, .sectitle, .claimcard .ct, #arenaplayers>div>span, .plist div>span{overflow-wrap:anywhere}
+  .msg, .note, .hint, #castats, .chip, .muted, .modecard .ttl, .modecard .sub{overflow-wrap:break-word}
   #arenaplayers>div>span, .plist div>span, .mestrip>div, .playerchip>div, .secbar .sectitle, .setrow>span, .kindbtn, .note.err.withretry>span{min-width:0}
   #arenaplayers>div>span:last-child, .plist div>span:last-child{flex:none; text-align:end}
   .playerchip{max-width:calc(100% - 28px - var(--sai-left) - var(--sai-right))}
-  #lbbody img{width:100%; border-radius:12px; border:1px solid var(--border)}
+  #lbbody{min-height:168px}
+  #lbbody img{width:100%; aspect-ratio:4/3; object-fit:contain; background:var(--panel2); border-radius:12px; border:1px solid var(--border)}
   #lbbody audio{width:100%}
   ul.lib li{cursor:pointer}
   .chips{display:flex; gap:8px; flex-wrap:wrap; margin:2px 0 14px}
-  .chip{background:rgba(16,18,26,.72); border:1px solid rgba(201,164,92,.35); border-radius:99px; padding:6px 12px; font-size:13.5px; color:var(--muted); backdrop-filter:blur(6px)}
+  .chip{background:rgba(16,18,26,.72); border:1px solid rgba(201,164,92,.35); border-radius:99px; padding:6px 12px; font-size:13.5px; color:var(--muted); backdrop-filter:blur(6px); max-width:100%; box-sizing:border-box}
   .chip b{color:var(--accent2); font-weight:700}
   .modecards{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:6px}
   .modecard{position:relative; overflow:hidden; min-height:158px; display:block; text-align:start; width:100%; padding:0; background-color:var(--surface-alt); background-size:cover; background-position:center; cursor:pointer; font:inherit; color:var(--text); border:none; clip-path:polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px); box-shadow:inset 0 0 0 1px rgba(201,164,92,.40)}
@@ -237,7 +276,7 @@
   .claimcard .ct{font-family:var(--font-disp); font-weight:600; letter-spacing:.06em; text-transform:uppercase; font-size:16px}
   .langrow{display:flex; align-items:center; gap:10px; margin-top:16px}
   .langrow label{color:var(--muted); font-size:14.5px}
-  select.langsel{flex:1; min-height:48px; box-sizing:border-box; background:var(--surface-alt); color:var(--text); border:1px solid var(--border); border-radius:10px; padding:9px 10px; font:inherit; font-size:14.5px; transition:border-color .15s ease, background-color .15s ease}
+  select.langsel{flex:1; min-height:48px; box-sizing:border-box; background:var(--surface-alt); color:var(--text); border:1px solid var(--border); border-radius:10px; padding:9px 10px; font:inherit; font-size:16px; transition:border-color .15s ease, background-color .15s ease}
   .panel{animation:panelIn .28s ease both}
   @keyframes panelIn{from{opacity:0; transform:translateY(6px)}to{opacity:1; transform:none}}
   .modecard{transition:transform .15s ease, box-shadow .15s ease}
@@ -273,6 +312,7 @@
   .switch:active{background:#2c3444}
   .switch.on:active{background:#b28e46}
   .chipbtn:disabled, .pickbtn:disabled, .kindbtn:disabled, .toolbtn:disabled, .backbtn:disabled, .libtile:disabled{opacity:.55; cursor:default}
+  .chipbtn:disabled, .pickbtn:disabled, .kindbtn:disabled, .toolbtn:disabled, .backbtn:disabled{border-style:dashed}
   .retrybtn:not(:disabled):active{transform:scale(.97); background:rgba(224,108,91,.16)}
   ul.lib li:active{transform:scale(.99); border-color:rgba(201,164,92,.55); background:rgba(201,164,92,.14)}
   .playerchip{position:absolute; top:calc(14px + var(--sai-top)); inset-inline-end:max(14px, var(--sai-right)); z-index:2; display:flex; align-items:center; gap:9px; margin:0; background:rgba(9,10,15,.58); border:1px solid rgba(201,164,92,.45); padding:5px 12px 5px 5px; backdrop-filter:blur(6px); clip-path:polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px)}
@@ -296,10 +336,12 @@
   .reels:has(.reel.win) .reel:not(.win){opacity:.45; filter:saturate(.5)}
   .chipsel{display:flex; gap:8px; flex-wrap:wrap; margin:10px 0}
   .chipbtn{min-height:48px; box-sizing:border-box; padding:8px 14px; border-radius:999px; border:1px solid var(--border); background:var(--surface-alt); color:var(--text); font:inherit; font-weight:700; cursor:pointer}
-  .chipbtn.sel{background:var(--accent); color:var(--accent-ink); border-color:transparent}
+  .chipbtn.sel{position:relative; background:var(--accent); color:var(--accent-ink); border-color:transparent; font-weight:800; box-shadow:inset 0 0 0 2px var(--accent-ink)}
+  .chipbtn.sel::after{content:""; position:absolute; top:7px; inset-inline-end:9px; width:11px; height:6px; border-left:3.5px solid var(--accent-ink); border-bottom:3.5px solid var(--accent-ink); transform:rotate(-45deg)}
   .pickrow{display:flex; gap:8px; margin:10px 0}
   .pickbtn{flex:1; min-height:48px; box-sizing:border-box; padding:12px 0; border-radius:12px; border:1px solid var(--border); background:var(--surface-alt); color:var(--text); font:inherit; font-size:18px; font-weight:800; cursor:pointer}
-  .pickbtn.sel{background:var(--accent); color:var(--accent-ink); border-color:transparent}
+  .pickbtn.sel{position:relative; background:var(--accent); color:var(--accent-ink); border-color:transparent; font-weight:800; box-shadow:inset 0 0 0 2px var(--accent-ink)}
+  .pickbtn.sel::after{content:""; position:absolute; top:7px; inset-inline-end:9px; width:11px; height:6px; border-left:3.5px solid var(--accent-ink); border-bottom:3.5px solid var(--accent-ink); transform:rotate(-45deg)}
   .plist{margin:8px 0; font-size:14.5px}
   .plist div{display:flex; justify-content:space-between; padding:5px 0; border-bottom:1px solid var(--border)}
   .chip.skel{min-width:92px; min-height:30px}
@@ -307,12 +349,14 @@
   .skel *{visibility:hidden}
   .skel::after{content:""; position:absolute; inset:0; background:linear-gradient(100deg, rgba(227,201,138,.04) 30%, rgba(227,201,138,.16) 50%, rgba(227,201,138,.04) 70%); animation:shimmer 1.2s infinite}
   @keyframes shimmer{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
-  .modecard{animation:cardIn .55s cubic-bezier(.2,.7,.3,1) backwards}
+  .modecard{animation:cardIn .55s cubic-bezier(.16,1,.3,1) backwards}
   .modecards .modecard:nth-child(1){animation-delay:.05s}
   .modecards .modecard:nth-child(2){animation-delay:.13s}
   .modecards .modecard:nth-child(3){animation-delay:.21s}
   .modecards .modecard:nth-child(4){animation-delay:.29s}
   .modecards .modecard:nth-child(5){animation-delay:.37s}
+  /* The grid has six cards, so the entrance stagger needs a sixth step: without it the Settings card used the default 0s delay and popped in first, ahead of the sequence it closes. .45s continues the .08s steps and the whole cascade still finishes in about one second (.45s delay plus .55s cardIn). */
+  .modecards .modecard:nth-child(6){animation-delay:.45s}
   @keyframes cardIn{from{opacity:0; transform:translateY(14px)}to{opacity:1; transform:none}}
   .msg{animation:msgIn .3s ease both}
   @keyframes msgIn{from{opacity:0; transform:translateY(6px)}to{opacity:1; transform:none}}
@@ -320,10 +364,12 @@
   #homeclaim:not(:disabled), #claimbtn:not(:disabled){animation:claimPulse 2.1s ease-in-out infinite}
   @keyframes claimPulse{0%,100%{filter:brightness(1)}50%{filter:brightness(1.14)}}
   .reel.win{border-color:var(--accent); background:rgba(201,164,92,.22); box-shadow:0 0 16px rgba(201,164,92,.5); animation:winPop .45s ease}
-  .heroword{animation:wordIn .8s cubic-bezier(.2,.7,.3,1) .1s backwards}
+  .heroword{animation:wordIn .8s cubic-bezier(.16,1,.3,1) .1s backwards}
   @keyframes wordIn{from{opacity:0; transform:translateY(16px)}to{opacity:1; transform:none}}
   @media (prefers-reduced-motion: reduce){
     *{animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important}
+    .note.working::after{left:50%; transform:translateX(-50%); width:88px}
+    #createbar i{transform:none; width:40%}
   }
   body.app #tabs{display:none}
   body.app #headblock{display:none}
@@ -331,44 +377,59 @@
   .secbar{display:flex; align-items:center; gap:12px; margin:2px 0 14px}
   .backbtn{width:48px; height:48px; flex:none; display:flex; align-items:center; justify-content:center; font-size:27px; line-height:1; color:var(--accent2); background:rgba(16,18,26,.94); border:1px solid rgba(201,164,92,.55); cursor:pointer; clip-path:polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px)}
   .sectitle{font-family:var(--font-disp); font-size:23px; font-weight:600; letter-spacing:.06em; text-transform:uppercase}
+  h1, .sectitle, #lbtitle, .modecard .ttl, .claimcard .ct, .chatemptytitle, h3, .modecard .sub{text-wrap:balance}
+  p.tag, .msg, #memorynote, #paytable{text-wrap:pretty}
   .mestrip{display:flex; gap:14px; align-items:center; background:var(--surface); border:1px solid rgba(201,164,92,.3); padding:14px 16px; margin-bottom:6px; clip-path:polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px)}
   .mestrip img{width:56px; height:56px; border-radius:50%; border:2px solid var(--accent); background:var(--surface-alt); flex:none; object-fit:cover; object-position:50% 30%; display:block}
   .libgrid{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:14px}
   .libempty{align-items:center; justify-content:center; text-align:center; min-height:300px; padding:40px 22px 44px; background:radial-gradient(320px 180px at 50% 28%, rgba(201,164,92,.13), rgba(201,164,92,0) 70%), linear-gradient(160deg, var(--surface-alt), var(--panel2)); box-shadow:inset 0 0 0 1px rgba(201,164,92,.35); clip-path:polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px)}
   .libempty::before{content:"\1F5BC  \1F9CA  \1F50A"; display:block; width:148px; height:64px; border-radius:999px; background:rgba(201,164,92,.08); box-shadow:inset 0 0 0 1px rgba(201,164,92,.35); font-size:26px; line-height:64px; text-align:center; letter-spacing:.18em; text-indent:.18em; opacity:.9; filter:saturate(.55) sepia(.35)}
-  .libempty span{max-width:38ch; color:var(--text); font-size:16.5px; line-height:1.6; text-wrap:balance}
+  .libempty span{max-width:60ch; color:var(--text); font-size:16.5px; line-height:1.6; text-wrap:pretty}
   .libempty button.primary{flex:none; padding:14px 24px; font-size:16px; margin-top:6px}
   .libtile{position:relative; min-height:104px; padding:12px; text-align:start; color:var(--text); font:inherit; cursor:pointer; background:linear-gradient(150deg, var(--surface-alt), var(--panel2)); border:none; box-shadow:inset 0 0 0 1px rgba(201,164,92,.3); clip-path:polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px); overflow:hidden; display:flex; flex-direction:column; justify-content:flex-end; gap:2px}
   .libtile .lt{font-weight:700; font-size:14.5px; line-height:1.3; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; position:relative; z-index:1}
   .libtile .lk{font-family:var(--font-disp); font-size:11px; letter-spacing:.22em; text-transform:uppercase; color:var(--accent2); position:relative; z-index:1}
-  .libtile img.thumb{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 30%; opacity:.9}
+  .libtile .newbadge{position:absolute; top:8px; inset-inline-start:8px; z-index:2; background:var(--accent2); color:#14100a; font-size:11px; font-weight:700; letter-spacing:.04em; padding:2px 8px; border-radius:999px; pointer-events:none}
+  .libtile img.thumb{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 30%; opacity:.9; background:var(--surface-alt)}
   .libtile .scrim{position:absolute; inset:0; background:linear-gradient(0deg, rgba(6,6,10,.88) 18%, rgba(6,6,10,.12) 60%)}
-  .secbanner{height:110px; margin:0 0 16px; background-color:#0d1017; background-size:cover; background-position:center 35%; position:sticky; top:-48px; z-index:6; display:flex; align-items:flex-end; padding:12px 14px; box-shadow:inset 0 0 0 1px rgba(201,164,92,.35), inset 0 -16px 16px -16px rgba(0,0,0,.9); clip-path:polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px)}
+  .secbanner{min-height:110px; margin:0 0 16px; background-color:#0d1017; background-size:cover; background-position:center 35%; position:sticky; top:-48px; z-index:6; display:flex; align-items:flex-end; padding:12px 14px; box-shadow:inset 0 0 0 1px rgba(201,164,92,.35), inset 0 -16px 16px -16px rgba(0,0,0,.9); clip-path:polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px)}
   .secbanner::after{content:""; position:absolute; inset:0; background:linear-gradient(0deg, rgba(6,6,10,.95) 0, rgba(6,6,10,.9) 34%, rgba(6,6,10,0) 64%)}
   .secbanner .secbar{margin:0; position:relative; z-index:1}
   .secbanner .sectitle{font-size:27px; text-shadow:0 2px 10px rgba(0,0,0,.7)}
-  .sb-chat{background-image:url('card-chat.jpg')}
+  /* Per-image focal points: each card art has its subject in a different place, so one generic center crop cuts different subjects in different frames. Positions below align the subject point of each source with the same point in its box (wide cards crop mostly vertically, narrow cards mostly horizontally, banners crop hardest vertically). */
+  #card-chat{background-position:68% 32%}
+  #card-create{background-position:40% 50%}
+  #card-casino{background-position:58% 42%}
+  #card-lib{background-position:60% 50%}
+  .modecard.soon{background-position:40% 45%}
+  #card-settings{background-position:72% 30%}
+  .sb-chat{background-image:url('card-chat.jpg'); background-position:68% 28%}
+  .sb-create{background-position:50% 32%}
+  .sb-casino{background-position:58% 30%}
+  .sb-lib{background-position:58% 28%}
+  .sb-set{background-position:72% 28%}
   .sb-create{background-image:url('card-create.jpg')}
   .sb-casino{background-image:url('card-casino.jpg')}
   .sb-lib{background-image:url('card-library.jpg')}
   .machine{background:linear-gradient(180deg, #151927, #0c0f16); box-shadow:inset 0 0 0 1px rgba(201,164,92,.4); clip-path:polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px); padding:18px 16px; margin-top:16px}
   .machine h3{margin-top:0}
   .reel{border-radius:0; clip-path:polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); width:min(88px, 24vw); height:min(88px, 24vw); font-size:min(50px, 11vw)}
-  #paytable{font-size:14.5px; line-height:1.6; color:#c3cedd; text-align:start; max-width:44ch; margin-inline:auto}
+  #paytable{font-size:14.5px; line-height:1.6; color:#c3cedd; text-align:start; max-width:66ch; margin-inline:auto}
   #spinbtn, #joinbtn{width:100%}
   .chipbtn{border-radius:0; clip-path:polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px)}
   #castats{display:flex; gap:0; flex-wrap:wrap; background:var(--surface); box-shadow:inset 0 0 0 1px var(--border); clip-path:polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); padding:10px 14px; font-size:14.5px; color:var(--text)}
   .arenabar{height:6px; background:rgba(255,255,255,.08); margin:8px 0 4px; overflow:hidden}
-  .arenabar i{display:block; height:100%; background:linear-gradient(90deg, var(--gold2), var(--accent)); transition:width 1s linear}
+  .arenabar i{display:block; height:100%; background:linear-gradient(90deg, var(--accent2, #e3c98a), var(--accent, #c9a45c)); transition:width 1s linear}
   .kindbtn{flex-direction:column; gap:5px; padding:13px 6px 11px; border-radius:0; clip-path:polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); font-size:14px}
   #kind-image::before{content:"\1F5BC"; font-size:25px}
   #kind-model3d::before{content:"\1F9CA"; font-size:25px}
   #kind-audio::before{content:"\1F50A"; font-size:25px}
   .msg.nara{margin-left:40px; position:relative}
   .msg.nara::before{content:""; position:absolute; left:-40px; top:2px; width:31px; height:31px; border-radius:50%; background:url('card-chat.jpg') 68% 30%/cover; border:1.5px solid var(--accent)}
-  .msg img.chatimg{display:block; max-width:230px; width:100%; border-radius:8px; margin-top:6px}
+  .msg img.chatimg{display:block; max-width:230px; width:100%; aspect-ratio:4/3; object-fit:contain; background:var(--surface-alt); border-radius:8px; margin-top:6px}
   .toolbtn{width:48px; height:48px; flex:none; display:flex; align-items:center; justify-content:center; color:var(--accent2); background:var(--surface); border:1px solid var(--border); cursor:pointer; clip-path:polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px)}
-  .toolbtn.rec{color:#ff8585; border-color:#ff8585; animation:claimPulse 1.1s ease-in-out infinite}
+  .toolbtn.rec{position:relative; color:#ff8585; border:2px solid #ff8585; box-shadow:inset 0 0 0 1px rgba(11,14,19,.85); animation:claimPulse 1.1s ease-in-out infinite}
+  .toolbtn.rec::after{content:"REC"; position:absolute; left:50%; bottom:2px; transform:translateX(-50%); font-size:8.5px; font-weight:800; letter-spacing:.08em; line-height:1; color:#ff8585}
   #attachprev{position:relative; margin:10px 0 2px; width:94px}
   #attachprev img{width:94px; height:94px; object-fit:cover; object-position:50% 30%; display:block; clip-path:polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px)}
   #attachx{position:absolute; top:-9px; right:-9px; width:44px; height:44px; border-radius:50%; background:var(--accent); color:#171208; border:none; font-size:15px; line-height:1; cursor:pointer; z-index:2; transition:transform .1s ease, filter .15s ease}
@@ -382,6 +443,8 @@
   .switch.on i{left:28px; background:var(--accent-ink)}
   .switch.on i::after{left:10px; top:10px; width:10px; height:6px; border-radius:0; background:transparent; border-left:3.5px solid var(--accent2); border-bottom:3.5px solid var(--accent2); transform:rotate(-45deg)}
   body.nomotion *, body.nomotion *::before, body.nomotion *::after{animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important}
+  body.nomotion .note.working::after{left:50%; transform:translateX(-50%); width:88px}
+  body.nomotion #createbar i{transform:none; width:40%}
   .mestrip{background-image:linear-gradient(90deg, rgba(9,10,15,.9) 25%, rgba(9,10,15,.45)), url('card-library.jpg'); background-size:cover; background-position:center; min-height:98px}
   .libtile::after{position:absolute; top:8px; right:11px; font-size:29px; opacity:.26; z-index:0}
   .libtile.k-image::after{content:"\1F5BC"}
@@ -391,7 +454,7 @@
   .lbcard{border-radius:0; clip-path:polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px); box-shadow:inset 0 0 0 1px rgba(201,164,92,.4)}
   #lbtitle{font-family:var(--font-disp); text-transform:uppercase; letter-spacing:.05em; font-size:20px; margin-bottom:10px}
   #chatlist{background:rgba(255,255,255,.02); box-shadow:inset 0 0 0 1px var(--border); padding:12px 10px; min-height:180px}
-  #chatlist, .lbcard{background-image:linear-gradient(var(--surface) 30%, rgba(20,24,31,0)), linear-gradient(rgba(20,24,31,0), var(--surface) 70%), radial-gradient(farthest-side at 50% 0, rgba(0,0,0,.85), rgba(0,0,0,0)), radial-gradient(farthest-side at 50% 100%, rgba(0,0,0,.85), rgba(0,0,0,0)); background-repeat:no-repeat; background-position:50% 0, 50% 100%, 50% 0, 50% 100%; background-size:100% 40px, 100% 40px, 100% 16px, 100% 16px; background-attachment:local, local, scroll, scroll; overscroll-behavior:contain; scrollbar-width:auto; scrollbar-color:rgba(227,201,138,.85) rgba(255,255,255,.10)}
+  #chatlist, .lbcard{background-image:linear-gradient(var(--surface) 30%, rgba(20,24,31,0)), linear-gradient(rgba(20,24,31,0), var(--surface) 70%), radial-gradient(farthest-side at 50% 0, rgba(0,0,0,.85), rgba(0,0,0,0)), radial-gradient(farthest-side at 50% 100%, rgba(0,0,0,.85), rgba(0,0,0,0)); background-repeat:no-repeat; background-position:50% 0, 50% 100%, 50% 0, 50% 100%; background-size:100% 40px, 100% 40px, 100% 16px, 100% 16px; background-attachment:local, local, scroll, scroll; overscroll-behavior:contain; scrollbar-gutter:stable; scrollbar-width:auto; scrollbar-color:rgba(227,201,138,.85) rgba(255,255,255,.10)}
   #chatlist{box-shadow:inset 0 0 0 1px var(--border), inset 0 -18px 18px -12px rgba(227,201,138,.55); scroll-padding-top:12px}
   .lbcard{box-shadow:inset 0 0 0 1px rgba(201,164,92,.4), inset 0 -14px 14px -14px rgba(227,201,138,.45); scroll-padding-top:12px; scroll-padding-bottom:72px}
   #chatlist::-webkit-scrollbar, .lbcard::-webkit-scrollbar{width:14px; height:14px}
@@ -414,8 +477,9 @@
   @media (min-width:920px){
     main{max-width:1080px}
     .hero{min-height:272px}
-    .hero::before{background-position:center 30%}
+    .hero::before{background-position:72% 30%}
     .heroword{font-size:84px; left:max(26px, var(--sai-left)); bottom:24px}
+    #card-casino{background-position:62% 42%}
     .modecards{gap:14px}
     #card-chat{min-height:300px}
     #card-create{min-height:220px}
@@ -430,19 +494,53 @@
     .hero{min-height:168px}
     .heroword{font-size:52px}
   }
+  /* Compact height (under 480px, the landscape phone class): height is classified separately from width, so a wide but short frame gets a short layout, not the portrait one squeezed. Hero, welcome card, mode cards and section banners shrink so the first actionable content enters the first viewport. */
+  @media (max-height:479px){
+    .hero{min-height:96px}
+    .heroword{font-size:36px; bottom:10px}
+    .card{padding:16px 20px; margin-top:12px}
+    h1{font-size:24px; margin-bottom:4px}
+    h2{margin-top:14px}
+    ul.feats li{min-height:58px; padding:9px 12px}
+    .modecard{min-height:112px}
+    #card-chat{min-height:140px}
+    #card-create{min-height:120px}
+    .secbanner{min-height:84px; top:-22px}
+    .secbanner .sectitle{font-size:23px}
+  }
+  /* Short frames release the section banner entirely (W3C C34): below 480px of height the stuck 62px strip alone would permanently cover about a sixth of a landscape phone frame and far more of a zoomed or split frame, so the banner scrolls away with the panel like ordinary content. Taller frames keep the compact sticky strip from the 760px query above. */
+  @media (max-height:479px){
+    .secbanner{position:static}
+    #lbclose{position:static; box-shadow:none}
+    .lbcard{scroll-padding-bottom:18px}
+  }
+  /* The same release for short landscape frames up to 600px tall (docked or split Discord embeds, a 720p frame at 125 percent zoom): the strip is over a tenth of the height there, while full 720px and taller frames keep the sticky strip. The lightbox close footer releases with it. */
+  @media (orientation:landscape) and (max-height:600px){
+    .secbanner{position:static}
+    #lbclose{position:static; box-shadow:none}
+    .lbcard{scroll-padding-bottom:18px}
+  }
+  /* Compact height plus real width (landscape phones, split screen): width and height classes combine, so the column widens and the feature grid uses the horizontal space instead of leaving black gutters beside a portrait column. */
+  @media (max-height:479px) and (min-width:600px){
+    main{max-width:1080px}
+    ul.feats{grid-template-columns:repeat(4,1fr)}
+    ul.feats li{min-height:52px; font-size:14.5px}
+    .tabs{margin-top:10px}
+  }
   @media (max-width:480px){
     .tabs{gap:4px}
-    .tabbtn{font-size:11.5px; letter-spacing:0; padding-left:1px; padding-right:1px}
+    .tabbtn{font-size:13px; letter-spacing:0; padding-left:1px; padding-right:1px}
     .hero{min-height:168px}
     ul.feats li{min-height:58px; padding:9px 12px}
     #panel-chat .row{flex-wrap:wrap}
     #chatinput{order:-1; flex:1 1 100%; min-height:48px}
-    .secbanner{height:84px; top:-22px}
+    .secbanner{min-height:84px; top:-22px}
     .secbanner .sectitle{font-size:23px}
     .hero::before{animation:none; background-position:60% 30%}
+    #card-casino{background-position:30% 40%}
     .playerchip{backdrop-filter:none; background:rgba(9,10,15,.92)}
     .chip{backdrop-filter:none; background:rgba(16,18,26,.92)}
-    .kindbtn{font-size:13.5px; white-space:nowrap}
+    .kindbtn{font-size:14px; white-space:normal; overflow-wrap:break-word; line-height:1.3}
   }
   @media (max-width:360px){
     .modecards{grid-template-columns:1fr}
@@ -452,8 +550,8 @@
     .reels{gap:8px}
     .reel{width:72px; height:72px; font-size:42px}
     .machine{padding:16px 12px}
-    .tabs{overflow-x:auto}
-    .tabbtn{flex:0 0 auto}
+    .tabs{overflow-x:auto; min-height:57px; scroll-snap-type:x proximity}
+    .tabbtn{flex:0 0 auto; scroll-snap-align:start}
     .libgrid{gap:8px}
   }
   :focus-visible{outline:2px solid var(--accent2); outline-offset:2px}
@@ -479,14 +577,14 @@
   [dir="rtl"] .chipbtn,[dir="rtl"] select.langsel,[dir="rtl"] #castats,[dir="rtl"] .setrow,[dir="rtl"] .reel{clip-path:polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px))}
   [dir="rtl"] .playerchip{clip-path:polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px))}
   [dir="rtl"] h2,[dir="rtl"] .tabbtn,[dir="rtl"] .sectitle,[dir="rtl"] .modecard .ttl,[dir="rtl"] .modecard .num,[dir="rtl"] .libtile .lk,[dir="rtl"] .claimcard .ct,[dir="rtl"] h3{letter-spacing:0; text-transform:none}
-  [dir="rtl"] body{font-family:"Segoe UI", Tahoma, "Plus Jakarta Sans", Arial, sans-serif}
+  [dir="rtl"] body{font-family:"Segoe UI", Tahoma, "Plus Jakarta Sans", "Jakarta Fallback", Arial, sans-serif}
   [dir="rtl"] .sectitle,[dir="rtl"] .modecard .ttl,[dir="rtl"] h3,[dir="rtl"] #lbtitle{font-family:"Segoe UI", Tahoma, Arial, sans-serif; font-weight:700}
   [dir="rtl"] .switch i{left:auto; right:4px; transition:right .18s ease, background .18s ease, transform .1s ease}
   [dir="rtl"] .switch.on i{left:auto; right:28px}
   [dir="rtl"] #createbar i{animation-name:barSlideRtl}
   @keyframes barSlideRtl{0%{transform:translateX(110%)}100%{transform:translateX(-280%)}}
   [dir="rtl"] .skel::after{background:linear-gradient(260deg, rgba(255,255,255,.03) 30%, rgba(255,255,255,.10) 50%, rgba(255,255,255,.03) 70%)}
-  [dir="rtl"] .arenabar i{background:linear-gradient(270deg, var(--gold2, #e3c98a), var(--accent))}
+  [dir="rtl"] .arenabar i{background:linear-gradient(270deg, var(--accent2, #e3c98a), var(--accent, #c9a45c))}
   [dir="rtl"] .claimcard{background:linear-gradient(240deg, rgba(201,164,92,.16), rgba(201,164,92,.05) 60%)}
   [dir="rtl"] .mestrip{background-image:linear-gradient(270deg, rgba(9,10,15,.9) 25%, rgba(9,10,15,.45)), url('card-library.jpg')}
   @media (forced-colors: active){
@@ -500,6 +598,8 @@
     .modecard .mc,.secbanner .secbar{background:Canvas}
     .arenabar{border:1px solid CanvasText}
     .arenabar i{background:Highlight}
+    #createbar{border:1px solid CanvasText}
+    #createbar i{background:Highlight}
     .chipbtn.sel,.pickbtn.sel,.kindbtn.active{background:Highlight; color:HighlightText; border-color:Highlight}
     .tabbtn.active{border-bottom:2px solid Highlight; color:Highlight}
     .msg.me{border:2px solid Highlight}
@@ -526,13 +626,34 @@
     .card, ul.feats li, ul.lib li, .msg.nara, .kindbtn, .row input{border-width:1.5px}
     :focus-visible{outline-width:3px}
   }
+  @media (prefers-reduced-transparency: reduce){
+    *{backdrop-filter:none !important; -webkit-backdrop-filter:none !important}
+    .chip{background:rgb(16,18,26)}
+    .playerchip{background:rgb(9,10,15)}
+    .backbtn{background:rgb(16,18,26)}
+    #lightbox{background:rgb(5,6,9)}
+    .modecard .shade{background:linear-gradient(0deg, rgba(6,6,10,1) 6%, rgba(6,6,10,.98) 52%, rgba(6,6,10,.95) 82%)}
+    .modecard.soon .shade{background:linear-gradient(0deg, rgba(6,6,10,.98) 6%, rgba(6,6,10,.96) 52%, rgba(6,6,10,.92) 82%)}
+    .modecard.soon .ttl{opacity:1}
+    .modecard .soonpill{background:rgb(10,11,16)}
+    .modecard.soon .soonpill{background:rgb(10,11,16)}
+    .secbanner::after{background:linear-gradient(0deg, rgba(6,6,10,.98) 0, rgba(6,6,10,.96) 34%, rgba(6,6,10,.92) 64%)}
+    .libtile .scrim{background:linear-gradient(0deg, rgba(6,6,10,.98) 18%, rgba(6,6,10,.92) 60%)}
+    .hero{background-image:linear-gradient(180deg, rgba(11,14,19,.85) 45%, rgba(11,14,19,.97) 100%)}
+    .hero::after{background:radial-gradient(440px 190px at 10% 100%, rgba(6,6,10,.97), rgba(6,6,10,.9) 72%), linear-gradient(180deg, rgba(11,14,19,0), var(--bg))}
+    [dir="rtl"] .hero::after{background:radial-gradient(440px 190px at 90% 100%, rgba(6,6,10,.97), rgba(6,6,10,.9) 72%), linear-gradient(180deg, rgba(11,14,19,0), var(--bg))}
+    .mestrip{background-image:linear-gradient(90deg, rgba(9,10,15,.98) 25%, rgba(9,10,15,.95))}
+    [dir="rtl"] .mestrip{background-image:linear-gradient(270deg, rgba(9,10,15,.98) 25%, rgba(9,10,15,.95))}
+    .sb-set{background-image:linear-gradient(rgba(6,6,10,.96), rgba(6,6,10,.96)), url('hero-nara.jpg')}
+    .reel.spinning{filter:none}
+  }
 </style>
 </head>
 <body>
 <main>
   <div class="hero" role="img" aria-label="Nara">
     <div class="playerchip" id="playerchip" hidden>
-      <img id="homeavatar" alt="">
+      <img id="homeavatar" alt="" width="30" height="30">
       <div>
         <div class="pn" id="homename"></div>
         <div class="pp" id="homepremium"></div>
@@ -540,7 +661,7 @@
     </div>
     <div class="heroword">NARA<span>.</span></div>
   </div>
-  <section class="card">
+  <section class="card" aria-busy="true">
     <div id="headblock">
     <h1><span id="greeting">Hi, I'm Nara</span><span class="who" id="who"></span></h1>
     <p class="tag" id="tagline">Your AI companion for Discord. Chat with me in 19 languages, ask me to create images, audio and 3D models, play games, and I will remember what matters to you, privately in your DMs.</p>
@@ -624,7 +745,7 @@
         <li id="feat_memory">Private memory in your DMs</li>
       </ul>
       <button class="hibtn" id="hi" type="button">Say hi to Nara</button>
-      <div class="note" id="note"></div>
+      <div class="note" id="note" role="status" aria-live="polite"></div>
     </div>
 
     <div id="panel-chat" class="panel" role="tabpanel" aria-labelledby="tabbtn-chat" tabindex="-1" hidden>
@@ -634,7 +755,7 @@
       <div id="chatlist" role="log" aria-live="polite" hidden></div>
       <div class="note" id="chatstatus" role="status" aria-live="polite"></div>
       <div class="note err" id="chatinputerror" role="alert" hidden></div>
-      <div id="attachprev" hidden><img id="attachimg" alt=""><button id="attachx" type="button" aria-label="Remove attached image">&#215;</button></div>
+      <div id="attachprev" hidden><img id="attachimg" alt="" width="94" height="94"><button id="attachx" type="button" aria-label="Remove attached image">&#215;</button></div>
       <div class="row">
         <button class="toolbtn" id="attachbtn" type="button" aria-label="Attach image"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
         <button class="toolbtn" id="micbtn" type="button" aria-label="Start voice input" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
@@ -663,41 +784,41 @@
       <button class="primary wide" id="generate" type="button" aria-describedby="creategendesc">Create from my description</button>
       <div class="hint" id="creategendesc">Sends your description to Nara to create. This uses one of today's creations.</div>
       <div class="note" id="createstatus" role="status" aria-live="polite"></div>
-      <div id="createbar" hidden><i></i></div>
+      <div id="createbar" role="progressbar" aria-label="Working on it..." hidden><i></i></div>
       <div id="result"></div>
       </div>
     </div>
 
     <div id="panel-casino" class="panel" role="tabpanel" aria-labelledby="tabbtn-casino" tabindex="-1" hidden>
       <div class="secbanner sb-casino"><div class="secbar"><button class="backbtn" type="button" data-back aria-label="Back">&#8249;</button><span class="sectitle" id="sectitle-casino"></span></div></div>
-      <div class="bigcoins"><span id="cacoinslabel"></span>: <span id="cacoins">...</span></div>
+      <div class="bigcoins" id="cacoins">...</div>
       <p class="note" id="castats" role="status" aria-live="polite"></p>
-      <div class="machine">
+      <div class="machine" id="slotmachine">
       <h3 id="caslotstitle"></h3>
       <div class="reels"><div class="reel" id="reel0">🍒</div><div class="reel" id="reel1">🍋</div><div class="reel" id="reel2">🔔</div></div>
-      <div class="chipsel" id="slotbets"></div>
+      <span class="createlabel" id="slotbetslabel">Slot bet in coins</span><div class="chipsel" id="slotbets" role="group" aria-labelledby="slotbetslabel"></div>
       <button class="primary" id="spinbtn" type="button"></button>
-      <p class="note" id="slotsnote"></p>
+      <p class="note" id="slotsnote" role="status" aria-live="polite"></p>
       <p class="note" id="paytable"></p>
       </div>
       <div class="machine">
       <h3 id="arenatitle"></h3>
       <p class="note" id="arenasub"></p>
       <p class="note" id="arenaround"></p>
-      <div class="arenabar"><i id="arenabarfill"></i></div>
+      <div class="arenabar" role="progressbar" aria-labelledby="arenatitle" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="arenabarfill"></i></div>
       <div class="plist" id="arenaplayers"></div>
       <p class="note" id="arenapot"></p>
-      <div class="pickrow" id="pickrow"></div>
-      <div class="chipsel" id="arenastakes"></div>
+      <span class="createlabel" id="pickrowlabel">Your dice guess</span><div class="pickrow" id="pickrow" role="group" aria-labelledby="pickrowlabel"></div>
+      <span class="createlabel" id="arenastakeslabel">Arena stake in coins</span><div class="chipsel" id="arenastakes" role="group" aria-labelledby="arenastakeslabel"></div>
       <button class="primary" id="joinbtn" type="button"></button>
-      <p class="note" id="arenanote"></p>
+      <p class="note" id="arenanote" role="status" aria-live="polite"></p>
       <p class="note" id="arenalast"></p>
       </div>
     </div>
     <div id="panel-me" class="panel" role="tabpanel" aria-labelledby="tabbtn-me" tabindex="-1" hidden>
       <div class="secbanner sb-lib"><div class="secbar"><button class="backbtn" type="button" data-back aria-label="Back">&#8249;</button><span class="sectitle" id="sectitle-lib"></span></div></div>
       <div class="mestrip" id="mestrip">
-        <img id="avatar" alt="">
+        <img id="avatar" alt="" width="56" height="56">
         <div>
           <div id="mename"></div>
           <div class="muted" id="melang"></div>
@@ -709,8 +830,8 @@
       </div>
       <button class="primary wide" id="claimbtn" type="button" hidden></button>
       <div class="note" id="claimnote" role="status" aria-live="polite"></div>
-      <div class="note" id="profilenote" role="status" aria-live="polite"></div>
-      <div class="note" id="libnote" role="status" aria-live="polite"></div>
+      <div class="note" id="profilenote" role="status" aria-live="polite" aria-atomic="true"></div>
+      <div class="note" id="libnote" role="status" aria-live="polite" aria-atomic="true"></div>
       <div class="libgrid" id="liblist"></div>
       <button class="hibtn" id="hi2" type="button"></button>
       <div class="note" id="note2"></div>
@@ -751,22 +872,23 @@ const FALLBACK_EN = {
   chat_error:"That message did not go through. Try again.",
   mic_error:"Voice input did not start. Check your microphone permission in your browser or Discord settings, or type your message instead.",
   memory_privacy_note:"Nara saves facts you share in your chats with her, such as your name and your preferences, and that memory stays private to your conversations with her. She only uses it to continue your conversations. There is no memory off switch in this Activity yet.",
-  retry:"Try again",
+  retry:"Try again", retry_profile:"Load profile again", retry_view:"Open this file again", close_viewer:"Close viewer",
   error_note:"Something went wrong. Try again in a moment.",
   job_timeout:"This is taking too long.",
+  job_timeout_create:"This is taking longer than usual. Nothing is lost. Tap \"Keep waiting for this result\" to keep waiting for the same result.",
   create_prompt_placeholder:"Describe what to make...",
   create_image:"Image", create_3d:"3D model", create_audio:"Audio",
   create_generate:"Create", create_working:"Working on it...",
   create_error:"That did not work. Try again.",
   retry_wait:"Keep waiting for this result", retry_create:"Create again",
-  create_stopped:"You stopped waiting, so nothing was created. Your description is still in the box. Tap Create whenever you are ready to try again.",
+  create_stopped:"You stopped waiting. Your description is still in the box. This creation may still finish on its own and appear in your Library, so check there before making it again.",
   create_connection_error:"Nara could not be reached. Your description is still in the box. Check your connection, then tap Create again.",
-  me_language:"Language", me_usage:"Chats today",
+  me_language:"Language", me_language_mode:"Language mode: {mode}", me_language_mode_auto:"Language mode: Auto ({name})", me_usage:"Chats today",
   download:"Download", library_view:"View in Library", view3d_hint:"Drag to spin, scroll to zoom.",
   create_done_image:"Your image is ready and saved in your Library.", create_done_audio:"Your audio is ready and saved in your Library.", create_done_model3d:"Your 3D model is ready and saved in your Library.", create_another:"Create another", create_generate_desc:"Sends your description to Nara to create. This uses one of today's creations.",
-  me_coins:"Coins", me_moonstones:"Moonstones",
+  me_coins:"Coins", me_moonstones:"Moonstones", me_coins_value:"Coins: {n}", me_moonstones_value:"Moonstones: {n}", me_usage_value:"Chats today: {n}",
   me_premium:"Nara Premium member", claim:"Claim daily coins",
-  claim_done:"Daily coins claimed", claim_got:"You got",
+  claim_done:"Daily coins claimed", claim_got:"You got", claim_got_amount:"Coins received: {n}", claim_button_amount:"Claim daily coins · {n}",
   loading:"Loading...", loading_library:"Loading your library...", loading_profile:"Loading your profile...", loading_file:"Opening your file...", loading_casino:"Loading Casino...", claim_working:"Claiming daily coins...", claim_error:"Your daily coins were not claimed. Your coin total is unchanged. Tap Try again to claim them.", create_working_image:"Creating your image...", create_working_audio:"Creating your audio...", create_working_model3d:"Creating your 3D model...", close:"Close",
   view_error:"That file could not be opened.",
   library_empty:"No creations yet. Create your first image, audio or 3D model with Nara and it will show up here.",
@@ -776,18 +898,19 @@ const FALLBACK_EN = {
   viewer_untitled:"Untitled creation",
   a11y_back:"Back", a11y_remove_attachment:"Remove attached image", a11y_attach_image:"Attach image",
   a11y_voice_start:"Start voice input", a11y_voice_stop:"Stop voice input", tablist_label:"Main navigation",
-  retry_load_library:"Load library again", library_create_first:"Create your first work",
+  retry_load_library:"Load library again", library_create_first:"Create your first work", library_new_badge:"New", library_new_count:"New creations: {n}",
   create_first_image:"Create an image", create_first_audio:"Create audio", create_first_model3d:"Create a 3D model",
   library_example_prompt_1:"A cozy cabin under a starry night sky", library_example_prompt_2:"A short, calm melody for relaxing", library_example_prompt_3:"A small lighthouse on a rocky island", create_example_hint:"Edit this example or use it as it is", create_empty_prompt:"Write what you want to make first, or keep the example and tap Create to use it as it is.", create_empty_prompt_short:"Write what you want to make first.", create_use_example:"Use this example", create_kind_label:"Type to create", create_prompt_label:"What to create", create_hint_image:"Describe the scene, the style, and the mood. Add lighting, colors, or a point of view for a closer match.", create_hint_audio:"Describe the sound or melody you want to hear. Add the instruments, tempo, or mood if they matter.", create_hint_model3d:"Describe the object and its shape. Add its size, parts, and material so the form is clear.",
   chat_empty:"No messages yet. Say hi to Nara to start.", chat_empty_input:"Write a message first, or tap one of the suggestions above to send it right away.", retry_send:"Send again", session_error:"Your session has expired. Close this activity and open it again from Discord.", offline_error:"You seem to be offline. What you wrote is still here. Reconnect, then try again.",
   chat_empty_title:"What can I help you with?", chat_starters_label:"Tap to send one now:", chat_starter_send_note:"Choosing a suggestion sends that message to Nara right away. It does not fill the box for editing.", chat_starter_1_desc:"Sends right away. Nara replies with a short fun fact about the Moon.", chat_starter_2_desc:"Sends right away. Nara makes an image of a starry night in the chat.", chat_starter_3_desc:"Sends right away. Nara starts a word chain game with you.", chat_starter_1:"Tell me a short fun fact about the Moon", chat_starter_2:"Make an image of a starry night", chat_starter_3:"Start a word chain game with me", chat_not_sent:"Not sent", chat_cancel:"Stop waiting", chat_failed_twice:"Nara still could not reply after another try. Your message is still in the chat above. Check your connection, or try again later.",
+  mic_error_blocked:"Voice input is blocked. Allow microphone access in your browser or Discord settings, then tap the microphone again, or type your message instead.", mic_error_audio:"No microphone could be used. Check that a microphone is connected and not in use by another app, or type your message instead.", mic_error_network:"Voice input needs a connection to its speech service. Reconnect, then try again, or type your message instead.", mic_error_language:"Voice input does not work in this language yet, even though the rest of this screen does. Type your message instead, or switch language and try the microphone again.", mic_error_service:"Voice input is not allowed by this browser or device, even though your microphone permission is on. Type your message instead.", mic_error_aborted:"Voice input stopped before anything was written. Tap the microphone to try again, or type your message instead.", mic_no_speech:"Nothing was heard. Check that your microphone is not muted and is the one selected, move a little closer, and try again, or type your message instead.", mic_listening:"Listening. Speak now.", mic_unsupported:"Voice input is not available in this browser. Type your message instead.", mic_ready:"Stopped. Your words are in the box. Check them, fix anything that looks wrong, then tap Send message. Nothing was sent yet.", mic_prompt:"Your browser is asking about the microphone. Tap Allow, then speak.", mic_error:"Voice input did not start. Check your microphone permission in your browser or Discord settings, or type your message instead.", mic_error_grammar:"Voice input could not process that phrasing. Try a shorter sentence, or type your message instead.", mic_error_unknown:"Voice input did not start. Tap the microphone to try again, or type your message instead.",
   tab_home:"Home", hub_enter:"Enter",
   hub_chat_sub:"Talk with Nara, she remembers you",
   hub_create_sub:"Images, 3D models and voice",
   hub_library:"Library", hub_library_sub:"{n} creations saved", hub_settings:"Settings", set_sound:"Sound effects", set_motion:"Animations",
   hub_adventure:"Dream Adventures",
   hub_adventure_sub:"Story journeys Nara tells just for you",
-  hub_soon:"Coming soon", lang_auto:"Auto", lang_working:"Changing language...", lang_error:"Language did not change. Try again in a moment.", lang_changed:"Language changed. Everything on this screen is now in the new language.", lang_auto_changed:"Auto is on. This screen uses the language you write in. Current language: {name}", lang_retry:"Try changing language again", tab_casino:"Casino", hub_casino:"Casino", hub_casino_sub:"Slots and the shared dice arena", casino_slots:"Slots", casino_spin:"Spin", casino_bet:"Bet", casino_payout:"Payout", casino_win:"You won {n} coins!", casino_loss:"No win this time.", casino_push:"Your stake is back.", casino_jackpot:"JACKPOT! Three gems!", casino_paytable:"Three of a kind: 🍒 4x · 🍋 6x · 🔔 12x · ⭐ 30x · 💎 150x. Two cherries or two lemons return your stake.", casino_funds:"Not enough coins for that bet.", casino_stats:"Wins {w} · Losses {l} · Biggest win {b}", arena_title:"Dice Arena", arena_sub:"Everyone guesses the same die. Guess right and split the pot.", arena_pot:"Pot", arena_round:"Round {n} ends in {s}s", arena_join:"Join round", arena_joined:"You are in: {pick} with {stake} coins.", arena_last:"Last round: rolled {d}", arena_refunded:"Last round: not enough players or no winner, all stakes returned.", arena_winners:"Winners: {list}", arena_players:"Players"
+  hub_soon:"Coming soon", lang_auto:"Auto", lang_working:"Changing language...", lang_error:"Language did not change. Try again in a moment.", lang_changed:"Language changed. Everything on this screen is now in the new language.", lang_auto_changed:"Auto is on. This screen uses the language you write in. Current language: {name}", lang_retry:"Try changing language again", tab_casino:"Casino", hub_casino:"Casino", hub_casino_sub:"Slots and the shared dice arena", casino_slots:"Slots", casino_spin:"Spin", casino_bet:"Bet", casino_bet_label:"Slot bet in coins", arena_stake_label:"Arena stake in coins", casino_bet_option:"Slot bet, {n} coins", arena_stake_option:"Arena stake, {n} coins", arena_pick_label:"Your dice guess", arena_guess:"Guess {n}", casino_payout:"Payout", casino_win:"You won {n} coins!", casino_loss:"No win this time.", casino_push:"Your stake is back.", casino_jackpot:"JACKPOT! Three gems!", casino_paytable:"Three of a kind: 🍒 4x · 🍋 6x · 🔔 12x · ⭐ 30x · 💎 150x. Two cherries or two lemons return your stake.", casino_funds:"Not enough coins for that bet.", casino_stats:"Wins {w} · Losses {l} · Biggest win {b}", arena_title:"Dice Arena", arena_sub:"Everyone guesses the same die. Guess right and split the pot.", arena_pot:"Pot", arena_round:"Round {n} ends in {s}s", arena_join:"Join round", arena_joined:"You are in: {pick} with {stake} coins.", arena_last:"Last round: rolled {d}", arena_refunded:"Last round: not enough players or no winner, all stakes returned.", arena_winners:"Winners: {list}", arena_players:"Players", arena_pot_players:"Pot: {pot} · Players: {players}", arena_last_with_winners:"Last round: rolled {d} · Winners: {list}", arena_winner_entry:"{name} +{share} coins", arena_player_entry:"🎲 {pick} · {stake} coins", casino_jackpot_win:"JACKPOT! Three gems! You won {n} coins!"
 };
 let S = null, lang = "en", accessToken = null, inDiscord = false, meUser = null;
 
@@ -829,7 +952,12 @@ function applyStrings(){
   document.getElementById("cardcasino-t").textContent = tx("hub_casino");
   document.getElementById("cardcasino-s").textContent = tx("hub_casino_sub");
   document.getElementById("cardcasino-e").textContent = tx("hub_enter");
-  document.getElementById("cacoinslabel").textContent = tx("me_coins");
+  document.getElementById("slotbetslabel").textContent = tx("casino_bet_label");
+  document.getElementById("arenastakeslabel").textContent = tx("arena_stake_label");
+  document.getElementById("pickrowlabel").textContent = tx("arena_pick_label");
+  for(const cb2 of document.querySelectorAll("#slotbets .chipbtn")) cb2.setAttribute("aria-label", tx("casino_bet_option", {n: fmtNum(cb2.dataset.v)}));
+  for(const cb2 of document.querySelectorAll("#arenastakes .chipbtn")) cb2.setAttribute("aria-label", tx("arena_stake_option", {n: fmtNum(cb2.dataset.v)}));
+  for(const pb of document.querySelectorAll("#pickrow .pickbtn")) pb.setAttribute("aria-label", tx("arena_guess").replace("{n}", fmtNum(pb.textContent)));
   document.getElementById("caslotstitle").textContent = tx("casino_slots");
   document.getElementById("spinbtn").textContent = tx("casino_spin");
   document.getElementById("paytable").textContent = tx("casino_paytable");
@@ -878,6 +1006,7 @@ function applyStrings(){
   document.getElementById("createuseexample").textContent = tx("create_use_example");
   document.getElementById("createpromptlabel").textContent = tx("create_prompt_label");
   document.getElementById("createkinds").setAttribute("aria-label", tx("create_kind_label"));
+  document.getElementById("createbar").setAttribute("aria-label", tx("create_working"));
   if(createEmptyErr) document.getElementById("createinputerror").textContent = tx("create_empty_prompt_short");
   updateCreateKindHint();
   document.getElementById("kind-image").textContent = tx("create_image");
@@ -885,14 +1014,33 @@ function applyStrings(){
   document.getElementById("kind-audio").textContent = tx("create_audio");
   document.getElementById("generate").textContent = tx("create_generate");
   document.getElementById("creategendesc").textContent = tx("create_generate_desc");
-  document.getElementById("lbclose").textContent = tx("close");
+  document.getElementById("lbclose").textContent = tx("close_viewer");
   try{ if(claimState) updateClaim(claimState); }catch(e){ }
   try{
     if(window._caStats){
       const c = window._caStats;
       document.getElementById("castats").textContent =
-        tx("casino_stats").replace("{w}", c.wins).replace("{l}", c.losses)
+        tx("casino_stats").replace("{w}", fmtNum(c.wins)).replace("{l}", fmtNum(c.losses))
           .replace("{b}", fmtNum(c.biggest_win));
+    }
+  }catch(e){ }
+  try{
+    if(profileCache){
+      const p = profileCache;
+      if(p.coins !== undefined && p.coins !== null){
+        setBoldValue(document.getElementById("chipcoins"), "me_coins_value", fmtNum(p.coins));
+        document.getElementById("mecoins").textContent = tx("me_coins_value", {n: fmtNum(p.coins)});
+        const ca = document.getElementById("cacoins");
+        if(ca && ca.textContent !== "...") setBoldValue(ca, "me_coins_value", fmtNum(p.coins));
+      }
+      if(p.moonstones !== undefined && p.moonstones !== null){
+        setBoldValue(document.getElementById("chipmoon"), "me_moonstones_value", fmtNum(p.moonstones));
+        document.getElementById("memoon").textContent = tx("me_moonstones_value", {n: fmtNum(p.moonstones)});
+      }
+      if(p.usage_today !== undefined && p.usage_today !== null){
+        setBoldValue(document.getElementById("chipusage"), "me_usage_value", fmtNum(p.usage_today));
+        document.getElementById("meusage").textContent = tx("me_usage_value", {n: fmtNum(p.usage_today)});
+      }
     }
   }catch(e){ }
   for(const nid of ["langnote", "langnote2", "claimnote", "homenote"]){
@@ -904,7 +1052,7 @@ function applyStrings(){
 async function loadStrings(){
   const r = await fetch("strings.json", {cache:"no-cache"});
   S = await r.json();
-  lang = pickLang(navigator.language);
+  lang = pickLang(navigator.language); numLocale = navigator.language || null;
   applyStrings();
 }
 function setNote(id, kind, text){
@@ -967,9 +1115,12 @@ function showTab(name, isBack){
 function primeHomeSkeleton(){
   if(homeLoaded || !accessToken) return;
   document.getElementById("chipsrow").style.display = "";
+  document.getElementById("panel-home").setAttribute("aria-busy", "true");
   if(!document.getElementById("chipcoins").textContent)
-    for(const id of ["chipcoins","chipmoon","chipusage"])
-      document.getElementById(id).classList.add("skel");
+    for(const id of ["chipcoins","chipmoon","chipusage"]){
+      const chip = document.getElementById(id);
+      chip.classList.add("skel"); chip.setAttribute("aria-hidden", "true");
+    }
   const card = document.getElementById("claimcard");
   card.hidden = false;
   const hb = document.getElementById("homeclaim");
@@ -997,11 +1148,44 @@ function onTabsKeydown(e){
 }
 
 /* ---------- generic job runner ---------- */
+/* Event sourced hidden time for the job polling window below.
+   The visibilitychange handler records the real hide and show
+   instants, so hidden time is excluded from a polling window
+   even when the page hid in the middle of a sleep or an in-flight
+   fetch and the poll loop only notices afterwards (fresh-eyes
+   critic, fungsi round 44, against the Page Lifecycle reference:
+   poll sourced accounting leaks exactly in that common pattern).
+   visWakeResolvers lets a hidden wait wake on the visibility
+   event itself instead of lagging behind a throttled timer. */
+let hiddenStartedAt = document.hidden ? Date.now() : null;
+let hiddenTotalMs = 0;
+let visWakeResolvers = [];
+function currentHiddenMs(){ return hiddenTotalMs + (hiddenStartedAt !== null ? Date.now() - hiddenStartedAt : 0); }
+function wakeVisibilityWaiters(){ const rs = visWakeResolvers; visWakeResolvers = []; for(const r of rs) r(); }
 const DONE_STATES = ["done","complete","completed","succeeded","success","finished"];
 const FAIL_STATES = ["error","failed","failure","cancelled","canceled"];
+/* A 401 from the Worker is not a generic failure: the access token
+   is no longer valid (MDN, HTTP 401: the request lacks valid
+   authentication credentials), so retrying the same job with the
+   same token can never succeed. It gets its own error code so every
+   caller can show the session copy (close and reopen the Activity)
+   instead of a retry button that is guaranteed to fail again. */
+let sessionDead = false;
+function sessionErr(){
+  /* Once any call sees a 401 the token is dead for every surface:
+     mark it so later calls short circuit locally instead of each
+     panel discovering the same dead end on its own, and stop the
+     arena poll, the one timer that would keep firing requests. */
+  sessionDead = true;
+  try{ stopArenaPoll(); }catch(e){}
+  const e = new Error("session expired"); e.code = "session"; return e;
+}
+function isSessionErr(e){ return !!e && e.code === "session"; }
 async function runJob(kind, payload, keepGoing, onStuck){
+  if(sessionDead) throw sessionErr();
   let resp = null;
   for(let attempt = 0; attempt < 5; attempt++){
+    while(document.hidden) await sleep(500);
     try{
       resp = await fetch(API_BASE + "/api/job", {
         method: "POST", headers: {"Content-Type": "application/json"},
@@ -1014,23 +1198,253 @@ async function runJob(kind, payload, keepGoing, onStuck){
     await sleep(1200 * (attempt + 1));
   }
   if(!resp) throw new Error("job network");
+  if(resp.status === 401) throw sessionErr();
   if(!resp.ok) throw new Error("job " + resp.status);
   const started = await resp.json();
   const jobId = started.job_id;
   if(!jobId) throw new Error("no job id");
-  return pollJob(jobId, keepGoing, onStuck);
+  savePendingJob(jobId, kind, payload);
+  try{ return await pollJob(jobId, keepGoing, onStuck); }
+  finally{ clearPendingJob(jobId); }
 }
+
+/* A submitted job lives only in this page's memory, so a frozen or
+   discarded Activity frame (Page Lifecycle) or a plain reload loses
+   the job id and the visitor can only resubmit, risking a duplicate
+   chat send, creation, or bet. sessionStorage survives reloads and
+   restores inside the same tab session (MDN), so recoverable jobs
+   are recorded there, keyed by job id in one map so overlapping
+   waits never overwrite each other, and each record is cleared the
+   moment its own wait settles. sessionStorage is deliberate, not a
+   default: job ids are live references, so they stay scoped to
+   this tab session and die with it instead of lingering in
+   localStorage across sessions. Read only kinds (profile, library,
+   casino and arena state, setlang) are NOT recorded: their loaders
+   refetch fresh state cheaply on the next visit. The context kept
+   per kind is only what recovery needs to redraw the result: the
+   chat text (never an image payload), the create prompt, the bet,
+   the arena pick and stake. */
+const PENDING_JOBS_KEY = "nara-pending-jobs";
+const RECOVERABLE_KINDS = {chat: 1, image: 1, audio: 1, model3d: 1, slots: 1, arena_join: 1, claim: 1, view: 1};
+function readPendingJobs(){
+  try{ return JSON.parse(sessionStorage.getItem(PENDING_JOBS_KEY) || "{}") || {}; }catch(e){ return {}; }
+}
+function writePendingJobs(map){
+  try{ sessionStorage.setItem(PENDING_JOBS_KEY, JSON.stringify(map)); }catch(e){ }
+}
+function savePendingJob(jobId, kind, payload){
+  if(!RECOVERABLE_KINDS[kind]) return;
+  const p = payload || {};
+  const ctx = {};
+  if(kind === "chat") ctx.text = p.text || "";
+  else if(kind === "image" || kind === "model3d") ctx.prompt = p.prompt || "";
+  else if(kind === "audio") ctx.prompt = p.text || "";
+  else if(kind === "slots") ctx.bet = p.bet;
+  else if(kind === "arena_join"){ ctx.pick = p.pick; ctx.stake = p.stake; }
+  const map = readPendingJobs();
+  map[jobId] = {kind: kind, t: Date.now(), ctx: ctx};
+  writePendingJobs(map);
+}
+function touchPendingJob(jobId){
+  const map = readPendingJobs();
+  const rec = map[jobId];
+  if(!rec) return;
+  /* The age limit in recovery is measured from the last sign of
+     life, not from submission: a long wait the visitor keeps
+     extending must not be discarded as stale mid flight. Writes
+     are throttled to one per 5 seconds per job. */
+  if(Date.now() - (rec.t || 0) < 5000) return;
+  rec.t = Date.now();
+  writePendingJobs(map);
+}
+function clearPendingJob(jobId){
+  const map = readPendingJobs();
+  if(!(jobId in map)) return;
+  delete map[jobId];
+  writePendingJobs(map);
+}
+let pendingRecovered = false;
+/* Where a recovered wait announces itself. Until this round the
+   recovery poll ran with no indicator and no way out at all: the
+   visitor landed on Home, saw nothing for up to a full 60 second
+   window, and could not stop a wait they no longer wanted (the
+   deferred half of round 45). Apple HIG progress guidance: an
+   indicator is transient and lives only while the operation runs,
+   it carries a description with real context rather than a vague
+   loading word, a stalled process gets feedback plus an action,
+   and people can halt processing when that is feasible. Halting
+   here only stops THIS page waiting, never the server job, and
+   the record is kept, so the stopped copy (chat_stopped,
+   create_stopped) already says the result may still finish.
+   The view kind announces on the Home note instead of its own:
+   its own note lives inside the closed lightbox, so a Stop
+   button there would be unreachable. Money kinds (slots, arena,
+   claim) have no kind specific stopped copy yet, so their
+   stopped row keeps the elapsed note on screen rather than
+   erasing to blank; the honest stopped texts for those kinds
+   are recorded as a strings need in the wheel log. */
+function recoveryWait(rec){
+  const kind = rec.kind || "";
+  const ctx = rec.ctx || {};
+  if(kind === "chat") return {tab: "chat", noteId: "chatstatus", working: tx("chat_thinking") + " " + tx("chat_wait_note"), stuck: tx("job_timeout"), stopped: tx("chat_stopped")};
+  if(kind === "image" || kind === "audio" || kind === "model3d") return {tab: "create", noteId: "createstatus", working: tx("create_working_" + kind) + " " + tx("create_wait_note_" + kind), stuck: tx("job_timeout_create"), stopped: tx("create_stopped")};
+  if(kind === "slots") return {tab: "casino", noteId: "slotsnote", working: tx("casino_spinning") + (ctx.bet !== undefined ? " " + tx("casino_bet_option", {n: fmtNum(ctx.bet)}) : ""), stuck: tx("working_elapsed_note"), stopped: tx("working_elapsed_note")};
+  if(kind === "arena_join") return {tab: "casino", noteId: "arenanote", working: (ctx.pick !== undefined && ctx.stake !== undefined) ? tx("arena_joined", {pick: ctx.pick, stake: fmtNum(ctx.stake)}) : tx("loading_casino"), stuck: tx("working_elapsed_note"), stopped: tx("working_elapsed_note")};
+  if(kind === "claim") return {tab: "", noteId: "homenote", working: tx("claim_working"), stuck: tx("working_elapsed_note"), stopped: tx("working_elapsed_note")};
+  if(kind === "view") return {tab: "", noteId: "homenote", working: tx("loading_file"), stuck: tx("working_elapsed_note"), stopped: tx("working_elapsed_note")};
+  return null;
+}
+function recoverySpin(rec, on){
+  if(!rec || rec.kind !== "slots") return;
+  for(let i = 0; i < 3; i++){
+    const reel = document.getElementById("reel" + i);
+    if(reel) reel.classList.toggle("spinning", !!on);
+  }
+}
+async function recoverPendingJob(){
+  if(pendingRecovered) return;
+  pendingRecovered = true;
+  const map = readPendingJobs();
+  const ids = Object.keys(map).sort((a, b) => (map[a].t || 0) - (map[b].t || 0));
+  for(const id of ids){
+    const rec = map[id];
+    if(!rec || !rec.t || Date.now() - rec.t > 20 * 60000){ clearPendingJob(id); continue; }
+    const wait = recoveryWait(rec);
+    let stop = null;
+    if(wait){
+      if(wait.tab) showTab(wait.tab);
+      stop = armWaitStop(wait.noteId, wait.working);
+      recoverySpin(rec, true);
+      if(rec.kind === "claim") setNote("claimnote", "working", wait.working);
+    }
+    let result;
+    try{
+      result = await pollJob(id,
+        () => !(stop && stop.stopped),
+        wait ? async () => {
+          const keep = await stuckNote(wait.noteId, wait.stuck, tx("chat_cancel"), tx("retry_wait"), "", wait.working);
+          if(keep) stop = armWaitStop(wait.noteId, wait.working);
+          return keep;
+        } : undefined);
+    }
+    catch(e){
+      recoverySpin(rec, false);
+      /* A timeout only means the job is still running: keep the
+         record so the next reload can reattach again. A 401 here
+         means the OLD session's token died with the old page; it
+         must not poison this fresh session, so the global dead
+         flag pollJob set is lifted again. Any other failure is
+         terminal for this id, so drop the record. */
+      if(e && e.code === "timeout") continue;
+      if(e && e.message === "superseded"){
+        /* The visitor pressed Stop waiting on the recovery row:
+           that stops this page waiting, not the job, so the
+           record stays for the next reload, exactly like a
+           timeout, and the row says so where a stopped copy
+           exists for this kind. */
+        if(wait){
+          setNote(wait.noteId, "", wait.stopped || "");
+          if(rec.kind === "claim") setNote("claimnote", "", wait.stopped || "");
+        }
+        continue;
+      }
+      if(isSessionErr(e)) sessionDead = false;
+      clearPendingJob(id);
+      continue;
+    }
+    recoverySpin(rec, false);
+    clearPendingJob(id);
+    routeRecoveredJob(rec, result);
+  }
+  /* Whatever was recovered, cached panels may now be stale. */
+  meLoaded = false; homeLoaded = false; profileCache = null; libCache = null;
+}
+function routeRecoveredJob(rec, result){
+  const kind = rec.kind || "";
+  const ctx = rec.ctx || {};
+  if(kind === "chat"){
+    showTab("chat");
+    if(ctx.text) addMsg("me", ctx.text);
+    if(result && result.reply) addMsg("nara", result.reply);
+  }else if((kind === "image" || kind === "audio" || kind === "model3d") && !createBusy){
+    createKind = kind;
+    if(ctx.prompt) document.getElementById("prompt").value = ctx.prompt;
+    showTab("create");
+    setNote("createstatus", "ok", tx("create_done_" + kind));
+    renderCreateResult(kind, result);
+  }else if(kind === "slots"){
+    showTab("casino");
+    if(result && result.symbols){
+      for(let i = 0; i < 3; i++){
+        const reel = document.getElementById("reel" + i);
+        if(reel) reel.textContent = result.symbols[i];
+      }
+    }
+    if(result && result.coins !== undefined)
+      setBoldValue(document.getElementById("cacoins"), "me_coins_value", fmtNum(result.coins));
+    const note = document.getElementById("slotsnote");
+    if(note && result){
+      if(result.jackpot) note.textContent = tx("casino_jackpot_win", {n: fmtNum(result.payout)});
+      else if(result.outcome === "win") note.textContent = tx("casino_win", {n: fmtNum(result.payout)});
+      else if(result.outcome === "push") note.textContent = tx("casino_push");
+      else note.textContent = tx("casino_loss");
+    }
+  }else if(kind === "arena_join"){
+    showTab("casino");
+    if(result) renderArena(result);
+  }else if(kind === "claim"){
+    if(result && result.claimed_now)
+      setNote("homenote", "ok", tx("claim_got_amount", {n: fmtNum(result.amount)}));
+  }else if(kind === "view"){
+    const lb = document.getElementById("lightbox");
+    if(lb.hidden) lbReturnFocus = document.activeElement;
+    document.getElementById("lbtitle").textContent = tx("viewer_untitled");
+    const lbBody = document.getElementById("lbbody");
+    lbBody.innerHTML = "";
+    setNote("lbnote", "", "");
+    lb.hidden = false;
+    document.getElementById("lbtitle").focus();
+    renderViewMedia((result && result.kind) || "image", result);
+  }
+}
+/* A bfcache restore does not rerun init, so enterApp never calls
+   recovery there; pageshow is the one event that fires for it. */
+window.addEventListener("pageshow", (e) => {
+  if(e.persisted && accessToken){ pendingRecovered = false; recoverPendingJob(); }
+});
 
 /* Poll one job in honest 60 second windows. When a window lapses
    the wait never spins on silently: with an onStuck handler the
    user sees a failure note plus a Retry button, and Retry keeps
    polling the SAME job id (no resubmission, so no duplicated side
    effects). Without a handler the wait ends with a timeout error
-   after the first window instead of hanging for minutes. */
+   after the first window instead of hanging for minutes. Time
+   the page spends hidden does not count toward a window. */
 async function pollJob(jobId, keepGoing, onStuck){
   let windowStart = Date.now();
+  let windowHiddenStart = currentHiddenMs();
   while(true){
+    if(sessionDead) throw sessionErr();
     if(keepGoing && !keepGoing()) throw new Error("superseded");
+    if(document.hidden){
+      /* Hidden time is not waiting time the visitor can act on:
+         the Activity may sit backgrounded in Discord while timers
+         are throttled and fetches stall, so counting it toward the
+         60 second window would greet the returning visitor with a
+         stuck note for a job that may still be fine. Skip polling
+         while hidden and wake on the visibilitychange event
+         itself, with a 500ms timer only as a fallback, instead of
+         lagging behind a throttled timer (Page Lifecycle: hidden
+         is a system managed state, not user inaction). The window
+         math below is event sourced via currentHiddenMs, so this
+         branch does not adjust windowStart itself. Submission in
+         runJob already waits while hidden the same way. */
+      while(document.hidden){
+        if(keepGoing && !keepGoing()) throw new Error("superseded");
+        await new Promise((res) => { visWakeResolvers.push(res); setTimeout(res, 500); });
+      }
+      continue;
+    }
     await sleep(1000);
     if(keepGoing && !keepGoing()) throw new Error("superseded");
     let s = null, fatal = null;
@@ -1039,18 +1453,20 @@ async function pollJob(jobId, keepGoing, onStuck){
         headers: {"Authorization": "Bearer " + accessToken}
       });
       if(r.status === 404){ /* job not visible yet: keep waiting */ }
+      else if(r.status === 401) fatal = sessionErr();
       else if(!r.ok) fatal = new Error("status " + r.status);
       else s = await r.json();
     }catch(netErr){ /* network blip: counts toward the window */ }
     if(fatal) throw fatal;
     if(s){
+      touchPendingJob(jobId);
       if(s.error) throw new Error(String(s.error));
       if(s.result) return s.result;
       const st = String(s.state || "").toLowerCase();
       if(FAIL_STATES.includes(st)) throw new Error("job " + st);
       if(DONE_STATES.includes(st)) throw new Error("job done without result");
     }
-    if(Date.now() - windowStart >= 60000){
+    if(Date.now() - windowStart - (currentHiddenMs() - windowHiddenStart) >= 60000){
       if(onStuck){
         let decision = null;
         onStuck().then((v) => { decision = v; });
@@ -1058,7 +1474,7 @@ async function pollJob(jobId, keepGoing, onStuck){
           if(keepGoing && !keepGoing()) throw new Error("superseded");
           await sleep(500);
         }
-        if(decision){ windowStart = Date.now(); continue; }
+        if(decision){ touchPendingJob(jobId); windowStart = Date.now(); windowHiddenStart = currentHiddenMs(); continue; }
       }
       const err = new Error("job timeout");
       err.code = "timeout";
@@ -1070,7 +1486,7 @@ async function pollJob(jobId, keepGoing, onStuck){
 /* Failure note with a Retry button in a note element. Resolves
    true when the user taps Retry; the caller then resumes waiting
    on the same job instead of starting a new one. */
-function stuckNote(noteId, msg, cancelLabel, retryLabel, noteKind){
+function stuckNote(noteId, msg, cancelLabel, retryLabel, noteKind, workingMsg){
   return new Promise((resolve) => {
     const n = document.getElementById(noteId);
     if(!n){ resolve(false); return; }
@@ -1081,9 +1497,9 @@ function stuckNote(noteId, msg, cancelLabel, retryLabel, noteKind){
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "retrybtn";
-    btn.textContent = retryLabel || tx("retry");
+    btn.textContent = retryLabel || tx("retry_wait");
     btn.addEventListener("click", () => {
-      setNote(noteId, "working", tx("loading"));
+      setNote(noteId, "working", workingMsg || tx("loading"));
       resolve(true);
     });
     n.appendChild(span);
@@ -1098,8 +1514,43 @@ function stuckNote(noteId, msg, cancelLabel, retryLabel, noteKind){
       n.appendChild(document.createTextNode(" "));
       n.appendChild(cbtn);
     }
-    try{ btn.focus(); }catch(e){}
+    /* No focus move here: both status notes are role status with
+       aria-live polite, so the timeout is announced without
+       hijacking the visitor's place in the page (fresh-eyes critic,
+       round 36, against the NN/g progress reference). */
   });
+}
+
+/* Early stop for a wait that is still in its first window. Until
+   now the Stop waiting button only existed inside stuckNote, which
+   pollJob opens after a full 60 second window, so for the first
+   minute the visitor was locked in with no way out (chat input is
+   locked, Create inputs are disabled). armWaitStop renders the
+   working note with a Stop waiting button (chat_cancel, an existing
+   key) from the first second and returns a token; the caller passes
+   a keepGoing that reads the token, so pollJob aborts at its next
+   check with the same "superseded" signal the Create sequence guard
+   already uses. Stopping never cancels the server job: Chat treats
+   it as Not sent with a Send again path, Create treats it with the
+   existing create_stopped copy (the creation may still finish and
+   appear in Library). */
+function armWaitStop(noteId, msg){
+  const token = {stopped: false};
+  const n = document.getElementById(noteId);
+  if(!n) return token;
+  n.className = "note working withretry";
+  n.textContent = "";
+  const span = document.createElement("span");
+  span.textContent = msg;
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "retrybtn";
+  btn.textContent = tx("chat_cancel");
+  btn.addEventListener("click", () => { token.stopped = true; btn.disabled = true; });
+  n.appendChild(span);
+  n.appendChild(document.createTextNode(" "));
+  n.appendChild(btn);
+  return token;
 }
 
 /* ---------- chat ---------- */
@@ -1180,30 +1631,32 @@ function updateMicLabel(){
 /* Voice input failure used to be silent: onerror only reset the
    button state, and a start() exception hid the button for good, so
    a denied microphone read as a dead control. Per the MDN
-   SpeechRecognitionErrorEvent contract, "aborted" is the visitor
-   cancelling and "no-speech" is a quiet miss, neither is a failure
-   to announce. Every other kind, and a start() throw, surfaces
-   mic_error as an alert, with focus kept on the microphone
-   button so the retry is one tap and no keyboard covers it. */
-const MIC_SILENT_KINDS = {aborted: 1, "no-speech": 1};
+   SpeechRecognitionErrorEvent contract each error code names a
+   different cause, so each code now routes to its own per kind
+   copy in all 19 languages: blocked, audio, network, language and
+   service failures are alerts, while no-speech and aborted are
+   soft status notes, because neither is a system failure. A
+   start() throw keeps the generic mic_error. Focus stays on the
+   microphone button for real failures so the retry is one tap
+   and no keyboard covers the message. */
+const MIC_ERROR_KEYS = {"not-allowed": "mic_error_blocked", "service-not-allowed": "mic_error_service", "audio-capture": "mic_error_audio", network: "mic_error_network", "language-not-supported": "mic_error_language", "no-speech": "mic_no_speech", aborted: "mic_error_aborted", "bad-grammar": "mic_error_grammar", "phrases-not-supported": "mic_error_grammar"};
+const MIC_SOFT_KINDS = {"no-speech": 1, aborted: 1};
+let micNoteState = "";
+const MIC_LANGS = {en: "en-US", es: "es-ES", fr: "fr-FR", de: "de-DE", it: "it-IT", pt: "pt-BR", ru: "ru-RU", uk: "uk-UA", pl: "pl-PL", nl: "nl-NL", tr: "tr-TR", ar: "ar-SA", hi: "hi-IN", id: "id-ID", ja: "ja-JP", ko: "ko-KR", zh: "zh-CN", th: "th-TH", vi: "vi-VN"};
 function showMicError(kind){
   const n = document.getElementById("chatstatus");
-  n.setAttribute("role", "alert");
-  /* One generic text for every failure misdiagnoses most of them:
-     a network failure is not a permission problem, so the network
-     kind routes to the existing connection copy instead. The
-     remaining kinds keep mic_error until per kind keys exist in
-     all 19 languages (need recorded in the wheel log). Focus stays
-     on the microphone button: forcing the text field would open
-     the touch keyboard over the error on a small frame, and the
-     button is the one tap retry. */
-  setNote("chatstatus", "err", tx(kind === "network" ? "offline_error" : "mic_error"));
+  const key = MIC_ERROR_KEYS[kind] || "mic_error_unknown";
+  const soft = !!MIC_SOFT_KINDS[kind];
+  micNoteState = soft ? "info" : "error";
+  n.setAttribute("role", soft ? "status" : "alert");
+  setNote("chatstatus", soft ? "" : "err", tx(key));
   const btn = document.getElementById("micbtn");
-  if(btn) btn.focus();
+  if(btn && !soft) btn.focus();
 }
 function clearMicError(){
   const n = document.getElementById("chatstatus");
-  if(n.classList.contains("err")){
+  if(micNoteState === "error" || micNoteState === "info" || n.classList.contains("err")){
+    micNoteState = "";
     n.setAttribute("role", "status");
     setNote("chatstatus", "", "");
   }
@@ -1211,7 +1664,7 @@ function clearMicError(){
 function initMic(){
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   const btn = document.getElementById("micbtn");
-  if(!SR){ btn.hidden = true; return; }
+  if(!SR){ btn.disabled = true; btn.setAttribute("aria-disabled", "true"); btn.title = tx("mic_unsupported"); micNoteState = "info"; setNote("chatstatus", "", tx("mic_unsupported")); return; }
   btn.addEventListener("click", () => {
     if(recOn){
       /* Stop cleans its own state at the tap, not whenever onend
@@ -1222,16 +1675,18 @@ function initMic(){
       return;
     }
     clearMicError();
+    micNoteState = "info"; setNote("chatstatus", "", tx("mic_prompt")); btn.disabled = true;
     try{
       recog = new SR();
-      recog.lang = (lang === "zh") ? "zh-CN" : (lang || "en");
+      recog.lang = MIC_LANGS[lang] || "en-US";
       recog.interimResults = true;
       const inp = document.getElementById("chatinput");
       const base = inp.value ? inp.value + " " : "";
       let recApplied = "";
+      let recHeard = false;
       /* Recording state starts at onstart, the event that proves
          capture actually began, not optimistically at the tap. */
-      recog.onstart = () => { recOn = true; btn.classList.add("rec"); updateMicLabel(); };
+      recog.onstart = () => { recOn = true; btn.disabled = false; btn.classList.add("rec"); updateMicLabel(); micNoteState = "listening"; const n = document.getElementById("chatstatus"); n.setAttribute("role", "status"); setNote("chatstatus", "", tx("mic_listening")); };
       recog.onresult = (e) => {
         let fin = "", inter = "";
         for(const r of e.results){
@@ -1239,6 +1694,7 @@ function initMic(){
           else inter += r[0].transcript;
         }
         const combined = fin + inter;
+        if(combined.trim()) recHeard = true;
         /* Rewrite only the transcript suffix applied so far. If
            the visitor typed into the field mid recording, their
            text no longer ends with that suffix, and the new
@@ -1252,10 +1708,10 @@ function initMic(){
         inp.value = stem + combined;
         recApplied = combined;
       };
-      recog.onend = () => { recOn = false; btn.classList.remove("rec"); updateMicLabel(); };
-      recog.onerror = (e) => { recOn = false; btn.classList.remove("rec"); updateMicLabel(); const kind = e && e.error; if(!MIC_SILENT_KINDS[kind]) showMicError(kind); };
+      recog.onend = () => { recOn = false; btn.disabled = false; btn.classList.remove("rec"); updateMicLabel(); if(micNoteState === "listening"){ if(recHeard){ micNoteState = "ready"; setNote("chatstatus", "", tx("mic_ready")); const inp2 = document.getElementById("chatinput"); inp2.focus(); try{ inp2.setSelectionRange(inp2.value.length, inp2.value.length); }catch(e2){} } else { showMicError("no-speech"); } } };
+      recog.onerror = (e) => { recOn = false; btn.disabled = false; btn.classList.remove("rec"); updateMicLabel(); showMicError(e && e.error); };
       recog.start();
-    }catch(e){ recOn = false; btn.classList.remove("rec"); updateMicLabel(); showMicError(); }
+    }catch(e){ recOn = false; btn.disabled = false; btn.classList.remove("rec"); updateMicLabel(); showMicError(); }
   });
 }
 
@@ -1322,9 +1778,14 @@ async function sendChat(){
 async function deliverChat(payload, bubble, failures){
   failures = failures || 0;
   const think = addMsg("nara thinking", tx("chat_thinking"));
+  if(think) think.setAttribute("aria-hidden", "true");
+  document.getElementById("panel-chat").setAttribute("aria-busy", "true");
+  let stop = armWaitStop("chatstatus", tx("chat_thinking"));
   try{
-    const data = await runJob("chat", payload, null, async () => {
-      return stuckNote("chatstatus", tx("job_timeout"), tx("chat_cancel"));
+    const data = await runJob("chat", payload, () => !stop.stopped, async () => {
+      const keep = await stuckNote("chatstatus", tx("job_timeout"), tx("chat_cancel"), tx("retry_wait"), "", tx("chat_thinking"));
+      if(keep) stop = armWaitStop("chatstatus", tx("chat_thinking"));
+      return keep;
     });
     think.remove();
     setNote("chatstatus", "", "");
@@ -1339,14 +1800,17 @@ async function deliverChat(payload, bubble, failures){
     else chatFailNote(payload, bubble, failures + 1);
   }catch(e){
     think.remove();
-    chatFailNote(payload, bubble, failures + 1);
+    if(stop.stopped) chatFailNote(payload, bubble, failures, true);
+    else if(isSessionErr(e)) chatFailNote(payload, bubble, failures + 1, false, true);
+    else chatFailNote(payload, bubble, failures + 1);
   }
+  document.getElementById("panel-chat").removeAttribute("aria-busy");
 }
-function chatFailNote(payload, bubble, failures){
+function chatFailNote(payload, bubble, failures, stopped, session){
   failures = failures || 1;
   if(bubble){
     bubble.classList.add("failed");
-    if(!bubble.querySelector(".notsent")){
+    if(!stopped && !bubble.querySelector(".notsent")){
       const tag = document.createElement("span");
       tag.className = "notsent";
       tag.textContent = tx("chat_not_sent");
@@ -1354,13 +1818,20 @@ function chatFailNote(payload, bubble, failures){
     }
   }
   const offline = (typeof navigator !== "undefined" && navigator.onLine === false);
-  const msg = offline ? tx("offline_error") : (failures >= 2 ? tx("chat_failed_twice") : tx("chat_error"));
+  const msg = session ? tx("session_error") : (stopped ? tx("chat_not_sent") : (offline ? tx("offline_error") : (failures >= 2 ? tx("chat_failed_twice") : tx("chat_error"))));
   const n = document.getElementById("chatstatus");
-  n.className = "note err withretry";
-  n.setAttribute("role", "alert");
+  n.className = session ? "note err" : (stopped ? "note withretry" : "note err withretry");
+  n.setAttribute("role", stopped ? "status" : "alert");
   n.textContent = "";
   const span = document.createElement("span");
   span.textContent = msg;
+  if(session){
+    /* No Send again button: the token is gone, so a resend would
+       fail the same way. The bubble keeps its not-sent tag above,
+       and the session copy says to reopen the Activity. */
+    n.appendChild(span);
+    return;
+  }
   const btn = document.createElement("button");
   btn.type = "button";
   btn.className = "retrybtn";
@@ -1395,9 +1866,63 @@ function b64ToBlob(b64, mime){
 function disposeViewer(){
   if(viewerCleanup){ try{ viewerCleanup(); }catch(e){} viewerCleanup = null; }
 }
+/* The Create wait bar is an indeterminate progressbar: it must
+   never carry aria-valuenow, and its name is the current working
+   text set here, not the live status node (that node is rewritten
+   with Stop and Retry buttons while the bar is visible, which
+   would make the bar name unstable and include button labels). */
+function showCreateBar(kind){
+  const b = document.getElementById("createbar");
+  if(kind) b.setAttribute("aria-label", tx("create_working_" + kind));
+  b.hidden = false;
+}
+function hideCreateBar(){
+  document.getElementById("createbar").hidden = true;
+}
 function clearResult(){
   disposeViewer();
-  document.getElementById("result").innerHTML = "";
+  const box = document.getElementById("result");
+  box.innerHTML = "";
+  box.removeAttribute("aria-busy");
+}
+/* While a creation runs, the result area used to sit empty after
+   clearResult: the status line and progress bar said work was
+   happening, but the space where the result would land gave no shape,
+   and the finished artefact then pushed everything below it down.
+   A result shaped placeholder now stands in from the moment Generate
+   is pressed: a title bar, a box matching the artefact for the
+   chosen kind (4/3 for an image, the viewer's own 320px for a 3D
+   model, a player height bar for audio), the 3D hint line for a
+   model, and reserved rows at final height for the download link,
+   the Library button, and the Create another button, so the success
+   stack lands in space that is already reserved. It is aria-hidden because
+   the working state is already announced by the status note, and the
+   box carries aria-busy until clearResult runs on success, failure,
+   or stop. */
+function showResultSkeleton(kind){
+  const box = document.getElementById("result");
+  box.setAttribute("aria-busy", "true");
+  const wrap = document.createElement("div");
+  wrap.className = "resultskel";
+  wrap.setAttribute("aria-hidden", "true");
+  const t = document.createElement("div");
+  t.className = "rs-title skel";
+  const b = document.createElement("div");
+  b.className = "rs-box skel rs-" + (kind === "model3d" ? "model3d" : kind === "audio" ? "audio" : "image");
+  wrap.appendChild(t);
+  wrap.appendChild(b);
+  if(kind === "model3d"){
+    const h = document.createElement("div");
+    h.className = "rs-hint skel";
+    wrap.appendChild(h);
+  }
+  for(const cls of ["rs-link", "rs-btn", "rs-chip"]){
+    const r = document.createElement("div");
+    r.className = cls + " skel";
+    wrap.appendChild(r);
+  }
+  box.appendChild(wrap);
+  try{ box.scrollIntoView({block: "nearest"}); }catch(e){}
 }
 function addDownload(url, filename){
   const a = document.createElement("a");
@@ -1465,8 +1990,10 @@ async function show3D(container, url){
     let raf = 0, alive = true;
     const loop = () => {
       if(!alive) return;
-      controls.update();
-      renderer.render(scene, camera);
+      if(!document.hidden){
+        controls.update();
+        renderer.render(scene, camera);
+      }
       raf = requestAnimationFrame(loop);
     };
     loop();
@@ -1682,33 +2209,50 @@ async function onGenerate(){
   const submittedExample = exampleHintText;
   hideCreateExampleHint();
   const seq = ++createSeq;
+  const kind = createKind;
   const btn = document.getElementById("generate");
   btn.disabled = true;
+  /* The job is defined by the kind and prompt at submit time. Both
+     are locked while it runs and the run reads only this snapshot:
+     the kind buttons used to stay live and write the shared
+     createKind, so a mid run tap could make the result render as a
+     different kind than the one that was actually submitted. */
+  promptEl.disabled = true;
+  for(const kb of document.querySelectorAll(".kindbtn")) kb.disabled = true;
   clearResult();
-  setNote("createstatus", "working", tx("create_working_" + createKind)); document.getElementById("createbar").hidden = false;
-  const payload = (createKind === "audio") ? {text: prompt} : {prompt};
+  showResultSkeleton(kind);
+  setNote("createstatus", "working", tx("create_working_" + kind)); showCreateBar(kind);
+  const payload = (kind === "audio") ? {text: prompt} : {prompt};
   let stoppedWaiting = false;
+  let stop = armWaitStop("createstatus", tx("create_working_" + kind));
   try{
-    const result = await runJob(createKind, payload, () => seq === createSeq, async () => {
+    const result = await runJob(kind, payload, () => seq === createSeq && !stop.stopped, async () => {
       if(seq !== createSeq) return false;
-      document.getElementById("createbar").hidden = true;
-      const keep = await stuckNote("createstatus", tx("job_timeout"), tx("chat_cancel"), tx("retry_wait"), "");
+      hideCreateBar();
+      const keep = await stuckNote("createstatus", tx("job_timeout_create"), tx("chat_cancel"), tx("retry_wait"), "", tx("create_working_" + kind));
       if(!keep) stoppedWaiting = true;
-      if(keep && seq === createSeq) document.getElementById("createbar").hidden = false;
+      if(keep && seq === createSeq){ showCreateBar(kind); stop = armWaitStop("createstatus", tx("create_working_" + kind)); }
       return keep;
     });
     if(seq !== createSeq) return;
-    setNote("createstatus", "ok", tx("create_done_" + createKind));
-    lastCreateDoneKey = createKind + "\n" + prompt;
-    document.getElementById("createbar").hidden = true;
-    renderCreateResult(createKind, result);
+    setNote("createstatus", "ok", tx("create_done_" + kind));
+    lastCreateDoneKey = kind + "\n" + prompt;
+    hideCreateBar();
+    renderCreateResult(kind, result);
     meLoaded = false; homeLoaded = false; profileCache = null; libCache = null;
   }catch(e){
     if(seq !== createSeq) return;
     const msg = String(e && e.message);
-    if(msg !== "superseded"){
-      document.getElementById("createbar").hidden = true;
+    if(msg === "superseded" && stop.stopped){
+      clearResult();
+      hideCreateBar();
+      setNote("createstatus", "", tx("create_stopped"));
+    }
+    else if(msg !== "superseded"){
+      clearResult();
+      hideCreateBar();
       if(stoppedWaiting) setNote("createstatus", "", tx("create_stopped"));
+      else if(isSessionErr(e)) setNote("createstatus", "err", tx("session_error"));
       else if(msg === "job network") createFailNote(tx("create_connection_error"));
       else createFailNote(tx("create_error"));
       if(submittedExample && document.getElementById("prompt").value.trim() === submittedExample)
@@ -1717,6 +2261,8 @@ async function onGenerate(){
   }
   createBusy = false;
   btn.disabled = false;
+  promptEl.disabled = false;
+  for(const kb of document.querySelectorAll(".kindbtn")) kb.disabled = false;
 }
 
 /* ---------- me ---------- */
@@ -1728,15 +2274,20 @@ function avatarUrl(u){
   try{ idx = Number((BigInt(u.id) >> 22n) % 6n); }catch(e){}
   return "https://cdn.discordapp.com/embed/avatars/" + idx + ".png";
 }
-function showProfileError(){
+function showProfileError(cause){
   const n = document.getElementById("profilenote");
   if(!n) return;
-  n.setAttribute("role", "alert"); n.setAttribute("aria-live", "polite");
+  n.setAttribute("aria-live", "polite");
+  if(isSessionErr(cause)){
+    /* Session copy and no Retry: loadMe would fail the same way. */
+    n.className = "note err"; n.textContent = tx("session_error");
+    return;
+  }
   n.className = "note err withretry"; n.textContent = "";
   const span = document.createElement("span");
   span.textContent = tx("profile_error");
   const btn = document.createElement("button");
-  btn.type = "button"; btn.className = "retrybtn"; btn.textContent = tx("retry");
+  btn.type = "button"; btn.className = "retrybtn"; btn.textContent = tx("retry_profile");
   btn.addEventListener("click", () => { meLoaded = false; loadMe(); });
   n.appendChild(span); n.appendChild(btn);
 }
@@ -1745,10 +2296,11 @@ async function loadMe(){
   if(!accessToken){ showProfileError(); return; }
   if(meLoaded){ if(!libLoaded) await loadLibraryList(); return; }
   meLoading = true;
+  document.getElementById("mestrip").setAttribute("aria-busy", "true");
   const strip = document.getElementById("mestrip");
   if(strip) strip.classList.add("skel");
   setNote("profilenote", "working", tx("loading_profile"));
-  let meOk = false;
+  let meOk = false, profileErr = null;
   try{
     const p = await getProfile();
     if(p){
@@ -1758,24 +2310,36 @@ async function loadMe(){
       const l = pickLang(p.lang || lang);
       document.getElementById("melang").textContent = langModeText(l);
       if(p.usage_today !== undefined && p.usage_today !== null)
-        document.getElementById("meusage").textContent = tx("me_usage") + ": " + p.usage_today;
+        document.getElementById("meusage").textContent = tx("me_usage_value", {n: fmtNum(p.usage_today)});
       if(p.coins !== undefined && p.coins !== null)
-        document.getElementById("mecoins").textContent = tx("me_coins") + ": " + p.coins;
+        document.getElementById("mecoins").textContent = tx("me_coins_value", {n: fmtNum(p.coins)});
       if(p.moonstones !== undefined && p.moonstones !== null)
-        document.getElementById("memoon").textContent = tx("me_moonstones") + ": " + p.moonstones;
+        document.getElementById("memoon").textContent = tx("me_moonstones_value", {n: fmtNum(p.moonstones)});
       if(p.premium)
         document.getElementById("mepremium").textContent = tx("me_premium");
       updateClaim(p);
     }
-  }catch(e){ /* profile lines stay as they are */ }
+  }catch(e){ profileErr = e; /* profile lines stay as they are */ }
   if(strip) strip.classList.remove("skel");
   if(meOk) setNote("profilenote", "", "");
-  else showProfileError();
+  else showProfileError(profileErr);
+  document.getElementById("mestrip").removeAttribute("aria-busy");
   await loadLibraryList();
   meLoading = false;
   meLoaded = meOk;
 }
 let libLoading = false, libLoaded = false;
+let libKnownIds = null;
+function loadLibKnown(){
+  try{
+    const raw = localStorage.getItem("nara-lib-known");
+    const arr = raw ? JSON.parse(raw) : null;
+    return Array.isArray(arr) ? arr.map(String) : null;
+  }catch(e){ return null; }
+}
+function saveLibKnown(ids){
+  try{ localStorage.setItem("nara-lib-known", JSON.stringify(ids.slice(-500))); }catch(e){ }
+}
 async function loadLibraryList(){
   if(libLoading) return;
   libLoading = true;
@@ -1797,6 +2361,10 @@ async function loadLibraryList(){
     ul.innerHTML = "";
     ul.setAttribute("aria-busy", "false");
     const files = (lib && lib.files) || [];
+    if(libKnownIds === null) libKnownIds = loadLibKnown();
+    const firstLoad = !libKnownIds;
+    const known = new Set(libKnownIds || []);
+    let newCount = 0, libNewTotal = 0; const libNewTitles = [];
     for(const f of files){
       const tile = document.createElement("button");
       tile.type = "button";
@@ -1806,13 +2374,36 @@ async function loadLibraryList(){
       const lt = document.createElement("span");
       lt.className = "lt"; lt.textContent = f.title || tx("viewer_untitled");
       tile.appendChild(lk); tile.appendChild(lt);
-      tile.addEventListener("click", () => openView(f));
+      const fid = (f && f.id !== undefined && f.id !== null) ? String(f.id) : null;
+      let badgeEl = null;
+      if(fid && !firstLoad && !known.has(fid)){
+        libNewTotal++; libNewTitles.push(f.title || tx("viewer_untitled"));
+        if(newCount < 6){
+          badgeEl = document.createElement("span");
+          badgeEl.className = "newbadge"; badgeEl.textContent = tx("library_new_badge");
+          tile.appendChild(badgeEl);
+          newCount++;
+        }
+      }
+      tile.addEventListener("click", () => { if(badgeEl) badgeEl.remove(); openView(f); });
       ul.appendChild(tile);
       if(f.kind === "image") _lazyThumb(tile, f);
     }
-    if(files.length) setNote("libnote", "", "");
-    else{
+    const allIds = files.map(f => (f && f.id !== undefined && f.id !== null) ? String(f.id) : null).filter(Boolean);
+    libKnownIds = allIds;
+    if(files.length && libNewTotal > 0){
       setNote("libnote", "", "");
+      const announce = () => {
+        let msg = tx("library_new_count", {n: fmtNum(libNewTotal)});
+        if(libNewTitles.length) msg += ". " + libNewTitles.slice(0, 6).join(", ");
+        setNote("libnote", "", msg);
+        saveLibKnown(allIds);
+      };
+      setTimeout(() => setTimeout(announce, 0), 0);
+    }
+    else if(files.length){ saveLibKnown(allIds); setNote("libnote", "", tx("hub_library_sub", {n: fmtNum(files.length)})); }
+    else{
+      setNote("libnote", "", tx("hub_library_sub", {n: fmtNum(0)}));
       const emptyBox = document.createElement("div");
       emptyBox.className = "libempty";
       emptyBox.style.gridColumn = "1 / -1";
@@ -1872,8 +2463,17 @@ async function loadLibraryList(){
   }catch(e){
     const ul2 = document.getElementById("liblist");
     ul2.innerHTML = ""; ul2.setAttribute("aria-busy", "false");
+    if(isSessionErr(e)){
+      /* No Retry button here either: it would resend the same dead
+         token. The session copy is the whole recovery path. */
+      const sn = document.getElementById("libnote");
+      sn.setAttribute("role", "alert"); sn.setAttribute("aria-live", "polite");
+      setNote("libnote", "err", tx("session_error"));
+      libLoading = false;
+      return;
+    }
     const n = document.getElementById("libnote");
-    n.setAttribute("role", "alert");
+    n.setAttribute("aria-live", "polite");
     n.className = "note err withretry";
     n.textContent = "";
     const head = document.createElement("span");
@@ -1939,7 +2539,7 @@ async function getLibrary(){
 }
 function renderLibCount(){
   const el = document.getElementById("cardlib-s");
-  if(el) el.textContent = (libCount === null) ? "" : tx("hub_library_sub").replace("{n}", libCount);
+  if(el) el.textContent = (libCount === null) ? "" : tx("hub_library_sub").replace("{n}", fmtNum(libCount));
 }
 function syncLangFromProfile(p){
   if(!p || !p.lang) return;
@@ -1964,13 +2564,13 @@ async function loadHome(){
       syncLangFromProfile(p);
       let any = false;
       if(p.coins !== undefined && p.coins !== null){
-        document.getElementById("chipcoins").innerHTML = tx("me_coins") + ": <b>" + p.coins + "</b>"; any = true;
+        setBoldValue(document.getElementById("chipcoins"), "me_coins_value", fmtNum(p.coins)); any = true;
       }
       if(p.moonstones !== undefined && p.moonstones !== null){
-        document.getElementById("chipmoon").innerHTML = tx("me_moonstones") + ": <b>" + p.moonstones + "</b>"; any = true;
+        setBoldValue(document.getElementById("chipmoon"), "me_moonstones_value", fmtNum(p.moonstones)); any = true;
       }
       if(p.usage_today !== undefined && p.usage_today !== null){
-        document.getElementById("chipusage").innerHTML = tx("me_usage") + ": <b>" + p.usage_today + "</b>"; any = true;
+        setBoldValue(document.getElementById("chipusage"), "me_usage_value", fmtNum(p.usage_today)); any = true;
       }
       if(any) document.getElementById("chipsrow").style.display = "";
       if(p.premium) document.getElementById("homepremium").textContent = tx("me_premium");
@@ -1989,8 +2589,15 @@ async function loadHome(){
       for(const el of document.querySelectorAll("#panel-home .skel"))
         el.classList.remove("skel");
     }
-  }catch(e){ /* chips stay hidden */ }
+  }catch(e){
+    /* Chips stay hidden, but a dead session is named on the Home
+       note instead of leaving a silently half empty hub. */
+    if(isSessionErr(e)) setNote("homenote", "err", tx("session_error"));
+  }
   try{ await getLibrary(); renderLibCount(); }catch(e){ /* count stays blank */ }
+  document.getElementById("panel-home").removeAttribute("aria-busy");
+  for(const id of ["chipcoins","chipmoon","chipusage"])
+    document.getElementById(id).removeAttribute("aria-hidden");
   homeLoading = false;
   homeLoaded = okProfile;
 }
@@ -2041,8 +2648,8 @@ function renderLangNotes(){
 function langModeText(l){
   const nm = LANG_NAMES[l] || l;
   return (langSelValue === "auto")
-    ? tx("me_language") + ": " + tx("lang_auto") + " (" + nm + ")"
-    : tx("me_language") + ": " + nm;
+    ? tx("me_language_mode_auto", {name: nm})
+    : tx("me_language_mode", {mode: nm});
 }
 async function onLangPick(sel, noteId){
   const v = sel.value;
@@ -2057,7 +2664,7 @@ async function onLangPick(sel, noteId){
   }
   langPickBusy = true;
   const hadFocus = document.activeElement === sel;
-  for(const s of sels) s.disabled = true;
+  for(const s of sels){ s.disabled = true; s.setAttribute("aria-busy", "true"); }
   setLangNotes("working", tx("lang_working"));
   try{
     const res = await runJob("setlang", {choice: v});
@@ -2073,12 +2680,19 @@ async function onLangPick(sel, noteId){
   }catch(e){
     langSelValue = prevSel;
     buildLangOptions();
-    lastLangNote = {kind: "err", key: "lang_error"};
-    lastLangRetry = {v};
+    if(isSessionErr(e)){
+      /* No lang_retry entry: resubmitting the same choice with the
+         same dead token cannot change the language. */
+      lastLangNote = {kind: "err", key: "session_error"};
+      lastLangRetry = null;
+    }else{
+      lastLangNote = {kind: "err", key: "lang_error"};
+      lastLangRetry = {v};
+    }
     renderLangNotes();
   }
   langPickBusy = false;
-  for(const s of sels) s.disabled = false;
+  for(const s of sels){ s.disabled = false; s.removeAttribute("aria-busy"); }
   if(hadFocus && document.activeElement !== sel) sel.focus();
 }
 
@@ -2093,25 +2707,29 @@ function updateClaim(p){
   }
   claimState = p;
   btn.hidden = false; card.hidden = false;
-  const label = p.claimed ? tx("claim_done") : tx("claim") + " · " + p.claim_amount;
+  const label = p.claimed ? tx("claim_done") : tx("claim_button_amount", {n: fmtNum(p.claim_amount)});
   for(const b of [btn, hbtn]){ b.disabled = !!p.claimed; b.textContent = label; }
   document.getElementById("claimtitle").textContent = tx("claim");
 }
 async function doClaim(){
   const btn = document.getElementById("claimbtn");
   const hbtn = document.getElementById("homeclaim");
+  let claimSession = false;
   btn.disabled = true; hbtn.disabled = true;
+  document.getElementById("claimcard").setAttribute("aria-busy", "true");
+  btn.setAttribute("aria-busy", "true");
+  hbtn.setAttribute("aria-busy", "true");
   setNote("claimnote", "working", tx("claim_working"));
   setNote("homenote", "working", tx("claim_working"));
   try{
     const r = await runJob("claim", {});
     if(r && r.claimed_now){
       sfx("coin");
-      setNote("claimnote", "ok", tx("claim_got") + " " + r.amount);
-      setNote("homenote", "ok", tx("claim_got") + " " + r.amount);
+      setNote("claimnote", "ok", tx("claim_got_amount", {n: fmtNum(r.amount)}));
+      setNote("homenote", "ok", tx("claim_got_amount", {n: fmtNum(r.amount)}));
       if(r.coins !== undefined && r.coins !== null){
-        document.getElementById("mecoins").textContent = tx("me_coins") + ": " + r.coins;
-        document.getElementById("chipcoins").innerHTML = tx("me_coins") + ": <b>" + r.coins + "</b>";
+        document.getElementById("mecoins").textContent = tx("me_coins_value", {n: fmtNum(r.coins)});
+        setBoldValue(document.getElementById("chipcoins"), "me_coins_value", fmtNum(r.coins));
         if(profileCache) profileCache.coins = r.coins;
       }
       if(claimState) claimState.claimed = true;
@@ -2124,10 +2742,22 @@ async function doClaim(){
       setNote("homenote", "err", tx("claim_error"));
     }
   }catch(e){
-    setNote("claimnote", "err", tx("claim_error"));
-    setNote("homenote", "err", tx("claim_error"));
+    if(isSessionErr(e)){
+      claimSession = true;
+      setNote("claimnote", "err", tx("session_error"));
+      setNote("homenote", "err", tx("session_error"));
+    }else{
+      setNote("claimnote", "err", tx("claim_error"));
+      setNote("homenote", "err", tx("claim_error"));
+    }
   }
+  document.getElementById("claimcard").removeAttribute("aria-busy");
+  btn.removeAttribute("aria-busy");
+  hbtn.removeAttribute("aria-busy");
   updateClaim(claimState);
+  /* updateClaim re-enables both claim buttons when not yet claimed;
+     a session error must not re-arm them. */
+  if(claimSession){ btn.disabled = true; hbtn.disabled = true; }
 }
 function addLbDownload(box, url, name){
   const a = document.createElement("a");
@@ -2163,20 +2793,33 @@ function renderViewMedia(kind, r){
   }
 }
 let lbReturnFocus = null;
+let lbSeq = 0;
 async function openView(f){
   const lb = document.getElementById("lightbox");
+  const seq = ++lbSeq;
   if(lb.hidden) lbReturnFocus = document.activeElement;
   document.getElementById("lbtitle").textContent = f.title || tx("viewer_untitled");
-  document.getElementById("lbbody").innerHTML = "";
+  const lbBody = document.getElementById("lbbody");
+  lbBody.innerHTML = "";
+  lbBody.setAttribute("aria-busy", "true");
   setNote("lbnote", "working", tx("loading_file"));
   lb.hidden = false;
   document.getElementById("lbtitle").focus();
   try{
     const r = await runJob("view", {id: f.id});
+    if(seq !== lbSeq) return;
     setNote("lbnote", "", "");
     renderViewMedia((r && r.kind) || f.kind, r);
+    lbBody.removeAttribute("aria-busy");
   }catch(e){
+    if(seq !== lbSeq) return;
+    lbBody.removeAttribute("aria-busy");
     const n = document.getElementById("lbnote");
+    if(isSessionErr(e)){
+      n.className = "note err";
+      n.textContent = tx("session_error");
+      return;
+    }
     n.className = "note err withretry";
     n.textContent = "";
     const span = document.createElement("span");
@@ -2184,7 +2827,7 @@ async function openView(f){
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "retrybtn";
-    btn.textContent = tx("retry");
+    btn.textContent = tx("retry_view");
     btn.addEventListener("click", () => { openView(f); });
     n.appendChild(span);
     n.appendChild(btn);
@@ -2193,8 +2836,11 @@ async function openView(f){
 function closeView(){
   const lb = document.getElementById("lightbox");
   if(lb.hidden) return;
+  lbSeq++;
   lb.hidden = true;
-  document.getElementById("lbbody").innerHTML = "";
+  const lbBody = document.getElementById("lbbody");
+  lbBody.innerHTML = "";
+  lbBody.removeAttribute("aria-busy");
   if(lbReturnFocus && lbReturnFocus.isConnected) lbReturnFocus.focus();
   else{
     const grid = document.getElementById("liblist");
@@ -2223,6 +2869,7 @@ function onLightboxKeydown(e){
 async function doHi(btn, noteId){
   if(!inDiscord || !accessToken){ setNote(noteId, "", tx("preview_note")); return; }
   btn.disabled = true;
+  btn.setAttribute("aria-busy", "true");
   btn.textContent = tx("sending");
   setNote(noteId, "", "");
   try{
@@ -2230,14 +2877,18 @@ async function doHi(btn, noteId){
       method: "POST", headers: {"Content-Type": "application/json"},
       body: JSON.stringify({access_token: accessToken})
     });
+    if(resp.status === 401) throw sessionErr();
     if(!resp.ok) throw new Error("hi " + resp.status);
     btn.textContent = tx("say_hi");
     setNote(noteId, "ok", tx("sent"));
   }catch(e){
-    btn.disabled = false;
+    /* On a session error the button stays disabled: tapping it
+       again would resend the same dead token. */
+    btn.disabled = isSessionErr(e);
     btn.textContent = tx("say_hi");
-    setNote(noteId, "err", tx("error_note"));
+    setNote(noteId, "err", isSessionErr(e) ? tx("session_error") : tx("error_note"));
   }
+  btn.removeAttribute("aria-busy");
 }
 
 
@@ -2245,54 +2896,67 @@ async function doHi(btn, noteId){
 let casinoLoaded = false, casinoLoading = false, slotBet = 50, arenaPick = 4, arenaStake = 50;
 let arenaTimer = null, spinTimer = null;
 const SLOT_SYMS = ["🍒", "🍋", "🔔", "⭐", "💎"];
-function fmtNum(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
-function chipRow(el, values, current, cb){
+let numFmtLang = null, numFmt = null, numLocale = null;
+function setBoldValue(el, key, value){ if(!el) return; const parts = tx(key, {n: "\u0001"}).split("\u0001"); el.textContent = ""; parts.forEach((part, i) => { if(part) el.appendChild(document.createTextNode(part)); if(i < parts.length - 1){ const b = document.createElement("b"); b.textContent = value; el.appendChild(b); } }); }
+function fmtNum(n){ const v = Number(n); if(!isFinite(v)) return String(n); const loc = numLocale || lang || "en"; try{ if(numFmtLang !== loc){ numFmt = new Intl.NumberFormat(loc, {maximumFractionDigits: 0}); numFmtLang = loc; } return numFmt.format(v); }catch(e){ return String(v); } }
+function chipRow(el, values, current, cb, valueKey){
   el.innerHTML = "";
   for(const v of values){
     const b = document.createElement("button");
     b.type = "button";
     b.className = "chipbtn" + (v === current ? " sel" : "");
     b.setAttribute("aria-pressed", v === current ? "true" : "false");
-    b.textContent = v;
-    b.addEventListener("click", () => { cb(v); chipRow(el, values, v, cb); });
+    b.dataset.v = String(v);
+    if(valueKey) b.setAttribute("aria-label", tx(valueKey, {n: fmtNum(v)}));
+    b.textContent = fmtNum(v);
+    b.addEventListener("click", () => {
+      cb(v);
+      for(const o of el.children){
+        const on = o.dataset.v === String(v);
+        o.classList.toggle("sel", on);
+        o.setAttribute("aria-pressed", on ? "true" : "false");
+      }
+    });
     el.appendChild(b);
   }
 }
 async function loadCasino(){
   if(casinoLoaded || casinoLoading || !accessToken) return;
   casinoLoading = true;
+  document.getElementById("panel-casino").setAttribute("aria-busy", "true");
   const statsEl = document.getElementById("castats");
   if(profileCache && profileCache.coins !== undefined && profileCache.coins !== null
      && document.getElementById("cacoins").textContent === "...")
-    document.getElementById("cacoins").textContent = fmtNum(profileCache.coins);
+    setBoldValue(document.getElementById("cacoins"), "me_coins_value", fmtNum(profileCache.coins));
   if(!statsEl.textContent) setNote("castats", "working", tx("loading_casino"));
-  let c = null;
+  let c = null, lastErr = null;
   for(let attempt = 0; attempt < 3 && !c; attempt++){
     try{ c = await runJob("casino", {}); }
-    catch(e){ if(attempt < 2) await sleep(4000); }
+    catch(e){ lastErr = e; if(isSessionErr(e)) break; if(attempt < 2) await sleep(4000); }
   }
   casinoLoading = false;
-  if(!c){ setNote("castats", "err", tx("error")); return; }
+  document.getElementById("panel-casino").removeAttribute("aria-busy");
+  if(!c){ setNote("castats", "err", isSessionErr(lastErr) ? tx("session_error") : tx("error")); return; }
   casinoLoaded = true;
-  try{ document.getElementById("cacoins").textContent = fmtNum(c.coins); }catch(e){}
+  try{ setBoldValue(document.getElementById("cacoins"), "me_coins_value", fmtNum(c.coins)); }catch(e){}
   window._caStats = c;
   try{
     statsEl.className = "note";
     statsEl.textContent =
-      tx("casino_stats").replace("{w}", c.wins).replace("{l}", c.losses)
+      tx("casino_stats").replace("{w}", fmtNum(c.wins)).replace("{l}", fmtNum(c.losses))
         .replace("{b}", fmtNum(c.biggest_win));
   }catch(e){}
   try{
     slotBet = c.slots_default;
     chipRow(document.getElementById("slotbets"),
       [10, 50, 100, 200].filter(v => v >= c.slots_min && v <= c.slots_max),
-      slotBet, v => { slotBet = v; });
+      slotBet, v => { slotBet = v; }, "casino_bet_option");
   }catch(e){}
   try{
     arenaStake = 50;
     chipRow(document.getElementById("arenastakes"),
       [10, 50, 100, 500].filter(v => v >= c.bet_min && v <= c.bet_max),
-      arenaStake, v => { arenaStake = v; });
+      arenaStake, v => { arenaStake = v; }, "arena_stake_option");
     buildPickRow();
   }catch(e){}
   try{ renderArena(c.arena); }catch(e){}
@@ -2305,18 +2969,30 @@ function buildPickRow(){
     b.type = "button";
     b.className = "pickbtn" + (n === arenaPick ? " sel" : "");
     b.setAttribute("aria-pressed", n === arenaPick ? "true" : "false");
+    b.setAttribute("aria-label", tx("arena_guess").replace("{n}", fmtNum(n)));
+    b.dataset.n = String(n);
     b.textContent = n;
-    b.addEventListener("click", () => { arenaPick = n; buildPickRow(); });
+    b.addEventListener("click", () => {
+      arenaPick = n;
+      for(const o of el.children){
+        const on = o.dataset.n === String(n);
+        o.classList.toggle("sel", on);
+        o.setAttribute("aria-pressed", on ? "true" : "false");
+      }
+    });
     el.appendChild(b);
   }
+}
+function joinWinnerList(items){
+  try{ return new Intl.ListFormat(lang || "en", {type: "unit", style: "short"}).format(items); }
+  catch(e){ return items.join(", "); }
 }
 function renderArena(a){
   if(!a) return;
   document.getElementById("arenaround").textContent =
-    tx("arena_round").replace("{n}", a.round_id).replace("{s}", a.ends_in);
+    tx("arena_round").replace("{n}", fmtNum(a.round_id)).replace("{s}", fmtNum(a.ends_in));
   document.getElementById("arenapot").textContent =
-    tx("arena_pot") + ": " + fmtNum(a.pot) + " · " +
-    tx("arena_players") + ": " + a.players.length;
+    tx("arena_pot_players", {pot: fmtNum(a.pot), players: fmtNum(a.players.length)});
   const pl = document.getElementById("arenaplayers");
   pl.innerHTML = "";
   for(const p of a.players){
@@ -2324,50 +3000,106 @@ function renderArena(a){
     const nm = document.createElement("span");
     nm.textContent = p.name + (p.you ? " ★" : "");
     const vl = document.createElement("span");
-    vl.textContent = "🎲 " + p.pick + " · " + fmtNum(p.stake);
+    vl.textContent = tx("arena_player_entry", {pick: fmtNum(p.pick), stake: fmtNum(p.stake)});
     row.appendChild(nm); row.appendChild(vl); pl.appendChild(row);
   }
   const bf = document.getElementById("arenabarfill");
-  if(bf) bf.style.width =
-    Math.max(0, Math.min(100, (a.ends_in / 60) * 100)) + "%";
+  if(bf){
+    const pct = Math.max(0, Math.min(100, Math.round((a.ends_in / 60) * 100)));
+    bf.style.width = pct + "%";
+    bf.parentElement.setAttribute("aria-valuenow", String(pct));
+  }
   const jb = document.getElementById("joinbtn");
   jb.disabled = !!a.joined;
   const note = document.getElementById("arenanote");
   if(a.joined){
     const mine = a.players.find(p => p.you);
     if(mine) note.textContent = tx("arena_joined")
-      .replace("{pick}", mine.pick).replace("{stake}", fmtNum(mine.stake));
+      .replace("{pick}", fmtNum(mine.pick)).replace("{stake}", fmtNum(mine.stake));
   }
   const last = document.getElementById("arenalast");
   if(a.last){
     if(a.last.refunded) last.textContent = tx("arena_refunded");
     else{
-      let t = tx("arena_last").replace("{d}", a.last.rolled);
+      let t;
       if(a.last.winners && a.last.winners.length)
-        t += " · " + tx("arena_winners").replace("{list}",
-          a.last.winners.map(w => w.name + " +" + fmtNum(w.share)).join(", "));
+        t = tx("arena_last_with_winners", {d: fmtNum(a.last.rolled), list:
+          joinWinnerList(a.last.winners.map(w => tx("arena_winner_entry", {name: w.name, share: fmtNum(w.share)})))});
+      else t = tx("arena_last").replace("{d}", fmtNum(a.last.rolled));
       last.textContent = t;
     }
   } else last.textContent = "";
 }
 async function refreshArena(){
-  if(currentTab !== "casino" || !accessToken) return;
-  try{ renderArena(await runJob("arena", {})); }catch(e){}
+  if(currentTab !== "casino" || !accessToken || document.hidden) return;
+  try{ renderArena(await runJob("arena", {})); }
+  catch(e){
+    if(isSessionErr(e)){
+      /* Stop polling a dead token every 4 seconds and say why the
+         arena stopped updating, instead of failing silently forever. */
+      stopArenaPoll();
+      document.getElementById("arenanote").textContent = tx("session_error");
+    }
+  }
 }
+let arenaPollWanted = false;
 function startArenaPoll(){
-  stopArenaPoll();
+  arenaPollWanted = true;
+  if(arenaTimer){ clearInterval(arenaTimer); arenaTimer = null; }
+  if(document.hidden) return;
   arenaTimer = setInterval(refreshArena, 4000);
 }
 function stopArenaPoll(){
+  arenaPollWanted = false;
   if(arenaTimer){ clearInterval(arenaTimer); arenaTimer = null; }
 }
+/* Media the visitor started should not keep playing from a frame
+   they can no longer see or control: an audio creation in Create or
+   in the Library viewer keeps sounding after the visitor switches
+   channel or minimises Discord, with no visible pause button. On
+   hide (and on freeze) every playing audio element is paused, the
+   arena timer is cleared, and a pagehidden class pauses every CSS
+   animation, so nothing animates or sounds for an audience of
+   nobody. Audio is deliberately NOT auto resumed on show: the
+   visitor returns to a normal paused player and presses play
+   themselves, so sound never restarts uninvited. The 3D viewer
+   loop separately checks document.hidden before rendering, so no
+   frame is drawn for a viewer nobody can see. */
+function pauseMediaForHidden(){
+  document.querySelectorAll("audio").forEach(au => {
+    if(!au.paused && !au.ended){ try{ au.pause(); }catch(e){} }
+  });
+}
+document.documentElement.classList.toggle("pagehidden", document.hidden);
+document.addEventListener("freeze", () => {
+  pauseMediaForHidden();
+  if(arenaTimer){ clearInterval(arenaTimer); arenaTimer = null; }
+});
+document.addEventListener("visibilitychange", () => {
+  document.documentElement.classList.toggle("pagehidden", document.hidden);
+  if(document.hidden){
+    if(hiddenStartedAt === null) hiddenStartedAt = Date.now();
+    if(arenaTimer){ clearInterval(arenaTimer); arenaTimer = null; }
+    pauseMediaForHidden();
+    return;
+  }
+  if(hiddenStartedAt !== null){ hiddenTotalMs += Date.now() - hiddenStartedAt; hiddenStartedAt = null; }
+  wakeVisibilityWaiters();
+  if(arenaPollWanted && currentTab === "casino" && !arenaTimer){
+    refreshArena();
+    arenaTimer = setInterval(refreshArena, 4000);
+  }
+});
 async function doSpin(){
   const btn = document.getElementById("spinbtn");
   const note = document.getElementById("slotsnote");
+  let spinSession = false;
   btn.disabled = true; note.textContent = "";
+  document.getElementById("slotmachine").setAttribute("aria-busy", "true");
   const reels = [0, 1, 2].map(i => document.getElementById("reel" + i));
   for(const r of reels){ r.classList.add("spinning"); r.classList.remove("win"); }
   spinTimer = setInterval(() => {
+    if(document.hidden) return;
     for(const r of reels)
       r.textContent = SLOT_SYMS[Math.floor(Math.random() * SLOT_SYMS.length)];
     sfx("tick");
@@ -2380,11 +3112,10 @@ async function doSpin(){
       reels[i].textContent = res.symbols[i];
       reels[i].classList.remove("spinning");
     }
-    document.getElementById("cacoins").textContent = fmtNum(res.coins);
+    setBoldValue(document.getElementById("cacoins"), "me_coins_value", fmtNum(res.coins));
     profileCache = null; homeLoaded = false; meLoaded = false;
     if(res.jackpot)
-      note.textContent = tx("casino_jackpot") + " " +
-        tx("casino_win").replace("{n}", fmtNum(res.payout));
+      note.textContent = tx("casino_jackpot_win", {n: fmtNum(res.payout)});
     else if(res.outcome === "win")
       note.textContent = tx("casino_win").replace("{n}", fmtNum(res.payout));
     else if(res.outcome === "push") note.textContent = tx("casino_push");
@@ -2401,35 +3132,46 @@ async function doSpin(){
         c.biggest_win = Math.max(c.biggest_win || 0, res.payout || 0);
       }else if(res.outcome !== "push") c.losses = (c.losses || 0) + 1;
       document.getElementById("castats").textContent =
-        tx("casino_stats").replace("{w}", c.wins).replace("{l}", c.losses)
+        tx("casino_stats").replace("{w}", fmtNum(c.wins)).replace("{l}", fmtNum(c.losses))
           .replace("{b}", fmtNum(c.biggest_win));
     }
   }catch(e){
     clearInterval(spinTimer);
     for(const r of reels) r.classList.remove("spinning");
     sfx("err");
-    note.textContent = (e && e.message === "funds") ?
-      tx("casino_funds") : tx("error");
+    spinSession = isSessionErr(e);
+    note.textContent = spinSession ? tx("session_error") :
+      ((e && e.message === "funds") ? tx("casino_funds") : tx("error"));
   }
-  btn.disabled = false;
+  document.getElementById("slotmachine").removeAttribute("aria-busy");
+  /* A session error leaves Spin disabled: the next tap would fail
+     the same way, and the note already says to reopen the Activity. */
+  btn.disabled = spinSession;
 }
 async function doJoin(){
   const btn = document.getElementById("joinbtn");
   const note = document.getElementById("arenanote");
   btn.disabled = true;
+  btn.setAttribute("aria-busy", "true");
   try{
     renderArena(await runJob("arena_join",
       {pick: arenaPick, stake: arenaStake}));
     profileCache = null;
   }catch(e){
-    note.textContent = (e && e.message === "funds") ?
-      tx("casino_funds") : tx("error");
-    btn.disabled = false;
+    note.textContent = isSessionErr(e) ? tx("session_error") :
+      ((e && e.message === "funds") ? tx("casino_funds") : tx("error"));
+    btn.disabled = isSessionErr(e);
   }
+  btn.removeAttribute("aria-busy");
 }
 
 /* ---------- app entry ---------- */
+function bootSettled(){
+  const card = document.querySelector("section.card");
+  if(card) card.removeAttribute("aria-busy");
+}
 function enterApp(auth){
+  bootSettled();
   document.body.classList.add("app");
   for(const b of ["home","chat","create","casino","me"])
     document.getElementById("tabbtn-" + b).disabled = false;
@@ -2447,6 +3189,7 @@ function enterApp(auth){
     document.getElementById("melang").textContent = langModeText(lang);
   }
   showTab("home");
+  recoverPendingJob();
 }
 async function init(){
   await loadStrings();
@@ -2569,7 +3312,7 @@ async function init(){
   let DiscordSDK;
   try{
     ({DiscordSDK} = await import("https://cdn.jsdelivr.net/npm/@discord/embedded-app-sdk/+esm"));
-  }catch(e){ setNote("note", "", tx("preview_note")); return; }
+  }catch(e){ bootSettled(); setNote("note", "", tx("preview_note")); return; }
   let sdk;
   try{
     sdk = new DiscordSDK(CLIENT_ID);
@@ -2577,7 +3320,7 @@ async function init(){
       sdk.ready(),
       new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 6000))
     ]);
-  }catch(e){ setNote("note", "", tx("preview_note")); return; }
+  }catch(e){ bootSettled(); setNote("note", "", tx("preview_note")); return; }
   inDiscord = true;
   try{
     const {code} = await sdk.commands.authorize({
@@ -2598,12 +3341,22 @@ async function init(){
     if(auth && auth.user){
       document.getElementById("who").textContent = ", " + (auth.user.global_name || auth.user.username);
     }
-    if(auth && auth.locale){ lang = pickLang(auth.locale); applyStrings(); }
+    if(auth && auth.locale){ lang = pickLang(auth.locale); numLocale = auth.locale; applyStrings(); }
     setNote("note", "", "");
     enterApp(auth);
   }catch(e){
+    const m = String((e && e.message) || "");
+    if(m.startsWith("auth 401") || m.startsWith("auth 403")){
+      /* The auth exchange itself was rejected: this is a dead
+         session, not a page opened outside Discord, so do not mask
+         it as preview mode. */
+      bootSettled();
+      setNote("note", "err", tx("session_error"));
+      return;
+    }
     // Auth backend not reachable yet: stay usable as a showcase page.
     inDiscord = false;
+    bootSettled();
     setNote("note", "", tx("preview_note"));
   }
 }
@@ -2646,6 +3399,7 @@ function _tone(f0, f1, dur, type, vol, when){
 }
 function sfx(kind){
   if(!PREFS.sound) return;
+  if(document.hidden) return;
   try{
     if(!window.AudioContext && !window.webkitAudioContext) return;
     if(!_ac) _ac = new (window.AudioContext || window.webkitAudioContext)();
