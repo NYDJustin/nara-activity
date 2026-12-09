@@ -184,7 +184,7 @@
   .createlabel{display:block; font-weight:700; font-size:15px; margin:0 0 8px; text-align:start}
   a.dllink{display:inline-flex; align-items:center; min-height:48px; margin-top:10px; color:var(--accent2); font-weight:600; font-size:15px; transition:color .15s ease, background-color .15s ease}
   .mehead{display:flex; gap:14px; align-items:center}
-  .mehead img{width:64px; height:64px; border-radius:50%; border:2px solid var(--accent); background:var(--surface-alt)}
+  .mehead img{width:64px; height:64px; border-radius:50%; border:2px solid var(--accent); background:var(--surface-alt); object-fit:cover; object-position:50% 30%; flex:none; display:block}
   #mename{font-size:19px; font-weight:700}
   .muted{color:var(--muted); font-size:14.5px; margin-top:3px}
   ul.lib{list-style:none; margin:14px 0 0; padding:0}
@@ -277,7 +277,7 @@
   ul.lib li:active{transform:scale(.99); border-color:rgba(201,164,92,.55); background:rgba(201,164,92,.14)}
   .playerchip{position:absolute; top:calc(14px + var(--sai-top)); inset-inline-end:max(14px, var(--sai-right)); z-index:2; display:flex; align-items:center; gap:9px; margin:0; background:rgba(9,10,15,.58); border:1px solid rgba(201,164,92,.45); padding:5px 12px 5px 5px; backdrop-filter:blur(6px); clip-path:polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px)}
   [dir="rtl"] .playerchip{padding:5px 5px 5px 12px; inset-inline-end:max(14px, var(--sai-left))}
-  .playerchip img{width:30px; height:30px; border-radius:50%; border:2px solid var(--accent); background:var(--surface-alt)}
+  .playerchip img{width:30px; height:30px; border-radius:50%; border:2px solid var(--accent); background:var(--surface-alt); object-fit:cover; object-position:50% 30%; flex:none; display:block}
   .playerchip .pn{font-weight:700; font-size:16px}
   .playerchip .pp{color:var(--accent2); font-size:12.5px; font-weight:700}
   h3{margin:20px 0 4px; font-size:18px; font-family:var(--font-disp); font-weight:600; letter-spacing:.07em; text-transform:uppercase}
@@ -332,7 +332,7 @@
   .backbtn{width:48px; height:48px; flex:none; display:flex; align-items:center; justify-content:center; font-size:27px; line-height:1; color:var(--accent2); background:rgba(16,18,26,.94); border:1px solid rgba(201,164,92,.55); cursor:pointer; clip-path:polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px)}
   .sectitle{font-family:var(--font-disp); font-size:23px; font-weight:600; letter-spacing:.06em; text-transform:uppercase}
   .mestrip{display:flex; gap:14px; align-items:center; background:var(--surface); border:1px solid rgba(201,164,92,.3); padding:14px 16px; margin-bottom:6px; clip-path:polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px)}
-  .mestrip img{width:56px; height:56px; border-radius:50%; border:2px solid var(--accent); background:var(--surface-alt); flex:none}
+  .mestrip img{width:56px; height:56px; border-radius:50%; border:2px solid var(--accent); background:var(--surface-alt); flex:none; object-fit:cover; object-position:50% 30%; display:block}
   .libgrid{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:14px}
   .libempty{align-items:center; justify-content:center; text-align:center; min-height:300px; padding:40px 22px 44px; background:radial-gradient(320px 180px at 50% 28%, rgba(201,164,92,.13), rgba(201,164,92,0) 70%), linear-gradient(160deg, var(--surface-alt), var(--panel2)); box-shadow:inset 0 0 0 1px rgba(201,164,92,.35); clip-path:polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px)}
   .libempty::before{content:"\1F5BC  \1F9CA  \1F50A"; display:block; width:148px; height:64px; border-radius:999px; background:rgba(201,164,92,.08); box-shadow:inset 0 0 0 1px rgba(201,164,92,.35); font-size:26px; line-height:64px; text-align:center; letter-spacing:.18em; text-indent:.18em; opacity:.9; filter:saturate(.55) sepia(.35)}
@@ -341,7 +341,7 @@
   .libtile{position:relative; min-height:104px; padding:12px; text-align:start; color:var(--text); font:inherit; cursor:pointer; background:linear-gradient(150deg, var(--surface-alt), var(--panel2)); border:none; box-shadow:inset 0 0 0 1px rgba(201,164,92,.3); clip-path:polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px); overflow:hidden; display:flex; flex-direction:column; justify-content:flex-end; gap:2px}
   .libtile .lt{font-weight:700; font-size:14.5px; line-height:1.3; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; position:relative; z-index:1}
   .libtile .lk{font-family:var(--font-disp); font-size:11px; letter-spacing:.22em; text-transform:uppercase; color:var(--accent2); position:relative; z-index:1}
-  .libtile img.thumb{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:.9}
+  .libtile img.thumb{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 30%; opacity:.9}
   .libtile .scrim{position:absolute; inset:0; background:linear-gradient(0deg, rgba(6,6,10,.88) 18%, rgba(6,6,10,.12) 60%)}
   .secbanner{height:110px; margin:0 0 16px; background-color:#0d1017; background-size:cover; background-position:center 35%; position:sticky; top:-48px; z-index:6; display:flex; align-items:flex-end; padding:12px 14px; box-shadow:inset 0 0 0 1px rgba(201,164,92,.35), inset 0 -16px 16px -16px rgba(0,0,0,.9); clip-path:polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px)}
   .secbanner::after{content:""; position:absolute; inset:0; background:linear-gradient(0deg, rgba(6,6,10,.95) 0, rgba(6,6,10,.9) 34%, rgba(6,6,10,0) 64%)}
@@ -365,12 +365,12 @@
   #kind-model3d::before{content:"\1F9CA"; font-size:25px}
   #kind-audio::before{content:"\1F50A"; font-size:25px}
   .msg.nara{margin-left:40px; position:relative}
-  .msg.nara::before{content:""; position:absolute; left:-40px; top:2px; width:31px; height:31px; border-radius:50%; background:url('card-chat.jpg') center/cover; border:1.5px solid var(--accent)}
+  .msg.nara::before{content:""; position:absolute; left:-40px; top:2px; width:31px; height:31px; border-radius:50%; background:url('card-chat.jpg') 68% 30%/cover; border:1.5px solid var(--accent)}
   .msg img.chatimg{display:block; max-width:230px; width:100%; border-radius:8px; margin-top:6px}
   .toolbtn{width:48px; height:48px; flex:none; display:flex; align-items:center; justify-content:center; color:var(--accent2); background:var(--surface); border:1px solid var(--border); cursor:pointer; clip-path:polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px)}
   .toolbtn.rec{color:#ff8585; border-color:#ff8585; animation:claimPulse 1.1s ease-in-out infinite}
   #attachprev{position:relative; margin:10px 0 2px; width:94px}
-  #attachprev img{width:94px; height:94px; object-fit:cover; display:block; clip-path:polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px)}
+  #attachprev img{width:94px; height:94px; object-fit:cover; object-position:50% 30%; display:block; clip-path:polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px)}
   #attachx{position:absolute; top:-9px; right:-9px; width:44px; height:44px; border-radius:50%; background:var(--accent); color:#171208; border:none; font-size:15px; line-height:1; cursor:pointer; z-index:2; transition:transform .1s ease, filter .15s ease}
   .sb-set{background-image:linear-gradient(rgba(6,6,10,.38), rgba(6,6,10,.38)), url('hero-nara.jpg')}
   .setrow{display:flex; align-items:center; justify-content:space-between; gap:14px; background:var(--surface); box-shadow:inset 3px 0 0 var(--accent), inset 0 0 0 1px var(--border); padding:16px 18px; margin-top:12px; min-height:64px; clip-path:polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); font-weight:600}
@@ -629,7 +629,7 @@
 
     <div id="panel-chat" class="panel" role="tabpanel" aria-labelledby="tabbtn-chat" tabindex="-1" hidden>
       <div class="secbanner sb-chat"><div class="secbar"><button class="backbtn" type="button" data-back aria-label="Back">&#8249;</button><span class="sectitle" id="sectitle-chat"></span></div></div>
-      <div class="note" id="memorynote" style="text-align:start; margin-top:10px">Nara saves facts you share in your DMs, such as your name and your preferences, and that memory stays private to your DMs. She only uses it to continue your conversations. There is no memory off switch in this Activity yet.</div>
+      <div class="note" id="memorynote" style="text-align:start; margin-top:10px">Nara saves facts you share in your chats with her, such as your name and your preferences, and that memory stays private to your conversations with her. She only uses it to continue your conversations. There is no memory off switch in this Activity yet.</div>
       <div id="chatempty" class="note chatempty"><h2 id="chatemptytitle" class="chatemptytitle">What can I help you with?</h2><div id="chatemptytext">No messages yet. Say hi to Nara to start.</div><div id="chatstarters" role="group" aria-labelledby="chatstarterslabel" aria-describedby="chatstartersendnote"><h3 id="chatstarterslabel">Tap to send one now:</h3><button type="button" class="chipbtn starterbtn" data-starter="chat_starter_1" aria-describedby="chatstarterdesc1">Tell me a short fun fact about the Moon</button><span class="sr-only" id="chatstarterdesc1" data-desc="chat_starter_1_desc">Sends right away. Nara replies with a short fun fact about the Moon.</span><button type="button" class="chipbtn starterbtn" data-starter="chat_starter_2" aria-describedby="chatstarterdesc2">Make an image of a starry night</button><span class="sr-only" id="chatstarterdesc2" data-desc="chat_starter_2_desc">Sends right away. Nara makes an image of a starry night in the chat.</span><button type="button" class="chipbtn starterbtn" data-starter="chat_starter_3" aria-describedby="chatstarterdesc3">Start a word chain game with me</button><span class="sr-only" id="chatstarterdesc3" data-desc="chat_starter_3_desc">Sends right away. Nara starts a word chain game with you.</span><div id="chatstartersendnote" class="hint">Choosing a suggestion sends that message to Nara right away. It does not fill the box for editing.</div></div><div id="chatemptycap">Your AI companion for Discord. Chat with me in 19 languages, ask me to create images, audio and 3D models, play games, and I will remember what matters to you, privately in your DMs.</div></div>
       <div id="chatlist" role="log" aria-live="polite" hidden></div>
       <div class="note" id="chatstatus" role="status" aria-live="polite"></div>
@@ -750,7 +750,7 @@ const FALLBACK_EN = {
   chat_thinking:"Nara is thinking...",
   chat_error:"That message did not go through. Try again.",
   mic_error:"Voice input did not start. Check your microphone permission in your browser or Discord settings, or type your message instead.",
-  memory_privacy_note:"Nara saves facts you share in your DMs, such as your name and your preferences, and that memory stays private to your DMs. She only uses it to continue your conversations. There is no memory off switch in this Activity yet.",
+  memory_privacy_note:"Nara saves facts you share in your chats with her, such as your name and your preferences, and that memory stays private to your conversations with her. She only uses it to continue your conversations. There is no memory off switch in this Activity yet.",
   retry:"Try again",
   error_note:"Something went wrong. Try again in a moment.",
   job_timeout:"This is taking too long.",
