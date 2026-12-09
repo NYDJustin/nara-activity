@@ -49,7 +49,7 @@
   "a11y_attach_image": "إرفاق صورة",
   "a11y_voice_start": "بدء الإدخال الصوتي",
   "a11y_voice_stop": "إيقاف الإدخال الصوتي",
-  "view_error": "تعذر فتح ذلك الملف.",
+  "view_error": "تعذر فتح هذا الملف. أغلق العارض واضغط على الملف مرة أخرى في مكتبتك.",
   "tab_home": "الرئيسية",
   "hub_enter": "دخول",
   "hub_open": "فتح {screen}",
@@ -73,7 +73,7 @@
   "casino_push": "يعود رهانك إليك.",
   "casino_jackpot": "الجائزة الكبرى! ثلاث جواهر!",
   "casino_paytable": "ثلاثة متطابقة: 🍒 4x · 🍋 6x · 🔔 12x · ⭐ 30x · 💎 150x. كرزتان أو ليمونتان تعيدان رهانك.",
-  "casino_funds": "عملاتك لا تكفي لهذا الرهان.",
+  "casino_funds": "عملاتك لا تكفي لهذا الرهان. اختر رهانًا أصغر.",
   "casino_stats": "فوز {w} · خسارة {l} · أكبر فوز {b}",
   "arena_title": "ساحة النرد",
   "arena_sub": "الجميع يخمن النرد نفسه. خمن صح واقتسم مجموع الرهانات.",
@@ -136,7 +136,9 @@
   "create_hint_model3d": "صِف الشيء وشكله. أضف حجمه وأجزاءه ومادته ليكون الشكل واضحًا.",
   "create_example_filled": "يوجد مثال في المربع. إنه ليس لك بعد.",
   "create_example_clear": "مسح المثال",
-  "create_example_keep": "الاحتفاظ بالمثال"
+  "create_example_keep": "الاحتفاظ بالمثال",
+  "create_empty_prompt": "أدخل ما تريد إنشاءه في المربع أعلاه.",
+  "create_kind_label": "نوع الإنشاء"
  },
  "de": {
   "chat_error": "Nara konnte auf diese Nachricht nicht antworten. Deine Nachricht steht noch oben im Chat. Versuch es gleich noch einmal.",
@@ -188,7 +190,7 @@
   "a11y_attach_image": "Bild anhängen",
   "a11y_voice_start": "Spracheingabe starten",
   "a11y_voice_stop": "Spracheingabe stoppen",
-  "view_error": "Diese Datei konnte nicht geöffnet werden.",
+  "view_error": "Diese Datei wurde nicht geöffnet. Schließe die Ansicht und tippe in deiner Bibliothek erneut auf die Datei.",
   "tab_home": "Start",
   "hub_enter": "Öffnen",
   "hub_open": "{screen} öffnen",
@@ -212,7 +214,7 @@
   "casino_push": "Dein Einsatz kommt zurück.",
   "casino_jackpot": "JACKPOT! Drei Edelsteine!",
   "casino_paytable": "Drei gleiche: 🍒 4x · 🍋 6x · 🔔 12x · ⭐ 30x · 💎 150x. Zwei Kirschen oder zwei Zitronen geben deinen Einsatz zurück.",
-  "casino_funds": "Nicht genug Münzen für diesen Einsatz.",
+  "casino_funds": "Nicht genug Münzen für diesen Einsatz. Wähle einen kleineren Einsatz.",
   "casino_stats": "Siege {w} · Niederlagen {l} · Größter Gewinn {b}",
   "arena_title": "Würfel-Arena",
   "arena_sub": "Alle raten denselben Würfel. Richtig raten und den Pot teilen.",
@@ -275,7 +277,9 @@
   "create_hint_model3d": "Beschreibe das Objekt und seine Form. Ergänze Größe, Teile und Material, damit die Form klar wird.",
   "create_example_filled": "Ein Beispiel steht im Feld. Es ist noch nicht deins.",
   "create_example_clear": "Beispiel löschen",
-  "create_example_keep": "Beispiel behalten"
+  "create_example_keep": "Beispiel behalten",
+  "create_empty_prompt": "Gib in das Feld oben ein, was du erstellen möchtest.",
+  "create_kind_label": "Art der Erstellung"
  },
  "en": {
   "chat_error": "Nara could not reply to that message. Your message is still in the chat above. Try again in a moment.",
@@ -327,7 +331,7 @@
   "a11y_attach_image": "Attach image",
   "a11y_voice_start": "Start voice input",
   "a11y_voice_stop": "Stop voice input",
-  "view_error": "That file could not be opened.",
+  "view_error": "This file did not open. Close the viewer and tap the file again in your library.",
   "tab_home": "Home",
   "hub_enter": "Enter",
   "hub_open": "Open {screen}",
@@ -351,7 +355,7 @@
   "casino_push": "Your stake is back.",
   "casino_jackpot": "JACKPOT! Three gems!",
   "casino_paytable": "Three of a kind: 🍒 4x · 🍋 6x · 🔔 12x · ⭐ 30x · 💎 150x. Two cherries or two lemons return your stake.",
-  "casino_funds": "Not enough coins for that bet.",
+  "casino_funds": "You do not have enough coins for this bet. Choose a smaller bet.",
   "casino_stats": "Wins {w} · Losses {l} · Biggest win {b}",
   "arena_title": "Dice Arena",
   "arena_sub": "Everyone guesses the same die. Guess right and split the pot.",
@@ -414,7 +418,9 @@
   "create_hint_model3d": "Describe the object and its shape. Add its size, parts, and material so the form is clear.",
   "create_example_filled": "An example is in the box. It is not yours yet.",
   "create_example_clear": "Clear example",
-  "create_example_keep": "Keep example"
+  "create_example_keep": "Keep example",
+  "create_empty_prompt": "Enter what to create in the box above.",
+  "create_kind_label": "Type to create"
  },
  "es": {
   "chat_error": "Nara no pudo responder a ese mensaje. Tu mensaje sigue en el chat de arriba. Inténtalo de nuevo en un momento.",
@@ -466,7 +472,7 @@
   "a11y_attach_image": "Adjuntar imagen",
   "a11y_voice_start": "Iniciar entrada de voz",
   "a11y_voice_stop": "Detener entrada de voz",
-  "view_error": "Ese archivo no se pudo abrir.",
+  "view_error": "Este archivo no se abrió. Cierra el visor y toca el archivo otra vez en tu biblioteca.",
   "tab_home": "Inicio",
   "hub_enter": "Entrar",
   "hub_open": "Abrir {screen}",
@@ -490,7 +496,7 @@
   "casino_push": "Tu apuesta vuelve.",
   "casino_jackpot": "¡PREMIO MAYOR! ¡Tres gemas!",
   "casino_paytable": "Tres iguales: 🍒 4x · 🍋 6x · 🔔 12x · ⭐ 30x · 💎 150x. Dos cerezas o dos limones devuelven tu apuesta.",
-  "casino_funds": "No tienes monedas suficientes para esa apuesta.",
+  "casino_funds": "No tienes monedas suficientes para esa apuesta. Elige una apuesta más pequeña.",
   "casino_stats": "Victorias {w} · Derrotas {l} · Mayor victoria {b}",
   "arena_title": "Arena de dados",
   "arena_sub": "Todos adivinan el mismo dado. Acierta y reparte el pozo.",
@@ -553,7 +559,9 @@
   "create_hint_model3d": "Describe el objeto y su forma. Añade su tamaño, sus partes y su material para que la forma quede clara.",
   "create_example_filled": "Hay un ejemplo en el cuadro. Aún no es tuyo.",
   "create_example_clear": "Borrar ejemplo",
-  "create_example_keep": "Usar este ejemplo"
+  "create_example_keep": "Usar este ejemplo",
+  "create_empty_prompt": "Escribe qué quieres crear en el cuadro de arriba.",
+  "create_kind_label": "Tipo a crear"
  },
  "fr": {
   "chat_error": "Nara n'a pas pu répondre à ce message. Ton message est toujours dans la discussion ci-dessus. Réessaie dans un instant.",
@@ -605,7 +613,7 @@
   "a11y_attach_image": "Joindre une image",
   "a11y_voice_start": "Démarrer la saisie vocale",
   "a11y_voice_stop": "Arrêter la saisie vocale",
-  "view_error": "Impossible d'ouvrir ce fichier.",
+  "view_error": "Ce fichier ne s'est pas ouvert. Ferme la visionneuse et appuie de nouveau sur le fichier dans ta bibliothèque.",
   "tab_home": "Accueil",
   "hub_enter": "Entrer",
   "hub_open": "Ouvrir {screen}",
@@ -629,7 +637,7 @@
   "casino_push": "Ta mise te revient.",
   "casino_jackpot": "JACKPOT ! Trois gemmes !",
   "casino_paytable": "Trois identiques : 🍒 4x · 🍋 6x · 🔔 12x · ⭐ 30x · 💎 150x. Deux cerises ou deux citrons remboursent ta mise.",
-  "casino_funds": "Pas assez de pièces pour cette mise.",
+  "casino_funds": "Pas assez de pièces pour cette mise. Choisis une mise plus petite.",
   "casino_stats": "Victoires {w} · Défaites {l} · Plus gros gain {b}",
   "arena_title": "Arène de dés",
   "arena_sub": "Tout le monde devine le même dé. Devine juste et partage le pot.",
@@ -692,7 +700,9 @@
   "create_hint_model3d": "Décris l'objet et sa forme. Ajoute sa taille, ses parties et son matériau pour rendre la forme claire.",
   "create_example_filled": "Un exemple est dans le champ. Ce n'est pas encore le tien.",
   "create_example_clear": "Effacer l'exemple",
-  "create_example_keep": "Garder l'exemple"
+  "create_example_keep": "Garder l'exemple",
+  "create_empty_prompt": "Écris ce que tu veux créer dans le champ ci-dessus.",
+  "create_kind_label": "Type à créer"
  },
  "hi": {
   "chat_error": "Nara उस संदेश का जवाब नहीं दे सकी। आपका संदेश ऊपर चैट में अभी भी है। थोड़ी देर में फिर कोशिश कीजिए।",
@@ -744,7 +754,7 @@
   "a11y_attach_image": "छवि संलग्न करें",
   "a11y_voice_start": "वॉइस इनपुट शुरू करें",
   "a11y_voice_stop": "वॉइस इनपुट रोकें",
-  "view_error": "वह फ़ाइल नहीं खुल सकी।",
+  "view_error": "यह फ़ाइल नहीं खुली। दर्शक बंद कीजिए और अपनी लाइब्रेरी में फ़ाइल पर फिर से टैप कीजिए।",
   "tab_home": "होम",
   "hub_enter": "प्रवेश करें",
   "hub_open": "{screen} खोलें",
@@ -768,7 +778,7 @@
   "casino_push": "आपका दांव वापस आ गया।",
   "casino_jackpot": "जैकपॉट! तीन रत्न!",
   "casino_paytable": "तीन एक जैसे: 🍒 4x · 🍋 6x · 🔔 12x · ⭐ 30x · 💎 150x। दो चेरी या दो नींबू आपका दांव लौटाते हैं।",
-  "casino_funds": "उस दांव के लिए सिक्के कम हैं।",
+  "casino_funds": "इस दांव के लिए सिक्के कम हैं। छोटा दांव चुनिए।",
   "casino_stats": "जीत {w} · हार {l} · सबसे बड़ी जीत {b}",
   "arena_title": "पासा अखाड़ा",
   "arena_sub": "सभी एक ही पासे का अनुमान लगाते हैं। सही अनुमान लगाएँ और पॉट बाँटें।",
@@ -831,16 +841,18 @@
   "create_hint_model3d": "वस्तु और उसके आकार का वर्णन कीजिए। आकार, हिस्से और सामग्री जोड़ने से रूप स्पष्ट होगा।",
   "create_example_filled": "मربع में एक उदाहरण है। वह अभी आपका नहीं है।",
   "create_example_clear": "उदाहरण हटाइए",
-  "create_example_keep": "उदाहरण रखिए"
+  "create_example_keep": "उदाहरण रखिए",
+  "create_empty_prompt": "ऊपर वाले बॉक्स में बताइए कि आप क्या बनाना चाहते हैं।",
+  "create_kind_label": "बनाने का प्रकार"
  },
  "id": {
-  "chat_error": "Nara tidak bisa membalas pesan itu. Pesanmu masih ada di obrolan di atas. Coba lagi sebentar lagi ya.",
+  "chat_error": "Nara tidak bisa membalas pesan itu. Pesanmu masih ada di obrolan di atas. Coba lagi sebentar lagi.",
   "chat_placeholder": "Ngobrol dengan Nara...",
   "chat_send": "Kirim pesan",
   "chat_thinking": "Nara sedang berpikir...",
   "create_3d": "Model 3D",
   "create_audio": "Audio",
-  "create_error": "Karya itu tidak selesai dibuat. Deskripsimu masih ada di kotak. Coba lagi sebentar lagi ya.",
+  "create_error": "Karya itu tidak selesai dibuat. Deskripsimu masih ada di kotak. Coba lagi sebentar lagi.",
   "create_example_hint": "Ubah contoh di kotak, atau tekan Buat untuk memakainya apa adanya.",
   "create_generate": "Buat dari deskripsiku",
   "create_generate_desc": "Mengirim deskripsimu ke Nara untuk dibuat. Ini memakai satu dari jatah pembuatan hari ini.",
@@ -849,7 +861,7 @@
   "create_working": "Nara sedang membuatnya...",
   "download": "Unduh",
   "download_named": "Unduh {name}",
-  "error_note": "Ada yang tidak beres. Coba lagi sebentar lagi ya.",
+  "error_note": "Ada yang tidak beres. Coba lagi sebentar lagi.",
   "feat_chat": "Ngobrol dalam 19 bahasa",
   "feat_create": "Membuat gambar, audio, dan 3D",
   "feat_memory": "Memori privat di DM kamu",
@@ -883,7 +895,7 @@
   "a11y_attach_image": "Lampirkan gambar",
   "a11y_voice_start": "Mulai masukan suara",
   "a11y_voice_stop": "Hentikan masukan suara",
-  "view_error": "Berkas itu tidak bisa dibuka.",
+  "view_error": "Berkas ini tidak terbuka. Tutup penampil lalu ketuk berkas itu lagi di perpustakaan kamu.",
   "tab_home": "Beranda",
   "hub_enter": "Masuk",
   "hub_open": "Buka {screen}",
@@ -907,7 +919,7 @@
   "casino_push": "Taruhanmu kembali.",
   "casino_jackpot": "JACKPOT! Tiga permata!",
   "casino_paytable": "Tiga sama: 🍒 4x · 🍋 6x · 🔔 12x · ⭐ 30x · 💎 150x. Dua ceri atau dua lemon mengembalikan taruhanmu.",
-  "casino_funds": "Koinmu tidak cukup untuk taruhan itu.",
+  "casino_funds": "Koin kamu tidak cukup untuk taruhan ini. Pilih taruhan yang lebih kecil.",
   "casino_stats": "Menang {w} · Kalah {l} · Kemenangan terbesar {b}",
   "arena_title": "Arena Dadu",
   "arena_sub": "Semua menebak dadu yang sama. Tebak benar dan bagi potnya.",
@@ -937,7 +949,7 @@
   "library_empty": "Belum ada karya. Buat gambar, audio, atau model 3D pertamamu bareng Nara, nanti muncul di sini.",
   "library_error_heading": "Perpustakaanmu tidak bisa dimuat",
   "library_error_detail": "Karyamu aman. Coba muat lagi perpustakaanmu.",
-  "profile_error": "Profilmu tidak bisa dimuat. Coba lagi sebentar lagi ya.",
+  "profile_error": "Profilmu tidak bisa dimuat. Coba lagi sebentar lagi.",
   "viewer_untitled": "Karya tanpa judul",
   "retry_send": "Kirim lagi",
   "retry_load_library": "Muat lagi perpustakaan",
@@ -970,7 +982,9 @@
   "create_hint_model3d": "Jelaskan objek dan bentuknya. Tambahkan ukuran, bagian, dan bahannya agar bentuknya jelas.",
   "create_example_filled": "Ada contoh di kotak. Itu belum jadi milikmu.",
   "create_example_clear": "Hapus contoh",
-  "create_example_keep": "Pakai contoh ini"
+  "create_example_keep": "Pakai contoh ini",
+  "create_empty_prompt": "Isi yang ingin dibuat di kotak di atas.",
+  "create_kind_label": "Jenis yang ingin dibuat"
  },
  "it": {
   "chat_error": "Nara non ha potuto rispondere a quel messaggio. Il tuo messaggio è ancora nella chat qui sopra. Riprova tra un momento.",
@@ -1022,7 +1036,7 @@
   "a11y_attach_image": "Allega immagine",
   "a11y_voice_start": "Avvia input vocale",
   "a11y_voice_stop": "Interrompi input vocale",
-  "view_error": "Impossibile aprire quel file.",
+  "view_error": "Questo file non si è aperto. Chiudi il visualizzatore e tocca di nuovo il file nella tua biblioteca.",
   "tab_home": "Home",
   "hub_enter": "Entra",
   "hub_open": "Apri {screen}",
@@ -1046,7 +1060,7 @@
   "casino_push": "La tua puntata torna indietro.",
   "casino_jackpot": "JACKPOT! Tre gemme!",
   "casino_paytable": "Tre uguali: 🍒 4x · 🍋 6x · 🔔 12x · ⭐ 30x · 💎 150x. Due ciliegie o due limoni restituiscono la puntata.",
-  "casino_funds": "Monete insufficienti per questa puntata.",
+  "casino_funds": "Monete insufficienti per questa puntata. Scegli una puntata più piccola.",
   "casino_stats": "Vittorie {w} · Sconfitte {l} · Vincita più grande {b}",
   "arena_title": "Arena dei dadi",
   "arena_sub": "Tutti indovinano lo stesso dado. Indovina e dividi il piatto.",
@@ -1109,7 +1123,9 @@
   "create_hint_model3d": "Descrivi l'oggetto e la sua forma. Aggiungi dimensioni, parti e materiale perché la forma sia chiara.",
   "create_example_filled": "C'è un esempio nel campo. Non è ancora tuo.",
   "create_example_clear": "Cancella esempio",
-  "create_example_keep": "Tieni l'esempio"
+  "create_example_keep": "Tieni l'esempio",
+  "create_empty_prompt": "Scrivi cosa vuoi creare nel campo qui sopra.",
+  "create_kind_label": "Tipo da creare"
  },
  "ja": {
   "chat_error": "そのメッセージに返信できなかったよ。メッセージは上のチャットに残っているよ。少し待ってからもう一度試してね。",
@@ -1161,7 +1177,7 @@
   "a11y_attach_image": "画像を添付",
   "a11y_voice_start": "音声入力を開始",
   "a11y_voice_stop": "音声入力を停止",
-  "view_error": "そのファイルは開けなかったよ。",
+  "view_error": "このファイルは開けなかったよ。ビューアを閉じて、ライブラリでファイルをもう一度タップしてね。",
   "tab_home": "ホーム",
   "hub_enter": "入る",
   "hub_open": "{screen}を開く",
@@ -1185,7 +1201,7 @@
   "casino_push": "ベットが戻ってきたよ。",
   "casino_jackpot": "ジャックポット！宝石3つ！",
   "casino_paytable": "3つ揃い: 🍒 4x · 🍋 6x · 🔔 12x · ⭐ 30x · 💎 150x。チェリーかレモンが2つでベット返却。",
-  "casino_funds": "そのベットにはコインが足りないよ。",
+  "casino_funds": "そのベットにはコインが足りないよ。小さいベットを選んでね。",
   "casino_stats": "勝利 {w} · 敗北 {l} · 最高勝利 {b}",
   "arena_title": "ダイスアリーナ",
   "arena_sub": "全員が同じサイコロを当てるよ。当てたらポットを分け合おう。",
@@ -1248,7 +1264,9 @@
   "create_hint_model3d": "作りたい物とその形を書いてね。大きさや部分、素材を足すと形が伝わりやすいよ。",
   "create_example_filled": "例文が入力欄に入っているよ。まだ自分の文じゃないよ。",
   "create_example_clear": "例文を消す",
-  "create_example_keep": "例文のままにする"
+  "create_example_keep": "例文のままにする",
+  "create_empty_prompt": "上の入力欄に作りたいものを書いてね。",
+  "create_kind_label": "作る種類"
  },
  "ko": {
   "chat_error": "그 메시지에 답할 수 없었어요. 메시지는 위쪽 대화에 그대로 있어요. 잠시 후 다시 시도해주세요.",
@@ -1300,7 +1318,7 @@
   "a11y_attach_image": "이미지 첨부",
   "a11y_voice_start": "음성 입력 시작",
   "a11y_voice_stop": "음성 입력 중지",
-  "view_error": "그 파일을 열 수 없었어요.",
+  "view_error": "이 파일이 열리지 않았어요. 뷰어를 닫고 라이브러리에서 파일을 다시 눌러주세요.",
   "tab_home": "홈",
   "hub_enter": "입장",
   "hub_open": "{screen} 열기",
@@ -1324,7 +1342,7 @@
   "casino_push": "베팅 금액이 돌아왔어요.",
   "casino_jackpot": "잭팟! 보석 3개!",
   "casino_paytable": "3개 일치: 🍒 4x · 🍋 6x · 🔔 12x · ⭐ 30x · 💎 150x. 체리나 레몬 2개면 베팅 반환.",
-  "casino_funds": "그 베팅에는 코인이 부족해요.",
+  "casino_funds": "그 베팅에는 코인이 부족해요. 더 작은 베팅을 선택해주세요.",
   "casino_stats": "승리 {w} · 패배 {l} · 최대 승리 {b}",
   "arena_title": "주사위 아레나",
   "arena_sub": "모두 같은 주사위를 맞춰요. 맞히면 팟을 나눠요.",
@@ -1387,7 +1405,9 @@
   "create_hint_model3d": "물건과 그 모양을 설명해 주세요. 크기, 부분, 재질을 더하면 형태가 또렷해져요.",
   "create_example_filled": "예시가 입력 칸에 들어 있어요. 아직 내 문장은 아니에요.",
   "create_example_clear": "예시 지우기",
-  "create_example_keep": "예시 그대로 두기"
+  "create_example_keep": "예시 그대로 두기",
+  "create_empty_prompt": "위 입력란에 만들고 싶은 것을 적어주세요.",
+  "create_kind_label": "만들 종류"
  },
  "nl": {
   "chat_error": "Nara kon niet op dat bericht reageren. Je bericht staat nog in de chat hierboven. Probeer het zo nog eens.",
@@ -1439,7 +1459,7 @@
   "a11y_attach_image": "Afbeelding bijvoegen",
   "a11y_voice_start": "Spraakinvoer starten",
   "a11y_voice_stop": "Spraakinvoer stoppen",
-  "view_error": "Dat bestand kon niet worden geopend.",
+  "view_error": "Dit bestand is niet geopend. Sluit de viewer en tik opnieuw op het bestand in je bibliotheek.",
   "tab_home": "Home",
   "hub_enter": "Openen",
   "hub_open": "{screen} openen",
@@ -1463,7 +1483,7 @@
   "casino_push": "Je inzet komt terug.",
   "casino_jackpot": "JACKPOT! Drie edelstenen!",
   "casino_paytable": "Drie dezelfde: 🍒 4x · 🍋 6x · 🔔 12x · ⭐ 30x · 💎 150x. Twee kersen of twee citroenen geven je inzet terug.",
-  "casino_funds": "Niet genoeg munten voor die inzet.",
+  "casino_funds": "Niet genoeg munten voor die inzet. Kies een kleinere inzet.",
   "casino_stats": "Winst {w} · Verlies {l} · Grootste winst {b}",
   "arena_title": "Dobbelarena",
   "arena_sub": "Iedereen raadt dezelfde dobbelsteen. Raad goed en deel de pot.",
@@ -1526,7 +1546,9 @@
   "create_hint_model3d": "Beschrijf het object en de vorm ervan. Voeg grootte, onderdelen en materiaal toe, zodat de vorm duidelijk wordt.",
   "create_example_filled": "Er staat een voorbeeld in het veld. Het is nog niet van jou.",
   "create_example_clear": "Voorbeeld wissen",
-  "create_example_keep": "Voorbeeld behouden"
+  "create_example_keep": "Voorbeeld behouden",
+  "create_empty_prompt": "Vul in het veld hierboven in wat je wilt maken.",
+  "create_kind_label": "Type om te maken"
  },
  "pl": {
   "chat_error": "Nara nie mogła odpowiedzieć na tę wiadomość. Twoja wiadomość nadal jest w czacie powyżej. Spróbuj ponownie za chwilę.",
@@ -1578,7 +1600,7 @@
   "a11y_attach_image": "Załącz obraz",
   "a11y_voice_start": "Rozpocznij wprowadzanie głosowe",
   "a11y_voice_stop": "Zatrzymaj wprowadzanie głosowe",
-  "view_error": "Nie udało się otworzyć tego pliku.",
+  "view_error": "Ten plik się nie otworzył. Zamknij podgląd i stuknij plik ponownie w swojej bibliotece.",
   "tab_home": "Start",
   "hub_enter": "Wejdź",
   "hub_open": "Otwórz {screen}",
@@ -1602,7 +1624,7 @@
   "casino_push": "Twój zakład wraca.",
   "casino_jackpot": "JACKPOT! Trzy klejnoty!",
   "casino_paytable": "Trzy takie same: 🍒 4x · 🍋 6x · 🔔 12x · ⭐ 30x · 💎 150x. Dwie wiśnie lub dwie cytryny zwracają zakład.",
-  "casino_funds": "Za mało monet na ten zakład.",
+  "casino_funds": "Za mało monet na ten zakład. Wybierz mniejszy zakład.",
   "casino_stats": "Wygrane {w} · Przegrane {l} · Największa wygrana {b}",
   "arena_title": "Arena kości",
   "arena_sub": "Wszyscy zgadują tę samą kość. Zgadnij i podziel pulę.",
@@ -1665,7 +1687,9 @@
   "create_hint_model3d": "Opisz przedmiot i jego kształt. Dodaj rozmiar, części i materiał, żeby kształt był jasny.",
   "create_example_filled": "W polu jest przykład. Nie jest jeszcze twój.",
   "create_example_clear": "Wyczyść przykład",
-  "create_example_keep": "Zostaw przykład"
+  "create_example_keep": "Zostaw przykład",
+  "create_empty_prompt": "Wpisz w polu powyżej, co chcesz stworzyć.",
+  "create_kind_label": "Rodzaj do utworzenia"
  },
  "pt": {
   "chat_error": "A Nara não conseguiu responder àquela mensagem. Sua mensagem continua no chat acima. Tente de novo daqui a pouco.",
@@ -1717,7 +1741,7 @@
   "a11y_attach_image": "Anexar imagem",
   "a11y_voice_start": "Iniciar entrada de voz",
   "a11y_voice_stop": "Parar entrada de voz",
-  "view_error": "Não foi possível abrir esse arquivo.",
+  "view_error": "Este arquivo não abriu. Feche o visualizador e toque no arquivo de novo na sua biblioteca.",
   "tab_home": "Início",
   "hub_enter": "Entrar",
   "hub_open": "Abrir {screen}",
@@ -1741,7 +1765,7 @@
   "casino_push": "Sua aposta voltou.",
   "casino_jackpot": "JACKPOT! Três gemas!",
   "casino_paytable": "Três iguais: 🍒 4x · 🍋 6x · 🔔 12x · ⭐ 30x · 💎 150x. Duas cerejas ou dois limões devolvem sua aposta.",
-  "casino_funds": "Moedas insuficientes para essa aposta.",
+  "casino_funds": "Moedas insuficientes para essa aposta. Escolha uma aposta menor.",
   "casino_stats": "Vitórias {w} · Derrotas {l} · Maior vitória {b}",
   "arena_title": "Arena de dados",
   "arena_sub": "Todos palpitam no mesmo dado. Acerte e divida o pote.",
@@ -1804,7 +1828,9 @@
   "create_hint_model3d": "Descreva o objeto e sua forma. Adicione tamanho, partes e material para a forma ficar clara.",
   "create_example_filled": "Há um exemplo no campo. Ele ainda não é seu.",
   "create_example_clear": "Apagar exemplo",
-  "create_example_keep": "Manter exemplo"
+  "create_example_keep": "Manter exemplo",
+  "create_empty_prompt": "Escreva o que você quer criar na caixa acima.",
+  "create_kind_label": "Tipo a criar"
  },
  "ru": {
   "chat_error": "Nara не смогла ответить на это сообщение. Твоё сообщение осталось в чате выше. Попробуй ещё раз через минуту.",
@@ -1856,7 +1882,7 @@
   "a11y_attach_image": "Прикрепить изображение",
   "a11y_voice_start": "Начать голосовой ввод",
   "a11y_voice_stop": "Остановить голосовой ввод",
-  "view_error": "Не удалось открыть этот файл.",
+  "view_error": "Этот файл не открылся. Закрой просмотр и нажми на файл ещё раз в своей библиотеке.",
   "tab_home": "Главная",
   "hub_enter": "Войти",
   "hub_open": "Открыть {screen}",
@@ -1880,7 +1906,7 @@
   "casino_push": "Твоя ставка возвращена.",
   "casino_jackpot": "ДЖЕКПОТ! Три самоцвета!",
   "casino_paytable": "Три одинаковых: 🍒 4x · 🍋 6x · 🔔 12x · ⭐ 30x · 💎 150x. Две вишни или два лимона возвращают ставку.",
-  "casino_funds": "Не хватает монет для этой ставки.",
+  "casino_funds": "Не хватает монет для этой ставки. Выбери ставку меньше.",
   "casino_stats": "Победы {w} · Поражения {l} · Крупнейший выигрыш {b}",
   "arena_title": "Арена костей",
   "arena_sub": "Все угадывают один и тот же кубик. Угадай и раздели банк.",
@@ -1943,7 +1969,9 @@
   "create_hint_model3d": "Опиши предмет и его форму. Добавь размер, части и материал, чтобы форма была ясной.",
   "create_example_filled": "В поле стоит пример. Он ещё не твой.",
   "create_example_clear": "Убрать пример",
-  "create_example_keep": "Оставить пример"
+  "create_example_keep": "Оставить пример",
+  "create_empty_prompt": "Впиши в поле выше, что ты хочешь создать.",
+  "create_kind_label": "Тип создания"
  },
  "th": {
   "chat_error": "ฉันตอบข้อความนั้นไม่ได้ค่ะ ข้อความของคุณยังอยู่ในแชทด้านบน กรุณาลองอีกครั้งในอีกสักครู่นะคะ",
@@ -1995,7 +2023,7 @@
   "a11y_attach_image": "แนบรูปภาพ",
   "a11y_voice_start": "เริ่มการป้อนเสียง",
   "a11y_voice_stop": "หยุดการป้อนเสียง",
-  "view_error": "เปิดไฟล์นั้นไม่ได้",
+  "view_error": "ไฟล์นี้เปิดไม่ได้ค่ะ ปิดตัวแสดงผลแล้วแตะไฟล์นั้นอีกครั้งในห้องสมุดของคุณค่ะ",
   "tab_home": "หน้าแรก",
   "hub_enter": "เข้าสู่",
   "hub_open": "เปิด{screen}",
@@ -2019,7 +2047,7 @@
   "casino_push": "เงินเดิมพันของคุณคืนกลับแล้วค่ะ",
   "casino_jackpot": "แจ็กพอต! อัญมณีสามเม็ด!",
   "casino_paytable": "เหมือนกันสามตัว: 🍒 4x · 🍋 6x · 🔔 12x · ⭐ 30x · 💎 150x เชอร์รี่หรือเลมอนสองตัวคืนเงินเดิมพัน",
-  "casino_funds": "เหรียญของคุณไม่พอสำหรับเดิมพันนี้ค่ะ",
+  "casino_funds": "เหรียญของคุณไม่พอสำหรับเดิมพันนี้ค่ะ เลือกเดิมพันที่น้อยกว่านี้ค่ะ",
   "casino_stats": "ชนะ {w} · แพ้ {l} · ชนะมากสุด {b}",
   "arena_title": "อารีน่าลูกเต๋า",
   "arena_sub": "ทุกคนทายลูกเต๋าลูกเดียวกัน ทายถูกแล้วแบ่งพอต",
@@ -2082,7 +2110,9 @@
   "create_hint_model3d": "อธิบายวัตถุและรูปร่างของมันค่ะ เพิ่มขนาด ชิ้นส่วน และวัสดุเพื่อให้รูปร่างชัดเจนค่ะ",
   "create_example_filled": "มีตัวอย่างอยู่ในช่องค่ะ ตัวอย่างนี้ยังไม่ใช่ของคุณค่ะ",
   "create_example_clear": "ลบตัวอย่าง",
-  "create_example_keep": "ใช้ตัวอย่างนี้ต่อไป"
+  "create_example_keep": "ใช้ตัวอย่างนี้ต่อไป",
+  "create_empty_prompt": "เขียนสิ่งที่คุณอยากสร้างในช่องด้านบนค่ะ",
+  "create_kind_label": "ประเภทที่จะสร้าง"
  },
  "tr": {
   "chat_error": "Nara o mesaja cevap veremedi. Mesajın yukarıdaki sohbette duruyor. Birazdan tekrar dene.",
@@ -2134,7 +2164,7 @@
   "a11y_attach_image": "Resim ekle",
   "a11y_voice_start": "Sesli girişi başlat",
   "a11y_voice_stop": "Sesli girişi durdur",
-  "view_error": "O dosya açılamadı.",
+  "view_error": "Bu dosya açılmadı. Görüntüleyiciyi kapat ve kütüphanende dosyaya tekrar dokun.",
   "tab_home": "Ana sayfa",
   "hub_enter": "Gir",
   "hub_open": "{screen} ekranını aç",
@@ -2158,7 +2188,7 @@
   "casino_push": "Bahsin geri dönüyor.",
   "casino_jackpot": "JACKPOT! Üç mücevher!",
   "casino_paytable": "Üç aynı: 🍒 4x · 🍋 6x · 🔔 12x · ⭐ 30x · 💎 150x. İki kiraz veya iki limon bahsini geri verir.",
-  "casino_funds": "Bu bahis için yeterli paran yok.",
+  "casino_funds": "Bu bahis için yeterli paran yok. Daha küçük bir bahis seç.",
   "casino_stats": "Galibiyet {w} · Mağlubiyet {l} · En büyük kazanç {b}",
   "arena_title": "Zar Arenası",
   "arena_sub": "Herkes aynı zarı tahmin eder. Doğru tahmin et ve potu paylaş.",
@@ -2221,7 +2251,9 @@
   "create_hint_model3d": "Nesneyi ve şeklini anlat. Boyutunu, parçalarını ve malzemesini eklersen şekli netleşir.",
   "create_example_filled": "Kutuda bir örnek var. Henüz senin değil.",
   "create_example_clear": "Örneği temizle",
-  "create_example_keep": "Örneği olduğu gibi bırak"
+  "create_example_keep": "Örneği olduğu gibi bırak",
+  "create_empty_prompt": "Yukarıdaki kutuya ne oluşturmak istediğini yaz.",
+  "create_kind_label": "Oluşturulacak tür"
  },
  "uk": {
   "chat_error": "Nara не змогла відповісти на це повідомлення. Твоє повідомлення залишилося в чаті вище. Спробуй ще раз за хвилину.",
@@ -2273,7 +2305,7 @@
   "a11y_attach_image": "Прикріпити зображення",
   "a11y_voice_start": "Почати голосове введення",
   "a11y_voice_stop": "Зупинити голосове введення",
-  "view_error": "Не вдалося відкрити цей файл.",
+  "view_error": "Цей файл не відкрився. Закрий перегляд і натисни на файл ще раз у своїй бібліотеці.",
   "tab_home": "Головна",
   "hub_enter": "Увійти",
   "hub_open": "Відкрити {screen}",
@@ -2297,7 +2329,7 @@
   "casino_push": "Твоя ставка повернута.",
   "casino_jackpot": "ДЖЕКПОТ! Три самоцвіти!",
   "casino_paytable": "Три однакові: 🍒 4x · 🍋 6x · 🔔 12x · ⭐ 30x · 💎 150x. Дві вишні або два лимони повертають ставку.",
-  "casino_funds": "Не вистачає монет для цієї ставки.",
+  "casino_funds": "Не вистачає монет для цієї ставки. Обери меншу ставку.",
   "casino_stats": "Перемоги {w} · Поразки {l} · Найбільший виграш {b}",
   "arena_title": "Арена костей",
   "arena_sub": "Усі вгадують один і той самий кубик. Вгадай і розділи банк.",
@@ -2360,7 +2392,9 @@
   "create_hint_model3d": "Опиши предмет і його форму. Додай розмір, частини й матеріал, щоб форма була ясною.",
   "create_example_filled": "У полі стоїть приклад. Він ще не твій.",
   "create_example_clear": "Прибрати приклад",
-  "create_example_keep": "Залишити приклад"
+  "create_example_keep": "Залишити приклад",
+  "create_empty_prompt": "Впиши в поле вище, що ти хочеш створити.",
+  "create_kind_label": "Тип створення"
  },
  "vi": {
   "chat_error": "Nara không trả lời được tin nhắn đó. Tin nhắn của bạn vẫn ở trong cuộc trò chuyện phía trên. Hãy thử lại sau một lát.",
@@ -2412,7 +2446,7 @@
   "a11y_attach_image": "Đính kèm hình ảnh",
   "a11y_voice_start": "Bắt đầu nhập bằng giọng nói",
   "a11y_voice_stop": "Dừng nhập bằng giọng nói",
-  "view_error": "Không mở được tệp đó.",
+  "view_error": "Tệp này đã không mở được. Đóng trình xem rồi chạm lại vào tệp trong thư viện của bạn.",
   "tab_home": "Trang chủ",
   "hub_enter": "Vào",
   "hub_open": "Mở {screen}",
@@ -2436,7 +2470,7 @@
   "casino_push": "Tiền cược của bạn được trả lại.",
   "casino_jackpot": "JACKPOT! Ba viên ngọc!",
   "casino_paytable": "Ba giống nhau: 🍒 4x · 🍋 6x · 🔔 12x · ⭐ 30x · 💎 150x. Hai quả anh đào hoặc hai quả chanh trả lại tiền cược.",
-  "casino_funds": "Không đủ xu cho mức cược đó.",
+  "casino_funds": "Không đủ xu cho mức cược đó. Chọn mức cược nhỏ hơn.",
   "casino_stats": "Thắng {w} · Thua {l} · Thắng lớn nhất {b}",
   "arena_title": "Đấu trường xúc xắc",
   "arena_sub": "Mọi người cùng đoán một viên xúc xắc. Đoán đúng và chia hũ cược.",
@@ -2499,7 +2533,9 @@
   "create_hint_model3d": "Mô tả vật thể và hình dạng của nó. Thêm kích thước, các phần và chất liệu để hình dạng rõ ràng.",
   "create_example_filled": "Có một ví dụ trong ô. Nó chưa phải của bạn.",
   "create_example_clear": "Xóa ví dụ",
-  "create_example_keep": "Giữ nguyên ví dụ"
+  "create_example_keep": "Giữ nguyên ví dụ",
+  "create_empty_prompt": "Nhập thứ bạn muốn tạo vào ô phía trên.",
+  "create_kind_label": "Loại muốn tạo"
  },
  "zh": {
   "chat_error": "Nara 没能回复那条消息。你的消息还在上面的聊天里。过一会儿再试试吧。",
@@ -2551,7 +2587,7 @@
   "a11y_attach_image": "添加图片",
   "a11y_voice_start": "开始语音输入",
   "a11y_voice_stop": "停止语音输入",
-  "view_error": "无法打开那个文件。",
+  "view_error": "这个文件没有打开。关闭查看器，在你的图书馆里再次点按这个文件。",
   "tab_home": "主页",
   "hub_enter": "进入",
   "hub_open": "打开{screen}",
@@ -2575,7 +2611,7 @@
   "casino_push": "你的注金退回。",
   "casino_jackpot": "大奖！三颗宝石！",
   "casino_paytable": "三个相同: 🍒 4x · 🍋 6x · 🔔 12x · ⭐ 30x · 💎 150x。两个樱桃或两个柠檬退回注金。",
-  "casino_funds": "金币不足，无法下这个注。",
+  "casino_funds": "金币不足，无法下这个注。选择更小的注。",
   "casino_stats": "胜 {w} · 负 {l} · 最大胜利 {b}",
   "arena_title": "骰子竞技场",
   "arena_sub": "所有人猜同一颗骰子。猜中就分奖池。",
@@ -2638,6 +2674,8 @@
   "create_hint_model3d": "描述物体和它的形状。再加上大小、组成部分和材质，形状会更清楚。",
   "create_example_filled": "输入框里有一段示例。这还不是你自己的描述。",
   "create_example_clear": "清除示例",
-  "create_example_keep": "保留示例"
+  "create_example_keep": "保留示例",
+  "create_empty_prompt": "在上面的输入框里写下你想创作的内容。",
+  "create_kind_label": "要创建的类型"
  }
 }

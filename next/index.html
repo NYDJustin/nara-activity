@@ -118,6 +118,8 @@
   #chatstarters{display:flex; flex-direction:column; gap:8px}
   #chatstarterslabel{font-family:"Plus Jakarta Sans","Segoe UI",system-ui,sans-serif; font-size:14.5px; font-weight:700; letter-spacing:0; text-transform:none; color:var(--muted); margin:0}
   #chatstartersendnote{text-align:start; margin-top:2px; line-height:1.45}
+  /* Screen-reader-only text: clip technique on purpose. Never switch this to display:none, visibility:hidden, or the hidden attribute, or screen readers lose the text. */
+  .sr-only{position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(1px,1px,1px,1px); clip-path:inset(50%); white-space:nowrap; border:0}
   .msg.me{align-self:flex-end; background:rgba(201,164,92,.16); border:1px solid rgba(201,164,92,.35); color:var(--text)}
   .msg.nara{align-self:flex-start; background:var(--surface-alt); border:1px solid var(--border)}
   .msg.thinking{color:var(--muted); animation:notePulse 1.2s ease-in-out infinite}
@@ -241,8 +243,14 @@
   .bigcoins{font-size:23px; font-weight:600; font-family:var(--font-disp); letter-spacing:.04em; color:var(--accent2); margin-top:4px}
   .reels{display:flex; gap:10px; justify-content:center; margin:14px 0 8px}
   .reel{width:74px; height:74px; border-radius:14px; background:var(--surface-alt); border:1px solid var(--border); display:flex; align-items:center; justify-content:center; font-size:38px}
-  .reel.spinning{animation:reelshake .12s infinite}
+  .reel.spinning{animation:reelshake .5s ease-in-out infinite; filter:blur(1px) saturate(.7) brightness(1.12); background:linear-gradient(180deg, rgba(227,201,138,.14), var(--surface-alt) 45%, rgba(227,201,138,.10))}
   @keyframes reelshake{0%{transform:translateY(0)}50%{transform:translateY(-3px)}100%{transform:translateY(0)}}
+  @keyframes winPop{0%{transform:scale(1)}40%{transform:scale(1.08)}100%{transform:scale(1)}}
+  .reels .reel.win:nth-child(2){animation-delay:.09s}
+  .reels .reel.win:nth-child(3){animation-delay:.18s}
+  .machine:has(.reel.spinning) #spinbtn{filter:grayscale(.35) brightness(.75)}
+  .machine:has(.reel.spinning) #paytable{opacity:.45}
+  .reels:has(.reel.win) .reel:not(.win){opacity:.45; filter:saturate(.5)}
   .chipsel{display:flex; gap:8px; flex-wrap:wrap; margin:10px 0}
   .chipbtn{min-height:48px; box-sizing:border-box; padding:8px 14px; border-radius:999px; border:1px solid var(--border); background:var(--surface-alt); color:var(--text); font:inherit; font-weight:700; cursor:pointer}
   .chipbtn.sel{background:var(--accent); color:var(--accent-ink); border-color:transparent}
@@ -268,7 +276,7 @@
   .tabbtn{transition:color .15s ease, background .15s ease}
   #homeclaim:not(:disabled), #claimbtn:not(:disabled){animation:claimPulse 2.1s ease-in-out infinite}
   @keyframes claimPulse{0%,100%{filter:brightness(1)}50%{filter:brightness(1.14)}}
-  .reel.win{border-color:var(--accent); box-shadow:0 0 16px rgba(201,164,92,.5)}
+  .reel.win{border-color:var(--accent); background:rgba(201,164,92,.22); box-shadow:0 0 16px rgba(201,164,92,.5); animation:winPop .45s ease}
   .heroword{animation:wordIn .8s cubic-bezier(.2,.7,.3,1) .1s backwards}
   @keyframes wordIn{from{opacity:0; transform:translateY(16px)}to{opacity:1; transform:none}}
   @media (prefers-reduced-motion: reduce){
@@ -303,6 +311,7 @@
   .machine{background:linear-gradient(180deg, #151927, #0c0f16); box-shadow:inset 0 0 0 1px rgba(201,164,92,.4); clip-path:polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px); padding:18px 16px; margin-top:16px}
   .machine h3{margin-top:0}
   .reel{border-radius:0; clip-path:polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); width:min(88px, 24vw); height:min(88px, 24vw); font-size:min(50px, 11vw)}
+  #paytable{font-size:14.5px; line-height:1.55; color:#c3cedd}
   #spinbtn, #joinbtn{width:100%}
   .chipbtn{border-radius:0; clip-path:polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px)}
   #castats{display:flex; gap:0; flex-wrap:wrap; background:var(--surface); box-shadow:inset 0 0 0 1px var(--border); clip-path:polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); padding:10px 14px; font-size:14.5px; color:var(--text)}
@@ -362,6 +371,7 @@
     #card-chat .ttl{font-size:38px}
     ul.feats li{min-height:84px}
     ul.feats{grid-template-columns:repeat(4,1fr)}
+    .machine{max-width:640px; margin-inline:auto}
   }
   @media (max-height:760px){
     .hero{min-height:168px}
@@ -550,7 +560,7 @@
 
     <div id="panel-chat" class="panel" role="tabpanel" aria-labelledby="tabbtn-chat" tabindex="-1" hidden>
       <div class="secbanner sb-chat"><div class="secbar"><button class="backbtn" type="button" data-back aria-label="Back">&#8249;</button><span class="sectitle" id="sectitle-chat"></span></div></div>
-      <div id="chatempty" class="note chatempty"><h2 id="chatemptytitle" class="chatemptytitle">What can I help you with?</h2><div id="chatemptytext">No messages yet. Say hi to Nara to start.</div><div id="chatstarters" role="group" aria-labelledby="chatstarterslabel"><h3 id="chatstarterslabel">Tap to send one now:</h3><button type="button" class="chipbtn starterbtn" data-starter="chat_starter_1" aria-describedby="chatstartersendnote">Tell me a short fun fact about the Moon</button><button type="button" class="chipbtn starterbtn" data-starter="chat_starter_2" aria-describedby="chatstartersendnote">Make an image of a starry night</button><button type="button" class="chipbtn starterbtn" data-starter="chat_starter_3" aria-describedby="chatstartersendnote">Start a word chain game with me</button><div id="chatstartersendnote" class="hint">Choosing a suggestion sends that message to Nara right away. It does not fill the box for editing.</div></div><div id="chatemptycap">Your AI companion for Discord. Chat with me in 19 languages, ask me to create images, audio and 3D models, play games, and I will remember what matters to you, privately in your DMs.</div></div>
+      <div id="chatempty" class="note chatempty"><h2 id="chatemptytitle" class="chatemptytitle">What can I help you with?</h2><div id="chatemptytext">No messages yet. Say hi to Nara to start.</div><div id="chatstarters" role="group" aria-labelledby="chatstarterslabel" aria-describedby="chatstartersendnote"><h3 id="chatstarterslabel">Tap to send one now:</h3><button type="button" class="chipbtn starterbtn" data-starter="chat_starter_1" aria-describedby="chatstarterdesc1">Tell me a short fun fact about the Moon</button><span class="sr-only" id="chatstarterdesc1" data-desc="chat_starter_1_desc">Sends right away. Nara replies with a short fun fact about the Moon.</span><button type="button" class="chipbtn starterbtn" data-starter="chat_starter_2" aria-describedby="chatstarterdesc2">Make an image of a starry night</button><span class="sr-only" id="chatstarterdesc2" data-desc="chat_starter_2_desc">Sends right away. Nara makes an image of a starry night in the chat.</span><button type="button" class="chipbtn starterbtn" data-starter="chat_starter_3" aria-describedby="chatstarterdesc3">Start a word chain game with me</button><span class="sr-only" id="chatstarterdesc3" data-desc="chat_starter_3_desc">Sends right away. Nara starts a word chain game with you.</span><div id="chatstartersendnote" class="hint">Choosing a suggestion sends that message to Nara right away. It does not fill the box for editing.</div></div><div id="chatemptycap">Your AI companion for Discord. Chat with me in 19 languages, ask me to create images, audio and 3D models, play games, and I will remember what matters to you, privately in your DMs.</div></div>
       <div id="chatlist" role="log" aria-live="polite" hidden></div>
       <div class="note" id="chatstatus" role="status" aria-live="polite"></div>
       <div id="attachprev" hidden><img id="attachimg" alt=""><button id="attachx" type="button" aria-label="Remove attached image">&#215;</button></div>
@@ -690,7 +700,7 @@ const FALLBACK_EN = {
   create_first_image:"Create an image", create_first_audio:"Create audio", create_first_model3d:"Create a 3D model",
   library_example_prompt_1:"A cozy cabin under a starry night sky", library_example_prompt_2:"A short, calm melody for relaxing", library_example_prompt_3:"A small lighthouse on a rocky island", create_example_hint:"Edit this example or use it as it is", create_prompt_label:"What to create", create_hint_image:"Describe the scene, the style, and the mood. Add lighting, colors, or a point of view for a closer match.", create_hint_audio:"Describe the sound or melody you want to hear. Add the instruments, tempo, or mood if they matter.", create_hint_model3d:"Describe the object and its shape. Add its size, parts, and material so the form is clear.",
   chat_empty:"No messages yet. Say hi to Nara to start.", retry_send:"Send again", session_error:"Your session has expired. Close this activity and open it again from Discord.", offline_error:"You seem to be offline. What you wrote is still here. Reconnect, then try again.",
-  chat_empty_title:"What can I help you with?", chat_starters_label:"Tap to send one now:", chat_starter_send_note:"Choosing a suggestion sends that message to Nara right away. It does not fill the box for editing.", chat_starter_1:"Tell me a short fun fact about the Moon", chat_starter_2:"Make an image of a starry night", chat_starter_3:"Start a word chain game with me", chat_not_sent:"Not sent", chat_cancel:"Stop waiting", chat_failed_twice:"Nara still could not reply after another try. Your message is still in the chat above. Check your connection, or try again later.",
+  chat_empty_title:"What can I help you with?", chat_starters_label:"Tap to send one now:", chat_starter_send_note:"Choosing a suggestion sends that message to Nara right away. It does not fill the box for editing.", chat_starter_1_desc:"Sends right away. Nara replies with a short fun fact about the Moon.", chat_starter_2_desc:"Sends right away. Nara makes an image of a starry night in the chat.", chat_starter_3_desc:"Sends right away. Nara starts a word chain game with you.", chat_starter_1:"Tell me a short fun fact about the Moon", chat_starter_2:"Make an image of a starry night", chat_starter_3:"Start a word chain game with me", chat_not_sent:"Not sent", chat_cancel:"Stop waiting", chat_failed_twice:"Nara still could not reply after another try. Your message is still in the chat above. Check your connection, or try again later.",
   tab_home:"Home", hub_enter:"Enter",
   hub_chat_sub:"Talk with Nara, she remembers you",
   hub_create_sub:"Images, 3D models and voice",
@@ -778,6 +788,7 @@ function applyStrings(){
   document.getElementById("chatemptycap").textContent = tx("tagline");
   document.getElementById("chatstarterslabel").textContent = tx("chat_starters_label");
   document.getElementById("chatstartersendnote").textContent = tx("chat_starter_send_note");
+  for(const ds of document.querySelectorAll("[data-desc]")) ds.textContent = tx(ds.getAttribute("data-desc"));
   for(const sb of document.querySelectorAll(".starterbtn")) sb.textContent = tx(sb.getAttribute("data-starter"));
   document.getElementById("createexamplehint").textContent = tx("create_example_hint");
   document.getElementById("createpromptlabel").textContent = tx("create_prompt_label");
