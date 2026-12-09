@@ -153,6 +153,7 @@
   }
   .viewer canvas{display:block}
   .hint{color:var(--muted); font-size:13.5px; text-align:center; margin-top:8px}
+  .createlabel{display:block; font-weight:700; font-size:15px; margin:0 0 8px; text-align:start}
   a.dllink{display:inline-block; margin-top:10px; color:var(--accent2); font-weight:600; font-size:15px}
   .mehead{display:flex; gap:14px; align-items:center}
   .mehead img{width:64px; height:64px; border-radius:50%; border:2px solid var(--accent); background:var(--surface-alt)}
@@ -190,7 +191,14 @@
   .modecard .enter{position:absolute; bottom:14px; inset-inline-end:14px; background:var(--accent); color:var(--accent-ink); padding:7px 17px 7px 12px; font-family:var(--font-disp); font-size:13px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; clip-path:polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%)}
   .modecard:not(.wide) .enter{bottom:auto; top:12px}
   .modecard .soonpill{position:absolute; bottom:14px; inset-inline-end:14px; background:rgba(10,11,16,.78); color:var(--accent2); border:1px solid var(--accent); padding:6px 12px; font-size:12.5px; font-weight:700; clip-path:polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%)}
-  .modecard.soon{cursor:default}
+  .modecard.soon{cursor:default; box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+  .modecard.soon .shade{background:linear-gradient(0deg, rgba(6,6,10,.88) 6%, rgba(6,6,10,.55) 52%, rgba(6,6,10,.18) 82%); backdrop-filter:saturate(.45) brightness(.92); -webkit-backdrop-filter:saturate(.45) brightness(.92)}
+  .modecard.soon .num{color:var(--muted)}
+  .modecard.soon .ttl{opacity:.85}
+  .modecard.soon .sub{color:var(--muted)}
+  .modecard.soon .soonpill{top:12px; bottom:auto; padding:5px 10px; font-size:11.5px; background:rgba(10,11,16,.92); color:var(--text); border-color:rgba(255,255,255,.35)}
+  .modecard.soon .soonpill::before{content:"\1F512"; margin-inline-end:6px; font-size:13px}
+  .modecard.wide .sub{padding-inline-end:118px}
   .claimcard{background:linear-gradient(120deg, rgba(201,164,92,.16), rgba(201,164,92,.05) 60%); border:1px solid rgba(201,164,92,.5); padding:15px 16px; margin:0 0 14px; clip-path:polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px)}
   .claimcard .ct{font-family:var(--font-disp); font-weight:600; letter-spacing:.06em; text-transform:uppercase; font-size:16px}
   .langrow{display:flex; align-items:center; gap:10px; margin-top:16px}
@@ -201,7 +209,7 @@
   .modecard{transition:transform .15s ease, box-shadow .15s ease}
   @media (hover:hover) and (pointer:fine){
     .modecard:hover{transform:translateY(-2px); box-shadow:inset 0 0 0 1px rgba(201,164,92,.75), 0 10px 26px rgba(0,0,0,.4)}
-    .modecard.soon:hover{transform:none; box-shadow:inset 0 0 0 1px rgba(201,164,92,.40)}
+    .modecard.soon:hover{transform:none; box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
     button.hibtn:not(:disabled):hover, button.primary:not(:disabled):hover{filter:brightness(1.09)}
     .kindbtn:not(:disabled):hover, .chipbtn:not(:disabled):hover, .pickbtn:not(:disabled):hover, .toolbtn:not(:disabled):hover, .backbtn:not(:disabled):hover{border-color:rgba(201,164,92,.75); color:var(--accent2)}
     .tabbtn:not(:disabled):not(.active):hover{color:var(--text); background:rgba(255,255,255,.05)}
@@ -353,6 +361,7 @@
     .modecard .ttl{font-size:30px}
     #card-chat .ttl{font-size:38px}
     ul.feats li{min-height:84px}
+    ul.feats{grid-template-columns:repeat(4,1fr)}
   }
   @media (max-height:760px){
     .hero{min-height:168px}
@@ -557,16 +566,18 @@
     <div id="panel-create" class="panel" role="tabpanel" aria-labelledby="tabbtn-create" tabindex="-1" hidden>
       <div class="secbanner sb-create"><div class="secbar"><button class="backbtn" type="button" data-back aria-label="Back">&#8249;</button><span class="sectitle" id="sectitle-create"></span></div></div>
       <div class="machine" style="margin-top:0">
+      <label class="createlabel" id="createpromptlabel" for="prompt">What to create</label>
+      <div class="hint" id="createkindhint" aria-live="polite" style="text-align:start; margin:0 0 8px">Describe the scene, the style, and the mood. Add lighting, colors, or a point of view for a closer match.</div>
       <div class="row" style="margin-top:0">
-        <input id="prompt" type="text" autocomplete="off">
+        <input id="prompt" type="text" autocomplete="off" aria-describedby="createkindhint">
       </div>
       <div class="hint" id="createexamplehint" hidden></div>
       <div class="row kinds">
-        <button class="kindbtn active" id="kind-image" type="button" data-kind="image" aria-pressed="true"></button>
-        <button class="kindbtn" id="kind-model3d" type="button" data-kind="model3d" aria-pressed="false"></button>
-        <button class="kindbtn" id="kind-audio" type="button" data-kind="audio" aria-pressed="false"></button>
+        <button class="kindbtn active" id="kind-image" type="button" data-kind="image" aria-pressed="true">Image</button>
+        <button class="kindbtn" id="kind-model3d" type="button" data-kind="model3d" aria-pressed="false">3D model</button>
+        <button class="kindbtn" id="kind-audio" type="button" data-kind="audio" aria-pressed="false">Audio</button>
       </div>
-      <button class="primary wide" id="generate" type="button"></button>
+      <button class="primary wide" id="generate" type="button">Create from my description</button>
       <div class="note" id="createstatus"></div>
       <div id="createbar" hidden><i></i></div>
       <div id="result"></div>
@@ -677,7 +688,7 @@ const FALLBACK_EN = {
   a11y_voice_start:"Start voice input", a11y_voice_stop:"Stop voice input", tablist_label:"Main navigation",
   retry_load_library:"Load library again", library_create_first:"Create your first work",
   create_first_image:"Create an image", create_first_audio:"Create audio", create_first_model3d:"Create a 3D model",
-  library_example_prompt_1:"A cozy cabin under a starry night sky", library_example_prompt_2:"A short, calm melody for relaxing", library_example_prompt_3:"A small lighthouse on a rocky island", create_example_hint:"Edit this example or use it as it is",
+  library_example_prompt_1:"A cozy cabin under a starry night sky", library_example_prompt_2:"A short, calm melody for relaxing", library_example_prompt_3:"A small lighthouse on a rocky island", create_example_hint:"Edit this example or use it as it is", create_prompt_label:"What to create", create_hint_image:"Describe the scene, the style, and the mood. Add lighting, colors, or a point of view for a closer match.", create_hint_audio:"Describe the sound or melody you want to hear. Add the instruments, tempo, or mood if they matter.", create_hint_model3d:"Describe the object and its shape. Add its size, parts, and material so the form is clear.",
   chat_empty:"No messages yet. Say hi to Nara to start.", retry_send:"Send again", session_error:"Your session has expired. Close this activity and open it again from Discord.", offline_error:"You seem to be offline. What you wrote is still here. Reconnect, then try again.",
   chat_empty_title:"What can I help you with?", chat_starters_label:"Tap to send one now:", chat_starter_send_note:"Choosing a suggestion sends that message to Nara right away. It does not fill the box for editing.", chat_starter_1:"Tell me a short fun fact about the Moon", chat_starter_2:"Make an image of a starry night", chat_starter_3:"Start a word chain game with me", chat_not_sent:"Not sent", chat_cancel:"Stop waiting", chat_failed_twice:"Nara still could not reply after another try. Your message is still in the chat above. Check your connection, or try again later.",
   tab_home:"Home", hub_enter:"Enter",
@@ -758,7 +769,6 @@ function applyStrings(){
   document.getElementById("sw-sound").setAttribute("aria-labelledby", "setsoundlabel");
   document.getElementById("sw-motion").setAttribute("aria-labelledby", "setmotionlabel");
   document.getElementById("chatinput").setAttribute("aria-label", tx("chat_placeholder"));
-  document.getElementById("prompt").setAttribute("aria-label", tx("create_prompt_placeholder"));
   document.getElementById("langsel2").setAttribute("aria-labelledby", "setlanglabel");
   renderLibCount();
   document.getElementById("chatinput").placeholder = tx("chat_placeholder");
@@ -769,8 +779,9 @@ function applyStrings(){
   document.getElementById("chatstarterslabel").textContent = tx("chat_starters_label");
   document.getElementById("chatstartersendnote").textContent = tx("chat_starter_send_note");
   for(const sb of document.querySelectorAll(".starterbtn")) sb.textContent = tx(sb.getAttribute("data-starter"));
-  document.getElementById("prompt").placeholder = tx("create_prompt_placeholder");
   document.getElementById("createexamplehint").textContent = tx("create_example_hint");
+  document.getElementById("createpromptlabel").textContent = tx("create_prompt_label");
+  updateCreateKindHint();
   document.getElementById("kind-image").textContent = tx("create_image");
   document.getElementById("kind-model3d").textContent = tx("create_3d");
   document.getElementById("kind-audio").textContent = tx("create_audio");
@@ -1305,22 +1316,50 @@ function renderCreateResult(kind, result){
   }
 }
 let exampleHintText = "";
+function createHintKey(){
+  return createKind === "audio" ? "create_hint_audio" : createKind === "model3d" ? "create_hint_model3d" : "create_hint_image";
+}
+function createExampleKey(){
+  return createKind === "audio" ? "library_example_prompt_2" : createKind === "model3d" ? "library_example_prompt_3" : "library_example_prompt_1";
+}
+function updateCreateKindHint(){
+  const hint = document.getElementById("createkindhint");
+  if(hint) hint.textContent = tx(createHintKey());
+  const promptEl = document.getElementById("prompt");
+  if(promptEl) promptEl.placeholder = tx(createExampleKey());
+  updateCreateDescribedBy();
+}
+function updateCreateDescribedBy(){
+  const promptEl = document.getElementById("prompt");
+  if(!promptEl) return;
+  const ids = ["createkindhint"];
+  const ex = document.getElementById("createexamplehint");
+  if(ex && !ex.hidden) ids.push("createexamplehint");
+  promptEl.setAttribute("aria-describedby", ids.join(" "));
+}
 function showCreateExampleHint(text){
   exampleHintText = text;
   const hint = document.getElementById("createexamplehint");
   hint.hidden = false;
-  document.getElementById("prompt").setAttribute("aria-describedby", "createexamplehint");
+  updateCreateDescribedBy();
 }
 function hideCreateExampleHint(){
   exampleHintText = "";
   const hint = document.getElementById("createexamplehint");
   if(hint) hint.hidden = true;
-  const promptEl = document.getElementById("prompt");
-  if(promptEl) promptEl.removeAttribute("aria-describedby");
+  updateCreateDescribedBy();
 }
 async function onGenerate(){
-  const prompt = document.getElementById("prompt").value.trim();
-  if(!prompt || createBusy || !accessToken) return;
+  const promptEl = document.getElementById("prompt");
+  const prompt = promptEl.value.trim();
+  if(!prompt){
+    if(createBusy || !accessToken) return;
+    promptEl.setAttribute("aria-invalid", "true");
+    promptEl.focus();
+    return;
+  }
+  if(createBusy || !accessToken) return;
+  promptEl.removeAttribute("aria-invalid");
   createBusy = true;
   const submittedExample = exampleHintText;
   hideCreateExampleHint();
@@ -2083,12 +2122,14 @@ async function init(){
       const holdsExample = exampleHintText && promptEl && promptEl.value.trim() === exampleHintText;
       if(!holdsExample) hideCreateExampleHint();
       createKind = kb.dataset.kind;
+      updateCreateKindHint();
       for(const o of document.querySelectorAll(".kindbtn")){
         o.classList.toggle("active", o === kb);
         o.setAttribute("aria-pressed", o === kb ? "true" : "false");
       }
     });
   document.getElementById("prompt").addEventListener("input", (e) => {
+    if(e.target.value.trim()) e.target.removeAttribute("aria-invalid");
     if(!e.target.value.trim()) hideCreateExampleHint();
     else if(exampleHintText && e.target.value.trim() !== exampleHintText) hideCreateExampleHint();
   });
