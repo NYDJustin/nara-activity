@@ -139,7 +139,16 @@
   "create_example_keep": "الاحتفاظ بالمثال",
   "create_empty_prompt": "اكتب أولاً ما تريد إنشاءه، أو احتفظ بالمثال واضغط على إنشاء لاستخدامه كما هو.",
   "create_kind_label": "نوع الإنشاء",
-  "chat_empty_input": "اكتب رسالة أولاً، أو اضغط على أحد الاقتراحات أعلاه لإرساله فوراً."
+  "chat_empty_input": "اكتب رسالة أولاً، أو اضغط على أحد الاقتراحات أعلاه لإرساله فوراً.",
+  "loading_library": "جارٍ تحميل مكتبتك...",
+  "loading_profile": "جارٍ تحميل ملفك الشخصي...",
+  "loading_file": "جارٍ فتح ملفك...",
+  "claim_working": "جارٍ استلام عملاتك اليومية...",
+  "claim_error": "لم يتم استلام عملاتك اليومية. مجموع عملاتك لم يتغير. اضغط على حاول مرة أخرى لاستلامها.",
+  "loading_casino": "جارٍ تحميل الكازينو...",
+  "create_working_image": "جارٍ إنشاء صورتك...",
+  "create_working_audio": "جارٍ إنشاء صوتك...",
+  "create_working_model3d": "جارٍ إنشاء نموذجك ثلاثي الأبعاد..."
  },
  "de": {
   "chat_error": "Nara konnte auf diese Nachricht nicht antworten. Deine Nachricht steht noch oben im Chat. Versuch es gleich noch einmal.",
@@ -281,7 +290,16 @@
   "create_example_keep": "Beispiel behalten",
   "create_empty_prompt": "Schreib zuerst, was du erstellen möchtest, oder behalte das Beispiel und tippe auf Erstellen, um es so zu verwenden.",
   "create_kind_label": "Art der Erstellung",
-  "chat_empty_input": "Schreib zuerst eine Nachricht, oder tippe oben auf einen Vorschlag, um ihn sofort zu senden."
+  "chat_empty_input": "Schreib zuerst eine Nachricht, oder tippe oben auf einen Vorschlag, um ihn sofort zu senden.",
+  "loading_library": "Deine Bibliothek lädt...",
+  "loading_profile": "Dein Profil lädt...",
+  "loading_file": "Deine Datei wird geöffnet...",
+  "claim_working": "Deine täglichen Münzen werden geholt...",
+  "claim_error": "Deine täglichen Münzen wurden nicht geholt. Dein Münzstand ist unverändert. Tippe auf Erneut versuchen, um sie zu holen.",
+  "loading_casino": "Casino lädt...",
+  "create_working_image": "Dein Bild wird erstellt...",
+  "create_working_audio": "Dein Audio wird erstellt...",
+  "create_working_model3d": "Dein 3D-Modell wird erstellt..."
  },
  "en": {
   "chat_error": "Nara could not reply to that message. Your message is still in the chat above. Try again in a moment.",
@@ -423,7 +441,16 @@
   "create_example_keep": "Keep example",
   "create_empty_prompt": "Write what you want to make first, or keep the example and tap Create to use it as it is.",
   "create_kind_label": "Type to create",
-  "chat_empty_input": "Write a message first, or tap one of the suggestions above to send it right away."
+  "chat_empty_input": "Write a message first, or tap one of the suggestions above to send it right away.",
+  "loading_library": "Loading your library...",
+  "loading_profile": "Loading your profile...",
+  "loading_file": "Opening your file...",
+  "claim_working": "Claiming daily coins...",
+  "claim_error": "Your daily coins were not claimed. Your coin total is unchanged. Tap Try again to claim them.",
+  "loading_casino": "Loading Casino...",
+  "create_working_image": "Creating your image...",
+  "create_working_audio": "Creating your audio...",
+  "create_working_model3d": "Creating your 3D model..."
  },
  "es": {
   "chat_error": "Nara no pudo responder a ese mensaje. Tu mensaje sigue en el chat de arriba. Inténtalo de nuevo en un momento.",
@@ -565,7 +592,16 @@
   "create_example_keep": "Usar este ejemplo",
   "create_empty_prompt": "Escribe primero qué quieres crear, o deja el ejemplo y toca Crear para usarlo tal cual.",
   "create_kind_label": "Tipo a crear",
-  "chat_empty_input": "Escribe primero un mensaje, o toca una de las sugerencias de arriba para enviarla al instante."
+  "chat_empty_input": "Escribe primero un mensaje, o toca una de las sugerencias de arriba para enviarla al instante.",
+  "loading_library": "Cargando tu biblioteca...",
+  "loading_profile": "Cargando tu perfil...",
+  "loading_file": "Abriendo tu archivo...",
+  "claim_working": "Reclamando tus monedas diarias...",
+  "claim_error": "Tus monedas diarias no se reclamaron. Tu total de monedas no cambió. Toca Intentar de nuevo para reclamarlas.",
+  "loading_casino": "Cargando el casino...",
+  "create_working_image": "Creando tu imagen...",
+  "create_working_audio": "Creando tu audio...",
+  "create_working_model3d": "Creando tu modelo 3D..."
  },
  "fr": {
   "chat_error": "Nara n'a pas pu répondre à ce message. Ton message est toujours dans la discussion ci-dessus. Réessaie dans un instant.",
@@ -707,7 +743,16 @@
   "create_example_keep": "Garder l'exemple",
   "create_empty_prompt": "Écris d'abord ce que tu veux créer, ou garde l'exemple et touche Créer pour l'utiliser tel quel.",
   "create_kind_label": "Type à créer",
-  "chat_empty_input": "Écris d'abord un message, ou touche une des suggestions ci-dessus pour l'envoyer tout de suite."
+  "chat_empty_input": "Écris d'abord un message, ou touche une des suggestions ci-dessus pour l'envoyer tout de suite.",
+  "loading_library": "Chargement de ta bibliothèque...",
+  "loading_profile": "Chargement de ton profil...",
+  "loading_file": "Ouverture de ton fichier...",
+  "claim_working": "Récupération de tes pièces du jour...",
+  "claim_error": "Tes pièces du jour n'ont pas été récupérées. Ton total de pièces n'a pas changé. Touche Réessayer pour les récupérer.",
+  "loading_casino": "Chargement du casino...",
+  "create_working_image": "Création de ton image...",
+  "create_working_audio": "Création de ton audio...",
+  "create_working_model3d": "Création de ton modèle 3D..."
  },
  "hi": {
   "chat_error": "Nara उस संदेश का जवाब नहीं दे सकी। आपका संदेश ऊपर चैट में अभी भी है। थोड़ी देर में फिर कोशिश कीजिए।",
@@ -849,7 +894,16 @@
   "create_example_keep": "उदाहरण रखिए",
   "create_empty_prompt": "पहले लिखिए कि आप क्या बनाना चाहते हैं, या उदाहरण को ही रहने दीजिए और बनाइए को छूकर उसे वैसे ही इस्तेमाल कीजिए।",
   "create_kind_label": "बनाने का प्रकार",
-  "chat_empty_input": "पहले संदेश लिखिए, या ऊपर दिए सुझावों में से एक को छूकर उसे तुरंत भेजिए।"
+  "chat_empty_input": "पहले संदेश लिखिए, या ऊपर दिए सुझावों में से एक को छूकर उसे तुरंत भेजिए।",
+  "loading_library": "आपकी लाइब्रेरी लोड हो रही है...",
+  "loading_profile": "आपकी प्रोफ़ाइल लोड हो रही है...",
+  "loading_file": "आपकी फ़ाइल खुल रही है...",
+  "claim_working": "आपके रोज़ के सिक्के लिए जा रहे हैं...",
+  "claim_error": "आपके रोज़ के सिक्के नहीं लिए गए। आपके सिक्कों की कुल संख्या नहीं बदली। उन्हें लेने के लिए फिर से कोशिश करें पर टैप कीजिए।",
+  "loading_casino": "कैसीनो लोड हो रहा है...",
+  "create_working_image": "आपकी इमेज बन रही है...",
+  "create_working_audio": "आपका ऑडियो बन रहा है...",
+  "create_working_model3d": "आपका 3D मॉडल बन रहा है..."
  },
  "id": {
   "chat_error": "Nara tidak bisa membalas pesan itu. Pesanmu masih ada di obrolan di atas. Coba lagi sebentar lagi.",
@@ -991,7 +1045,16 @@
   "create_example_keep": "Pakai contoh ini",
   "create_empty_prompt": "Tulis dulu yang ingin kamu buat, atau pakai contohnya dan ketuk Buat untuk memakainya apa adanya.",
   "create_kind_label": "Jenis yang ingin dibuat",
-  "chat_empty_input": "Tulis pesan dulu, atau ketuk salah satu saran di atas untuk langsung mengirimnya."
+  "chat_empty_input": "Tulis pesan dulu, atau ketuk salah satu saran di atas untuk langsung mengirimnya.",
+  "loading_library": "Memuat perpustakaanmu...",
+  "loading_profile": "Memuat profilmu...",
+  "loading_file": "Membuka berkasmu...",
+  "claim_working": "Mengambil koin harian...",
+  "claim_error": "Koin harianmu belum terklaim. Jumlah koinmu tidak berubah. Ketuk Coba lagi untuk mengklaimnya.",
+  "loading_casino": "Memuat Kasino...",
+  "create_working_image": "Membuat gambarmu...",
+  "create_working_audio": "Membuat audiomu...",
+  "create_working_model3d": "Membuat model 3D-mu..."
  },
  "it": {
   "chat_error": "Nara non ha potuto rispondere a quel messaggio. Il tuo messaggio è ancora nella chat qui sopra. Riprova tra un momento.",
@@ -1133,7 +1196,16 @@
   "create_example_keep": "Tieni l'esempio",
   "create_empty_prompt": "Scrivi prima cosa vuoi creare, o lascia l'esempio e tocca Crea per usarlo così com'è.",
   "create_kind_label": "Tipo da creare",
-  "chat_empty_input": "Scrivi prima un messaggio, o tocca uno dei suggerimenti qui sopra per inviarlo subito."
+  "chat_empty_input": "Scrivi prima un messaggio, o tocca uno dei suggerimenti qui sopra per inviarlo subito.",
+  "loading_library": "Caricamento della tua biblioteca...",
+  "loading_profile": "Caricamento del tuo profilo...",
+  "loading_file": "Apertura del tuo file...",
+  "claim_working": "Riscossione delle tue monete giornaliere...",
+  "claim_error": "Le tue monete giornaliere non sono state riscosse. Il tuo totale di monete non è cambiato. Tocca Riprova per riscuoterle.",
+  "loading_casino": "Caricamento del casinò...",
+  "create_working_image": "Creazione della tua immagine...",
+  "create_working_audio": "Creazione del tuo audio...",
+  "create_working_model3d": "Creazione del tuo modello 3D..."
  },
  "ja": {
   "chat_error": "そのメッセージに返信できなかったよ。メッセージは上のチャットに残っているよ。少し待ってからもう一度試してね。",
@@ -1275,7 +1347,16 @@
   "create_example_keep": "例文のままにする",
   "create_empty_prompt": "まず作りたいものを書いてね。例をそのまま使うなら、そのまま作成をタップしてね。",
   "create_kind_label": "作る種類",
-  "chat_empty_input": "まずメッセージを書いてね。上の候補をタップすればそのまま送れるよ。"
+  "chat_empty_input": "まずメッセージを書いてね。上の候補をタップすればそのまま送れるよ。",
+  "loading_library": "ライブラリを読み込み中...",
+  "loading_profile": "プロフィールを読み込み中...",
+  "loading_file": "ファイルを開いているよ...",
+  "claim_working": "デイリーコインを受け取り中...",
+  "claim_error": "デイリーコインを受け取れなかったよ。コインの合計は変わっていないよ。もう一度試すを押して受け取ってね。",
+  "loading_casino": "カジノを読み込み中...",
+  "create_working_image": "画像を作っているよ...",
+  "create_working_audio": "音声を作っているよ...",
+  "create_working_model3d": "3Dモデルを作っているよ..."
  },
  "ko": {
   "chat_error": "그 메시지에 답할 수 없었어요. 메시지는 위쪽 대화에 그대로 있어요. 잠시 후 다시 시도해주세요.",
@@ -1417,7 +1498,16 @@
   "create_example_keep": "예시 그대로 두기",
   "create_empty_prompt": "먼저 만들고 싶은 것을 적어주세요. 예시를 그대로 쓰려면 그대로 만들기를 눌러주세요.",
   "create_kind_label": "만들 종류",
-  "chat_empty_input": "먼저 메시지를 적어주세요. 위의 제안을 누르면 바로 보낼 수 있어요."
+  "chat_empty_input": "먼저 메시지를 적어주세요. 위의 제안을 누르면 바로 보낼 수 있어요.",
+  "loading_library": "라이브러리를 불러오는 중...",
+  "loading_profile": "프로필을 불러오는 중...",
+  "loading_file": "파일을 여는 중...",
+  "claim_working": "일일 코인을 받는 중...",
+  "claim_error": "일일 코인을 받지 못했어요. 코인 총액은 그대로예요. 다시 시도를 눌러 받아주세요.",
+  "loading_casino": "카지노를 불러오는 중...",
+  "create_working_image": "이미지를 만들고 있어요...",
+  "create_working_audio": "오디오를 만들고 있어요...",
+  "create_working_model3d": "3D 모델을 만들고 있어요..."
  },
  "nl": {
   "chat_error": "Nara kon niet op dat bericht reageren. Je bericht staat nog in de chat hierboven. Probeer het zo nog eens.",
@@ -1559,7 +1649,16 @@
   "create_example_keep": "Voorbeeld behouden",
   "create_empty_prompt": "Schrijf eerst wat je wilt maken, of laat het voorbeeld staan en tik op Maken om het zo te gebruiken.",
   "create_kind_label": "Type om te maken",
-  "chat_empty_input": "Schrijf eerst een bericht, of tik boven op een suggestie om die meteen te versturen."
+  "chat_empty_input": "Schrijf eerst een bericht, of tik boven op een suggestie om die meteen te versturen.",
+  "loading_library": "Je bibliotheek laden...",
+  "loading_profile": "Je profiel laden...",
+  "loading_file": "Je bestand wordt geopend...",
+  "claim_working": "Je dagelijkse munten worden geclaimd...",
+  "claim_error": "Je dagelijkse munten zijn niet geclaimd. Je muntentotaal is ongewijzigd. Tik op Opnieuw proberen om ze te claimen.",
+  "loading_casino": "Casino laden...",
+  "create_working_image": "Je afbeelding wordt gemaakt...",
+  "create_working_audio": "Je audio wordt gemaakt...",
+  "create_working_model3d": "Je 3D-model wordt gemaakt..."
  },
  "pl": {
   "chat_error": "Nara nie mogła odpowiedzieć na tę wiadomość. Twoja wiadomość nadal jest w czacie powyżej. Spróbuj ponownie za chwilę.",
@@ -1701,7 +1800,16 @@
   "create_example_keep": "Zostaw przykład",
   "create_empty_prompt": "Najpierw wpisz, co chcesz stworzyć, albo zostaw przykład i stuknij Utwórz, aby użyć go bez zmian.",
   "create_kind_label": "Rodzaj do utworzenia",
-  "chat_empty_input": "Najpierw wpisz wiadomość albo stuknij jedną z propozycji powyżej, aby wysłać ją od razu."
+  "chat_empty_input": "Najpierw wpisz wiadomość albo stuknij jedną z propozycji powyżej, aby wysłać ją od razu.",
+  "loading_library": "Wczytywanie twojej biblioteki...",
+  "loading_profile": "Wczytywanie twojego profilu...",
+  "loading_file": "Otwieranie twojego pliku...",
+  "claim_working": "Odbieranie twoich codziennych monet...",
+  "claim_error": "Twoje codzienne monety nie zostały odebrane. Twoja suma monet się nie zmieniła. Stuknij Spróbuj ponownie, aby je odebrać.",
+  "loading_casino": "Wczytywanie kasyna...",
+  "create_working_image": "Tworzenie twojego obrazu...",
+  "create_working_audio": "Tworzenie twojego dźwięku...",
+  "create_working_model3d": "Tworzenie twojego modelu 3D..."
  },
  "pt": {
   "chat_error": "A Nara não conseguiu responder àquela mensagem. Sua mensagem continua no chat acima. Tente de novo daqui a pouco.",
@@ -1843,7 +1951,16 @@
   "create_example_keep": "Manter exemplo",
   "create_empty_prompt": "Escreva primeiro o que você quer criar, ou mantenha o exemplo e toque em Criar para usá-lo como está.",
   "create_kind_label": "Tipo a criar",
-  "chat_empty_input": "Escreva primeiro uma mensagem, ou toque em uma das sugestões acima para enviá-la na hora."
+  "chat_empty_input": "Escreva primeiro uma mensagem, ou toque em uma das sugestões acima para enviá-la na hora.",
+  "loading_library": "Carregando sua biblioteca...",
+  "loading_profile": "Carregando seu perfil...",
+  "loading_file": "Abrindo seu arquivo...",
+  "claim_working": "Resgatando suas moedas diárias...",
+  "claim_error": "Suas moedas diárias não foram resgatadas. Seu total de moedas não mudou. Toque em Tentar de novo para resgatá-las.",
+  "loading_casino": "Carregando o cassino...",
+  "create_working_image": "Criando sua imagem...",
+  "create_working_audio": "Criando seu áudio...",
+  "create_working_model3d": "Criando seu modelo 3D..."
  },
  "ru": {
   "chat_error": "Nara не смогла ответить на это сообщение. Твоё сообщение осталось в чате выше. Попробуй ещё раз через минуту.",
@@ -1985,7 +2102,16 @@
   "create_example_keep": "Оставить пример",
   "create_empty_prompt": "Сначала напиши, что ты хочешь создать, или оставь пример и нажми «Создать», чтобы использовать его как есть.",
   "create_kind_label": "Тип создания",
-  "chat_empty_input": "Сначала напиши сообщение или нажми на одну из подсказок выше, чтобы сразу её отправить."
+  "chat_empty_input": "Сначала напиши сообщение или нажми на одну из подсказок выше, чтобы сразу её отправить.",
+  "loading_library": "Загружаю твою библиотеку...",
+  "loading_profile": "Загружаю твой профиль...",
+  "loading_file": "Открываю твой файл...",
+  "claim_working": "Забираю твои ежедневные монеты...",
+  "claim_error": "Твои ежедневные монеты не забраны. Твоё количество монет не изменилось. Нажми Попробовать снова, чтобы забрать их.",
+  "loading_casino": "Загружаю казино...",
+  "create_working_image": "Создаю твоё изображение...",
+  "create_working_audio": "Создаю твоё аудио...",
+  "create_working_model3d": "Создаю твою 3D-модель..."
  },
  "th": {
   "chat_error": "ฉันตอบข้อความนั้นไม่ได้ค่ะ ข้อความของคุณยังอยู่ในแชทด้านบน กรุณาลองอีกครั้งในอีกสักครู่นะคะ",
@@ -2127,7 +2253,16 @@
   "create_example_keep": "ใช้ตัวอย่างนี้ต่อไป",
   "create_empty_prompt": "เขียนสิ่งที่คุณอยากสร้างก่อนค่ะ หรือใช้ตัวอย่างแล้วแตะสร้างเพื่อใช้ตามนั้นค่ะ",
   "create_kind_label": "ประเภทที่จะสร้าง",
-  "chat_empty_input": "เขียนข้อความก่อนค่ะ หรือแตะคำแนะนำด้านบนเพื่อส่งทันทีค่ะ"
+  "chat_empty_input": "เขียนข้อความก่อนค่ะ หรือแตะคำแนะนำด้านบนเพื่อส่งทันทีค่ะ",
+  "loading_library": "กำลังโหลดห้องสมุดของคุณ...",
+  "loading_profile": "กำลังโหลดโปรไฟล์ของคุณ...",
+  "loading_file": "กำลังเปิดไฟล์ของคุณ...",
+  "claim_working": "กำลังรับเหรียญประจำวันของคุณ...",
+  "claim_error": "ยังรับเหรียญประจำวันของคุณไม่ได้ค่ะ ยอดเหรียญของคุณไม่เปลี่ยนแปลง แตะลองอีกครั้งเพื่อรับเหรียญค่ะ",
+  "loading_casino": "กำลังโหลดคาสิโน...",
+  "create_working_image": "กำลังสร้างรูปภาพของคุณ...",
+  "create_working_audio": "กำลังสร้างเสียงของคุณ...",
+  "create_working_model3d": "กำลังสร้างโมเดล 3D ของคุณ..."
  },
  "tr": {
   "chat_error": "Nara o mesaja cevap veremedi. Mesajın yukarıdaki sohbette duruyor. Birazdan tekrar dene.",
@@ -2269,7 +2404,16 @@
   "create_example_keep": "Örneği olduğu gibi bırak",
   "create_empty_prompt": "Önce ne oluşturmak istediğini yaz, ya da örneği bırakıp Oluştur'a dokunarak olduğu gibi kullan.",
   "create_kind_label": "Oluşturulacak tür",
-  "chat_empty_input": "Önce bir mesaj yaz, ya da yukarıdaki önerilerden birine dokunarak hemen gönder."
+  "chat_empty_input": "Önce bir mesaj yaz, ya da yukarıdaki önerilerden birine dokunarak hemen gönder.",
+  "loading_library": "Kütüphanen yükleniyor...",
+  "loading_profile": "Profilin yükleniyor...",
+  "loading_file": "Dosyan açılıyor...",
+  "claim_working": "Günlük paraların alınıyor...",
+  "claim_error": "Günlük paraların alınmadı. Toplam paran değişmedi. Onları almak için Tekrar dene seçeneğine dokun.",
+  "loading_casino": "Kumarhane yükleniyor...",
+  "create_working_image": "Görselin oluşturuluyor...",
+  "create_working_audio": "Sesin oluşturuluyor...",
+  "create_working_model3d": "3D modelin oluşturuluyor..."
  },
  "uk": {
   "chat_error": "Nara не змогла відповісти на це повідомлення. Твоє повідомлення залишилося в чаті вище. Спробуй ще раз за хвилину.",
@@ -2411,7 +2555,16 @@
   "create_example_keep": "Залишити приклад",
   "create_empty_prompt": "Спочатку напиши, що ти хочеш створити, або залиш приклад і натисни «Створити», щоб використати його як є.",
   "create_kind_label": "Тип створення",
-  "chat_empty_input": "Спочатку напиши повідомлення або натисни на одну з підказок вище, щоб одразу її надіслати."
+  "chat_empty_input": "Спочатку напиши повідомлення або натисни на одну з підказок вище, щоб одразу її надіслати.",
+  "loading_library": "Завантажую твою бібліотеку...",
+  "loading_profile": "Завантажую твій профіль...",
+  "loading_file": "Відкриваю твій файл...",
+  "claim_working": "Забираю твої щоденні монети...",
+  "claim_error": "Твої щоденні монети не забрано. Твоя кількість монет не змінилася. Натисни Спробувати ще раз, щоб забрати їх.",
+  "loading_casino": "Завантажую казино...",
+  "create_working_image": "Створюю твоє зображення...",
+  "create_working_audio": "Створюю твоє аудіо...",
+  "create_working_model3d": "Створюю твою 3D-модель..."
  },
  "vi": {
   "chat_error": "Nara không trả lời được tin nhắn đó. Tin nhắn của bạn vẫn ở trong cuộc trò chuyện phía trên. Hãy thử lại sau một lát.",
@@ -2553,7 +2706,16 @@
   "create_example_keep": "Giữ nguyên ví dụ",
   "create_empty_prompt": "Viết trước thứ bạn muốn tạo, hoặc giữ nguyên ví dụ và chạm vào Tạo để dùng nguyên như vậy.",
   "create_kind_label": "Loại muốn tạo",
-  "chat_empty_input": "Viết tin nhắn trước, hoặc chạm vào một gợi ý phía trên để gửi ngay."
+  "chat_empty_input": "Viết tin nhắn trước, hoặc chạm vào một gợi ý phía trên để gửi ngay.",
+  "loading_library": "Đang tải thư viện của bạn...",
+  "loading_profile": "Đang tải hồ sơ của bạn...",
+  "loading_file": "Đang mở tệp của bạn...",
+  "claim_working": "Đang nhận xu hằng ngày của bạn...",
+  "claim_error": "Xu hằng ngày của bạn chưa được nhận. Tổng số xu của bạn không đổi. Chạm vào Thử lại để nhận xu.",
+  "loading_casino": "Đang tải sòng bạc...",
+  "create_working_image": "Đang tạo hình ảnh của bạn...",
+  "create_working_audio": "Đang tạo âm thanh của bạn...",
+  "create_working_model3d": "Đang tạo mô hình 3D của bạn..."
  },
  "zh": {
   "chat_error": "Nara 没能回复那条消息。你的消息还在上面的聊天里。过一会儿再试试吧。",
@@ -2695,6 +2857,15 @@
   "create_example_keep": "保留示例",
   "create_empty_prompt": "先写下你想创作的内容，或保留示例并点创建，直接按原样使用。",
   "create_kind_label": "要创建的类型",
-  "chat_empty_input": "先写一条消息，或点上面的一个建议直接发送。"
+  "chat_empty_input": "先写一条消息，或点上面的一个建议直接发送。",
+  "loading_library": "正在加载你的图书馆...",
+  "loading_profile": "正在加载你的个人资料...",
+  "loading_file": "正在打开你的文件...",
+  "claim_working": "正在领取你的每日金币...",
+  "claim_error": "你的每日金币没有领取成功。你的金币总数没有变化。点重试来领取。",
+  "loading_casino": "正在加载赌场...",
+  "create_working_image": "正在创作你的图片...",
+  "create_working_audio": "正在创作你的音频...",
+  "create_working_model3d": "正在创作你的 3D 模型..."
  }
 }
