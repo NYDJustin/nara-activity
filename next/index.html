@@ -63,7 +63,7 @@
     background-color:var(--surface-alt);
     background-image:linear-gradient(180deg, rgba(11,14,19,.06) 45%, rgba(11,14,19,.55) 100%);
     background-position:center 30%; background-size:cover; background-repeat:no-repeat;
-    min-height:150px;
+    min-height:112px;
   }
   .hero::after{content:""; position:absolute; left:0; right:0; bottom:0; height:90px; background:radial-gradient(440px 190px at 10% 100%, rgba(6,6,10,.78), rgba(6,6,10,0) 72%), linear-gradient(180deg, rgba(11,14,19,0), var(--bg)); pointer-events:none; z-index:1}
   .hero::before{content:""; position:absolute; inset:0; background:url('hero-nara.jpg') 72% 30%/cover no-repeat; animation:heroDrift 26s ease-in-out infinite alternate; z-index:0}
@@ -137,7 +137,7 @@
   .modecard:disabled, .retrybtn:disabled, #attachx:disabled, .switch:disabled, select.langsel:disabled, .row input:disabled{opacity:.55; cursor:default}
   .modecard:disabled{transform:none}
   .panel{margin-top:16px; scroll-margin-top:calc(-1 * (var(--sec-strip) + 16px + var(--sai-top)))}
-  #chatlist{display:flex; flex-direction:column; gap:8px; max-height:46vh; max-height:46svh; overflow-y:auto; padding:4px 2px}
+  #chatlist{display:flex; flex-direction:column; gap:8px; max-height:62vh; max-height:62svh; overflow-y:auto; padding:4px 2px}
   .msg{
     max-width:min(85%, 66ch); padding:10px 13px; border-radius:14px; font-size:15.5px;
     line-height:1.45; white-space:pre-wrap; word-break:break-word;
@@ -673,8 +673,9 @@
     .tabs{margin-top:10px}
   }
   @media (max-width:480px){
-    .tabs{gap:4px}
-    .tabbtn{font-size:13px; letter-spacing:0; padding-left:1px; padding-right:1px}
+    /* Narrow frames used to shrink the tab labels to 13px so all five would fit, which is exactly the density the tab guidance warns against: labels get smaller precisely where frames are smallest and labels in several languages are longest. The band under 360px already solves the same problem the scrollable way. This band now does the same: labels keep their full 14.5px size and base padding, each tab takes the width its text needs, and the row scrolls sideways with snap instead of compressing. */
+    .tabs{overflow-x:auto; scroll-snap-type:x proximity}
+    .tabbtn{flex:0 0 auto; scroll-snap-align:start; min-width:max-content; white-space:nowrap; overflow-wrap:normal; padding-left:16px; padding-right:16px}
     .hero{min-height:132px}
     ul.feats li{min-height:58px; padding:9px 12px}
     #panel-chat .row{flex-wrap:wrap}
@@ -1057,9 +1058,9 @@
       <div id="chatempty" class="note chatempty"><h2 id="chatemptytitle" class="chatemptytitle">What can I help you with?</h2><div id="chatemptytext">No messages yet. Say hi to Nara to start.</div><div id="chatstarters" role="group" aria-labelledby="chatstarterslabel" aria-describedby="chatstartersendnote"><h3 id="chatstarterslabel">Tap to send one now:</h3><button type="button" class="chipbtn starterbtn" data-starter="chat_starter_1" aria-describedby="chatstarterdesc1">Tell me a short fun fact about the Moon</button><span class="sr-only" id="chatstarterdesc1" data-desc="chat_starter_1_desc">Sends right away. Nara replies with a short fun fact about the Moon.</span><button type="button" class="chipbtn starterbtn" data-starter="chat_starter_2" aria-describedby="chatstarterdesc2">Make an image of a starry night</button><span class="sr-only" id="chatstarterdesc2" data-desc="chat_starter_2_desc">Sends right away. Nara makes an image of a starry night in the chat.</span><button type="button" class="chipbtn starterbtn" data-starter="chat_starter_3" aria-describedby="chatstarterdesc3">Start a word chain game with me</button><span class="sr-only" id="chatstarterdesc3" data-desc="chat_starter_3_desc">Sends right away. Nara starts a word chain game with you.</span><div id="chatstartersendnote" class="hint">Choosing a suggestion sends that message to Nara right away. It does not fill the box for editing.</div></div><div id="chatemptycap">Your AI companion for Discord. Chat with me in 19 languages, ask me to create images, audio and 3D models, play games, and I will remember what matters to you, privately in your DMs.</div></div>
       <div id="chatlist" role="log" aria-live="polite" hidden></div>
       <div class="note" id="chatstatus" role="status" aria-live="polite"></div>
-      <div id="attachprev" role="group" aria-labelledby="attachname" aria-describedby="attachwillsend attachoriginal attachsentas" hidden><img id="attachimg" alt="" width="94" height="94" loading="lazy" decoding="async"><button id="attachx" type="button" aria-label="Remove attached image">&#215;</button><div id="attachname" style="margin-top:8px; font-size:16px; line-height:1.5; color:var(--muted); max-width:320px; overflow-wrap:anywhere"></div><div id="attachwillsend" style="margin-top:4px; font-size:16px; line-height:1.5; color:var(--text); max-width:320px"></div><div id="attachoriginal" style="margin-top:4px; font-size:16px; line-height:1.5; color:var(--muted); max-width:320px"></div><div id="attachsentas" style="margin-top:8px; font-size:16px; line-height:1.5; font-weight:600; color:var(--muted); max-width:320px">Will be sent as a JPEG. If it is large, it will be made smaller first. If the image is animated, only its first frame will be sent.</div><div class="toolcap" id="attachxcap" style="text-align:start; margin-top:6px; font-size:16px; line-height:1.5">Remove attached image</div></div>
+      <div id="attachprev" role="group" aria-labelledby="attachname" aria-describedby="attachwillsend attachoriginal attachsentas" hidden><img id="attachimg" alt="" width="94" height="94" loading="lazy" decoding="async"><button id="attachx" type="button" aria-label="Remove attached image">&#215;</button><div id="attachname" style="margin-top:8px; font-size:16px; line-height:1.5; color:var(--muted); max-width:320px; overflow-wrap:anywhere"></div><div id="attachwillsend" style="margin-top:4px; font-size:16px; line-height:1.5; color:var(--text); max-width:320px"></div><div id="attachoriginal" style="margin-top:4px; font-size:16px; line-height:1.5; color:var(--muted); max-width:320px"></div><div id="attachsentas" style="margin-top:8px; font-size:16px; line-height:1.5; font-weight:600; color:var(--muted); max-width:320px">Will be sent as a JPEG with its longest side at most 1024 pixels. If the image is animated, only its first frame will be sent.</div><div class="toolcap" id="attachxcap" style="text-align:start; margin-top:6px; font-size:16px; line-height:1.5">Remove attached image</div></div>
       <label class="createlabel" id="chatinputlabel" for="chatinput">Your message to Nara</label>
-      <div class="hint" id="attachhint" style="text-align:start">Images: PNG, JPEG, WebP or GIF, up to 20 MB.</div>
+      <div class="hint" id="attachhint" style="text-align:start">Attach one image: PNG, JPEG, WebP or GIF. The 20 MB limit applies to the original file, before it is processed. It will be sent as a JPEG with its longest side at most 1024 pixels, and an animated image will be sent as its first frame only.</div>
       <div class="row" style="margin-top:0">
         <!-- Attach is image only here, unlike the Discord composer plus that attaches any file, so its glyph is a picture (frame, sun, ridge) in the same inline 24 grid stroke 2 as the microphone beside it, matching its Attach image caption, not a plus that reads as add or create. -->
         <span class="toolwrap"><button class="toolbtn" id="attachbtn" type="button" aria-label="Attach image" aria-describedby="attachhint"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M20 15l-3.2-3.2L9 19"/><path d="M18.5 15.5v5M16 18h5"/></svg></button><span class="toolcap" id="attachcap">Attach image</span></span>
@@ -1219,7 +1220,7 @@ const FALLBACK_EN = {
   chat_empty:"No messages yet. Say hi to Nara to start.", chat_empty_input:"Write a message first, or tap one of the suggestions above to send it right away.", retry_send:"Send again", session_error:"Your session has expired. A message you were sending did not go through. Copy anything you typed before you close, so you do not lose it. Your coins and creations are safe. Then close this Activity and open it again from Discord.", offline_error:"You seem to be offline. What you wrote is still here. Reconnect, then try again.",
   chat_empty_title:"What can I help you with?", chat_starters_label:"Tap to send one now:", chat_starter_send_note:"Choosing a suggestion sends that message to Nara right away. It does not fill the box for editing.", chat_starter_1_desc:"Sends right away. Nara replies with a short fun fact about the Moon.", chat_starter_2_desc:"Sends right away. Nara makes an image of a starry night in the chat.", chat_starter_3_desc:"Sends right away. Nara starts a word chain game with you.", chat_starter_1:"Tell me a short fun fact about the Moon", chat_starter_2:"Make an image of a starry night", chat_starter_3:"Start a word chain game with me", chat_not_sent:"Not sent yet. Tap Send again to resend this message.", chat_session_tag:"Session ended", chat_reopen_tag:"Close and reopen", chat_session_safe:"This message was not sent. Copy it before you close, so you do not lose it.", chat_stopped_tag:"Stopped waiting", chat_stopped:"You stopped waiting. Nara may still finish this reply, but it will not appear here. Your message is still in the chat above. Send again only if you want to ask a second time.", chat_cancel:"Stop waiting", chat_failed_twice:"Nara still could not reply after another try. Your message is still in the chat above. Check your connection, or try again later.",
   mic_error_blocked:"Voice input is blocked. Allow microphone access in your browser or Discord settings, then tap the microphone again, or type your message instead.", mic_error_audio:"No microphone could be used. Check that a microphone is connected and not in use by another app, or type your message instead.", mic_error_network:"Voice input needs a connection to its speech service. Reconnect, then try again, or type your message instead.", mic_error_language:"Voice input does not work in this language yet, even though the rest of this screen does. Type your message instead, or switch language and try the microphone again.", mic_error_service:"Voice input is not allowed by this browser or device, even though your microphone permission is on. Type your message instead.", mic_error_aborted:"Voice input stopped before anything was written. Tap the microphone to try again, or type your message instead.", mic_no_speech:"Nothing was heard. Check that your microphone is not muted and is the one selected, move a little closer, and try again, or type your message instead.", mic_listening:"Listening. Speak now.", mic_unsupported:"Voice input is not available in this browser. Type your message instead.", mic_ready:"Stopped. Your words are in the box. Check them, fix anything that looks wrong, then tap Send message. Nothing was sent yet.", mic_pause_recording:"Pause recording", mic_paused:"Paused", mic_paused_note:"Paused. Your words so far are in the box and stay there. Tap Resume recording to keep speaking, or Stop recording to finish.", mic_resume_recording:"Resume recording", mic_stop_recording:"Stop recording", mic_prompt:"Your browser is asking about the microphone. Tap Allow, then speak.", mic_error:"Voice input did not start. Check your microphone permission in your browser or Discord settings, or type your message instead.", mic_error_grammar:"Voice input could not process that phrasing. Try a shorter sentence, or type your message instead.", mic_error_unknown:"Voice input did not start. Tap the microphone to try again, or type your message instead.",
-  attach_error:"The image \"{name}\" could not be read, so it was not attached. Your message and any image already attached are still here. Pick a different image, or tap \"Attach image\" to try the same one again.", attach_unsupported:"\"{name}\" could not be attached as an image in this browser. Pick a PNG, JPEG, WebP, or GIF image instead. Your message and any image already attached are still here.", attach_hint:"Images: PNG, JPEG, WebP or GIF, up to {limit}.", attach_will_send:"Will send: {size}, JPEG, {dims}", attach_original:"Original: {size}, {type}", attach_sent_as:"Will be sent as a JPEG. If it is large, it will be made smaller first. If the image is animated, only its first frame will be sent.", attach_file_size:"Size: {size}", attach_file_format:"Format: {type}", attach_too_large:"\"{name}\" is too large to attach. Images up to {limit} can be attached. Pick a smaller image. Your message and any image already attached are still here.",
+  attach_error:"The image \"{name}\" could not be read, so it was not attached. Your message and any image already attached are still here. Pick a different image, or tap \"Attach image\" to try the same one again.", attach_unsupported:"\"{name}\" could not be attached as an image in this browser. Pick a PNG, JPEG, WebP, or GIF image instead. Your message and any image already attached are still here.", attach_hint:"Images: PNG, JPEG, WebP or GIF, up to {limit}.", attach_will_send:"Will send: {size}, JPEG, {dims}", attach_original:"Original: {size}, {type}", attach_sent_as:"Will be sent as a JPEG. If it is large, it will be made smaller first. If the image is animated, only its first frame will be sent.", attach_sent_as_deterministic:"Will be sent as a JPEG with its longest side at most 1024 pixels. If the image is animated, only its first frame will be sent.", attach_hint_full:"Attach one image: PNG, JPEG, WebP or GIF. The {limit} limit applies to the original file, before it is processed. It will be sent as a JPEG with its longest side at most 1024 pixels, and an animated image will be sent as its first frame only.", attach_file_size:"Size: {size}", attach_file_format:"Format: {type}", attach_too_large:"\"{name}\" is too large to attach. Images up to {limit} can be attached. Pick a smaller image. Your message and any image already attached are still here.",
   working_resumed_checking:"Welcome back. Nara is still working on the reply to your message above, and she is checking on it again now. The time you were away does not count toward the wait, your message is still here, and you do not need to do anything.", working_resumed_create:"Welcome back. Nara is still working on your {kind} from your description, and she is checking on it again now. You do not need to do anything. The finished result will be saved in your Library.", working_resumed_view:"Welcome back. Nara is checking on your creation again now. The time you were away does not count toward the wait, and you do not need to do anything. Your creation is still saved in your Library.", job_timeout_view:"This opening did not finish in time, so this page is no longer waiting. Nothing is lost: your creation is still saved in your Library. Tap \"Keep waiting for this creation\" to keep waiting for the same creation to open: waiting more does not use any of today's creations. Or tap \"Stop waiting\": you can open this creation again later from your Library.", view_stopped:"You stopped waiting. This page is no longer waiting to open this creation. Your creation is still saved in your Library, and opening it again does not use any of today's creations.", job_expired_note:"This wait has ended and Nara cannot reconnect to it. Nothing here was sent, spun, joined, or claimed a second time. For coins, your balance is the final record: check it in the Casino or the Me panel before trying again.", chat_background_note:"You can open another tab or minimise Discord now. Your message stays in the chat above. Come back to this tab to see the reply here: if you stop waiting, a finished reply will not appear here.", create_background_note:"You can open another tab now. This creation keeps running, and the finished result will be saved in your Library.",
   tab_home:"Home", hub_enter:"Enter", hub_open:"Open {screen}",
   hub_chat_sub:"Talk with Nara, she remembers you",
@@ -1330,8 +1331,8 @@ function applyStrings(){
   updateBackLabels();
   document.getElementById("attachx").setAttribute("aria-label", tx("a11y_remove_attachment"));
   document.getElementById("attachxcap").textContent = tx("a11y_remove_attachment");
-  document.getElementById("attachsentas").textContent = tx("attach_sent_as");
-  document.getElementById("attachhint").textContent = tx("attach_hint", {limit: attachLimitText()});
+  document.getElementById("attachsentas").textContent = tx("attach_sent_as_deterministic");
+  document.getElementById("attachhint").textContent = tx("attach_hint_full", {limit: attachLimitText()});
   renderAttachMeta();
   if(lastAttachError){ const n2 = document.getElementById("attacherror"); if(n2){ n2.hidden = false; n2.textContent = tx(lastAttachError.kind, {name: lastAttachError.name, limit: attachLimitText()}); } }
   document.getElementById("attachbtn").setAttribute("aria-label", tx("a11y_attach_image"));
@@ -2345,23 +2346,27 @@ let pendingSendMeta = null;
    pattern, the language of the user interface has to be passed
    explicitly as the locales argument, and the unit name, decimal
    separator and digit set then follow that language. The byte
-   count is scaled to byte, kilobyte or megabyte first (decimal
-   scaling, so the printed number matches the SI unit name and
-   the sizes Discord itself shows for the same file), because
+   count is scaled to byte, kilobyte or megabyte first (binary
+   scaling, 1024 based, so the printed number uses the same
+   megabyte definition as the attachment limit itself: the
+   20,971,520 byte limit reads as 20 MB here, in the hint, and
+   in the too large error, and an accepted file can never
+   display as larger than the stated limit), because
    the unit style only names the unit it is given. The format
    line strips the image/ prefix from the MIME type (falling back
    to the file extension when the browser reports no type), so it
-   names the format the visitor picked, while attach_sent_as
-   separately states what is actually sent. renderAttachMeta is
+   names the format the visitor picked, while
+   attach_sent_as_deterministic separately states what is
+   actually sent. renderAttachMeta is
    called again from applyStrings, so switching language while a
    preview is up re-renders both lines in the new language. */
 function fmtFileSize(bytes){
   const v = Number(bytes);
   if(!isFinite(v) || v < 0) return "";
   let unit = "byte", val = v, digits = 0;
-  if(v >= 1000 * 1000){ unit = "megabyte"; val = v / 1000000; digits = 1; }
-  else if(v >= 1000){ unit = "kilobyte"; val = v / 1000; digits = 1; }
-  if(unit === "kilobyte" && val >= 999.95){ unit = "megabyte"; val = val / 1000; digits = 1; }
+  if(v >= 1024 * 1024){ unit = "megabyte"; val = v / 1048576; digits = 1; }
+  else if(v >= 1024){ unit = "kilobyte"; val = v / 1024; digits = 1; }
+  if(unit === "kilobyte" && val >= 1023.95){ unit = "megabyte"; val = val / 1024; digits = 1; }
   try{ return new Intl.NumberFormat(lang || "en", {style: "unit", unit: unit, unitDisplay: "short", maximumFractionDigits: digits, minimumFractionDigits: 0}).format(val); }
   catch(e){ try{ return new Intl.NumberFormat("en", {style: "unit", unit: unit, unitDisplay: "short", maximumFractionDigits: digits, minimumFractionDigits: 0}).format(val); }catch(e2){ return String(Math.round(val)); } }
 }

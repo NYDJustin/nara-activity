@@ -277,7 +277,7 @@
   "chat_placeholder_example": "مثال: «أخبرني بمعلومة قصيرة وممتعة عن القمر»",
   "attach_error": "تعذر قراءة الصورة «{name}»، لذا لم يتم إرفاقها. رسالتك وأي صورة مرفقة من قبل ما زالت هنا. اختر صورة أخرى، أو اضغط على «إرفاق صورة» لتجربة الصورة نفسها مرة أخرى.",
   "attach_unsupported": "تعذر إرفاق «{name}» كصورة في هذا المتصفح. اختر صورة PNG أو JPEG أو WebP أو GIF بدلا من ذلك. رسالتك وأي صورة مرفقة من قبل ما زالت هنا.",
-  "attach_will_send": "سيتم الإرسال: ⁦{size}⁩، JPEG، ⁦{dims}⁩",
+  "attach_will_send": "ستُرسل صورتك بصيغة JPEG، ⁦{size}⁩، ⁦{dims}⁩.",
   "attach_too_large": "«{name}» كبيرة جدا للإرفاق. يمكن إرفاق صور حتى {limit}. اختر صورة أصغر. رسالتك وأي صورة مرفقة من قبل ما زالت هنا.",
   "attach_original": "الأصل: ⁦{size}⁩، ⁦{type}⁩",
   "attach_sent_as": "ستُرسل كصورة JPEG. إذا كانت كبيرة، ستُصغَّر أولا. إذا كانت الصورة متحركة، سيتم إرسال إطارها الأول فقط.",
@@ -290,7 +290,9 @@
   "mic_stop_recording": "إيقاف التسجيل",
   "mic_paused_note": "متوقف مؤقتا. كلماتك حتى الآن في المربع وستبقى هناك. اضغط على استئناف التسجيل لمتابعة الكلام، أو إيقاف التسجيل للإنهاء.",
   "attach_sent_as_deterministic": "ستُرسل كصورة JPEG، على أن يكون أطول جانب فيها 1024 بكسل على الأكثر. إذا كانت الصورة متحركة، سيتم إرسال إطارها الأول فقط.",
-  "attach_hint_full": "أرفق صورة واحدة: PNG أو JPEG أو WebP أو GIF. ينطبق حد {limit} على الملف الأصلي، قبل معالجته. ستُرسل كصورة JPEG بأطول جانب 1024 بكسل على الأكثر، وستُرسل الصورة المتحركة بإطارها الأول فقط."
+  "attach_hint_full": "أرفق صورة واحدة: PNG أو JPEG أو WebP أو GIF. ينطبق حد {limit} على الملف الأصلي، قبل معالجته. ستُرسل كصورة JPEG بأطول جانب 1024 بكسل على الأكثر، وستُرسل الصورة المتحركة بإطارها الأول فقط.",
+  "attach_replaced": "«{name}» مرفقة الآن بدلا من السابقة. تم استبدال الصورة المرفقة من قبل، ورسالتك ما زالت هنا.",
+  "mic_finishing": "جارٍ الإنهاء… كلماتك الأخيرة ما زالت تُكتب في المربع. لا ترسل ولا تسجل مرة أخرى بعد."
  },
  "de": {
   "boot_loading": "Nara startet…",
@@ -570,7 +572,7 @@
   "chat_placeholder_example": "Beispiel: „Erzähl mir eine kurze, überraschende Tatsache über den Mond“",
   "attach_error": "Das Bild „{name}“ konnte nicht gelesen werden und wurde deshalb nicht angehängt. Deine Nachricht und ein bereits angehängtes Bild sind noch da. Wähle ein anderes Bild, oder tippe auf „Bild anhängen“, um dasselbe Bild noch einmal zu versuchen.",
   "attach_unsupported": "„{name}“ konnte in diesem Browser nicht als Bild angehängt werden. Wähle stattdessen ein Bild als PNG, JPEG, WebP oder GIF. Deine Nachricht und ein bereits angehängtes Bild sind noch da.",
-  "attach_will_send": "Wird gesendet: {size}, JPEG, {dims}",
+  "attach_will_send": "Dein Bild wird als JPEG gesendet, {size}, {dims}.",
   "attach_too_large": "„{name}“ ist zu groß zum Anhängen. Bilder bis zu {limit} können angehängt werden. Wähle ein kleineres Bild. Deine Nachricht und ein bereits angehängtes Bild sind noch da.",
   "attach_original": "Original: {size}, {type}",
   "attach_sent_as": "Wird als JPEG gesendet. Ist das Bild groß, wird es vorher verkleinert. War das Bild animiert, wird nur sein erstes Einzelbild gesendet.",
@@ -583,7 +585,9 @@
   "mic_stop_recording": "Aufnahme stoppen",
   "mic_paused_note": "Pausiert. Deine bisherigen Worte stehen im Feld und bleiben dort. Tippe auf Aufnahme fortsetzen, um weiterzusprechen, oder auf Aufnahme stoppen, um zu beenden.",
   "attach_sent_as_deterministic": "Wird als JPEG gesendet, mit der längsten Seite von höchstens 1024 Pixeln. War das Bild animiert, wird nur sein erstes Einzelbild gesendet.",
-  "attach_hint_full": "Hänge ein Bild an: PNG, JPEG, WebP oder GIF. Das Limit von {limit} gilt für die Originaldatei, bevor sie verarbeitet wird. Sie wird als JPEG mit der längsten Seite von höchstens 1024 Pixeln gesendet, und ein animiertes Bild wird nur als sein erstes Einzelbild gesendet."
+  "attach_hint_full": "Hänge ein Bild an: PNG, JPEG, WebP oder GIF. Das Limit von {limit} gilt für die Originaldatei, bevor sie verarbeitet wird. Sie wird als JPEG mit der längsten Seite von höchstens 1024 Pixeln gesendet, und ein animiertes Bild wird nur als sein erstes Einzelbild gesendet.",
+  "attach_replaced": "„{name}“ ist jetzt stattdessen angehängt. Das vorher angehängte Bild wurde ersetzt, und deine Nachricht ist noch da.",
+  "mic_finishing": "Wird beendet… Deine letzten Worte werden noch ins Feld geschrieben. Sende oder nimm noch nicht erneut auf."
  },
  "en": {
   "boot_loading": "Starting Nara…",
@@ -863,7 +867,7 @@
   "chat_placeholder_example": "Example: \"Tell me a short fun fact about the Moon\"",
   "attach_error": "The image \"{name}\" could not be read, so it was not attached. Your message and any image already attached are still here. Pick a different image, or tap \"Attach image\" to try the same one again.",
   "attach_unsupported": "\"{name}\" could not be attached as an image in this browser. Pick a PNG, JPEG, WebP or GIF image instead. Your message and any image already attached are still here.",
-  "attach_will_send": "Will send: {size}, JPEG, {dims}",
+  "attach_will_send": "Your image will be sent as a JPEG, {size}, {dims}.",
   "attach_too_large": "\"{name}\" is too large to attach. Images up to {limit} can be attached. Pick a smaller image. Your message and any image already attached are still here.",
   "attach_original": "Original: {size}, {type}",
   "attach_sent_as": "Will be sent as a JPEG. If it is large, it will be made smaller first. If the image is animated, only its first frame will be sent.",
@@ -876,7 +880,9 @@
   "mic_stop_recording": "Stop recording",
   "mic_paused_note": "Paused. Your words so far are in the box and stay there. Tap Resume recording to keep speaking, or Stop recording to finish.",
   "attach_sent_as_deterministic": "Will be sent as a JPEG with its longest side at most 1024 pixels. If the image is animated, only its first frame will be sent.",
-  "attach_hint_full": "Attach one image: PNG, JPEG, WebP or GIF. The {limit} limit applies to the original file, before it is processed. It will be sent as a JPEG with its longest side at most 1024 pixels, and an animated image will be sent as its first frame only."
+  "attach_hint_full": "Attach one image: PNG, JPEG, WebP or GIF. The {limit} limit applies to the original file, before it is processed. It will be sent as a JPEG with its longest side at most 1024 pixels, and an animated image will be sent as its first frame only.",
+  "attach_replaced": "\"{name}\" is now attached instead. The image that was attached before has been replaced, and your message is still here.",
+  "mic_finishing": "Finishing… Your last words are still being written into the box. Do not send or record again yet."
  },
  "es": {
   "boot_loading": "Iniciando Nara…",
@@ -1156,7 +1162,7 @@
   "chat_placeholder_example": "Ejemplo: «Cuéntame un dato curioso y corto sobre la Luna»",
   "attach_error": "La imagen «{name}» no se pudo leer, así que no se adjuntó. Tu mensaje y cualquier imagen ya adjunta siguen aquí. Elige otra imagen, o toca «Adjuntar imagen» para intentar con la misma otra vez.",
   "attach_unsupported": "«{name}» no se pudo adjuntar como imagen en este navegador. Elige en su lugar una imagen PNG, JPEG, WebP o GIF. Tu mensaje y cualquier imagen ya adjunta siguen aquí.",
-  "attach_will_send": "Se enviará: {size}, JPEG, {dims}",
+  "attach_will_send": "Tu imagen se enviará como JPEG, {size}, {dims}.",
   "attach_too_large": "«{name}» es demasiado grande para adjuntarla. Se pueden adjuntar imágenes de hasta {limit}. Elige una imagen más pequeña. Tu mensaje y cualquier imagen ya adjunta siguen aquí.",
   "attach_original": "Original: {size}, {type}",
   "attach_sent_as": "Se enviará como JPEG. Si es grande, primero se reducirá. Si la imagen es animada, solo se enviará su primer fotograma.",
@@ -1169,7 +1175,9 @@
   "mic_stop_recording": "Detener grabación",
   "mic_paused_note": "En pausa. Tus palabras hasta ahora están en el cuadro y se quedan ahí. Toca Reanudar grabación para seguir hablando, o Detener grabación para terminar.",
   "attach_sent_as_deterministic": "Se enviará como JPEG, con su lado más largo de 1024 píxeles como máximo. Si la imagen es animada, solo se enviará su primer fotograma.",
-  "attach_hint_full": "Adjunta una imagen: PNG, JPEG, WebP o GIF. El límite de {limit} se aplica al archivo original, antes de que se procese. Se enviará como JPEG con su lado más largo de 1024 píxeles como máximo, y una imagen animada se enviará solo como su primer fotograma."
+  "attach_hint_full": "Adjunta una imagen: PNG, JPEG, WebP o GIF. El límite de {limit} se aplica al archivo original, antes de que se procese. Se enviará como JPEG con su lado más largo de 1024 píxeles como máximo, y una imagen animada se enviará solo como su primer fotograma.",
+  "attach_replaced": "«{name}» ahora está adjunta en su lugar. La imagen adjunta antes fue reemplazada y tu mensaje sigue aquí.",
+  "mic_finishing": "Terminando… Tus últimas palabras todavía se están escribiendo en el cuadro. No envíes ni grabes de nuevo todavía."
  },
  "fr": {
   "boot_loading": "Nara démarre…",
@@ -1449,7 +1457,7 @@
   "chat_placeholder_example": "Exemple : « Raconte-moi un fait amusant et court sur la Lune »",
   "attach_error": "L'image « {name} » n'a pas pu être lue, elle n'a donc pas été jointe. Ton message et toute image déjà jointe sont toujours là. Choisis une autre image, ou touche « Joindre une image » pour réessayer avec la même.",
   "attach_unsupported": "« {name} » n'a pas pu être jointe comme image dans ce navigateur. Choisis plutôt une image PNG, JPEG, WebP ou GIF. Ton message et toute image déjà jointe sont toujours là.",
-  "attach_will_send": "Envoi : {size}, JPEG, {dims}",
+  "attach_will_send": "Ton image sera envoyée en JPEG, {size}, {dims}.",
   "attach_too_large": "« {name} » est trop grande pour être jointe. Tu peux joindre une image de {limit} maximum. Choisis une image plus petite. Ton message et toute image déjà jointe sont toujours là.",
   "attach_original": "Fichier d'origine : {size}, {type}",
   "attach_sent_as": "Sera envoyée comme un JPEG. Si elle est grande, elle sera d'abord réduite. Si l'image est animée, seule sa première image sera envoyée.",
@@ -1462,7 +1470,9 @@
   "mic_stop_recording": "Arrêter la prise",
   "mic_paused_note": "En pause. Tes mots jusqu'ici sont dans la zone de texte et y restent. Touche Reprendre la prise pour continuer à parler, ou Arrêter la prise pour terminer.",
   "attach_sent_as_deterministic": "Sera envoyée comme un JPEG, avec son plus grand côté de 1024 pixels au maximum. Si l'image est animée, seule sa première image sera envoyée.",
-  "attach_hint_full": "Joins une image : PNG, JPEG, WebP ou GIF. La limite de {limit} s'applique au fichier d'origine, avant son traitement. Elle sera envoyée comme un JPEG avec son plus grand côté de 1024 pixels au maximum, et une image animée sera envoyée comme sa première image seulement."
+  "attach_hint_full": "Joins une image : PNG, JPEG, WebP ou GIF. La limite de {limit} s'applique au fichier d'origine, avant son traitement. Elle sera envoyée comme un JPEG avec son plus grand côté de 1024 pixels au maximum, et une image animée sera envoyée comme sa première image seulement.",
+  "attach_replaced": "« {name} » est maintenant jointe à la place. L'image jointe avant a été remplacée, et ton message est toujours là.",
+  "mic_finishing": "Fin en cours… Tes derniers mots sont encore en train d'être écrits dans la zone de texte. N'envoie pas et ne reprends pas l'enregistrement tout de suite."
  },
  "hi": {
   "boot_loading": "Nara शुरू हो रही है…",
@@ -1742,7 +1752,7 @@
   "chat_placeholder_example": "उदाहरण: «मुझे चंद्रमा के बारे में एक छोटा सा रोचक तथ्य बताइए»",
   "attach_error": "छवि «{name}» पढ़ी नहीं जा सकी, इसलिए वह संलग्न नहीं हुई। आपका संदेश और पहले से संलग्न कोई छवि अभी भी यहाँ है। कोई दूसरी छवि चुनिए, या उसी छवि को फिर आज़माने के लिए «छवि संलग्न करें» दबाइए।",
   "attach_unsupported": "«{name}» इस ब्राउज़र में छवि के रूप में संलग्न नहीं हो सकी। इसके बजाय PNG, JPEG, WebP या GIF छवि चुनिए। आपका संदेश और पहले से संलग्न कोई छवि अभी भी यहाँ है।",
-  "attach_will_send": "भेजा जाएगा: {size}, JPEG, {dims}",
+  "attach_will_send": "आपकी छवि {size}, {dims} के साथ JPEG के रूप में भेजी जाएगी।",
   "attach_too_large": "«{name}» संलग्न करने के लिए बहुत बड़ी है। {limit} तक की छवियाँ संलग्न की जा सकती हैं। कोई छोटी छवि चुनिए। आपका संदेश और पहले से संलग्न कोई छवि अभी भी यहाँ है।",
   "attach_original": "मूल: {size}, {type}",
   "attach_sent_as": "JPEG के रूप में भेजी जाएगी। यदि वह बड़ी है, तो पहले उसे छोटा किया जाएगा। यदि छवि एनिमेटेड है, तो उसका केवल पहला फ्रेम भेजा जाएगा।",
@@ -1755,7 +1765,9 @@
   "mic_stop_recording": "रिकॉर्डिंग बंद करें",
   "mic_paused_note": "रुकी हुई है। आपके अब तक के शब्द बॉक्स में हैं और वहीं रहेंगे। बोलना जारी रखने के लिए «रिकॉर्डिंग फिर शुरू करें» छूिए, या खत्म करने के लिए «रिकॉर्डिंग बंद करें» छूिए।",
   "attach_sent_as_deterministic": "JPEG के रूप में भेजी जाएगी, जिसकी सबसे लंबी भुजा अधिकतम 1024 पिक्सेल होगी। यदि छवि एनिमेटेड है, तो उसका केवल पहला फ्रेम भेजा जाएगा।",
-  "attach_hint_full": "एक छवि संलग्न कीजिए: PNG, JPEG, WebP या GIF। {limit} की सीमा मूल फ़ाइल पर लागू होती है, उसके संसाधित होने से पहले। वह JPEG के रूप में भेजी जाएगी, जिसकी सबसे लंबी भुजा अधिकतम 1024 पिक्सेल होगी, और एनिमेटेड छवि केवल उसके पहले फ्रेम के रूप में भेजी जाएगी।"
+  "attach_hint_full": "एक छवि संलग्न कीजिए: PNG, JPEG, WebP या GIF। {limit} की सीमा मूल फ़ाइल पर लागू होती है, उसके संसाधित होने से पहले। वह JPEG के रूप में भेजी जाएगी, जिसकी सबसे लंबी भुजा अधिकतम 1024 पिक्सेल होगी, और एनिमेटेड छवि केवल उसके पहले फ्रेम के रूप में भेजी जाएगी।",
+  "attach_replaced": "«{name}» अब उसकी जगह संलग्न है। पहले संलग्न छवि बदल दी गई है, और आपका संदेश अभी भी यहाँ है।",
+  "mic_finishing": "खत्म हो रहा है… आपके आखिरी शब्द अभी बॉक्स में लिखे जा रहे हैं। अभी फिर से न भेजिए और न रिकॉर्ड कीजिए।"
  },
  "id": {
   "boot_loading": "Memulai Nara…",
@@ -2035,7 +2047,7 @@
   "chat_placeholder_example": "Contoh: \"Ceritakan fakta menarik singkat tentang Bulan\"",
   "attach_error": "Gambar \"{name}\" tidak bisa dibaca, jadi tidak dilampirkan. Pesanmu dan gambar yang sudah terlampir tetap di sini. Pilih gambar lain, atau ketuk \"Lampirkan gambar\" untuk mencoba gambar yang sama lagi.",
   "attach_unsupported": "\"{name}\" tidak bisa dilampirkan sebagai gambar di browser ini. Pilih gambar PNG, JPEG, WebP, atau GIF sebagai gantinya. Pesanmu dan gambar yang sudah terlampir tetap di sini.",
-  "attach_will_send": "Akan terkirim: {size}, JPEG, {dims}",
+  "attach_will_send": "Gambarmu akan terkirim sebagai JPEG, {size}, {dims}.",
   "attach_too_large": "\"{name}\" terlalu besar untuk dilampirkan. Gambar hingga {limit} bisa dilampirkan. Pilih gambar yang lebih kecil. Pesanmu dan gambar yang sudah terlampir tetap di sini.",
   "attach_original": "Asli: {size}, {type}",
   "attach_sent_as": "Akan terkirim sebagai JPEG. Jika gambarnya besar, gambar itu akan diperkecil dulu. Jika gambarnya animasi, hanya bingkai pertamanya yang akan terkirim.",
@@ -2048,7 +2060,9 @@
   "mic_stop_recording": "Hentikan rekaman",
   "mic_paused_note": "Dijeda. Kata-katamu sejauh ini ada di kotak dan tetap di sana. Ketuk Lanjutkan rekaman untuk terus bicara, atau Hentikan rekaman untuk selesai.",
   "attach_sent_as_deterministic": "Akan terkirim sebagai JPEG dengan sisi terpanjangnya paling besar 1024 piksel. Jika gambarnya animasi, hanya bingkai pertamanya yang akan terkirim.",
-  "attach_hint_full": "Lampirkan satu gambar: PNG, JPEG, WebP, atau GIF. Batas {limit} berlaku untuk berkas asli, sebelum berkas itu diproses. Gambar itu akan terkirim sebagai JPEG dengan sisi terpanjangnya paling besar 1024 piksel, dan gambar animasi akan terkirim hanya sebagai bingkai pertamanya."
+  "attach_hint_full": "Lampirkan satu gambar: PNG, JPEG, WebP, atau GIF. Batas {limit} berlaku untuk berkas asli, sebelum berkas itu diproses. Gambar itu akan terkirim sebagai JPEG dengan sisi terpanjangnya paling besar 1024 piksel, dan gambar animasi akan terkirim hanya sebagai bingkai pertamanya.",
+  "attach_replaced": "\"{name}\" sekarang terlampir sebagai gantinya. Gambar yang terlampir sebelumnya sudah diganti, dan pesanmu tetap di sini.",
+  "mic_finishing": "Menyelesaikan… Kata-kata terakhirmu masih ditulis ke kotak. Jangan kirim atau rekam lagi dulu."
  },
  "it": {
   "boot_loading": "Avvio di Nara…",
@@ -2328,7 +2342,7 @@
   "chat_placeholder_example": "Esempio: «Raccontami una breve curiosità sulla Luna»",
   "attach_error": "L'immagine «{name}» non è stata letta, quindi non è stata allegata. Il tuo messaggio e qualsiasi immagine già allegata sono ancora qui. Scegli un'altra immagine, o tocca «Allega immagine» per riprovare con la stessa.",
   "attach_unsupported": "«{name}» non è stata allegata come immagine in questo browser. Scegli invece un'immagine PNG, JPEG, WebP o GIF. Il tuo messaggio e qualsiasi immagine già allegata sono ancora qui.",
-  "attach_will_send": "Verrà inviata: {size}, JPEG, {dims}",
+  "attach_will_send": "La tua immagine sarà inviata come JPEG, {size}, {dims}.",
   "attach_too_large": "«{name}» è troppo grande da allegare. Si possono allegare immagini fino a {limit}. Scegli un'immagine più piccola. Il tuo messaggio e qualsiasi immagine già allegata sono ancora qui.",
   "attach_original": "Originale: {size}, {type}",
   "attach_sent_as": "Verrà inviata come JPEG. Se è grande, verrà prima ridotta. Se l'immagine è animata, verrà inviato solo il suo primo fotogramma.",
@@ -2341,7 +2355,9 @@
   "mic_stop_recording": "Interrompi la registrazione",
   "mic_paused_note": "In pausa. Le tue parole finora sono nella casella e restano lì. Tocca Riprendi la registrazione per continuare a parlare, o Interrompi la registrazione per finire.",
   "attach_sent_as_deterministic": "Verrà inviata come JPEG, con il lato più lungo di 1024 pixel al massimo. Se l'immagine è animata, verrà inviato solo il suo primo fotogramma.",
-  "attach_hint_full": "Allega un'immagine: PNG, JPEG, WebP o GIF. Il limite di {limit} si applica al file originale, prima che venga elaborato. Verrà inviata come JPEG con il lato più lungo di 1024 pixel al massimo, e un'immagine animata verrà inviata solo come il suo primo fotogramma."
+  "attach_hint_full": "Allega un'immagine: PNG, JPEG, WebP o GIF. Il limite di {limit} si applica al file originale, prima che venga elaborato. Verrà inviata come JPEG con il lato più lungo di 1024 pixel al massimo, e un'immagine animata verrà inviata solo come il suo primo fotogramma.",
+  "attach_replaced": "«{name}» ora è allegata al suo posto. L'immagine allegata prima è stata sostituita e il tuo messaggio è ancora qui.",
+  "mic_finishing": "Conclusione… Le tue ultime parole sono ancora in fase di scrittura nella casella. Non inviare e non registrare di nuovo per ora."
  },
  "ja": {
   "boot_loading": "Naraを起動中…",
@@ -2621,7 +2637,7 @@
   "chat_placeholder_example": "例：「月についての短い面白い話を教えて」",
   "attach_error": "画像「{name}」は読み込めなかったので、添付されなかったよ。メッセージと、すでに添付した画像はそのまま残っているよ。別の画像を選ぶか、「画像を添付」をタップしてもう一度同じ画像を試してね。",
   "attach_unsupported": "「{name}」はこのブラウザで画像として添付できなかったよ。代わりにPNG、JPEG、WebP、GIFの画像を選んでね。メッセージと、すでに添付した画像はそのまま残っているよ。",
-  "attach_will_send": "送信されるもの：{size}、JPEG、{dims}",
+  "attach_will_send": "画像はJPEGで送られるよ：{size}、{dims}。",
   "attach_too_large": "「{name}」は大きすぎて添付できないよ。添付できるのは{limit}までの画像だよ。小さい画像を選んでね。メッセージと、すでに添付した画像はそのまま残っているよ。",
   "attach_original": "元の画像：{size}、{type}",
   "attach_sent_as": "JPEGとして送信されるよ。大きい場合は、先に小さくされるよ。アニメーション画像の場合は、最初のフレームだけが送信されるよ。",
@@ -2634,7 +2650,9 @@
   "mic_stop_recording": "録音を停止",
   "mic_paused_note": "一時停止中。今までの言葉は入力欄に入っていて、そのまま残るよ。再開するには「録音を再開」を、終わるには「録音を停止」を押してね。",
   "attach_sent_as_deterministic": "JPEGとして送信されるよ。長い方の辺は最大1024ピクセルだよ。アニメーション画像の場合は、最初のフレームだけが送信されるよ。",
-  "attach_hint_full": "画像を1枚添付してね。PNG、JPEG、WebP、GIFだよ。{limit}の上限は、処理前の元のファイルに適用されるよ。JPEGとして送信され、長い方の辺は最大1024ピクセルで、アニメーション画像は最初のフレームだけが送信されるよ。"
+  "attach_hint_full": "画像を1枚添付してね。PNG、JPEG、WebP、GIFだよ。{limit}の上限は、処理前の元のファイルに適用されるよ。JPEGとして送信され、長い方の辺は最大1024ピクセルで、アニメーション画像は最初のフレームだけが送信されるよ。",
+  "attach_replaced": "「{name}」が代わりに添付されたよ。前の画像は置き換わったよ。メッセージはそのまま残っているよ。",
+  "mic_finishing": "仕上げ中…最後の言葉をまだ入力欄に書き込んでいるよ。まだ送ったり、もう一度録音したりしないでね。"
  },
  "ko": {
   "boot_loading": "Nara를 시작하는 중이에요…",
@@ -2914,7 +2932,7 @@
   "chat_placeholder_example": "예: \"달에 대한 짧고 재미있는 사실을 알려 주세요\"",
   "attach_error": "이미지를 읽을 수 없어서 첨부되지 않았어요: \"{name}\". 메시지와 이미 첨부한 이미지는 그대로 남아 있어요. 다른 이미지를 선택하거나, \"이미지 첨부\"를 눌러 같은 이미지를 다시 시도해 보세요.",
   "attach_unsupported": "이 브라우저가 첨부할 수 없는 이미지예요: \"{name}\". 대신 PNG, JPEG, WebP, GIF 이미지를 선택해 주세요. 메시지와 이미 첨부한 이미지는 그대로 남아 있어요.",
-  "attach_will_send": "전송될 이미지: {size}, JPEG, {dims}",
+  "attach_will_send": "이미지는 {size}, {dims} 크기의 JPEG로 전송돼요.",
   "attach_too_large": "첨부하기에 너무 큰 이미지예요: \"{name}\". 최대 {limit}까지의 이미지를 첨부할 수 있어요. 더 작은 이미지를 선택해 주세요. 메시지와 이미 첨부한 이미지는 그대로 남아 있어요.",
   "attach_original": "원본: {size}, {type}",
   "attach_sent_as": "JPEG로 전송될 거예요. 큰 이미지라면 먼저 작게 줄여서 보내요. 애니메이션 이미지라면 첫 프레임만 전송돼요.",
@@ -2927,7 +2945,9 @@
   "mic_stop_recording": "녹음 중지",
   "mic_paused_note": "일시 중지됨. 지금까지의 말은 입력 칸에 있고 그대로 남아요. 계속 말하려면 녹음 계속하기를, 마치려면 녹음 중지를 눌러 주세요.",
   "attach_sent_as_deterministic": "JPEG로 전송될 거예요. 가장 긴 변은 최대 1024픽셀이에요. 애니메이션 이미지라면 첫 프레임만 전송돼요.",
-  "attach_hint_full": "이미지 1개를 첨부해요: PNG, JPEG, WebP, GIF예요. {limit} 제한은 처리되기 전 원본 파일에 적용돼요. JPEG로 전송되며 가장 긴 변은 최대 1024픽셀이고, 애니메이션 이미지는 첫 프레임만 전송돼요."
+  "attach_hint_full": "이미지 1개를 첨부해요: PNG, JPEG, WebP, GIF예요. {limit} 제한은 처리되기 전 원본 파일에 적용돼요. JPEG로 전송되며 가장 긴 변은 최대 1024픽셀이고, 애니메이션 이미지는 첫 프레임만 전송돼요.",
+  "attach_replaced": "이제 대신 첨부된 이미지예요: \"{name}\". 이전에 첨부한 이미지는 교체됐고, 메시지는 그대로 남아 있어요.",
+  "mic_finishing": "마무리 중이에요… 마지막 말이 아직 입력 칸에 쓰이고 있어요. 아직 다시 보내거나 녹음하지 마세요."
  },
  "nl": {
   "boot_loading": "Nara wordt gestart…",
@@ -3207,7 +3227,7 @@
   "chat_placeholder_example": "Voorbeeld: \"Vertel me een kort, leuk feitje over de maan\"",
   "attach_error": "De afbeelding \"{name}\" kon niet worden gelezen en is daarom niet bijgevoegd. Je bericht en een al bijgevoegde afbeelding staan er nog. Kies een andere afbeelding, of tik op \"Afbeelding bijvoegen\" om dezelfde nog eens te proberen.",
   "attach_unsupported": "\"{name}\" kon in deze browser niet als afbeelding worden bijgevoegd. Kies in plaats daarvan een afbeelding als PNG, JPEG, WebP of GIF. Je bericht en een al bijgevoegde afbeelding staan er nog.",
-  "attach_will_send": "Wordt verzonden: {size}, JPEG, {dims}",
+  "attach_will_send": "Je afbeelding wordt als JPEG verzonden, {size}, {dims}.",
   "attach_too_large": "\"{name}\" is te groot om bij te voegen. Afbeeldingen tot {limit} kunnen worden bijgevoegd. Kies een kleinere afbeelding. Je bericht en een al bijgevoegde afbeelding staan er nog.",
   "attach_original": "Origineel: {size}, {type}",
   "attach_sent_as": "Wordt verzonden als JPEG. Is de afbeelding groot, dan wordt ze eerst verkleind. Is de afbeelding geanimeerd, dan wordt alleen het eerste frame verzonden.",
@@ -3220,7 +3240,9 @@
   "mic_stop_recording": "Opname stoppen",
   "mic_paused_note": "Gepauzeerd. Je woorden tot nu toe staan in het vak en blijven daar. Tik op Opname hervatten om verder te spreken, of op Opname stoppen om te eindigen.",
   "attach_sent_as_deterministic": "Wordt verzonden als JPEG, met de langste zijde van hoogstens 1024 pixels. Is de afbeelding geanimeerd, dan wordt alleen het eerste frame verzonden.",
-  "attach_hint_full": "Voeg één afbeelding toe: PNG, JPEG, WebP of GIF. De limiet van {limit} geldt voor het originele bestand, voordat het wordt verwerkt. Ze wordt verzonden als JPEG met de langste zijde van hoogstens 1024 pixels, en een geanimeerde afbeelding wordt alleen als haar eerste frame verzonden."
+  "attach_hint_full": "Voeg één afbeelding toe: PNG, JPEG, WebP of GIF. De limiet van {limit} geldt voor het originele bestand, voordat het wordt verwerkt. Ze wordt verzonden als JPEG met de langste zijde van hoogstens 1024 pixels, en een geanimeerde afbeelding wordt alleen als haar eerste frame verzonden.",
+  "attach_replaced": "\"{name}\" is nu in plaats daarvan bijgevoegd. De eerder bijgevoegde afbeelding is vervangen en je bericht staat er nog.",
+  "mic_finishing": "Afronden… Je laatste woorden worden nog in het vak geschreven. Verstuur of neem nog niet opnieuw op."
  },
  "pl": {
   "boot_loading": "Uruchamianie Nara…",
@@ -3500,7 +3522,7 @@
   "chat_placeholder_example": "Przykład: „Opowiedz mi krótką ciekawostkę o Księżycu”",
   "attach_error": "Obrazu „{name}” nie udało się odczytać, więc nie został załączony. Twoja wiadomość i już załączony obraz nadal tu są. Wybierz inny obraz albo stuknij „Załącz obraz”, aby spróbować z tym samym jeszcze raz.",
   "attach_unsupported": "„{name}” nie udało się załączyć jako obrazu w tej przeglądarce. Wybierz zamiast tego obraz PNG, JPEG, WebP lub GIF. Twoja wiadomość i już załączony obraz nadal tu są.",
-  "attach_will_send": "Zostanie wysłany: {size}, JPEG, {dims}",
+  "attach_will_send": "Twój obraz zostanie wysłany jako JPEG, {size}, {dims}.",
   "attach_too_large": "„{name}” jest za duży, aby go załączyć. Można załączać obrazy do {limit}. Wybierz mniejszy obraz. Twoja wiadomość i już załączony obraz nadal tu są.",
   "attach_original": "Oryginał: {size}, {type}",
   "attach_sent_as": "Zostanie wysłany jako JPEG. Jeśli jest duży, najpierw zostanie zmniejszony. Jeśli obraz jest animowany, wysłany zostanie tylko jego pierwszy kadr.",
@@ -3513,7 +3535,9 @@
   "mic_stop_recording": "Zatrzymaj nagrywanie",
   "mic_paused_note": "Wstrzymane. Twoje dotychczasowe słowa są w polu i tam zostają. Stuknij Wznów nagrywanie, aby mówić dalej, albo Zatrzymaj nagrywanie, aby zakończyć.",
   "attach_sent_as_deterministic": "Zostanie wysłany jako JPEG, z najdłuższym bokiem o długości co najwyżej 1024 pikseli. Jeśli obraz jest animowany, wysłany zostanie tylko jego pierwszy kadr.",
-  "attach_hint_full": "Dołącz jeden obraz: PNG, JPEG, WebP lub GIF. Limit {limit} dotyczy oryginalnego pliku, zanim zostanie on przetworzony. Zostanie wysłany jako JPEG z najdłuższym bokiem o długości co najwyżej 1024 pikseli, a obraz animowany zostanie wysłany tylko jako jego pierwszy kadr."
+  "attach_hint_full": "Dołącz jeden obraz: PNG, JPEG, WebP lub GIF. Limit {limit} dotyczy oryginalnego pliku, zanim zostanie on przetworzony. Zostanie wysłany jako JPEG z najdłuższym bokiem o długości co najwyżej 1024 pikseli, a obraz animowany zostanie wysłany tylko jako jego pierwszy kadr.",
+  "attach_replaced": "„{name}” jest teraz załączony w zamian. Wcześniej załączony obraz został zastąpiony, a Twoja wiadomość nadal tu jest.",
+  "mic_finishing": "Kończenie… Twoje ostatnie słowa są jeszcze wpisywane do pola. Nie wysyłaj ani nie nagrywaj jeszcze ponownie."
  },
  "pt": {
   "boot_loading": "Iniciando Nara…",
@@ -3793,7 +3817,7 @@
   "chat_placeholder_example": "Exemplo: \"Conte-me um fato curto e curioso sobre a Lua\"",
   "attach_error": "A imagem \"{name}\" não pôde ser lida, então não foi anexada. Sua mensagem e qualquer imagem já anexada continuam aqui. Escolha outra imagem, ou toque em \"Anexar imagem\" para tentar a mesma de novo.",
   "attach_unsupported": "\"{name}\" não pôde ser anexada como imagem neste navegador. Escolha uma imagem PNG, JPEG, WebP ou GIF. Sua mensagem e qualquer imagem já anexada continuam aqui.",
-  "attach_will_send": "Será enviada: {size}, JPEG, {dims}",
+  "attach_will_send": "Sua imagem será enviada como JPEG, {size}, {dims}.",
   "attach_too_large": "\"{name}\" é grande demais para anexar. Imagens de até {limit} podem ser anexadas. Escolha uma imagem menor. Sua mensagem e qualquer imagem já anexada continuam aqui.",
   "attach_original": "Original: {size}, {type}",
   "attach_sent_as": "Será enviada como JPEG. Se for grande, ela será reduzida primeiro. Se a imagem for animada, apenas o primeiro quadro dela será enviado.",
@@ -3806,7 +3830,9 @@
   "mic_stop_recording": "Parar gravação",
   "mic_paused_note": "Pausado. Suas palavras até agora estão na caixa e ficam lá. Toque em Retomar gravação para continuar falando, ou em Parar gravação para terminar.",
   "attach_sent_as_deterministic": "Será enviada como JPEG, com o lado mais longo de no máximo 1024 pixels. Se a imagem for animada, apenas o primeiro quadro dela será enviado.",
-  "attach_hint_full": "Anexe uma imagem: PNG, JPEG, WebP ou GIF. O limite de {limit} se aplica ao arquivo original, antes de ele ser processado. Ela será enviada como JPEG com o lado mais longo de no máximo 1024 pixels, e uma imagem animada será enviada apenas como o seu primeiro quadro."
+  "attach_hint_full": "Anexe uma imagem: PNG, JPEG, WebP ou GIF. O limite de {limit} se aplica ao arquivo original, antes de ele ser processado. Ela será enviada como JPEG com o lado mais longo de no máximo 1024 pixels, e uma imagem animada será enviada apenas como o seu primeiro quadro.",
+  "attach_replaced": "\"{name}\" agora está anexada no lugar. A imagem anexada antes foi substituída e sua mensagem continua aqui.",
+  "mic_finishing": "Terminando… Suas últimas palavras ainda estão sendo escritas na caixa. Não envie nem grave de novo ainda."
  },
  "ru": {
   "boot_loading": "Запуск Nara…",
@@ -4086,7 +4112,7 @@
   "chat_placeholder_example": "Пример: «Расскажи мне короткий интересный факт о Луне»",
   "attach_error": "Изображение «{name}» не удалось прочитать, поэтому оно не прикрепилось. Твоё сообщение и уже прикреплённое изображение на месте. Выбери другое изображение или нажми «Прикрепить изображение», чтобы попробовать то же ещё раз.",
   "attach_unsupported": "«{name}» не удалось прикрепить как изображение в этом браузере. Выбери вместо него изображение PNG, JPEG, WebP или GIF. Твоё сообщение и уже прикреплённое изображение на месте.",
-  "attach_will_send": "Отправится: {size}, JPEG, {dims}",
+  "attach_will_send": "Твоё изображение отправится как JPEG, {size}, {dims}.",
   "attach_too_large": "«{name}» слишком большое для прикрепления. Можно прикреплять изображения до {limit}. Выбери изображение поменьше. Твоё сообщение и уже прикреплённое изображение на месте.",
   "attach_original": "Оригинал: {size}, {type}",
   "attach_sent_as": "Будет отправлено как JPEG. Если изображение большое, оно сначала будет уменьшено. Если изображение анимированное, отправится только его первый кадр.",
@@ -4099,7 +4125,9 @@
   "mic_stop_recording": "Остановить запись",
   "mic_paused_note": "На паузе. Твои слова на этот момент в поле ввода и останутся там. Нажми «Продолжить запись», чтобы говорить дальше, или «Остановить запись», чтобы закончить.",
   "attach_sent_as_deterministic": "Будет отправлено как JPEG, с самой длинной стороной не более 1024 пикселей. Если изображение анимированное, отправится только его первый кадр.",
-  "attach_hint_full": "Прикрепи одно изображение: PNG, JPEG, WebP или GIF. Лимит {limit} относится к исходному файлу, до его обработки. Оно будет отправлено как JPEG с самой длинной стороной не более 1024 пикселей, а анимированное изображение будет отправлено только как его первый кадр."
+  "attach_hint_full": "Прикрепи одно изображение: PNG, JPEG, WebP или GIF. Лимит {limit} относится к исходному файлу, до его обработки. Оно будет отправлено как JPEG с самой длинной стороной не более 1024 пикселей, а анимированное изображение будет отправлено только как его первый кадр.",
+  "attach_replaced": "«{name}» теперь прикреплено вместо прежнего. Ранее прикреплённое изображение заменено, а твоё сообщение на месте.",
+  "mic_finishing": "Завершение… Твои последние слова ещё дописываются в поле ввода. Пока не отправляй и не записывай снова."
  },
  "th": {
   "boot_loading": "กำลังเริ่ม Nara อยู่ค่ะ…",
@@ -4379,7 +4407,7 @@
   "chat_placeholder_example": "ตัวอย่าง: \"เล่าเรื่องน่าสนใจสั้นๆ เกี่ยวกับดวงจันทร์ให้ฟังหน่อย\"",
   "attach_error": "อ่านรูปภาพ \"{name}\" ไม่ได้ค่ะ จึงไม่ได้แนบไป ข้อความของคุณและรูปภาพที่แนบไว้แล้วยังอยู่ที่นี่ค่ะ เลือกรูปภาพอื่น หรือแตะ \"แนบรูปภาพ\" เพื่อลองรูปเดิมอีกครั้งค่ะ",
   "attach_unsupported": "แนบ \"{name}\" เป็นรูปภาพในเบราว์เซอร์นี้ไม่ได้ค่ะ เลือกรูปภาพ PNG, JPEG, WebP หรือ GIF แทนค่ะ ข้อความของคุณและรูปภาพที่แนบไว้แล้วยังอยู่ที่นี่ค่ะ",
-  "attach_will_send": "ที่จะส่ง: {size}, JPEG, {dims}",
+  "attach_will_send": "รูปภาพของคุณจะส่งเป็น JPEG, {size}, {dims} ค่ะ",
   "attach_too_large": "\"{name}\" ใหญ่เกินไปที่จะแนบค่ะ แนบรูปภาพได้สูงสุด {limit} ค่ะ เลือกรูปภาพที่เล็กกว่านี้ค่ะ ข้อความของคุณและรูปภาพที่แนบไว้แล้วยังอยู่ที่นี่ค่ะ",
   "attach_original": "ต้นฉบับ: {size}, {type}",
   "attach_sent_as": "จะส่งเป็น JPEG ค่ะ หากรูปภาพมีขนาดใหญ่ จะย่อให้เล็กลงก่อนค่ะ หากรูปภาพเป็นภาพเคลื่อนไหว จะส่งเฉพาะเฟรมแรกเท่านั้นค่ะ",
@@ -4392,7 +4420,9 @@
   "mic_stop_recording": "หยุดการบันทึก",
   "mic_paused_note": "หยุดชั่วคราว คำของคุณจนถึงตอนนี้อยู่ในกล่องและจะอยู่ที่นั่น แตะบันทึกต่อเพื่อพูดต่อ หรือแตะหยุดการบันทึกเพื่อจบ",
   "attach_sent_as_deterministic": "จะส่งเป็น JPEG ค่ะ โดยด้านที่ยาวที่สุดไม่เกิน 1024 พิกเซลค่ะ หากรูปภาพเป็นภาพเคลื่อนไหว จะส่งเฉพาะเฟรมแรกเท่านั้นค่ะ",
-  "attach_hint_full": "แนบรูปภาพ 1 รูป: PNG, JPEG, WebP หรือ GIF ค่ะ ขีดจำกัด {limit} ใช้กับไฟล์ต้นฉบับ ก่อนที่ไฟล์จะถูกประมวลผลค่ะ รูปจะถูกส่งเป็น JPEG โดยด้านที่ยาวที่สุดไม่เกิน 1024 พิกเซล และรูปภาพเคลื่อนไหวจะถูกส่งเป็นเฟรมแรกเท่านั้นค่ะ"
+  "attach_hint_full": "แนบรูปภาพ 1 รูป: PNG, JPEG, WebP หรือ GIF ค่ะ ขีดจำกัด {limit} ใช้กับไฟล์ต้นฉบับ ก่อนที่ไฟล์จะถูกประมวลผลค่ะ รูปจะถูกส่งเป็น JPEG โดยด้านที่ยาวที่สุดไม่เกิน 1024 พิกเซล และรูปภาพเคลื่อนไหวจะถูกส่งเป็นเฟรมแรกเท่านั้นค่ะ",
+  "attach_replaced": "\"{name}\" แนบแทนที่แล้วค่ะ รูปภาพที่แนบไว้ก่อนหน้านี้ถูกแทนที่แล้ว และข้อความของคุณยังอยู่ที่นี่ค่ะ",
+  "mic_finishing": "กำลังจบ… คำสุดท้ายของคุณกำลังถูกเขียนลงในกล่องอยู่ค่ะ อย่าเพิ่งส่งหรือบันทึกอีกครั้งค่ะ"
  },
  "tr": {
   "boot_loading": "Nara başlatılıyor…",
@@ -4672,7 +4702,7 @@
   "chat_placeholder_example": "Örnek: \"Bana Ay hakkında kısa ve ilginç bir bilgi anlat\"",
   "attach_error": "\"{name}\" resmi okunamadığı için eklenmedi. Mesajın ve zaten ekli olan resim hâlâ burada. Başka bir resim seç ya da aynı resmi tekrar denemek için \"Resim ekle\" düğmesine dokun.",
   "attach_unsupported": "\"{name}\" bu tarayıcıda resim olarak eklenemedi. Bunun yerine PNG, JPEG, WebP veya GIF resmi seç. Mesajın ve zaten ekli olan resim hâlâ burada.",
-  "attach_will_send": "Gönderilecek: {size}, JPEG, {dims}",
+  "attach_will_send": "Resmin JPEG olarak gönderilecek, {size}, {dims}.",
   "attach_too_large": "\"{name}\" eklemek için çok büyük. {limit} büyüklüğüne kadar resimler eklenebilir. Daha küçük bir resim seç. Mesajın ve zaten ekli olan resim hâlâ burada.",
   "attach_original": "Orijinal: {size}, {type}",
   "attach_sent_as": "JPEG olarak gönderilecek. Resim büyükse önce küçültülür. Resim animasyonluysa yalnızca ilk karesi gönderilir.",
@@ -4685,7 +4715,9 @@
   "mic_stop_recording": "Kaydı durdur",
   "mic_paused_note": "Duraklatıldı. Şu ana kadarki sözlerin kutuda ve orada kalacak. Konuşmaya devam etmek için Kayda devam et ögesine, bitirmek için Kaydı durdur ögesine dokun.",
   "attach_sent_as_deterministic": "JPEG olarak gönderilecek; en uzun kenarı en fazla 1024 piksel olur. Resim animasyonluysa yalnızca ilk karesi gönderilir.",
-  "attach_hint_full": "Bir resim ekle: PNG, JPEG, WebP veya GIF. {limit} sınırı, işlenmeden önce özgün dosya için geçerlidir. JPEG olarak gönderilir; en uzun kenarı en fazla 1024 piksel olur ve animasyonlu resim yalnızca ilk karesi olarak gönderilir."
+  "attach_hint_full": "Bir resim ekle: PNG, JPEG, WebP veya GIF. {limit} sınırı, işlenmeden önce özgün dosya için geçerlidir. JPEG olarak gönderilir; en uzun kenarı en fazla 1024 piksel olur ve animasyonlu resim yalnızca ilk karesi olarak gönderilir.",
+  "attach_replaced": "\"{name}\" şimdi onun yerine ekli. Önce ekli olan resim değiştirildi ve mesajın hâlâ burada.",
+  "mic_finishing": "Bitiriliyor… Son sözlerin hâlâ kutuya yazılıyor. Henüz tekrar gönderme veya kaydetme."
  },
  "uk": {
   "boot_loading": "Запуск Nara…",
@@ -4965,7 +4997,7 @@
   "chat_placeholder_example": "Приклад: «Розкажи мені короткий цікавий факт про Місяць»",
   "attach_error": "Зображення «{name}» не вдалося прочитати, тому воно не прикріпилося. Твоє повідомлення і вже прикріплене зображення на місці. Вибери інше зображення або натисни «Прикріпити зображення», щоб спробувати те саме ще раз.",
   "attach_unsupported": "«{name}» не вдалося прикріпити як зображення в цьому браузері. Вибери замість нього зображення PNG, JPEG, WebP або GIF. Твоє повідомлення і вже прикріплене зображення на місці.",
-  "attach_will_send": "Надішлеться: {size}, JPEG, {dims}",
+  "attach_will_send": "Твоє зображення надішлеться як JPEG, {size}, {dims}.",
   "attach_too_large": "«{name}» занадто велике для прикріплення. Можна прикріплювати зображення до {limit}. Вибери менше зображення. Твоє повідомлення і вже прикріплене зображення на місці.",
   "attach_original": "Оригінал: {size}, {type}",
   "attach_sent_as": "Буде надіслано як JPEG. Якщо зображення велике, воно спочатку буде зменшене. Якщо зображення анімоване, надішлеться лише його перший кадр.",
@@ -4978,7 +5010,9 @@
   "mic_stop_recording": "Зупинити запис",
   "mic_paused_note": "На паузі. Твої слова на цей момент у полі введення і залишаться там. Натисни «Продовжити запис», щоб говорити далі, або «Зупинити запис», щоб завершити.",
   "attach_sent_as_deterministic": "Буде надіслано як JPEG, з найдовшою стороною не більше 1024 пікселів. Якщо зображення анімоване, надішлеться лише його перший кадр.",
-  "attach_hint_full": "Прикріпи одне зображення: PNG, JPEG, WebP або GIF. Ліміт {limit} стосується вихідного файлу, до його обробки. Воно буде надіслано як JPEG з найдовшою стороною не більше 1024 пікселів, а анімоване зображення буде надіслано лише як його перший кадр."
+  "attach_hint_full": "Прикріпи одне зображення: PNG, JPEG, WebP або GIF. Ліміт {limit} стосується вихідного файлу, до його обробки. Воно буде надіслано як JPEG з найдовшою стороною не більше 1024 пікселів, а анімоване зображення буде надіслано лише як його перший кадр.",
+  "attach_replaced": "«{name}» тепер прикріплене замість попереднього. Раніше прикріплене зображення замінено, а твоє повідомлення на місці.",
+  "mic_finishing": "Завершення… Твої останні слова ще дописуються в поле введення. Поки не надсилай і не записуй знову."
  },
  "vi": {
   "boot_loading": "Đang khởi động Nara…",
@@ -5258,7 +5292,7 @@
   "chat_placeholder_example": "Ví dụ: \"Kể cho tôi một sự thật ngắn thú vị về Mặt Trăng\"",
   "attach_error": "Không đọc được hình ảnh \"{name}\" nên hình chưa được đính kèm. Tin nhắn của bạn và hình ảnh đã đính kèm vẫn còn ở đây. Chọn một hình ảnh khác, hoặc chạm vào \"Đính kèm hình ảnh\" để thử lại cùng hình đó.",
   "attach_unsupported": "Không đính kèm được \"{name}\" dưới dạng hình ảnh trong trình duyệt này. Hãy chọn hình ảnh PNG, JPEG, WebP hoặc GIF thay thế. Tin nhắn của bạn và hình ảnh đã đính kèm vẫn còn ở đây.",
-  "attach_will_send": "Sẽ gửi: {size}, JPEG, {dims}",
+  "attach_will_send": "Hình ảnh của bạn sẽ được gửi dưới dạng JPEG, {size}, {dims}.",
   "attach_too_large": "\"{name}\" quá lớn để đính kèm. Có thể đính kèm hình ảnh tối đa {limit}. Hãy chọn một hình ảnh nhỏ hơn. Tin nhắn của bạn và hình ảnh đã đính kèm vẫn còn ở đây.",
   "attach_original": "Bản gốc: {size}, {type}",
   "attach_sent_as": "Sẽ được gửi dưới dạng JPEG. Nếu hình ảnh lớn, nó sẽ được thu nhỏ trước. Nếu hình ảnh là ảnh động, chỉ khung hình đầu tiên của nó sẽ được gửi.",
@@ -5271,7 +5305,9 @@
   "mic_stop_recording": "Dừng ghi âm",
   "mic_paused_note": "Đã tạm dừng. Lời của bạn đến nay đang ở trong ô và sẽ ở nguyên đó. Chạm vào Ghi âm tiếp để nói tiếp, hoặc Dừng ghi âm để kết thúc.",
   "attach_sent_as_deterministic": "Sẽ được gửi dưới dạng JPEG, với cạnh dài nhất tối đa 1024 pixel. Nếu hình ảnh là ảnh động, chỉ khung hình đầu tiên của nó sẽ được gửi.",
-  "attach_hint_full": "Đính kèm một hình ảnh: PNG, JPEG, WebP hoặc GIF. Giới hạn {limit} áp dụng cho tệp gốc, trước khi tệp được xử lý. Hình ảnh sẽ được gửi dưới dạng JPEG với cạnh dài nhất tối đa 1024 pixel, và ảnh động sẽ chỉ được gửi dưới dạng khung hình đầu tiên của nó."
+  "attach_hint_full": "Đính kèm một hình ảnh: PNG, JPEG, WebP hoặc GIF. Giới hạn {limit} áp dụng cho tệp gốc, trước khi tệp được xử lý. Hình ảnh sẽ được gửi dưới dạng JPEG với cạnh dài nhất tối đa 1024 pixel, và ảnh động sẽ chỉ được gửi dưới dạng khung hình đầu tiên của nó.",
+  "attach_replaced": "\"{name}\" hiện đã được đính kèm thay thế. Hình ảnh đính kèm trước đó đã được thay thế và tin nhắn của bạn vẫn còn ở đây.",
+  "mic_finishing": "Đang kết thúc… Lời cuối của bạn vẫn đang được viết vào ô. Đừng gửi hay ghi âm lại ngay lúc này."
  },
  "zh": {
   "boot_loading": "正在启动 Nara…",
@@ -5551,7 +5587,7 @@
   "chat_placeholder_example": "例：“告诉我一个关于月亮的简短有趣知识”",
   "attach_error": "图片“{name}”无法读取，因此没有添加。你的消息和已经添加的图片都还在。请选择另一张图片，或点“添加图片”再试一次同一张图片。",
   "attach_unsupported": "“{name}”无法在此浏览器中作为图片添加。请选择PNG、JPEG、WebP或GIF图片。你的消息和已经添加的图片都还在。",
-  "attach_will_send": "将发送：{size}，JPEG，{dims}",
+  "attach_will_send": "你的图片将以JPEG发送：{size}，{dims}。",
   "attach_too_large": "“{name}”太大，无法添加。可以添加不超过{limit}的图片。请选择一张更小的图片。你的消息和已经添加的图片都还在。",
   "attach_original": "原图：{size}，{type}",
   "attach_sent_as": "将作为JPEG发送。如果图片较大，会先缩小。如果图片是动图，只会发送它的第一帧。",
@@ -5564,6 +5600,8 @@
   "mic_stop_recording": "停止录音",
   "mic_paused_note": "已暂停。你到目前为止的话在输入框里，会保留在那里。点继续录音接着说，或点停止录音结束。",
   "attach_sent_as_deterministic": "将作为JPEG发送，最长边最大为1024像素。如果图片是动图，只会发送它的第一帧。",
-  "attach_hint_full": "附上一张图片：PNG、JPEG、WebP或GIF。{limit}上限适用于处理前的原始文件。它将作为JPEG发送，最长边最大为1024像素，动图只会作为它的第一帧发送。"
+  "attach_hint_full": "附上一张图片：PNG、JPEG、WebP或GIF。{limit}上限适用于处理前的原始文件。它将作为JPEG发送，最长边最大为1024像素，动图只会作为它的第一帧发送。",
+  "attach_replaced": "“{name}”现在已改为添加这一张。之前添加的图片已被替换，你的消息还在。",
+  "mic_finishing": "正在结束…你最后的话还在写入输入框。先不要发送，也不要重新录音。"
  }
 }
