@@ -148,6 +148,11 @@
   .msg.me.failed .notsent::before{content:"!"; flex:none; display:inline-flex; align-items:center; justify-content:center; width:18px; height:18px; border-radius:50%; background:var(--err); color:#fff; font-size:12px; font-weight:800}
   .msg .notsent{display:block; margin-top:4px; font-size:13px; line-height:1.4; font-weight:700; color:var(--err)}
   .msg.me.failed .chatretry{display:block; margin-top:8px}
+  /* The retry button inside a failed bubble is the one element its visitor must find and tap, but it inherited the plain var(--err) text and border on a transparent background over the failed fill, the same combination this file already measured below the 4.5 to 1 floor for the not-sent label and lifted to #f2a090. The button now meets the standard its own label set: text and border in #f2a090, bold, a 2px border matching the bubble own failure border (the shared retry pill is border-box with a 48px floor, so the thicker border does not grow it), and a dark translucent backing that lifts the contrast further. Its display returns to the pill inline-flex centering the shared class defines everywhere else, instead of a full width block stretch, and the shared 10px side margin is zeroed so the pill aligns with the label row above it. This rule only paints the in-bubble button; the same action in the note under the list sits on the page surface, where the plain error colour already passes. */
+  .msg.me.failed .chatretry{display:inline-flex; margin-top:8px; margin-left:0; margin-inline-start:0; color:#f2a090; border:2px solid #f2a090; font-weight:700; background:rgba(11,14,19,.35)}
+  /* Stopped waiting is not a failed send: chatFailNote adds the failed class for the stopped state too, but no not-sent tag (the message did go through, and its own copy says Nara may still finish the reply, it just will not appear here), so the red fill, solid error border, and red halo above claim a certainty the state does not have and make a stopped bubble indistinguishable from a real failure in a scan down the list. Delivery-state systems give every state its own visibly different mark (sending gets a clock, failure gets the error treatment, never the same paint for both). The stopped bubble is selected exactly, a failed bubble carrying no not-sent tag, and repainted as outcome unknown: the gold fill drops to .10, deliberately below the normal own-message .16 so the stopped bubble never shares the exact success paint at scanning distance, the border becomes a 2px dashed gold (dashed reads as provisional where the solid error border reads as final, and the padding compensation from the failed rule already fits the same 2px width), the red halo is replaced by a soft gold one, and a gold question disc in the same 18px disc language as the error disc sits under the text, so the state reads by shape and symbol, not by red alone. No wording is added here: the stopped note under the list already carries the explanation in the visitor language. */
+  .msg.me.failed:not(:has(.notsent)){background:rgba(201,164,92,.10); border:2px dashed var(--accent2); box-shadow:0 0 0 3px rgba(227,201,138,.18)}
+  .msg.me.failed:not(:has(.notsent))::after{content:"?"; display:flex; align-items:center; justify-content:center; width:18px; height:18px; margin-top:6px; border-radius:50%; background:var(--accent2); color:var(--accent-ink); font-size:12px; font-weight:800}
   .chatempty{display:flex; flex-direction:column; gap:10px; align-items:stretch}
   .chatempty[hidden]{display:none}
   #chatlist[hidden]{display:none}
@@ -1048,7 +1053,7 @@ const FALLBACK_EN = {
   library_error_detail:"Your creations are safe. Try loading your library again.",
   profile_error:"Your profile could not be loaded. Try again in a moment.",
   viewer_untitled:"Untitled creation",
-  a11y_back:"Back", back_to:"Back to {screen}", go_to_place:"Go to {place}", a11y_remove_attachment:"Remove attached image", a11y_attach_image:"Attach image",
+  a11y_back:"Back", back_to:"Back to {screen}", go_to_place:"Go to {place}", chat_ask_again_new:"Send new message", slots_check_balance:"Check coin balance", arena_check_result:"Check arena result", a11y_remove_attachment:"Remove attached image", a11y_attach_image:"Attach image",
   a11y_voice_start:"Start voice input", a11y_voice_stop:"Stop voice input", tablist_label:"Main navigation",
   retry_load_library:"Load library again", library_create_first:"Create your first work", library_new_badge:"New", library_new_count:"New creations: {n}",
   create_first_image:"Create an image", create_first_audio:"Create audio", create_first_model3d:"Create a 3D model",
@@ -1255,6 +1260,66 @@ function stoppedGoNote(id, text, target, placeKey){
   n.appendChild(document.createTextNode(" "));
   n.appendChild(btn);
 }
+/* A stopped wait whose verification place is THIS panel (slots
+   balance, arena result) must not send the visitor elsewhere or
+   leave them with words only: the check runs in place and
+   reconciles the authoritative display before any new bet or
+   entry (a timed-out write may have succeeded, so reconcile
+   state before blindly retrying it). The button label names the
+   exact thing being checked, from its own strings key. */
+function stoppedCheckNote(id, text, labelKey, onCheck, onChecked){
+  const n = document.getElementById(id);
+  if(!n) return;
+  n.className = "note withretry";
+  n.textContent = "";
+  const span = document.createElement("span");
+  span.textContent = text || "";
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "retrybtn";
+  btn.textContent = tx(labelKey);
+  btn.addEventListener("click", async () => {
+    if(btn.disabled) return;
+    btn.disabled = true;
+    btn.setAttribute("aria-busy", "true");
+    /* A failed check is its own state, not a silent success: the
+       note turns err, the stopped text stays, and the button
+       returns for another check. Only a successful check runs
+       onChecked (which is what re-enables the gated action). */
+    let ok = true;
+    try{ await onCheck(); }catch(e){ ok = false; }
+    btn.removeAttribute("aria-busy");
+    if(!ok){ n.className = "note err withretry"; if(btn.isConnected) btn.disabled = false; return; }
+    n.className = "note withretry";
+    if(onChecked) onChecked();
+    if(btn.isConnected) btn.disabled = false;
+  });
+  n.appendChild(span);
+  n.appendChild(document.createTextNode(" "));
+  n.appendChild(btn);
+}
+async function checkCasinoBalanceInPlace(){
+  const c = await runJob("casino", {});
+  if(!c) return;
+  window._caStats = c;
+  profileCache = null;
+  try{ setBoldValue(document.getElementById("cacoins"), "me_coins_value", fmtNum(c.coins)); }catch(e){}
+  try{
+    const statsEl = document.getElementById("castats");
+    statsEl.className = "note";
+    statsEl.textContent = tx("casino_stats").replace("{w}", fmtNum(c.wins)).replace("{l}", fmtNum(c.losses)).replace("{b}", fmtNum(c.biggest_win));
+  }catch(e){}
+}
+let arenaRenderForceNote = false;
+async function checkArenaResultInPlace(){
+  const c = await runJob("casino", {});
+  if(c){
+    window._caStats = c;
+    try{ setBoldValue(document.getElementById("cacoins"), "me_coins_value", fmtNum(c.coins)); }catch(e){}
+    arenaRenderForceNote = true;
+    try{ renderArena(c.arena); }finally{ arenaRenderForceNote = false; }
+  }
+}
 function sleep(ms){ return new Promise(res => setTimeout(res, ms)); }
 
 /* ---------- tabs ---------- */
@@ -1405,10 +1470,18 @@ async function fetchTimeout(url, opts, ms){
   try{ return await fetch(url, Object.assign({}, opts, {signal: ctl.signal})); }
   finally{ clearTimeout(t); }
 }
+const READONLY_JOB_KINDS = {profile: 1, library: 1, casino: 1, arena: 1, setlang: 1};
 async function runJob(kind, payload, keepGoing, onStuck){
   if(sessionDead) throw sessionErr();
   let resp = null;
-  for(let attempt = 0; attempt < 5; attempt++){
+  /* Ambiguous submission responses (network loss, 502, 503) are
+     only re-POSTed for read-only kinds: a write whose response was
+     lost may already have been processed, and re-POSTing it would
+     duplicate a chat send, a bet, an entry, a claim, or a creation.
+     Write kinds surface the unknown state to their caller instead,
+     whose copy already tells the visitor to reconcile first. */
+  const maxAttempts = READONLY_JOB_KINDS[kind] ? 5 : 1;
+  for(let attempt = 0; attempt < maxAttempts; attempt++){
     while(document.hidden) await sleep(500);
     try{
       resp = await fetchTimeout(API_BASE + "/api/job", {
@@ -1428,8 +1501,16 @@ async function runJob(kind, payload, keepGoing, onStuck){
   const jobId = started.job_id;
   if(!jobId) throw new Error("no job id");
   savePendingJob(jobId, kind, payload);
+  let keepRecord = false;
   try{ return await pollJob(jobId, keepGoing, onStuck); }
-  finally{ clearPendingJob(jobId); }
+  catch(e){
+    /* Stopped and timed-out waits are not settled: the job may
+       still finish server-side, so its record stays for the next
+       reload to reattach, exactly as the stopped copy promises. */
+    if(e && (e.message === "superseded" || e.code === "timeout")) keepRecord = true;
+    throw e;
+  }
+  finally{ if(!keepRecord) clearPendingJob(jobId); }
 }
 
 /* A submitted job lives only in this page's memory, so a frozen or
@@ -1580,6 +1661,8 @@ async function recoverPendingJob(){
           const dest = (rec.kind === "claim" && wait.noteId !== "claimnote") ? ["me", "hub_library"]
             : (rec.kind === "view" || rec.kind === "image" || rec.kind === "audio" || rec.kind === "model3d") ? ["me", "hub_library"] : null;
           if(dest && wait.stopped) stoppedGoNote(wait.noteId, wait.stopped, dest[0], dest[1]);
+          else if(rec.kind === "slots" && wait.stopped) stoppedCheckNote(wait.noteId, wait.stopped, "slots_check_balance", checkCasinoBalanceInPlace);
+          else if(rec.kind === "arena_join" && wait.stopped) stoppedCheckNote(wait.noteId, wait.stopped, "arena_check_result", checkArenaResultInPlace);
           else setNote(wait.noteId, "", wait.stopped || "");
           if(rec.kind === "claim") setNote("claimnote", "", wait.stopped || "");
         }
@@ -2128,10 +2211,12 @@ async function deliverChat(payload, bubble, failures){
   if(think) think.setAttribute("aria-hidden", "true");
   document.getElementById("panel-chat").setAttribute("aria-busy", "true");
   let stop = armWaitStop("chatstatus", tx("chat_thinking"));
+  let stuckStopped = false;
   try{
     const data = await runJob("chat", payload, () => !stop.stopped, async () => {
       const keep = await stuckNote("chatstatus", tx("job_timeout"), tx("chat_cancel"), tx("retry_wait_chat"), "", tx("chat_thinking"));
       if(keep) stop = armWaitStop("chatstatus", tx("chat_thinking"));
+      else stuckStopped = true;
       return keep;
     });
     think.remove();
@@ -2149,7 +2234,7 @@ async function deliverChat(payload, bubble, failures){
     else chatFailNote(payload, bubble, failures + 1);
   }catch(e){
     think.remove();
-    if(stop.stopped) chatFailNote(payload, bubble, failures, true);
+    if(stop.stopped || stuckStopped) chatFailNote(payload, bubble, failures, true);
     else if(isSessionErr(e)) chatFailNote(payload, bubble, failures + 1, false, true);
     else chatFailNote(payload, bubble, failures + 1);
   }
@@ -2171,11 +2256,14 @@ function chatRetryState(payload, bubble, failures){
   }
   return {payload, failures};
 }
-function makeChatRetryBtn(state, bubble, extraClass){
+function makeChatRetryBtn(state, bubble, extraClass, labelKey){
   const btn = document.createElement("button");
   btn.type = "button";
   btn.className = "retrybtn" + (extraClass ? " " + extraClass : "");
-  btn.textContent = tx("retry_send");
+  /* After a stopped wait this resend is a NEW message, not a
+     continuation of the old wait, so its label must say so
+     (chat_ask_again_new); only a plain failure keeps retry_send. */
+  btn.textContent = tx(labelKey || "retry_send");
   btn.addEventListener("click", async () => {
     if(chatBusy) return;
     chatLock(true);
@@ -2220,7 +2308,7 @@ function chatFailNote(payload, bubble, failures, stopped, session){
     n.appendChild(span);
     return;
   }
-  const btn = makeChatRetryBtn(chatRetryState(payload, bubble, failures), bubble, "");
+  const btn = makeChatRetryBtn(chatRetryState(payload, bubble, failures), bubble, "", stopped ? "chat_ask_again_new" : "");
   n.appendChild(span);
   n.appendChild(document.createTextNode(" "));
   n.appendChild(btn);
@@ -3540,7 +3628,12 @@ function renderArena(a){
   const jb = document.getElementById("joinbtn");
   jb.disabled = !!a.joined || joinInFlight;
   const note = document.getElementById("arenanote");
-  if(a.joined){
+  /* The 4 second poll must not silently overwrite a stopped or
+     stuck note that carries an action button: that note belongs
+     to the visitor's unresolved wait, not to the poll. The
+     in-place arena check sets arenaRenderForceNote so its own
+     render can still confirm the result. */
+  if(a.joined && !(note.querySelector && note.querySelector("button") && !arenaRenderForceNote)){
     const mine = a.players.find(p => p.you);
     if(mine) note.textContent = tx("arena_joined")
       .replace("{pick}", fmtNum(mine.pick)).replace("{stake}", fmtNum(mine.stake));
@@ -3669,6 +3762,7 @@ async function doSpin(){
   }, 90);
   const spinWorking = tx("casino_spinning") + " " + tx("casino_bet_option", {n: fmtNum(slotBet)});
   let spinStoppedWaiting = false;
+  let spinCheckPending = false;
   const spinOpts = {waitKey: "slots_wait_note", resumed: tx("working_resumed_slots", {stake: fmtNum(slotBet)})};
   let spinStop = armWaitStop("slotsnote", spinWorking, spinOpts);
   try{
@@ -3715,7 +3809,15 @@ async function doSpin(){
     delete activeWaitNotes["slotsnote"];
     note.className = "note";
     if(spinStop.stopped || spinStoppedWaiting){
-      note.textContent = tx("slots_stopped");
+      /* Spin and the bet chips stay locked until the in-place
+         balance check succeeds: the stopped spin may still settle,
+         and acting again before reconciling could bet twice. */
+      spinCheckPending = true;
+      stoppedCheckNote("slotsnote", tx("slots_stopped"), "slots_check_balance", checkCasinoBalanceInPlace, () => {
+        spinCheckPending = false;
+        btn.disabled = false;
+        for(const el of document.querySelectorAll("#slotbets .chipbtn")) el.disabled = false;
+      });
     }else{
       sfx("err");
       spinSession = isSessionErr(e);
@@ -3725,10 +3827,12 @@ async function doSpin(){
   }
   document.getElementById("slotmachine").removeAttribute("aria-busy");
   btn.removeAttribute("aria-busy");
-  for(const el of document.querySelectorAll("#slotbets .chipbtn")) el.disabled = false;
+  for(const el of document.querySelectorAll("#slotbets .chipbtn")) el.disabled = spinCheckPending;
   /* A session error leaves Spin disabled: the next tap would fail
-     the same way, and the note already says to reopen the Activity. */
-  btn.disabled = spinSession;
+     the same way, and the note already says to reopen the Activity.
+     A stopped wait awaiting its balance check keeps it disabled
+     too, until that check succeeds. */
+  btn.disabled = spinSession || spinCheckPending;
 }
 async function doJoin(){
   const btn = document.getElementById("joinbtn");
@@ -3764,10 +3868,17 @@ async function doJoin(){
     delete activeWaitNotes["arenanote"];
     note.className = "note";
     joinInFlight = false;
-    for(const el of document.querySelectorAll("#pickrow .pickbtn, #arenastakes .chipbtn")) el.disabled = false;
-    if(joinStop.stopped || joinStoppedWaiting){
-      note.textContent = tx("arena_stopped");
-      btn.disabled = false;
+    const joinStopped = !!(joinStop.stopped || joinStoppedWaiting);
+    /* In the stopped state the pick and stake controls stay locked
+       too, until the in-place arena check succeeds: the entry may
+       still go through, and acting again first could stake twice. */
+    for(const el of document.querySelectorAll("#pickrow .pickbtn, #arenastakes .chipbtn")) el.disabled = joinStopped;
+    if(joinStopped){
+      btn.disabled = true;
+      stoppedCheckNote("arenanote", tx("arena_stopped"), "arena_check_result", checkArenaResultInPlace, () => {
+        btn.disabled = false;
+        for(const el of document.querySelectorAll("#pickrow .pickbtn, #arenastakes .chipbtn")) el.disabled = false;
+      });
     }else{
       note.textContent = isSessionErr(e) ? tx("session_error") :
         ((e && e.message === "funds") ? tx("casino_funds") : tx("arena_join_error_unknown"));
