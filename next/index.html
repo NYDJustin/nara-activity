@@ -33,7 +33,7 @@
   }
   *{box-sizing:border-box}
   html,body{margin:0;padding:0}
-  html{background:#0b0e13}
+  html{background:#0b0e13; -webkit-text-size-adjust:100%; text-size-adjust:100%; -webkit-tap-highlight-color:transparent}
   select, input, textarea, audio{color-scheme:dark}
   body{
     background:radial-gradient(900px 480px at 50% -10%, rgba(201,164,92,.07) 0%, rgba(11,14,19,0) 55%) fixed, var(--bg);
@@ -167,7 +167,7 @@
   .viewer canvas{display:block}
   .hint{color:var(--muted); font-size:13.5px; text-align:center; margin-top:8px}
   .createlabel{display:block; font-weight:700; font-size:15px; margin:0 0 8px; text-align:start}
-  a.dllink{display:inline-block; margin-top:10px; color:var(--accent2); font-weight:600; font-size:15px}
+  a.dllink{display:inline-block; margin-top:10px; color:var(--accent2); font-weight:600; font-size:15px; transition:color .15s ease, background-color .15s ease}
   .mehead{display:flex; gap:14px; align-items:center}
   .mehead img{width:64px; height:64px; border-radius:50%; border:2px solid var(--accent); background:var(--surface-alt)}
   #mename{font-size:19px; font-weight:700}
@@ -216,7 +216,7 @@
   .claimcard .ct{font-family:var(--font-disp); font-weight:600; letter-spacing:.06em; text-transform:uppercase; font-size:16px}
   .langrow{display:flex; align-items:center; gap:10px; margin-top:16px}
   .langrow label{color:var(--muted); font-size:14.5px}
-  select.langsel{flex:1; min-height:48px; box-sizing:border-box; background:var(--surface-alt); color:var(--text); border:1px solid var(--border); border-radius:10px; padding:9px 10px; font:inherit; font-size:14.5px}
+  select.langsel{flex:1; min-height:48px; box-sizing:border-box; background:var(--surface-alt); color:var(--text); border:1px solid var(--border); border-radius:10px; padding:9px 10px; font:inherit; font-size:14.5px; transition:border-color .15s ease, background-color .15s ease}
   .panel{animation:panelIn .28s ease both}
   @keyframes panelIn{from{opacity:0; transform:translateY(6px)}to{opacity:1; transform:none}}
   .modecard{transition:transform .15s ease, box-shadow .15s ease}
@@ -236,15 +236,24 @@
   .modecard:not(.soon):active{transform:scale(.985); box-shadow:inset 0 0 0 2px var(--accent2), inset 0 0 0 999px rgba(227,201,138,.14)}
   .modecard.soon:active{transform:none}
   button.hibtn, button.primary{transition:filter .15s ease, transform .1s ease}
-  .kindbtn, .chipbtn, .pickbtn, .toolbtn, .backbtn, .retrybtn, .libtile, ul.lib li{transition:background .15s ease, border-color .15s ease, color .15s ease, transform .1s ease, box-shadow .15s ease}
+  .kindbtn, .chipbtn, .pickbtn, .toolbtn, .backbtn, .retrybtn, .libtile, .starterbtn, ul.lib li{transition:background .15s ease, border-color .15s ease, color .15s ease, transform .1s ease, box-shadow .15s ease}
   button.hibtn:not(:disabled):active, button.primary:not(:disabled):active{filter:brightness(.92); transform:scale(.985)}
   .kindbtn:not(:disabled):active, .chipbtn:not(:disabled):active, .pickbtn:not(:disabled):active, .toolbtn:not(:disabled):active, .backbtn:not(:disabled):active, .libtile:not(:disabled):active{transform:scale(.97)}
   .kindbtn:not(:disabled):active, .chipbtn:not(:disabled):active, .pickbtn:not(:disabled):active{background:rgba(201,164,92,.28)}
   .tabbtn:not(:disabled):active{background:rgba(201,164,92,.16); color:var(--accent2)}
   .switch:active i{transform:scale(.88)}
+  .toolbtn:not(:disabled):active, .backbtn:not(:disabled):active{background:rgba(201,164,92,.28); color:#fff}
+  .libtile:not(:disabled):active{box-shadow:inset 0 0 0 2px var(--accent2), inset 0 0 0 999px rgba(227,201,138,.14)}
+  .starterbtn:not(:disabled):active{transform:scale(.97); background:rgba(201,164,92,.28)}
+  .starterbtn:not(:disabled):active::after{filter:brightness(1.12)}
+  #attachx:not(:disabled):active{transform:scale(.92); filter:brightness(.92)}
+  a.dllink:active{color:#fff; background:rgba(201,164,92,.22); text-decoration:underline}
+  select.langsel:active{border-color:var(--accent2); background:rgba(201,164,92,.14)}
+  .switch:active{background:#2c3444}
+  .switch.on:active{background:#b28e46}
   .chipbtn:disabled, .pickbtn:disabled, .kindbtn:disabled, .toolbtn:disabled, .backbtn:disabled, .libtile:disabled{opacity:.55; cursor:default}
   .retrybtn:not(:disabled):active{transform:scale(.97); background:rgba(224,108,91,.16)}
-  ul.lib li:active{transform:scale(.99); border-color:rgba(201,164,92,.55)}
+  ul.lib li:active{transform:scale(.99); border-color:rgba(201,164,92,.55); background:rgba(201,164,92,.14)}
   .playerchip{position:absolute; top:calc(14px + var(--sai-top)); inset-inline-end:max(14px, var(--sai-right)); z-index:2; display:flex; align-items:center; gap:9px; margin:0; background:rgba(9,10,15,.58); border:1px solid rgba(201,164,92,.45); padding:5px 12px 5px 5px; backdrop-filter:blur(6px); clip-path:polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px)}
   [dir="rtl"] .playerchip{padding:5px 5px 5px 12px; inset-inline-end:max(14px, var(--sai-left))}
   .playerchip img{width:30px; height:30px; border-radius:50%; border:2px solid var(--accent); background:var(--surface-alt)}
@@ -339,12 +348,12 @@
   .toolbtn.rec{color:#ff8585; border-color:#ff8585; animation:claimPulse 1.1s ease-in-out infinite}
   #attachprev{position:relative; margin:10px 0 2px; width:94px}
   #attachprev img{width:94px; height:94px; object-fit:cover; display:block; clip-path:polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px)}
-  #attachx{position:absolute; top:-9px; right:-9px; width:44px; height:44px; border-radius:50%; background:var(--accent); color:#171208; border:none; font-size:15px; line-height:1; cursor:pointer; z-index:2}
+  #attachx{position:absolute; top:-9px; right:-9px; width:44px; height:44px; border-radius:50%; background:var(--accent); color:#171208; border:none; font-size:15px; line-height:1; cursor:pointer; z-index:2; transition:transform .1s ease, filter .15s ease}
   .sb-set{background-image:linear-gradient(rgba(6,6,10,.38), rgba(6,6,10,.38)), url('hero-nara.jpg')}
   .setrow{display:flex; align-items:center; justify-content:space-between; gap:14px; background:var(--surface); box-shadow:inset 3px 0 0 var(--accent), inset 0 0 0 1px var(--border); padding:16px 18px; margin-top:12px; min-height:64px; clip-path:polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); font-weight:600}
-  .switch{width:64px; height:40px; flex:none; background:#232936; border:1px solid var(--border); border-radius:999px; position:relative; cursor:pointer; padding:0}
+  .switch{width:64px; height:40px; flex:none; background:#232936; border:1px solid var(--border); border-radius:999px; position:relative; cursor:pointer; padding:0; transition:background-color .15s ease, box-shadow .15s ease}
   .switch::before{content:""; position:absolute; inset:-6px 0}
-  .switch i{position:absolute; top:4px; left:4px; width:32px; height:32px; border-radius:50%; background:#8b93a5; transition:left .18s ease, background .18s ease}
+  .switch i{position:absolute; top:4px; left:4px; width:32px; height:32px; border-radius:50%; background:#8b93a5; transition:left .18s ease, background .18s ease, transform .1s ease}
   .switch i::after{content:""; position:absolute; left:11px; top:14px; width:10px; height:3px; border-radius:2px; background:#232936}
   .switch.on{background:var(--accent); border-color:var(--accent)}
   .switch.on i{left:28px; background:var(--accent-ink)}
@@ -438,7 +447,7 @@
   [dir="rtl"] h2,[dir="rtl"] .tabbtn,[dir="rtl"] .sectitle,[dir="rtl"] .modecard .ttl,[dir="rtl"] .modecard .num,[dir="rtl"] .libtile .lk,[dir="rtl"] .claimcard .ct,[dir="rtl"] h3{letter-spacing:0; text-transform:none}
   [dir="rtl"] body{font-family:"Segoe UI", Tahoma, "Plus Jakarta Sans", Arial, sans-serif}
   [dir="rtl"] .sectitle,[dir="rtl"] .modecard .ttl,[dir="rtl"] h3,[dir="rtl"] #lbtitle{font-family:"Segoe UI", Tahoma, Arial, sans-serif; font-weight:700}
-  [dir="rtl"] .switch i{left:auto; right:4px; transition:right .18s ease, background .18s ease}
+  [dir="rtl"] .switch i{left:auto; right:4px; transition:right .18s ease, background .18s ease, transform .1s ease}
   [dir="rtl"] .switch.on i{left:auto; right:28px}
   [dir="rtl"] #createbar i{animation-name:barSlideRtl}
   @keyframes barSlideRtl{0%{transform:translateX(110%)}100%{transform:translateX(-280%)}}
@@ -567,7 +576,7 @@
         <label for="langsel" id="langlabel"></label>
         <select class="langsel" id="langsel"></select>
       </div>
-      <div class="note" id="langnote"></div>
+      <div class="note" id="langnote" role="status" aria-live="polite"></div>
     </div>
 
     <div id="panel-showcase" role="region" aria-labelledby="showcase_title" tabindex="-1">
@@ -670,7 +679,7 @@
     <div id="panel-settings" class="panel" tabindex="-1" hidden>
       <div class="secbanner sb-set"><div class="secbar"><button class="backbtn" type="button" data-back aria-label="Back">&#8249;</button><span class="sectitle" id="sectitle-set"></span></div></div>
       <div class="setrow"><span id="setlanglabel"></span><select class="langsel" id="langsel2"></select></div>
-      <div class="note" id="langnote2"></div>
+      <div class="note" id="langnote2" role="status" aria-live="polite"></div>
       <div class="setrow"><span id="setsoundlabel"></span><button class="switch" id="sw-sound" type="button" role="switch" aria-checked="true" aria-labelledby="setsoundlabel"><i></i></button></div>
       <div class="setrow"><span id="setmotionlabel"></span><button class="switch" id="sw-motion" type="button" role="switch" aria-checked="true" aria-labelledby="setmotionlabel"><i></i></button></div>
     </div>
@@ -733,7 +742,7 @@ const FALLBACK_EN = {
   hub_library:"Library", hub_library_sub:"{n} creations saved", hub_settings:"Settings", set_sound:"Sound effects", set_motion:"Animations",
   hub_adventure:"Dream Adventures",
   hub_adventure_sub:"Story journeys Nara tells just for you",
-  hub_soon:"Coming soon", lang_auto:"Auto", tab_casino:"Casino", hub_casino:"Casino", hub_casino_sub:"Slots and the shared dice arena", casino_slots:"Slots", casino_spin:"Spin", casino_bet:"Bet", casino_payout:"Payout", casino_win:"You won {n} coins!", casino_loss:"No win this time.", casino_push:"Your stake is back.", casino_jackpot:"JACKPOT! Three gems!", casino_paytable:"Three of a kind: 🍒 4x · 🍋 6x · 🔔 12x · ⭐ 30x · 💎 150x. Two cherries or two lemons return your stake.", casino_funds:"Not enough coins for that bet.", casino_stats:"Wins {w} · Losses {l} · Biggest win {b}", arena_title:"Dice Arena", arena_sub:"Everyone guesses the same die. Guess right and split the pot.", arena_pot:"Pot", arena_round:"Round {n} ends in {s}s", arena_join:"Join round", arena_joined:"You are in: {pick} with {stake} coins.", arena_last:"Last round: rolled {d}", arena_refunded:"Last round: not enough players or no winner, all stakes returned.", arena_winners:"Winners: {list}", arena_players:"Players"
+  hub_soon:"Coming soon", lang_auto:"Auto", lang_working:"Changing language...", lang_error:"Language did not change. Try again in a moment.", lang_changed:"Language changed. Everything on this screen is now in the new language.", tab_casino:"Casino", hub_casino:"Casino", hub_casino_sub:"Slots and the shared dice arena", casino_slots:"Slots", casino_spin:"Spin", casino_bet:"Bet", casino_payout:"Payout", casino_win:"You won {n} coins!", casino_loss:"No win this time.", casino_push:"Your stake is back.", casino_jackpot:"JACKPOT! Three gems!", casino_paytable:"Three of a kind: 🍒 4x · 🍋 6x · 🔔 12x · ⭐ 30x · 💎 150x. Two cherries or two lemons return your stake.", casino_funds:"Not enough coins for that bet.", casino_stats:"Wins {w} · Losses {l} · Biggest win {b}", arena_title:"Dice Arena", arena_sub:"Everyone guesses the same die. Guess right and split the pot.", arena_pot:"Pot", arena_round:"Round {n} ends in {s}s", arena_join:"Join round", arena_joined:"You are in: {pick} with {stake} coins.", arena_last:"Last round: rolled {d}", arena_refunded:"Last round: not enough players or no winner, all stakes returned.", arena_winners:"Winners: {list}", arena_players:"Players"
 };
 let S = null, lang = "en", accessToken = null, inDiscord = false, meUser = null;
 
@@ -1772,31 +1781,65 @@ function buildLangOptions(){
     if(!sel) continue;
     sel.innerHTML = "";
     const o0 = document.createElement("option");
-    o0.value = "auto"; o0.textContent = tx("lang_auto");
+    o0.value = "auto"; o0.textContent = tx("lang_auto"); o0.lang = lang;
     sel.appendChild(o0);
     for(const c of SUPPORTED){
       const o = document.createElement("option");
-      o.value = c; o.textContent = LANG_NAMES[c];
+      o.value = c; o.textContent = LANG_NAMES[c]; o.lang = c;
       sel.appendChild(o);
     }
     sel.value = langSelValue || lang;
   }
 }
+let langPickBusy = false;
+function setLangNotes(kind, text){
+  for(const nid of ["langnote", "langnote2"]) setNote(nid, kind, text);
+}
 async function onLangPick(sel, noteId){
   const v = sel.value;
-  if(!accessToken) return;
-  sel.disabled = true;
-  setNote(noteId, "working", tx("create_working"));
+  const prevSel = langSelValue;
+  const prev = langSelValue || lang;
+  const sels = ["langsel", "langsel2"].map((id) => document.getElementById(id)).filter(Boolean);
+  if(langPickBusy){ for(const s of sels) s.value = prev; return; }
+  if(!accessToken){
+    for(const s of sels) s.value = prev;
+    setLangNotes("err", tx("session_error"));
+    return;
+  }
+  langPickBusy = true;
+  const hadFocus = document.activeElement === sel;
+  for(const s of sels) s.disabled = true;
+  setLangNotes("working", tx("lang_working"));
   try{
     await runJob("setlang", {choice: v});
     profileCache = null;
     langSelValue = v;
     if(v !== "auto") lang = v;
     applyStrings(); buildLangOptions();
-    setNote(noteId, "ok", tx("me_language") + ": " + (v === "auto" ? tx("lang_auto") : (LANG_NAMES[v] || v)));
+    if(v === "auto") setLangNotes("ok", tx("me_language") + ": " + tx("lang_auto"));
+    else setLangNotes("ok", tx("lang_changed"));
     homeLoaded = false; meLoaded = false;
-  }catch(e){ setNote(noteId, "err", tx("create_error")); }
-  sel.disabled = false;
+  }catch(e){
+    langSelValue = prevSel;
+    buildLangOptions();
+    setLangNotes("err", tx("lang_error"));
+    const note = document.getElementById(noteId);
+    if(note){
+      const msg = note.textContent;
+      note.className = "note err withretry";
+      note.textContent = "";
+      const span = document.createElement("span");
+      span.textContent = msg;
+      note.appendChild(span);
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "retrybtn"; b.textContent = tx("retry");
+      b.addEventListener("click", () => { sel.value = v; onLangPick(sel, noteId); });
+      note.appendChild(b);
+    }
+  }
+  langPickBusy = false;
+  for(const s of sels) s.disabled = false;
+  if(hadFocus && document.activeElement !== sel) sel.focus();
 }
 
 /* ---------- daily claim + library viewer ---------- */
