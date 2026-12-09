@@ -691,7 +691,7 @@
   [dir="rtl"] .chipbtn,[dir="rtl"] select.langsel,[dir="rtl"] #castats,[dir="rtl"] .setrow,[dir="rtl"] .reel{clip-path:polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px))}
   [dir="rtl"] select.langsel{background-position:left 14px center}
   [dir="rtl"] .playerchip{clip-path:polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px))}
-  [dir="rtl"] h2,[dir="rtl"] .tabbtn,[dir="rtl"] .sectitle,[dir="rtl"] .modecard .ttl,[dir="rtl"] .modecard .num,[dir="rtl"] .libtile .lk,[dir="rtl"] .claimcard .ct,[dir="rtl"] h3{letter-spacing:0; text-transform:none}
+  [dir="rtl"] h2,[dir="rtl"] .tabbtn,[dir="rtl"] .sectitle,[dir="rtl"] .modecard .ttl,[dir="rtl"] .modecard .num,[dir="rtl"] .libtile .lk,[dir="rtl"] .claimcard .ct,[dir="rtl"] h3,[dir="rtl"] #lbtitle,[dir="rtl"] h1{letter-spacing:0; text-transform:none}
   [dir="rtl"] body{font-family:"Segoe UI", Tahoma, "Plus Jakarta Sans", "Jakarta Fallback", Arial, sans-serif}
   [dir="rtl"] .sectitle,[dir="rtl"] .modecard .ttl,[dir="rtl"] h3,[dir="rtl"] #lbtitle{font-family:"Segoe UI", Tahoma, Arial, sans-serif; font-weight:700}
   [dir="rtl"] .switch i{left:auto; right:4px; transition:right .18s ease, background .18s ease, transform .1s ease}
@@ -829,7 +829,9 @@
     .reel.spinning{filter:none}
   }
 
-  /* Language height layer (fresh-eyes critic, M3 typography): the seven medium-height scripts among Nara's 19 languages (Arabic, Hindi, Japanese, Korean, Thai, Vietnamese, Chinese) get the M3 guidance of about 7 percent more line height on every running-text style, applied as one :lang block so the Latin values stay the base token. The same block extends the existing RTL tracking ban to these scripts: letter-spacing disconnects Arabic joining and distorts Devanagari, Thai, and CJK glyphs, and uppercase transforms do not exist in them, so tracked display labels (section headings, card titles and pills, tile labels, badges, claim titles) render untracked and untransformed in those languages. */
+  /* Language height layer (fresh-eyes critic, M3 typography): the seven medium-height scripts among Nara's 19 languages (Arabic, Hindi, Japanese, Korean, Thai, Vietnamese, Chinese) get the M3 guidance of about 7 percent more line height on every running-text style, applied as one :lang block so the Latin values stay the base token. The same block extends the existing RTL tracking ban to these scripts: letter-spacing disconnects Arabic joining and distorts Devanagari, Thai, and CJK glyphs, and uppercase transforms do not exist in them, so tracked display labels (section headings, card titles and pills, tile labels, badges, claim titles) render untracked and untransformed in those languages. Two tracked display styles were missed by both this block and the RTL rule above: h3 (the Casino slots and arena subheads, letter-spacing .07em) and #lbtitle (the Library viewer title, .05em), even though #lbtitle already received the Arabic font swap in the RTL block. WebKit draws letter-spacing inside Arabic words and breaks their joins while Chromium hides the spacing entirely (Arablyzer, letter-spacing on Arabic text), so an Arabic file title or subhead looked correct in a Chrome check and broken on an iPhone; both styles now join the ban in both blocks. */
+  /* Umbrella guard for Arabic alone (fresh-eyes critic, Arablyzer): the selector lists below are a closed enumeration, so any tracked style they miss, or any future tracked style, silently reopens the broken-joins bug on WebKit. Arabic never needs letter-spacing anywhere, so every element under an Arabic lang is reset at once; the enumerated lists below stay as the layer for the other six scripts and for text-transform. */
+  :lang(ar), :lang(ar) *{letter-spacing:0 !important}
   :lang(ar) .note, :lang(hi) .note, :lang(ja) .note, :lang(ko) .note, :lang(th) .note, :lang(vi) .note, :lang(zh) .note,
   :lang(ar) .resumebar, :lang(hi) .resumebar, :lang(ja) .resumebar, :lang(ko) .resumebar, :lang(th) .resumebar, :lang(vi) .resumebar, :lang(zh) .resumebar{line-height:1.61}
   :lang(ar) .hint, :lang(hi) .hint, :lang(ja) .hint, :lang(ko) .hint, :lang(th) .hint, :lang(vi) .hint, :lang(zh) .hint,
@@ -847,7 +849,9 @@
   :lang(ar) .modecard .soonpill, :lang(hi) .modecard .soonpill, :lang(ja) .modecard .soonpill, :lang(ko) .modecard .soonpill, :lang(th) .modecard .soonpill, :lang(vi) .modecard .soonpill, :lang(zh) .modecard .soonpill,
   :lang(ar) .libtile .lk, :lang(hi) .libtile .lk, :lang(ja) .libtile .lk, :lang(ko) .libtile .lk, :lang(th) .libtile .lk, :lang(vi) .libtile .lk, :lang(zh) .libtile .lk,
   :lang(ar) .libtile .newbadge, :lang(hi) .libtile .newbadge, :lang(ja) .libtile .newbadge, :lang(ko) .libtile .newbadge, :lang(th) .libtile .newbadge, :lang(vi) .libtile .newbadge, :lang(zh) .libtile .newbadge,
-  :lang(ar) .claimcard .ct, :lang(hi) .claimcard .ct, :lang(ja) .claimcard .ct, :lang(ko) .claimcard .ct, :lang(th) .claimcard .ct, :lang(vi) .claimcard .ct, :lang(zh) .claimcard .ct{letter-spacing:0; text-transform:none}
+  :lang(ar) .claimcard .ct, :lang(hi) .claimcard .ct, :lang(ja) .claimcard .ct, :lang(ko) .claimcard .ct, :lang(th) .claimcard .ct, :lang(vi) .claimcard .ct, :lang(zh) .claimcard .ct,
+  :lang(ar) h3, :lang(hi) h3, :lang(ja) h3, :lang(ko) h3, :lang(th) h3, :lang(vi) h3, :lang(zh) h3,
+  :lang(ar) #lbtitle, :lang(hi) #lbtitle, :lang(ja) #lbtitle, :lang(ko) #lbtitle, :lang(th) #lbtitle, :lang(vi) #lbtitle, :lang(zh) #lbtitle{letter-spacing:0; text-transform:none}
 </style>
 </head>
 <body>
@@ -1114,7 +1118,7 @@ const FALLBACK_EN = {
   retry_load_library:"Load library again", library_create_first:"Create your first work", library_new_badge:"New", library_new_count:"New creations: {n}",
   create_first_image:"Create an image", create_first_audio:"Create audio", create_first_model3d:"Create a 3D model",
   library_example_prompt_1:"A cozy cabin under a starry night sky", library_example_prompt_2:"A short, calm melody for relaxing", library_example_prompt_3:"A small lighthouse on a rocky island", create_example_hint:"Edit this example or use it as it is", create_empty_prompt:"Write what you want to make first, or keep the example and tap Create to use it as it is.", create_empty_prompt_short:"Write what you want to make first.", create_use_example:"Use this example", create_use_example_named:"Use this example: {example}", create_kind_label:"Type to create", create_prompt_label:"What to create", create_hint_image:"Describe the scene, the style, and the mood. Add lighting, colors, or a point of view for a closer match.", create_hint_audio:"Describe the sound or melody you want to hear. Add the instruments, tempo, or mood if they matter.", create_hint_model3d:"Describe the object and its shape. Add its size, parts, and material so the form is clear.",
-  chat_empty:"No messages yet. Say hi to Nara to start.", chat_empty_input:"Write a message first, or tap one of the suggestions above to send it right away.", retry_send:"Send again", session_error:"Your session has expired. Close this activity and open it again from Discord.", offline_error:"You seem to be offline. What you wrote is still here. Reconnect, then try again.",
+  chat_empty:"No messages yet. Say hi to Nara to start.", chat_empty_input:"Write a message first, or tap one of the suggestions above to send it right away.", retry_send:"Send again", session_error:"Your session has expired. Your coins and creations are safe. Close this Activity and open it again from Discord.", offline_error:"You seem to be offline. What you wrote is still here. Reconnect, then try again.",
   chat_empty_title:"What can I help you with?", chat_starters_label:"Tap to send one now:", chat_starter_send_note:"Choosing a suggestion sends that message to Nara right away. It does not fill the box for editing.", chat_starter_1_desc:"Sends right away. Nara replies with a short fun fact about the Moon.", chat_starter_2_desc:"Sends right away. Nara makes an image of a starry night in the chat.", chat_starter_3_desc:"Sends right away. Nara starts a word chain game with you.", chat_starter_1:"Tell me a short fun fact about the Moon", chat_starter_2:"Make an image of a starry night", chat_starter_3:"Start a word chain game with me", chat_not_sent:"Not sent", chat_stopped_tag:"Stopped waiting", chat_stopped:"You stopped waiting. Nara may still finish this reply, but it will not appear here. Your message is still in the chat above. Send again only if you want to ask a second time.", chat_cancel:"Stop waiting", chat_failed_twice:"Nara still could not reply after another try. Your message is still in the chat above. Check your connection, or try again later.",
   mic_error_blocked:"Voice input is blocked. Allow microphone access in your browser or Discord settings, then tap the microphone again, or type your message instead.", mic_error_audio:"No microphone could be used. Check that a microphone is connected and not in use by another app, or type your message instead.", mic_error_network:"Voice input needs a connection to its speech service. Reconnect, then try again, or type your message instead.", mic_error_language:"Voice input does not work in this language yet, even though the rest of this screen does. Type your message instead, or switch language and try the microphone again.", mic_error_service:"Voice input is not allowed by this browser or device, even though your microphone permission is on. Type your message instead.", mic_error_aborted:"Voice input stopped before anything was written. Tap the microphone to try again, or type your message instead.", mic_no_speech:"Nothing was heard. Check that your microphone is not muted and is the one selected, move a little closer, and try again, or type your message instead.", mic_listening:"Listening. Speak now.", mic_unsupported:"Voice input is not available in this browser. Type your message instead.", mic_ready:"Stopped. Your words are in the box. Check them, fix anything that looks wrong, then tap Send message. Nothing was sent yet.", mic_prompt:"Your browser is asking about the microphone. Tap Allow, then speak.", mic_error:"Voice input did not start. Check your microphone permission in your browser or Discord settings, or type your message instead.", mic_error_grammar:"Voice input could not process that phrasing. Try a shorter sentence, or type your message instead.", mic_error_unknown:"Voice input did not start. Tap the microphone to try again, or type your message instead.",
   working_resumed_checking:"Welcome back. Nara is still working on the reply to your message above, and she is checking on it again now. The time you were away does not count toward the wait, your message is still here, and you do not need to do anything.", working_resumed_create:"Welcome back. Nara is still working on your {kind} from your description, and she is checking on it again now. You do not need to do anything. The finished result will be saved in your Library.", working_resumed_view:"Welcome back. Nara is checking on your creation again now. The time you were away does not count toward the wait, and you do not need to do anything. Your creation is still saved in your Library.", job_timeout_view:"This opening did not finish in time, so this page is no longer waiting. Nothing is lost: your creation is still saved in your Library. Tap \"Keep waiting for this creation\" to keep waiting for the same creation to open: waiting more does not use any of today's creations. Or tap \"Stop waiting\": you can open this creation again later from your Library.", view_stopped:"You stopped waiting. This page is no longer waiting to open this creation. Your creation is still saved in your Library, and opening it again does not use any of today's creations.", job_expired_note:"This wait has ended and Nara cannot reconnect to it. Nothing here was sent, spun, joined, or claimed a second time. For coins, your balance is the final record: check it in the Casino or the Me panel before trying again.", chat_background_note:"You can open another tab or minimise Discord now. Your message stays in the chat above. Come back to this tab to see the reply here: if you stop waiting, a finished reply will not appear here.", create_background_note:"You can open another tab now. This creation keeps running, and the finished result will be saved in your Library.",
@@ -1282,6 +1286,11 @@ async function loadStrings(){
   applyStrings();
 }
 function setNote(id, kind, text){
+  /* Once the session is dead, the chat status note carries the
+     only recovery instruction on that panel (close and reopen).
+     Transient notes (mic, working, empty input) must not silently
+     replace it; only a session rendering may write there. */
+  if(id === "chatstatus" && typeof sessionDead !== "undefined" && sessionDead && kind !== "session") return;
   const n = document.getElementById(id);
   n.className = "note" + (kind ? " " + kind : "");
   n.textContent = text || "";
@@ -2234,10 +2243,14 @@ async function sendChat(){
   const text = inp.value.trim();
   if(!text && !pendingImg){ showChatEmptyError(); return; }
   clearChatEmptyError();
-  if(!accessToken){
+  if(!accessToken || sessionDead){
+    /* No token, or a token already proven dead: the session note
+       in its session class, never the generic error class, and no
+       new bubble is created for a send that cannot succeed. */
     const n = document.getElementById("chatstatus");
+    n.className = "note session";
     n.setAttribute("role", "alert");
-    setNote("chatstatus", "err", tx("session_error"));
+    n.textContent = tx("session_error");
     return;
   }
   if(chatBusy) return;
@@ -2253,8 +2266,13 @@ async function sendChat(){
     payload.image_mime = "image/jpeg";
   }
   await deliverChat(payload, bubble);
-  chatLock(false);
-  inp.focus();
+  /* A dead session keeps the composer locked: re-enabling it would
+     hand back a working looking input whose every send fails the
+     same way. The only path out is close and reopen. */
+  if(!sessionDead){
+    chatLock(false);
+    inp.focus();
+  }
 }
 /* Deliver one already-posted chat message. On failure the status
    note carries a Send again button that retries the SAME payload:
@@ -2340,7 +2358,16 @@ function chatFailNote(payload, bubble, failures, stopped, session){
   failures = failures || 1;
   if(bubble){
     bubble.classList.add("failed");
-    if(session) bubble.classList.add("session");
+    if(session){
+      bubble.classList.add("session");
+      /* A session end is terminal: a retry button left in this
+         bubble by an earlier ordinary failure of the same message
+         would offer a resend that fails the same way, because the
+         token is gone. Remove it, the same way the stopped branch
+         removes stale failure children. */
+      const staleRetry = bubble.querySelector(".chatretry");
+      if(staleRetry) staleRetry.remove();
+    }
     else bubble.classList.remove("session");
     if(stopped){
       /* Stopped is a positive state of its own, not the absence of a
@@ -2383,7 +2410,7 @@ function chatFailNote(payload, bubble, failures, stopped, session){
   const offline = (typeof navigator !== "undefined" && navigator.onLine === false);
   const msg = session ? tx("session_error") : (stopped ? tx("chat_stopped") : (offline ? tx("offline_error") : (failures >= 2 ? tx("chat_failed_twice") : tx("chat_error"))));
   const n = document.getElementById("chatstatus");
-  n.className = session ? "note err" : (stopped ? "note withretry" : "note err withretry");
+  n.className = session ? "note session" : (stopped ? "note withretry" : "note err withretry");
   n.setAttribute("role", stopped ? "status" : "alert");
   n.textContent = "";
   const span = document.createElement("span");
@@ -2391,8 +2418,11 @@ function chatFailNote(payload, bubble, failures, stopped, session){
   if(session){
     /* No Send again button: the token is gone, so a resend would
        fail the same way. The bubble keeps its not-sent tag above,
-       and the session copy says to reopen the Activity. */
+       and the session copy says to reopen the Activity. The
+       composer locks too, so no new doomed send can be started
+       from this state. */
     n.appendChild(span);
+    chatLock(true);
     return;
   }
   const btn = makeChatRetryBtn(chatRetryState(payload, bubble, failures), bubble, "", stopped ? "chat_ask_again_new" : "");
@@ -2958,8 +2988,10 @@ function showProfileError(cause){
   if(!n) return;
   n.setAttribute("aria-live", "polite");
   if(isSessionErr(cause)){
-    /* Session copy and no Retry: loadMe would fail the same way. */
-    n.className = "note err"; n.textContent = tx("session_error");
+    /* Session copy and no Retry: loadMe would fail the same way.
+       The note wears the session class, not the generic error
+       class, so it reads as reopen, not retry. */
+    n.className = "note session"; n.textContent = tx("session_error");
     return;
   }
   n.className = "note err withretry"; n.textContent = "";
@@ -3092,7 +3124,7 @@ async function loadLibraryList(){
       emptyBox.setAttribute("tabindex", "-1");
       const title = document.createElement("h3");
       title.textContent = tx("library_create_first");
-      title.style.cssText = "margin:0; font-size:20px; letter-spacing:.02em";
+      title.style.cssText = "margin:0; font-size:20px";
       emptyBox.appendChild(title);
       const span = document.createElement("span");
       span.textContent = tx("library_empty");
