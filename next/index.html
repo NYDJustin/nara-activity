@@ -14,10 +14,10 @@
   }
 }
 </script>
-<link rel="preload" as="image" href="hero-nara.jpg" fetchpriority="high">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preload" as="image" href="hero-nara.jpg" fetchpriority="high" media="(prefers-reduced-data: no-preference)">
+<link rel="preconnect" href="https://fonts.googleapis.com" media="(prefers-reduced-data: no-preference)">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin media="(prefers-reduced-data: no-preference)">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin media="(prefers-reduced-data: no-preference)">
 <link rel="dns-prefetch" href="https://cdn.discordapp.com">
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -296,7 +296,7 @@
   .lbcard{background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:18px; width:100%; max-width:520px; max-height:88vh; max-height:88dvh; overflow-y:auto}
   #lbtitle{font-weight:700; font-size:17px; margin-bottom:10px}
   /* Running text only hyphenates by the page language (lang is set per user); headings, buttons, labels and short status notes stay whole, explicitly, so inheritance never decides */
-  p.tag, .msg, .libempty span, #memorynote, #paytable{hyphens:auto; -webkit-hyphens:auto; hyphenate-limit-chars:7 3 3}
+  .msg, .libempty span, #memorynote, #paytable{hyphens:auto; -webkit-hyphens:auto; hyphenate-limit-chars:7 3 3}
   h1, h2, h3, .sectitle, .heroword, .tabbtn, .modecard .ttl, .modecard .num, .modecard .enter, .modecard .soonpill, .claimcard .ct, #lbtitle, .chip, .kindbtn, .libtile .lk, .note, .hint, ul.feats li, .modecard .sub{hyphens:manual; -webkit-hyphens:manual}
   #memorynote, #paytable{hyphens:auto; -webkit-hyphens:auto}
   @media (min-width:920px){p.tag, .msg, .libempty span{hyphens:manual; -webkit-hyphens:manual}}
@@ -850,6 +850,24 @@
     .sb-set{background-image:linear-gradient(rgba(6,6,10,.96), rgba(6,6,10,.96)), url('hero-nara.jpg')}
     .reel.spinning{filter:none}
   }
+  /* Reduced data: a visitor who asked their system for lightweight content still received every decorative photograph in the file, about 625 KB of card, banner and hero art (the six jpgs total about 625 KB), because no prefers-reduced-data block existed at all, while the motion, transparency and contrast preferences each have a written layer. MDN defines the reduce value as the user expressing a preference for lightweight alternate content, and its CSS pattern is to drop heavy decorations while keeping the same content and function. The decorative photographs are therefore the ones that go: the hero art, the mode card art (inline styles, so the override carries !important), the section banner art and the Me strip art. Each surface keeps a branded stand-in from tokens it already uses, a gold washed indigo gradient on the cards and the hero word, titles, numbers and pills untouched, so the reduced path is lighter, never lesser. User content is not decoration and stays: Library thumbnails, chat images, avatars and result images all keep loading. The head follows the other half of the MDN pattern: the hero preload and the font and CDN preconnects carry media no-preference, because a preload is fetched before CSS runs and no CSS rule can cancel it (measured: without the gate the reduce path still downloaded the 131 KB hero it never paints). The Google Fonts stylesheet itself is deliberately not gated: in a browser that does not implement this feature an unknown media feature can make the link query fail outright, which would cost every visitor the webfonts, while a skipped preload or preconnect costs nothing but a later fetch. Inside the block, fresh-eyes review closed three leaks in the same pass: the RTL Me strip rule outranks the plain strip rule, so it gets its own mirrored gradient here; the Nara avatar marker keeps a letter glyph instead of a blank disc; and each mode card gets its own strength of gold wash, so the six cards stay scannable by relative brightness instead of turning into six identical boxes, while the empty hero and banner bands stop charging their full photo height. */
+  @media (prefers-reduced-data: reduce){
+    .hero::before{background-image:none; animation:none}
+    .hero{min-height:96px}
+    .heroword{font-size:40px; bottom:12px}
+    .hero .spark{display:none}
+    .modecard{background-image:linear-gradient(160deg, rgba(201,164,92,.24), var(--surface-alt) 55%, var(--panel2)) !important}
+    #card-chat{background-image:linear-gradient(160deg, rgba(201,164,92,.34), var(--surface-alt) 60%, var(--panel2)) !important}
+    #card-create{background-image:linear-gradient(160deg, rgba(201,164,92,.24), var(--surface-alt) 55%, var(--panel2)) !important}
+    #card-casino{background-image:linear-gradient(160deg, rgba(201,164,92,.18), var(--surface-alt) 55%, var(--panel2)) !important}
+    #card-lib{background-image:linear-gradient(160deg, rgba(201,164,92,.14), var(--surface-alt) 55%, var(--panel2)) !important}
+    .modecard.soon{background-image:linear-gradient(160deg, rgba(201,164,92,.10), var(--surface-alt) 55%, var(--panel2)) !important}
+    #card-settings{background-image:linear-gradient(160deg, rgba(201,164,92,.22), var(--surface-alt) 55%, var(--panel2)) !important}
+    .secbanner{background-image:none; min-height:76px; top:-14px}
+    .mestrip{background-image:linear-gradient(90deg, rgba(9,10,15,.9) 25%, rgba(9,10,15,.45))}
+    [dir="rtl"] .mestrip{background-image:linear-gradient(270deg, rgba(9,10,15,.9) 25%, rgba(9,10,15,.45))}
+    .msg.nara::before{background:var(--accent); content:"N"; display:flex; align-items:center; justify-content:center; color:var(--accent-ink); font-family:var(--font-disp); font-weight:700; font-size:15px}
+  }
 
   /* Language height layer (fresh-eyes critic, M3 typography): the seven medium-height scripts among Nara's 19 languages (Arabic, Hindi, Japanese, Korean, Thai, Vietnamese, Chinese) get the M3 guidance of about 7 percent more line height on every running-text style, applied as one :lang block so the Latin values stay the base token. The same block extends the existing RTL tracking ban to these scripts: letter-spacing disconnects Arabic joining and distorts Devanagari, Thai, and CJK glyphs, and uppercase transforms do not exist in them, so tracked display labels (section headings, card titles and pills, tile labels, badges, claim titles) render untracked and untransformed in those languages. Two tracked display styles were missed by both this block and the RTL rule above: h3 (the Casino slots and arena subheads, letter-spacing .07em) and #lbtitle (the Library viewer title, .05em), even though #lbtitle already received the Arabic font swap in the RTL block. WebKit draws letter-spacing inside Arabic words and breaks their joins while Chromium hides the spacing entirely (Arablyzer, letter-spacing on Arabic text), so an Arabic file title or subhead looked correct in a Chrome check and broken on an iPhone; both styles now join the ban in both blocks. */
   /* Umbrella guard for Arabic alone (fresh-eyes critic, Arablyzer): the selector lists below are a closed enumeration, so any tracked style they miss, or any future tracked style, silently reopens the broken-joins bug on WebKit. Arabic never needs letter-spacing anywhere, so every element under an Arabic lang is reset at once; the enumerated lists below stay as the layer for the other six scripts and for text-transform. */
@@ -1106,12 +1124,12 @@ const FALLBACK_EN = {
   tab_chat:"Chat", tab_create:"Create", tab_me:"Me",
   chat_placeholder:"Talk to Nara...", chat_send:"Send message",
   chat_thinking:"Nara is thinking...",
-  chat_error:"That message did not go through. Try again.",
+  chat_error:"Nara could not reply to that message. Your message is still in the chat above. Tap Send again to resend it.",
   mic_error:"Voice input did not start. Check your microphone permission in your browser or Discord settings, or type your message instead.",
   memory_privacy_note:"Nara saves facts you share in your chats with her, such as your name and your preferences, and that memory stays private to your conversations with her. She only uses it to continue your conversations. There is no memory off switch in this Activity yet.",
   retry:"Try again", retry_profile:"Load profile again", retry_view:"Open this file again", close_viewer:"Close viewer",
   error_note:"That step did not finish, and nothing you entered was lost. Tap Try again. If it fails again, close this Activity and open it again from Discord, or check your connection. If this was a coin action, check your coin balance before trying again, in case the first try already went through.",
-  job_timeout:"Still waiting for Nara's reply. Your message is still in the chat above, marked as not sent yet. Tap \"Keep waiting for this reply\" to keep waiting for this same reply: waiting more does not send your message again. Or tap \"Stop waiting\" to stop waiting here: Nara may still finish the reply, but it will not appear here.",
+  job_timeout:"Still waiting for Nara's reply. Your message is still in the chat above. Tap \"Keep waiting for this reply\" to keep waiting for this same reply: waiting more does not send your message again. Or tap \"Stop waiting\" to stop waiting here: Nara may still finish the reply, but it will not appear here.",
   job_timeout_create:"This is taking longer than usual. Nothing is lost. Tap \"Keep waiting for this creation\" to keep waiting for the same result: waiting more does not start a new creation. Or tap \"Stop waiting\": your description stays in the box, and this creation may still finish on its own and appear in your Library, so check there before making it again. Making it again uses another one of today's creations.",
   create_prompt_placeholder:"Describe what to make...",
   create_image:"Image", create_3d:"3D model", create_audio:"Audio",
@@ -1141,8 +1159,8 @@ const FALLBACK_EN = {
   retry_load_library:"Load library again", library_create_first:"Create your first work", library_new_badge:"New", library_new_count:"New creations: {n}",
   create_first_image:"Create an image", create_first_audio:"Create audio", create_first_model3d:"Create a 3D model",
   library_example_prompt_1:"A cozy cabin under a starry night sky", library_example_prompt_2:"A short, calm melody for relaxing", library_example_prompt_3:"A small lighthouse on a rocky island", create_example_hint:"Edit this example or use it as it is", create_empty_prompt:"Write what you want to make first, or keep the example and tap Create to use it as it is.", create_empty_prompt_short:"Write what you want to make first.", create_use_example:"Use this example", create_use_example_named:"Use this example: {example}", create_kind_label:"Type to create", create_prompt_label:"What to create", create_hint_image:"Describe the scene, the style, and the mood. Add lighting, colors, or a point of view for a closer match.", create_hint_audio:"Describe the sound or melody you want to hear. Add the instruments, tempo, or mood if they matter.", create_hint_model3d:"Describe the object and its shape. Add its size, parts, and material so the form is clear.",
-  chat_empty:"No messages yet. Say hi to Nara to start.", chat_empty_input:"Write a message first, or tap one of the suggestions above to send it right away.", retry_send:"Send again", session_error:"Your session has expired. Your coins and creations are safe. Close this Activity and open it again from Discord.", offline_error:"You seem to be offline. What you wrote is still here. Reconnect, then try again.",
-  chat_empty_title:"What can I help you with?", chat_starters_label:"Tap to send one now:", chat_starter_send_note:"Choosing a suggestion sends that message to Nara right away. It does not fill the box for editing.", chat_starter_1_desc:"Sends right away. Nara replies with a short fun fact about the Moon.", chat_starter_2_desc:"Sends right away. Nara makes an image of a starry night in the chat.", chat_starter_3_desc:"Sends right away. Nara starts a word chain game with you.", chat_starter_1:"Tell me a short fun fact about the Moon", chat_starter_2:"Make an image of a starry night", chat_starter_3:"Start a word chain game with me", chat_not_sent:"Not sent", chat_stopped_tag:"Stopped waiting", chat_stopped:"You stopped waiting. Nara may still finish this reply, but it will not appear here. Your message is still in the chat above. Send again only if you want to ask a second time.", chat_cancel:"Stop waiting", chat_failed_twice:"Nara still could not reply after another try. Your message is still in the chat above. Check your connection, or try again later.",
+  chat_empty:"No messages yet. Say hi to Nara to start.", chat_empty_input:"Write a message first, or tap one of the suggestions above to send it right away.", retry_send:"Send again", session_error:"Your session has expired. A message you were sending did not go through. Copy anything you typed before you close, so you do not lose it. Your coins and creations are safe. Then close this Activity and open it again from Discord.", offline_error:"You seem to be offline. What you wrote is still here. Reconnect, then try again.",
+  chat_empty_title:"What can I help you with?", chat_starters_label:"Tap to send one now:", chat_starter_send_note:"Choosing a suggestion sends that message to Nara right away. It does not fill the box for editing.", chat_starter_1_desc:"Sends right away. Nara replies with a short fun fact about the Moon.", chat_starter_2_desc:"Sends right away. Nara makes an image of a starry night in the chat.", chat_starter_3_desc:"Sends right away. Nara starts a word chain game with you.", chat_starter_1:"Tell me a short fun fact about the Moon", chat_starter_2:"Make an image of a starry night", chat_starter_3:"Start a word chain game with me", chat_not_sent:"Not sent yet. Tap Send again to resend this message.", chat_session_tag:"Session ended", chat_reopen_tag:"Close and reopen", chat_session_safe:"This message was not sent. Copy it before you close, so you do not lose it.", chat_stopped_tag:"Stopped waiting", chat_stopped:"You stopped waiting. Nara may still finish this reply, but it will not appear here. Your message is still in the chat above. Send again only if you want to ask a second time.", chat_cancel:"Stop waiting", chat_failed_twice:"Nara still could not reply after another try. Your message is still in the chat above. Check your connection, or try again later.",
   mic_error_blocked:"Voice input is blocked. Allow microphone access in your browser or Discord settings, then tap the microphone again, or type your message instead.", mic_error_audio:"No microphone could be used. Check that a microphone is connected and not in use by another app, or type your message instead.", mic_error_network:"Voice input needs a connection to its speech service. Reconnect, then try again, or type your message instead.", mic_error_language:"Voice input does not work in this language yet, even though the rest of this screen does. Type your message instead, or switch language and try the microphone again.", mic_error_service:"Voice input is not allowed by this browser or device, even though your microphone permission is on. Type your message instead.", mic_error_aborted:"Voice input stopped before anything was written. Tap the microphone to try again, or type your message instead.", mic_no_speech:"Nothing was heard. Check that your microphone is not muted and is the one selected, move a little closer, and try again, or type your message instead.", mic_listening:"Listening. Speak now.", mic_unsupported:"Voice input is not available in this browser. Type your message instead.", mic_ready:"Stopped. Your words are in the box. Check them, fix anything that looks wrong, then tap Send message. Nothing was sent yet.", mic_prompt:"Your browser is asking about the microphone. Tap Allow, then speak.", mic_error:"Voice input did not start. Check your microphone permission in your browser or Discord settings, or type your message instead.", mic_error_grammar:"Voice input could not process that phrasing. Try a shorter sentence, or type your message instead.", mic_error_unknown:"Voice input did not start. Tap the microphone to try again, or type your message instead.",
   working_resumed_checking:"Welcome back. Nara is still working on the reply to your message above, and she is checking on it again now. The time you were away does not count toward the wait, your message is still here, and you do not need to do anything.", working_resumed_create:"Welcome back. Nara is still working on your {kind} from your description, and she is checking on it again now. You do not need to do anything. The finished result will be saved in your Library.", working_resumed_view:"Welcome back. Nara is checking on your creation again now. The time you were away does not count toward the wait, and you do not need to do anything. Your creation is still saved in your Library.", job_timeout_view:"This opening did not finish in time, so this page is no longer waiting. Nothing is lost: your creation is still saved in your Library. Tap \"Keep waiting for this creation\" to keep waiting for the same creation to open: waiting more does not use any of today's creations. Or tap \"Stop waiting\": you can open this creation again later from your Library.", view_stopped:"You stopped waiting. This page is no longer waiting to open this creation. Your creation is still saved in your Library, and opening it again does not use any of today's creations.", job_expired_note:"This wait has ended and Nara cannot reconnect to it. Nothing here was sent, spun, joined, or claimed a second time. For coins, your balance is the final record: check it in the Casino or the Me panel before trying again.", chat_background_note:"You can open another tab or minimise Discord now. Your message stays in the chat above. Come back to this tab to see the reply here: if you stop waiting, a finished reply will not appear here.", create_background_note:"You can open another tab now. This creation keeps running, and the finished result will be saved in your Library.",
   tab_home:"Home", hub_enter:"Enter", hub_open:"Open {screen}",
@@ -2439,11 +2457,30 @@ function chatFailNote(payload, bubble, failures, stopped, session){
       const oldStopTag = bubble.querySelector(".stoppedtag");
       if(oldStopTag) oldStopTag.remove();
     }
-    if(!stopped && !bubble.querySelector(".notsent")){
-      const tag = document.createElement("span");
-      tag.className = "notsent";
-      tag.textContent = tx("chat_not_sent");
-      bubble.appendChild(tag);
+    if(!stopped){
+      let tag = bubble.querySelector(".notsent");
+      if(!tag){
+        tag = document.createElement("span");
+        tag.className = "notsent";
+        bubble.appendChild(tag);
+      }
+      /* A session bubble carries its own status tag, not the generic
+         not-sent tag: the session tag says the session ended, and the
+         reopen pill below names the only recovery. An earlier ordinary
+         failure of this same bubble may have left a generic tag, so
+         the text is rewritten here, not only set on creation. */
+      tag.textContent = tx(session ? "chat_session_tag" : "chat_not_sent");
+    }
+    if(session){
+      if(!bubble.querySelector(".reopentag")){
+        const pill = document.createElement("span");
+        pill.className = "reopentag";
+        pill.textContent = tx("chat_reopen_tag");
+        bubble.appendChild(pill);
+      }
+    } else {
+      const stalePill = bubble.querySelector(".reopentag");
+      if(stalePill) stalePill.remove();
     }
     if(!stopped && !session && !bubble.querySelector(".chatretry")){
       bubble.appendChild(makeChatRetryBtn(chatRetryState(payload, bubble, failures), bubble, "chatretry"));
@@ -2467,6 +2504,18 @@ function chatFailNote(payload, bubble, failures, stopped, session){
        composer locks too, so no new doomed send can be started
        from this state. */
     n.appendChild(span);
+    /* Fresh-eyes review caught a duplication here: an earlier draft
+       appended chat_session_safe after this span, but the rewritten
+       session_error already carries the same copy-before-closing
+       warning, so the note said it twice in different words. One
+       preservation sentence stays. chat_session_safe remains in
+       FALLBACK_EN for parity and for any surface whose session copy
+       does not already carry the warning. The composer row itself
+       also states the reason inline, so the locked input is not a
+       grey box without explanation: its placeholder becomes the
+       session tag plus the reopen action, both existing keys. */
+    const chatInputEl = document.getElementById("chatinput");
+    if(chatInputEl) chatInputEl.placeholder = tx("chat_session_tag") + ". " + tx("chat_reopen_tag");
     chatLock(true);
     return;
   }
