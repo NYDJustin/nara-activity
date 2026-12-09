@@ -37,7 +37,7 @@
   button.hibtn::selection, button.primary::selection, .chipbtn.sel::selection, .pickbtn.sel::selection, .kindbtn.active::selection, .modecard .enter::selection, #attachx::selection{background:var(--accent-ink); color:var(--accent2)}
   .row input::selection{background:var(--accent2); color:var(--accent-ink)}
   html,body{margin:0;padding:0}
-  html{background:#0b0e13; -webkit-text-size-adjust:100%; text-size-adjust:100%; -webkit-tap-highlight-color:transparent; scroll-padding-top:calc(var(--sec-strip) + 16px + var(--sai-top))}
+  html{background:#0b0e13; -webkit-text-size-adjust:100%; text-size-adjust:100%; -webkit-tap-highlight-color:transparent; touch-action:manipulation; scroll-padding-top:calc(var(--sec-strip) + 16px + var(--sai-top))}
   select, input, textarea, audio{color-scheme:dark}
   body{
     background:radial-gradient(900px 480px at 50% -10%, rgba(201,164,92,.07) 0%, rgba(11,14,19,0) 55%) fixed, var(--bg);
@@ -173,6 +173,13 @@
     border:1px solid var(--border); background:var(--panel2);
   }
   .viewer canvas{display:block}
+  .viewer, .viewer canvas{touch-action:none; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none}
+  #chatlist, .lbcard{touch-action:pan-y}
+  .tabs{touch-action:pan-x; overscroll-behavior-x:contain}
+  button, .modecard, .libtile, .chipbtn, .pickbtn, .kindbtn, .switch, .reel, .starterbtn, ul.lib li, .heroword{user-select:none; -webkit-user-select:none; -webkit-touch-callout:none}
+  .msg, .note, .hint, p.tag{user-select:text; -webkit-user-select:text}
+  .row input, textarea{user-select:text; -webkit-user-select:text}
+  .kindbtn{min-height:48px; box-sizing:border-box}
   .hint{color:var(--muted); font-size:13.5px; text-align:center; margin-top:8px}
   .createlabel{display:block; font-weight:700; font-size:15px; margin:0 0 8px; text-align:start}
   a.dllink{display:inline-flex; align-items:center; min-height:48px; margin-top:10px; color:var(--accent2); font-weight:600; font-size:15px; transition:color .15s ease, background-color .15s ease}
@@ -366,7 +373,7 @@
   .sb-set{background-image:linear-gradient(rgba(6,6,10,.38), rgba(6,6,10,.38)), url('hero-nara.jpg')}
   .setrow{display:flex; align-items:center; justify-content:space-between; gap:14px; background:var(--surface); box-shadow:inset 3px 0 0 var(--accent), inset 0 0 0 1px var(--border); padding:16px 18px; margin-top:12px; min-height:64px; clip-path:polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); font-weight:600}
   .switch{width:64px; height:40px; flex:none; background:#232936; border:1px solid var(--border); border-radius:999px; position:relative; cursor:pointer; padding:0; transition:background-color .15s ease, box-shadow .15s ease}
-  .switch::before{content:""; position:absolute; inset:-6px 0}
+  .switch::before{content:""; position:absolute; inset:-6px}
   .switch i{position:absolute; top:4px; left:4px; width:32px; height:32px; border-radius:50%; background:#8b93a5; transition:left .18s ease, background .18s ease, transform .1s ease}
   .switch i::after{content:""; position:absolute; left:11px; top:14px; width:10px; height:3px; border-radius:2px; background:#232936}
   .switch.on{background:var(--accent); border-color:var(--accent)}

@@ -40,7 +40,7 @@
   "me_premium": "عضو Nara Premium",
   "claim": "استلم العملات اليومية",
   "claim_done": "تم استلام العملات اليومية",
-  "claim_got": "حصلت على",
+  "claim_got": "العملات المستلمة:",
   "loading": "جارٍ التحميل...",
   "close": "إغلاق",
   "close_viewer": "إغلاق العارض",
@@ -174,7 +174,12 @@
   "mic_ready": "توقف. كلماتك في المربع. تحقق منها، وصحح أي شيء يبدو غير صحيح، ثم اضغط على إرسال الرسالة. لم يُرسل أي شيء بعد.",
   "mic_error_service": "الإدخال الصوتي غير مسموح به من هذا المتصفح أو الجهاز، رغم أن إذن الميكروفون مفعّل لديك. اكتب رسالتك بدلاً من ذلك.",
   "mic_error_aborted": "توقف الإدخال الصوتي قبل كتابة أي شيء. اضغط على الميكروفون للمحاولة مرة أخرى، أو اكتب رسالتك بدلاً من ذلك.",
-  "mic_prompt": "المتصفح يسأل عن الميكروفون. اضغط على السماح، ثم تحدث."
+  "mic_prompt": "المتصفح يسأل عن الميكروفون. اضغط على السماح، ثم تحدث.",
+  "create_done_image": "صورتك جاهزة ومحفوظة في مكتبتك.",
+  "create_done_audio": "صوتك جاهز ومحفوظ في مكتبتك.",
+  "create_done_model3d": "نموذجك ثلاثي الأبعاد جاهز ومحفوظ في مكتبتك.",
+  "create_another": "إنشاء آخر",
+  "library_new_badge": "جديد"
  },
  "de": {
   "chat_error": "Nara konnte auf diese Nachricht nicht antworten. Deine Nachricht steht noch oben im Chat. Versuch es gleich noch einmal.",
@@ -217,7 +222,7 @@
   "me_premium": "Nara Premium Mitglied",
   "claim": "Tägliche Münzen holen",
   "claim_done": "Tägliche Münzen geholt",
-  "claim_got": "Du hast bekommen",
+  "claim_got": "Erhaltene Münzen:",
   "loading": "Lädt...",
   "close": "Schließen",
   "close_viewer": "Ansicht schließen",
@@ -351,7 +356,12 @@
   "mic_ready": "Gestoppt. Deine Worte stehen im Feld. Prüfe sie, korrigiere alles, was falsch aussieht, und tippe dann auf Nachricht senden. Es wurde noch nichts gesendet.",
   "mic_error_service": "Die Spracheingabe ist von diesem Browser oder Gerät nicht erlaubt, obwohl deine Mikrofonberechtigung eingeschaltet ist. Tippe deine Nachricht stattdessen.",
   "mic_error_aborted": "Die Spracheingabe hat gestoppt, bevor etwas geschrieben wurde. Tippe auf das Mikrofon, um es noch einmal zu versuchen, oder tippe deine Nachricht stattdessen.",
-  "mic_prompt": "Dein Browser fragt nach dem Mikrofon. Tippe auf Erlauben und sprich dann."
+  "mic_prompt": "Dein Browser fragt nach dem Mikrofon. Tippe auf Erlauben und sprich dann.",
+  "create_done_image": "Dein Bild ist fertig und in deiner Bibliothek gespeichert.",
+  "create_done_audio": "Dein Audio ist fertig und in deiner Bibliothek gespeichert.",
+  "create_done_model3d": "Dein 3D-Modell ist fertig und in deiner Bibliothek gespeichert.",
+  "create_another": "Noch eines erstellen",
+  "library_new_badge": "Neu"
  },
  "en": {
   "chat_error": "Nara could not reply to that message. Your message is still in the chat above. Try again in a moment.",
@@ -394,7 +404,7 @@
   "me_premium": "Nara Premium member",
   "claim": "Claim daily coins",
   "claim_done": "Daily coins claimed",
-  "claim_got": "You got",
+  "claim_got": "Coins received:",
   "loading": "Loading...",
   "close": "Close",
   "close_viewer": "Close viewer",
@@ -528,7 +538,12 @@
   "mic_ready": "Stopped. Your words are in the box. Check them, fix anything that looks wrong, then tap Send message. Nothing was sent yet.",
   "mic_error_service": "Voice input is not allowed by this browser or device, even though your microphone permission is on. Type your message instead.",
   "mic_error_aborted": "Voice input stopped before anything was written. Tap the microphone to try again, or type your message instead.",
-  "mic_prompt": "Your browser is asking about the microphone. Tap Allow, then speak."
+  "mic_prompt": "Your browser is asking about the microphone. Tap Allow, then speak.",
+  "create_done_image": "Your image is ready and saved in your Library.",
+  "create_done_audio": "Your audio is ready and saved in your Library.",
+  "create_done_model3d": "Your 3D model is ready and saved in your Library.",
+  "create_another": "Create another",
+  "library_new_badge": "New"
  },
  "es": {
   "chat_error": "Nara no pudo responder a ese mensaje. Tu mensaje sigue en el chat de arriba. Inténtalo de nuevo en un momento.",
@@ -571,7 +586,7 @@
   "me_premium": "Miembro de Nara Premium",
   "claim": "Reclamar monedas diarias",
   "claim_done": "Monedas diarias reclamadas",
-  "claim_got": "Recibiste",
+  "claim_got": "Monedas recibidas:",
   "loading": "Cargando...",
   "close": "Cerrar",
   "close_viewer": "Cerrar el visor",
@@ -705,7 +720,12 @@
   "mic_ready": "Detenido. Tus palabras están en el cuadro. Revísalas, corrige lo que se vea mal y luego toca Enviar mensaje. Aún no se envió nada.",
   "mic_error_service": "Este navegador o dispositivo no permite la entrada de voz, aunque el permiso de tu micrófono está activado. Escribe tu mensaje.",
   "mic_error_aborted": "La entrada de voz se detuvo antes de que se escribiera algo. Toca el micrófono para intentarlo de nuevo, o escribe tu mensaje.",
-  "mic_prompt": "Tu navegador está preguntando por el micrófono. Toca Permitir y luego habla."
+  "mic_prompt": "Tu navegador está preguntando por el micrófono. Toca Permitir y luego habla.",
+  "create_done_image": "Tu imagen está lista y guardada en tu Biblioteca.",
+  "create_done_audio": "Tu audio está listo y guardado en tu Biblioteca.",
+  "create_done_model3d": "Tu modelo 3D está listo y guardado en tu Biblioteca.",
+  "create_another": "Crear otro",
+  "library_new_badge": "Nuevo"
  },
  "fr": {
   "chat_error": "Nara n'a pas pu répondre à ce message. Ton message est toujours dans la discussion ci-dessus. Réessaie dans un instant.",
@@ -748,7 +768,7 @@
   "me_premium": "Membre Nara Premium",
   "claim": "Récupérer les pièces du jour",
   "claim_done": "Pièces du jour récupérées",
-  "claim_got": "Tu as reçu",
+  "claim_got": "Pièces reçues :",
   "loading": "Chargement...",
   "close": "Fermer",
   "close_viewer": "Fermer l'aperçu",
@@ -882,7 +902,12 @@
   "mic_ready": "Arrêté. Tes mots sont dans la zone de texte. Vérifie-les, corrige ce qui semble faux, puis touche Envoyer le message. Rien n'a encore été envoyé.",
   "mic_error_service": "La saisie vocale n'est pas autorisée par ce navigateur ou cet appareil, même si l'autorisation de ton micro est activée. Tape ton message à la place.",
   "mic_error_aborted": "La saisie vocale s'est arrêtée avant que quoi que ce soit soit écrit. Touche le micro pour réessayer, ou tape ton message à la place.",
-  "mic_prompt": "Ton navigateur te demande pour le micro. Touche Autoriser, puis parle."
+  "mic_prompt": "Ton navigateur te demande pour le micro. Touche Autoriser, puis parle.",
+  "create_done_image": "Ton image est prête et enregistrée dans ta Bibliothèque.",
+  "create_done_audio": "Ton audio est prêt et enregistré dans ta Bibliothèque.",
+  "create_done_model3d": "Ton modèle 3D est prêt et enregistré dans ta Bibliothèque.",
+  "create_another": "En créer un autre",
+  "library_new_badge": "Nouveau"
  },
  "hi": {
   "chat_error": "Nara उस संदेश का जवाब नहीं दे सकी। आपका संदेश ऊपर चैट में अभी भी है। थोड़ी देर में फिर कोशिश कीजिए।",
@@ -925,7 +950,7 @@
   "me_premium": "Nara Premium सदस्य",
   "claim": "रोज़ के सिक्के लें",
   "claim_done": "रोज़ के सिक्के मिल गए",
-  "claim_got": "आपको मिले",
+  "claim_got": "मिले सिक्के:",
   "loading": "लोड हो रहा है...",
   "close": "बंद करें",
   "close_viewer": "व्यूअर बंद करें",
@@ -1059,7 +1084,12 @@
   "mic_ready": "रुक गया। आपके शब्द बॉक्स में हैं। उन्हें जाँचिए, जो गलत लगे उसे ठीक कीजिए, फिर «संदेश भेजें» छूिए। अभी तक कुछ नहीं भेजा गया है।",
   "mic_error_service": "यह ब्राउज़र या डिवाइस वॉइस इनपुट की अनुमति नहीं देता, भले ही आपकी माइक्रोफ़ोन अनुमति चालू हो। इसके बजाय अपना संदेश लिखिए।",
   "mic_error_aborted": "कुछ लिखे जाने से पहले ही वॉइस इनपुट रुक गया। फिर से कोशिश करने के लिए माइक्रोफ़ोन छूिए, या इसके बजाय अपना संदेश लिखिए।",
-  "mic_prompt": "आपका ब्राउज़र माइक्रोफ़ोन के बारे में पूछ रहा है। अनुमति दीजिए, फिर बोलिए।"
+  "mic_prompt": "आपका ब्राउज़र माइक्रोफ़ोन के बारे में पूछ रहा है। अनुमति दीजिए, फिर बोलिए।",
+  "create_done_image": "आपकी इमेज तैयार है और आपकी लाइब्रेरी में सहेजी गई है।",
+  "create_done_audio": "आपका ऑडियो तैयार है और आपकी लाइब्रेरी में सहेजा गया है।",
+  "create_done_model3d": "आपका 3D मॉडल तैयार है और आपकी लाइब्रेरी में सहेजा गया है।",
+  "create_another": "एक और बनाइए",
+  "library_new_badge": "नया"
  },
  "id": {
   "chat_error": "Nara tidak bisa membalas pesan itu. Pesanmu masih ada di obrolan di atas. Coba lagi sebentar lagi.",
@@ -1102,7 +1132,7 @@
   "me_premium": "Anggota Nara Premium",
   "claim": "Klaim koin harian",
   "claim_done": "Koin harian sudah diklaim",
-  "claim_got": "Kamu dapat",
+  "claim_got": "Koin diterima:",
   "loading": "Memuat...",
   "close": "Tutup",
   "close_viewer": "Tutup penampil",
@@ -1236,7 +1266,12 @@
   "mic_ready": "Berhenti. Kata-katamu ada di kotak. Periksa, perbaiki yang tampak salah, lalu ketuk Kirim pesan. Belum ada yang terkirim.",
   "mic_error_service": "Masukan suara tidak diizinkan oleh browser atau perangkat ini, padahal izin mikrofonmu sudah aktif. Ketik pesanmu saja.",
   "mic_error_aborted": "Masukan suara berhenti sebelum ada yang tertulis. Ketuk mikrofon untuk mencoba lagi, atau ketik pesanmu saja.",
-  "mic_prompt": "Browser kamu sedang menanyakan mikrofon. Ketuk Izinkan, lalu bicara."
+  "mic_prompt": "Browser kamu sedang menanyakan mikrofon. Ketuk Izinkan, lalu bicara.",
+  "create_done_image": "Gambarmu siap dan tersimpan di Perpustakaanmu.",
+  "create_done_audio": "Audiomu siap dan tersimpan di Perpustakaanmu.",
+  "create_done_model3d": "Model 3D-mu siap dan tersimpan di Perpustakaanmu.",
+  "create_another": "Buat lagi",
+  "library_new_badge": "Baru"
  },
  "it": {
   "chat_error": "Nara non ha potuto rispondere a quel messaggio. Il tuo messaggio è ancora nella chat qui sopra. Riprova tra un momento.",
@@ -1279,7 +1314,7 @@
   "me_premium": "Membro Nara Premium",
   "claim": "Riscuoti le monete giornaliere",
   "claim_done": "Monete giornaliere riscosse",
-  "claim_got": "Hai ricevuto",
+  "claim_got": "Monete ricevute:",
   "loading": "Caricamento...",
   "close": "Chiudi",
   "close_viewer": "Chiudi il visualizzatore",
@@ -1413,7 +1448,12 @@
   "mic_ready": "Interrotto. Le tue parole sono nella casella. Controllale, correggi ciò che sembra sbagliato, poi tocca Invia messaggio. Non è stato ancora inviato nulla.",
   "mic_error_service": "Questo browser o dispositivo non consente l'input vocale, anche se il permesso del tuo microfono è attivo. Scrivi il tuo messaggio.",
   "mic_error_aborted": "L'input vocale si è interrotto prima che fosse scritto qualcosa. Tocca il microfono per riprovare, o scrivi il tuo messaggio.",
-  "mic_prompt": "Il tuo browser sta chiedendo del microfono. Tocca Consenti, poi parla."
+  "mic_prompt": "Il tuo browser sta chiedendo del microfono. Tocca Consenti, poi parla.",
+  "create_done_image": "La tua immagine è pronta e salvata nella tua Biblioteca.",
+  "create_done_audio": "Il tuo audio è pronto e salvato nella tua Biblioteca.",
+  "create_done_model3d": "Il tuo modello 3D è pronto e salvato nella tua Biblioteca.",
+  "create_another": "Creane un altro",
+  "library_new_badge": "Nuovo"
  },
  "ja": {
   "chat_error": "Naraはそのメッセージに返信できなかったよ。メッセージは上のチャットに残っているよ。少し待ってからもう一度試してね。",
@@ -1456,7 +1496,7 @@
   "me_premium": "Nara Premium メンバー",
   "claim": "デイリーコインを受け取る",
   "claim_done": "デイリーコイン受取済み",
-  "claim_got": "受け取ったコイン",
+  "claim_got": "受け取ったコイン:",
   "loading": "読み込み中...",
   "close": "閉じる",
   "close_viewer": "ビューアを閉じる",
@@ -1590,7 +1630,12 @@
   "mic_ready": "止まったよ。言葉は入力欄に入っているよ。確認して、変なところを直してから、「メッセージを送信」を押してね。まだ何も送っていないよ。",
   "mic_error_service": "マイクの許可はオンなのに、このブラウザか端末が音声入力を許可していないよ。かわりにメッセージを入力してね。",
   "mic_error_aborted": "何も書かれる前に音声入力が止まったよ。もう一度試すにはマイクを押してね。かわりにメッセージを入力してもいいよ。",
-  "mic_prompt": "ブラウザがマイクについて聞いているよ。許可を押してから話してね。"
+  "mic_prompt": "ブラウザがマイクについて聞いているよ。許可を押してから話してね。",
+  "create_done_image": "画像ができたよ。ライブラリに保存してあるよ。",
+  "create_done_audio": "音声ができたよ。ライブラリに保存してあるよ。",
+  "create_done_model3d": "3Dモデルができたよ。ライブラリに保存してあるよ。",
+  "create_another": "もう一つ作る",
+  "library_new_badge": "新着"
  },
  "ko": {
   "chat_error": "Nara가 그 메시지에 답할 수 없었어요. 메시지는 위쪽 대화에 그대로 있어요. 잠시 후 다시 시도해주세요.",
@@ -1633,7 +1678,7 @@
   "me_premium": "Nara Premium 멤버",
   "claim": "일일 코인 받기",
   "claim_done": "일일 코인을 받았어요",
-  "claim_got": "받은 코인",
+  "claim_got": "받은 코인:",
   "loading": "불러오는 중...",
   "close": "닫기",
   "close_viewer": "뷰어 닫기",
@@ -1767,7 +1812,12 @@
   "mic_ready": "멈췄어요. 말한 내용이 입력 칸에 있어요. 확인하고 이상한 부분을 고친 뒤 메시지 보내기를 눌러 주세요. 아직 아무것도 보내지 않았어요.",
   "mic_error_service": "마이크 권한이 켜져 있는데도 이 브라우저나 기기가 음성 입력을 허용하지 않아요. 메시지를 직접 입력해 주세요.",
   "mic_error_aborted": "아무것도 입력되기 전에 음성 입력이 멈췄어요. 다시 시도하려면 마이크를 눌러 주세요. 아니면 메시지를 직접 입력해 주세요.",
-  "mic_prompt": "브라우저가 마이크에 대해 묻고 있어요. 허용을 누른 뒤 말씀해 주세요."
+  "mic_prompt": "브라우저가 마이크에 대해 묻고 있어요. 허용을 누른 뒤 말씀해 주세요.",
+  "create_done_image": "이미지가 준비됐고 라이브러리에 저장했어요.",
+  "create_done_audio": "오디오가 준비됐고 라이브러리에 저장했어요.",
+  "create_done_model3d": "3D 모델이 준비됐고 라이브러리에 저장했어요.",
+  "create_another": "하나 더 만들기",
+  "library_new_badge": "신규"
  },
  "nl": {
   "chat_error": "Nara kon niet op dat bericht reageren. Je bericht staat nog in de chat hierboven. Probeer het zo nog eens.",
@@ -1810,7 +1860,7 @@
   "me_premium": "Nara Premium lid",
   "claim": "Dagelijkse munten claimen",
   "claim_done": "Dagelijkse munten geclaimd",
-  "claim_got": "Je kreeg",
+  "claim_got": "Ontvangen munten:",
   "loading": "Laden...",
   "close": "Sluiten",
   "close_viewer": "Viewer sluiten",
@@ -1944,7 +1994,12 @@
   "mic_ready": "Gestopt. Je woorden staan in het vak. Controleer ze, verbeter wat er verkeerd uitziet en tik dan op Bericht verzenden. Er is nog niets verzonden.",
   "mic_error_service": "Spraakinvoer is door deze browser of dit apparaat niet toegestaan, ook al staat je microfoonmachtiging aan. Typ je bericht in plaats daarvan.",
   "mic_error_aborted": "De spraakinvoer is gestopt voordat er iets was geschreven. Tik op de microfoon om het nog eens te proberen, of typ je bericht in plaats daarvan.",
-  "mic_prompt": "Je browser vraagt naar de microfoon. Tik op Toestaan en spreek dan."
+  "mic_prompt": "Je browser vraagt naar de microfoon. Tik op Toestaan en spreek dan.",
+  "create_done_image": "Je afbeelding is klaar en opgeslagen in je Bibliotheek.",
+  "create_done_audio": "Je audio is klaar en opgeslagen in je Bibliotheek.",
+  "create_done_model3d": "Je 3D-model is klaar en opgeslagen in je Bibliotheek.",
+  "create_another": "Maak er nog een",
+  "library_new_badge": "Nieuw"
  },
  "pl": {
   "chat_error": "Nara nie mogła odpowiedzieć na tę wiadomość. Twoja wiadomość nadal jest w czacie powyżej. Spróbuj ponownie za chwilę.",
@@ -1987,7 +2042,7 @@
   "me_premium": "Członek Nara Premium",
   "claim": "Odbierz codzienne monety",
   "claim_done": "Codzienne monety odebrane",
-  "claim_got": "Dostałeś",
+  "claim_got": "Odebrane monety:",
   "loading": "Ładowanie...",
   "close": "Zamknij",
   "close_viewer": "Zamknij podgląd",
@@ -2121,7 +2176,12 @@
   "mic_ready": "Zatrzymano. Twoje słowa są w polu. Sprawdź je, popraw to, co wygląda źle, a potem stuknij Wyślij wiadomość. Nic jeszcze nie zostało wysłane.",
   "mic_error_service": "Ta przeglądarka lub to urządzenie nie pozwala na wprowadzanie głosowe, choć uprawnienie mikrofonu jest włączone. Wpisz wiadomość.",
   "mic_error_aborted": "Wprowadzanie głosowe zatrzymało się, zanim cokolwiek zostało wpisane. Stuknij mikrofon, aby spróbować jeszcze raz, albo wpisz wiadomość.",
-  "mic_prompt": "Przeglądarka pyta o mikrofon. Stuknij Zezwól, a potem mów."
+  "mic_prompt": "Przeglądarka pyta o mikrofon. Stuknij Zezwól, a potem mów.",
+  "create_done_image": "Twój obraz jest gotowy i zapisany w twojej Bibliotece.",
+  "create_done_audio": "Twój dźwięk jest gotowy i zapisany w twojej Bibliotece.",
+  "create_done_model3d": "Twój model 3D jest gotowy i zapisany w twojej Bibliotece.",
+  "create_another": "Utwórz kolejny",
+  "library_new_badge": "Nowość"
  },
  "pt": {
   "chat_error": "A Nara não conseguiu responder àquela mensagem. Sua mensagem continua no chat acima. Tente de novo daqui a pouco.",
@@ -2164,7 +2224,7 @@
   "me_premium": "Membro do Nara Premium",
   "claim": "Resgatar moedas diárias",
   "claim_done": "Moedas diárias resgatadas",
-  "claim_got": "Você ganhou",
+  "claim_got": "Moedas recebidas:",
   "loading": "Carregando...",
   "close": "Fechar",
   "close_viewer": "Fechar o visualizador",
@@ -2298,7 +2358,12 @@
   "mic_ready": "Parou. Suas palavras estão na caixa. Verifique-as, corrija o que parecer errado e depois toque em Enviar mensagem. Nada foi enviado ainda.",
   "mic_error_service": "Este navegador ou dispositivo não permite a entrada de voz, mesmo com a permissão do seu microfone ativada. Digite sua mensagem.",
   "mic_error_aborted": "A entrada de voz parou antes que algo fosse escrito. Toque no microfone para tentar de novo, ou digite sua mensagem.",
-  "mic_prompt": "Seu navegador está perguntando sobre o microfone. Toque em Permitir e depois fale."
+  "mic_prompt": "Seu navegador está perguntando sobre o microfone. Toque em Permitir e depois fale.",
+  "create_done_image": "Sua imagem está pronta e salva na sua Biblioteca.",
+  "create_done_audio": "Seu áudio está pronto e salvo na sua Biblioteca.",
+  "create_done_model3d": "Seu modelo 3D está pronto e salvo na sua Biblioteca.",
+  "create_another": "Criar outro",
+  "library_new_badge": "Novo"
  },
  "ru": {
   "chat_error": "Nara не смогла ответить на это сообщение. Твоё сообщение осталось в чате выше. Попробуй ещё раз через минуту.",
@@ -2341,7 +2406,7 @@
   "me_premium": "Участник Nara Premium",
   "claim": "Забрать ежедневные монеты",
   "claim_done": "Ежедневные монеты забраны",
-  "claim_got": "Ты получил",
+  "claim_got": "Получено монет:",
   "loading": "Загрузка...",
   "close": "Закрыть",
   "close_viewer": "Закрыть просмотр",
@@ -2475,7 +2540,12 @@
   "mic_ready": "Остановилось. Твои слова в поле ввода. Проверь их, исправь то, что выглядит неверно, и нажми «Отправить сообщение». Ничего ещё не отправлено.",
   "mic_error_service": "Этот браузер или устройство не разрешает голосовой ввод, хотя разрешение на микрофон у тебя включено. Напиши сообщение текстом.",
   "mic_error_aborted": "Голосовой ввод остановился до того, как что-либо было записано. Нажми на микрофон, чтобы попробовать ещё раз, или напиши сообщение текстом.",
-  "mic_prompt": "Твой браузер спрашивает о микрофоне. Нажми «Разрешить» и говори."
+  "mic_prompt": "Твой браузер спрашивает о микрофоне. Нажми «Разрешить» и говори.",
+  "create_done_image": "Твоё изображение готово и сохранено в твоей Библиотеке.",
+  "create_done_audio": "Твоё аудио готово и сохранено в твоей Библиотеке.",
+  "create_done_model3d": "Твоя 3D-модель готова и сохранена в твоей Библиотеке.",
+  "create_another": "Создать ещё одно",
+  "library_new_badge": "Новое"
  },
  "th": {
   "chat_error": "ฉันตอบข้อความนั้นไม่ได้ค่ะ ข้อความของคุณยังอยู่ในแชทด้านบน กรุณาลองอีกครั้งในอีกสักครู่นะคะ",
@@ -2518,7 +2588,7 @@
   "me_premium": "สมาชิก Nara Premium",
   "claim": "รับเหรียญประจำวัน",
   "claim_done": "รับเหรียญประจำวันแล้ว",
-  "claim_got": "คุณได้รับ",
+  "claim_got": "เหรียญที่ได้รับ:",
   "loading": "กำลังโหลด...",
   "close": "ปิด",
   "close_viewer": "ปิดตัวแสดง",
@@ -2652,7 +2722,12 @@
   "mic_ready": "หยุดแล้วค่ะ คำของคุณอยู่ในกล่องค่ะ กรุณาตรวจสอบ แก้ไขสิ่งที่ดูไม่ถูกต้อง แล้วแตะส่งข้อความค่ะ ยังไม่มีอะไรถูกส่งไปค่ะ",
   "mic_error_service": "เบราว์เซอร์หรืออุปกรณ์นี้ไม่อนุญาตการป้อนเสียงค่ะ แม้สิทธิ์ไมโครโฟนของคุณจะเปิดอยู่ก็ตาม กรุณาพิมพ์ข้อความแทนค่ะ",
   "mic_error_aborted": "การป้อนเสียงหยุดก่อนที่จะมีอะไรถูกเขียนลงไปค่ะ กรุณาแตะไมโครโฟนเพื่อลองอีกครั้ง หรือพิมพ์ข้อความแทนค่ะ",
-  "mic_prompt": "เบราว์เซอร์กำลังถามเรื่องไมโครโฟนค่ะ กรุณาแตะอนุญาต แล้วพูดได้เลยค่ะ"
+  "mic_prompt": "เบราว์เซอร์กำลังถามเรื่องไมโครโฟนค่ะ กรุณาแตะอนุญาต แล้วพูดได้เลยค่ะ",
+  "create_done_image": "รูปภาพของคุณพร้อมแล้ว และบันทึกไว้ในห้องสมุดของคุณแล้ว",
+  "create_done_audio": "เสียงของคุณพร้อมแล้ว และบันทึกไว้ในห้องสมุดของคุณแล้ว",
+  "create_done_model3d": "โมเดล 3D ของคุณพร้อมแล้ว และบันทึกไว้ในห้องสมุดของคุณแล้ว",
+  "create_another": "สร้างอีกหนึ่ง",
+  "library_new_badge": "ใหม่"
  },
  "tr": {
   "chat_error": "Nara o mesaja cevap veremedi. Mesajın yukarıdaki sohbette duruyor. Birazdan tekrar dene.",
@@ -2695,7 +2770,7 @@
   "me_premium": "Nara Premium üyesi",
   "claim": "Günlük paraları al",
   "claim_done": "Günlük paralar alındı",
-  "claim_got": "Kazandın",
+  "claim_got": "Alınan paralar:",
   "loading": "Yükleniyor...",
   "close": "Kapat",
   "close_viewer": "Görüntüleyiciyi kapat",
@@ -2829,7 +2904,12 @@
   "mic_ready": "Durdu. Sözlerin kutuda. Onları kontrol et, yanlış görünenleri düzelt, sonra Mesajı gönder'e dokun. Henüz hiçbir şey gönderilmedi.",
   "mic_error_service": "Mikrofon iznin açık olmasına rağmen bu tarayıcı veya cihaz sesli girişe izin vermiyor. Bunun yerine mesajını yaz.",
   "mic_error_aborted": "Sesli giriş, hiçbir şey yazılmadan durdu. Tekrar denemek için mikrofona dokun, ya da bunun yerine mesajını yaz.",
-  "mic_prompt": "Tarayıcın mikrofonu soruyor. İzin ver'e dokun, sonra konuş."
+  "mic_prompt": "Tarayıcın mikrofonu soruyor. İzin ver'e dokun, sonra konuş.",
+  "create_done_image": "Görselin hazır ve Kütüphanene kaydedildi.",
+  "create_done_audio": "Sesin hazır ve Kütüphanene kaydedildi.",
+  "create_done_model3d": "3D modelin hazır ve Kütüphanene kaydedildi.",
+  "create_another": "Bir tane daha oluştur",
+  "library_new_badge": "Yeni"
  },
  "uk": {
   "chat_error": "Nara не змогла відповісти на це повідомлення. Твоє повідомлення залишилося в чаті вище. Спробуй ще раз за хвилину.",
@@ -2872,7 +2952,7 @@
   "me_premium": "Учасник Nara Premium",
   "claim": "Забрати щоденні монети",
   "claim_done": "Щоденні монети забрано",
-  "claim_got": "Ти отримав",
+  "claim_got": "Отримано монет:",
   "loading": "Завантаження...",
   "close": "Закрити",
   "close_viewer": "Закрити перегляд",
@@ -3006,7 +3086,12 @@
   "mic_ready": "Зупинилося. Твої слова в полі введення. Перевір їх, виправ те, що виглядає неправильно, і натисни «Надіслати повідомлення». Нічого ще не надіслано.",
   "mic_error_service": "Цей браузер або пристрій не дозволяє голосове введення, хоча дозвіл на мікрофон у тебе увімкнено. Напиши повідомлення текстом.",
   "mic_error_aborted": "Голосове введення зупинилося до того, як щось було записано. Натисни на мікрофон, щоб спробувати ще раз, або напиши повідомлення текстом.",
-  "mic_prompt": "Твій браузер запитує про мікрофон. Натисни «Дозволити» і говори."
+  "mic_prompt": "Твій браузер запитує про мікрофон. Натисни «Дозволити» і говори.",
+  "create_done_image": "Твоє зображення готове і збережене у твоїй Бібліотеці.",
+  "create_done_audio": "Твоє аудіо готове і збережене у твоїй Бібліотеці.",
+  "create_done_model3d": "Твоя 3D-модель готова і збережена у твоїй Бібліотеці.",
+  "create_another": "Створити ще одне",
+  "library_new_badge": "Нове"
  },
  "vi": {
   "chat_error": "Nara không trả lời được tin nhắn đó. Tin nhắn của bạn vẫn ở trong cuộc trò chuyện phía trên. Hãy thử lại sau một lát.",
@@ -3049,7 +3134,7 @@
   "me_premium": "Thành viên Nara Premium",
   "claim": "Nhận xu hằng ngày",
   "claim_done": "Đã nhận xu hằng ngày",
-  "claim_got": "Bạn nhận được",
+  "claim_got": "Xu đã nhận:",
   "loading": "Đang tải...",
   "close": "Đóng",
   "close_viewer": "Đóng trình xem",
@@ -3183,7 +3268,12 @@
   "mic_ready": "Đã dừng. Lời của bạn đang ở trong ô. Hãy kiểm tra, sửa những chỗ có vẻ sai, rồi chạm vào Gửi tin nhắn. Chưa có gì được gửi đi cả.",
   "mic_error_service": "Trình duyệt hoặc thiết bị này không cho phép nhập bằng giọng nói, dù quyền micro của bạn đang bật. Hãy gõ tin nhắn của bạn thay thế.",
   "mic_error_aborted": "Nhập bằng giọng nói đã dừng trước khi có gì được viết ra. Hãy chạm vào micro để thử lại, hoặc gõ tin nhắn của bạn thay thế.",
-  "mic_prompt": "Trình duyệt đang hỏi về micro. Hãy chạm vào Cho phép, rồi nói."
+  "mic_prompt": "Trình duyệt đang hỏi về micro. Hãy chạm vào Cho phép, rồi nói.",
+  "create_done_image": "Hình ảnh của bạn đã sẵn sàng và được lưu trong Thư viện của bạn.",
+  "create_done_audio": "Âm thanh của bạn đã sẵn sàng và được lưu trong Thư viện của bạn.",
+  "create_done_model3d": "Mô hình 3D của bạn đã sẵn sàng và được lưu trong Thư viện của bạn.",
+  "create_another": "Tạo thêm một cái nữa",
+  "library_new_badge": "Mới"
  },
  "zh": {
   "chat_error": "Nara 没能回复那条消息。你的消息还在上面的聊天里。过一会儿再试试吧。",
@@ -3226,7 +3316,7 @@
   "me_premium": "Nara Premium 会员",
   "claim": "领取每日金币",
   "claim_done": "每日金币已领取",
-  "claim_got": "获得金币",
+  "claim_got": "获得金币:",
   "loading": "加载中...",
   "close": "关闭",
   "close_viewer": "关闭查看器",
@@ -3360,6 +3450,11 @@
   "mic_ready": "已停止。你的话在输入框里。检查一下，改掉看起来不对的地方，然后点发送消息。还没有发送任何内容。",
   "mic_error_service": "即使你的麦克风权限已开启，此浏览器或设备也不允许语音输入。改为输入你的消息吧。",
   "mic_error_aborted": "语音输入在写入任何内容之前就停止了。点麦克风重试，或者改为输入你的消息。",
-  "mic_prompt": "你的浏览器正在询问麦克风。点允许，然后说话。"
+  "mic_prompt": "你的浏览器正在询问麦克风。点允许，然后说话。",
+  "create_done_image": "你的图片已准备好，并已保存到你的图书馆中。",
+  "create_done_audio": "你的音频已准备好，并已保存到你的图书馆中。",
+  "create_done_model3d": "你的 3D 模型已准备好，并已保存到你的图书馆中。",
+  "create_another": "再创建一个",
+  "library_new_badge": "新"
  }
 }
