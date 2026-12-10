@@ -721,7 +721,9 @@
   }
   @media (max-width:480px){
     /* Narrow frames used to shrink the tab labels to 13px so all five would fit, which is exactly the density the tab guidance warns against: labels get smaller precisely where frames are smallest and labels in several languages are longest. The band under 360px already solves the same problem the scrollable way. This band now does the same: labels keep their full 14.5px size and base padding, each tab takes the width its text needs, and the row scrolls sideways with snap instead of compressing. */
-    .tabs{overflow-x:auto; scroll-snap-type:x proximity; scroll-padding-inline:28px; -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent); mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+    .tabs{overflow-x:auto; scroll-snap-type:x proximity; scroll-padding-inline:28px; scrollbar-width:none; -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent); mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+    /* The tab row hides its own scrollbar in this band (fresh-eyes review, same round): the global 8px gold webkit thumb under the row read as a slider or progress bar, the strongest horizontal element in the card after the primary button, and it competed with the dashed disabled underline a few pixels above it. The scroll cue in this band is the dissolving end edge above plus the peek of the next tab, not a permanent bar; the row still scrolls and snaps exactly as before, and the document and chat list scrollbars elsewhere in the file are untouched. */
+    .tabs::-webkit-scrollbar{display:none}
     /* The scroll padding above insets the area the browser scrolls a tab into by exactly the fade depth below, so a tab reached by keyboard focus, snap, or programmatic scrolling stops clear of the dissolved edge instead of landing half transparent inside it. It is a logical property, so in RTL it insets the right and left in reading order with no mirrored twin needed, and wheel and touch scrolling are unaffected. */
     /* The fade above is painted with a physical 90deg gradient, so it always dissolves the right edge. In RTL the tab row starts at the right and overflows to the left, so that same paint fades the crisp start edge and leaves the overflowing end edge cut hard, the exact opposite of the scroll edge fade pattern: the start stays sharp at rest and only the end, where more tabs sit behind the edge, dissolves. Mirror the gradient in RTL so the fade follows the logical end in both directions. The depth is a fixed 28px, inside the reference range of 20 to 30px, not the old 12 percent of the row (about 38px at this width), which was deep enough to erase a short label sitting at the edge and destroy the cue the fade exists to give. */
     [dir="rtl"] .tabs{-webkit-mask-image:linear-gradient(270deg,#000 calc(100% - 28px),transparent); mask-image:linear-gradient(270deg,#000 calc(100% - 28px),transparent)}
@@ -1373,7 +1375,7 @@
     .modecard{border-color:#333333}
     .modecard .enter{background:#333333; color:#ffffff; border-color:#333333}
   }
-@media (max-width:480px){.tabbtn{padding-left:6px; padding-right:6px; font-size:13px; letter-spacing:.02em}}
+  /* Tab sizing lives only in the band rules above, never in a late override after the preference layers: a stray max-width 480px rule once sat here shrinking tab labels to 13px with 6px side padding, and because it came last in the cascade it silently defeated the scrollable tab design of the 361 to 480px band (labels keep their full 14.5px size, each tab takes the width its label needs, padding stays the same, and the row scrolls instead of compressing, the Material Design 3 scrollable tabs pattern) and the 14px essential label floor. No tab size or padding rule may be added after this point. */
   /* iOS scroll shadow fallback (JS lane): when the geometry fallback
      is active on an element, the background-attachment local cover
      stack comes off entirely, so only one cue system ever paints an
@@ -1496,7 +1498,8 @@
       <div class="secbanner sb-chat"><div class="secbar"><button class="backbtn" type="button" data-back aria-label="Back to Home, from Chat">&#8249;</button><span class="sectitle" id="sectitle-chat"></span></div></div>
       <div class="note" id="memorynote" style="text-align:start; margin-top:10px">Nara saves facts you share in your chats with her, such as your name and your preferences, and that memory stays private to your conversations with her. She only uses it to continue your conversations. There is no memory off switch in this Activity yet.</div>
       <div id="chatempty" class="note chatempty"><h2 id="chatemptytitle" class="chatemptytitle">What can I help you with?</h2><div id="chatemptytext">No messages yet. Say hi to Nara to start.</div><div id="chatstarters" role="group" aria-labelledby="chatstarterslabel" aria-describedby="chatstartersendnote"><h3 id="chatstarterslabel">Tap to send one now:</h3><button type="button" class="chipbtn starterbtn" data-starter="chat_starter_1" aria-describedby="chatstarterdesc1">Tell me a short fun fact about the Moon</button><span class="sr-only" id="chatstarterdesc1" data-desc="chat_starter_1_desc">Sends right away. Nara replies with a short fun fact about the Moon.</span><button type="button" class="chipbtn starterbtn" data-starter="chat_starter_2" aria-describedby="chatstarterdesc2">Make an image of a starry night</button><span class="sr-only" id="chatstarterdesc2" data-desc="chat_starter_2_desc">Sends right away. Nara makes an image of a starry night in the chat.</span><button type="button" class="chipbtn starterbtn" data-starter="chat_starter_3" aria-describedby="chatstarterdesc3">Start a word chain game with me</button><span class="sr-only" id="chatstarterdesc3" data-desc="chat_starter_3_desc">Sends right away. Nara starts a word chain game with you.</span><div id="chatstartersendnote" class="hint">Choosing a suggestion sends that message to Nara right away. It does not fill the box for editing.</div></div><div id="chatemptycap">Your AI companion for Discord. Chat with me in 19 languages, ask me to create images, audio and 3D models, play games, and I will remember what matters to you, privately in your DMs.</div></div>
-      <div id="chatlist" role="log" aria-live="polite" hidden></div>
+      <div id="chatlist" role="log" aria-live="polite" tabindex="-1" hidden></div>
+      <button id="chatjump" class="primary wide" type="button" hidden>Jump to latest</button>
       <div class="note" id="chatstatus" role="status" aria-live="polite" aria-atomic="true"></div>
       <div id="attachactions"></div>
       <div class="note err" id="chaterror" role="alert"></div>
@@ -1671,6 +1674,7 @@ const FALLBACK_EN = {
   chat_placeholder:"Talk to Nara...", chat_input_label:"Your message to Nara", chat_send:"Send message", chat_send_with_image:"Send message with image", sent_image_caption:"Image you sent",
   attach_image_caption:"Attach image", voice_input_caption:"Voice input", chat_placeholder_example:"Example: \"Tell me a short fun fact about the Moon\"",
   chat_thinking:"Nara is thinking...",
+  chat_new_below:"Jump to latest", chat_new_below_count:"Jump to latest, {n} new messages", chat_new_below_count_one:"Jump to latest, 1 new message", chat_new_below_count_two:"Jump to latest, {n} new messages", chat_new_below_count_few:"Jump to latest, {n} new messages", chat_new_below_count_many:"Jump to latest, {n} new messages",
   chat_error:"Nara could not reply to that message. Your message is still in the chat above. Tap Send again to resend it.",
   chat_connection_error:"Nara could not be reached. Your message is still in the chat above. Check your connection, then try sending again.",
   chat_back_online:"You are back online. Nothing was sent automatically. Your message is still in the chat above, so tap \"Send this message again\" when you are ready.",
@@ -1854,6 +1858,7 @@ function applyStrings(){
   renderLibCount();
   document.getElementById("chatinput").placeholder = chatPlaceholderText();
   updateSendLabel();
+  if(typeof updateChatJump === "function") updateChatJump();
   document.getElementById("memorynote").textContent = tx("memory_privacy_note");
   document.getElementById("chatemptytitle").textContent = tx("chat_empty_title");
   document.getElementById("chatemptytext").textContent = tx("chat_empty");
@@ -2964,6 +2969,47 @@ function updateSendLabel(){
   const b = document.getElementById("chatsend");
   if(b) b.textContent = tx(pendingImg ? "chat_send_with_image" : "chat_send");
 }
+/* Jump to latest: ronde 100 stopped the list yanking a reader who
+   scrolled up, but the pause was silent, with no way back down except
+   scrolling by hand. This button is that way back. It shows only
+   while the reader is away from the bottom (the same 150px buffer
+   addMsg follows by), counts final incoming bubbles that landed
+   while they were away (the thinking bubble is not counted, it is
+   replaced by the reply it announces, and the fallback placeholder
+   is not counted either, it announces that no reply arrived), and
+   picks its count wording
+   by the plural category of the UI language: Intl.PluralRules
+   select() returns zero, one, two, few, many or other per locale,
+   and the BAHASA ronde 104 keys carry one form per category. */
+var chatUnseen = 0;
+function chatReaderAway(list){
+  return list.scrollHeight > list.clientHeight &&
+    (list.scrollHeight - list.clientHeight - Math.max(0, list.scrollTop)) > 150;
+}
+function chatJumpText(){
+  const n = chatUnseen || 0;
+  if(!n) return tx("chat_new_below");
+  let cat = "other";
+  try{ cat = new Intl.PluralRules(lang).select(n); }catch(e){}
+  const key = (cat === "one" || cat === "two" || cat === "few" || cat === "many")
+    ? "chat_new_below_count_" + cat : "chat_new_below_count";
+  return tx(key, {n: fmtNum(n)});
+}
+function landChatBubble(list, d){
+  if(d && d.offsetHeight > list.clientHeight && d.offsetTop !== undefined)
+    list.scrollTop = Math.max(0, d.offsetTop - 40);
+  else list.scrollTop = list.scrollHeight;
+}
+function updateChatJump(){
+  const b = document.getElementById("chatjump");
+  const list = document.getElementById("chatlist");
+  if(!b || !list) return;
+  if(list.hidden){ b.hidden = true; return; }
+  const away = chatReaderAway(list);
+  if(!away) chatUnseen = 0;
+  b.hidden = !away;
+  if(away) b.textContent = chatJumpText();
+}
 function addMsg(cls, text, imgUrl){
   const list = document.getElementById("chatlist");
   const empty = document.getElementById("chatempty");
@@ -2992,28 +3038,39 @@ function addMsg(cls, text, imgUrl){
   const follow = cls === "me" || !(list.scrollHeight > list.clientHeight) ||
     (list.scrollHeight - list.clientHeight - Math.max(0, list.scrollTop)) <= 150;
   list.appendChild(d);
+  if(follow) chatUnseen = 0;
+  else if(cls !== "me" && cls.indexOf("thinking") === -1 && cls.indexOf("fallback") === -1) chatUnseen = (chatUnseen || 0) + 1;
   if(follow){
     /* A followed bubble taller than the list itself would land
        with its first lines above the viewport if the jump went to
-       the very bottom, so a tall bubble aligns its top instead and
-       the reader reads it from its first line. */
-    if(d.offsetHeight > list.clientHeight && d.offsetTop !== undefined)
-      list.scrollTop = Math.max(0, d.offsetTop - 12);
-    else list.scrollTop = list.scrollHeight;
+       the very bottom, so landChatBubble aligns a tall bubble by
+       its top instead and the reader reads it from its first line. */
+    landChatBubble(list, d);
     /* An image bubble grows after its image loads, after the jump
        above already happened, so a following reader is re-pinned
        on load; a reader who was not following is never moved. */
     if(imgUrl){
       const im2 = d.querySelector("img");
-      if(im2) im2.addEventListener("load", () => {
-        if(d.offsetHeight > list.clientHeight && d.offsetTop !== undefined)
-          list.scrollTop = Math.max(0, d.offsetTop - 12);
-        else list.scrollTop = list.scrollHeight;
-      });
+      if(im2) im2.addEventListener("load", () => landChatBubble(list, d));
     }
   }
+  updateChatJump();
   return d;
 }
+document.getElementById("chatlist").addEventListener("scroll", () => updateChatJump(), {passive: true});
+document.getElementById("chatjump").addEventListener("click", () => {
+  const list = document.getElementById("chatlist");
+  const b = document.getElementById("chatjump");
+  const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  chatUnseen = 0;
+  const last = list.lastElementChild;
+  if(reduce || (last && last.offsetHeight > list.clientHeight)) landChatBubble(list, last);
+  else list.scrollTo({top: list.scrollHeight, behavior: "smooth"});
+  const lim = last && last.querySelector ? last.querySelector("img") : null;
+  if(lim && !lim.complete) lim.addEventListener("load", () => landChatBubble(list, last), {once: true});
+  if(b) b.hidden = true;
+  list.focus({preventScroll: true});
+});
 let pendingImg = null;
 /* Generation counter for attachment picks: a completion whose pick
    has been superseded or cancelled must never resurrect a preview. */
