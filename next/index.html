@@ -1104,6 +1104,21 @@
     .heroword{background:rgba(6,6,10,.85); padding:4px 10px}
     button.hibtn, button.primary{outline:3px solid currentColor; outline-offset:-3px; text-decoration:underline; text-underline-offset:4px}
   }
+  /* High dynamic range displays: every other display capability in this sheet already has a written layer (motion, transparency, contrast, data, forced colours, inverted colours, update, monochrome), but dynamic-range had none at all, so a visitor on a display that matches high (MDN: high peak brightness, high contrast ratio, and colour depth beyond 24 bit) received the SDR paint unchanged. On such a display the brightest, most saturated paint is what pushes hardest: the gold lit artwork and user pictures can glare and clip toward white in a dark Discord frame, while the interface text tokens were already authored off white and off black and need no change. Only the pure image carriers are therefore tamed, the same carrier set the inverted colours block uses, because they carry no text of their own: the hero photo layer, avatars, Library thumbnails, chat images, the attachment preview and lightbox media take a saturation and brightness step down, so the peak the display is asked to push stays lower and the glare eases. Surfaces that carry text over a photo background (mode cards, section banners, the Me strip) are not filtered, because filtering the element would filter its text layer too, the same boundary the inverted colours block draws. */
+  @media (dynamic-range: high){
+    .hero::before{filter:saturate(.88) brightness(.93) contrast(.97)}
+    .playerchip img, .mehead img, .mestrip img, .libtile img.thumb, .msg img.chatimg, #attachimg, #lbbody img, #lbbody video, #lbbody canvas{filter:saturate(.90) brightness(.95) contrast(.98)}
+    /* Fresh-eyes review in this same round widened the first pass on the exact points the reference names. The tame is stronger, because 1 to 2 percent was under any visible threshold on a high peak brightness display, and the wording no longer claims detail recovery: a filter cannot restore highlights already clipped in the SDR source, it can only lower the peak the display is asked to push. The hero sparkles are hidden, as every other glare sensitive layer in this file already does (contrast less, forced colours, inverted colours, reduced transparency, reduced data), because the spark is the single brightest glowing point on the page. Text bearing photo surfaces are now reached through their scrims instead of a filter, the pattern the contrast less block uses: the mode card shade and the section banner fade take stronger stops, so the photo under the text dims while the text layer itself is untouched, and the hero word steps off pure white. */
+    .hero .spark{display:none}
+    .modecard .shade{background:linear-gradient(0deg, rgba(6,6,10,.98) 0, rgba(6,6,10,.94) 55%, rgba(6,6,10,.58) 80%, rgba(6,6,10,.22) 100%)}
+    .secbanner::after{background:linear-gradient(0deg, rgba(6,6,10,.97) 0, rgba(6,6,10,.94) 34%, rgba(6,6,10,.12) 64%)}
+    .heroword{color:#f4f6fa}
+  }
+  /* High dynamic range plus inverted colours: the two blocks above set filter on the same pure image carriers at the same specificity, so without this combined rule the later dynamic-range block would replace the counter-inversion instead of composing with it, and a visitor matching both would lose the inverted colours protection on exactly these images. The combined rule restates the inversion first and the HDR tame after it. */
+  @media (inverted-colors: inverted) and (dynamic-range: high){
+    .hero::before{filter:invert(1) saturate(.88) brightness(.93)}
+    .playerchip img, .mehead img, .mestrip img, .libtile img.thumb, .msg img.chatimg, #attachimg, #lbbody img, #lbbody video, #lbbody canvas{filter:invert(1) saturate(.90) brightness(.95)}
+  }
   /* Slow update displays: every other display capability in this sheet already has a written layer (motion, transparency, contrast, data, forced colours, inverted colours), but the update feature had none at all, so a visitor on a device that cannot render changes quickly enough to be perceived as smooth animation (MDN update: e-book readers or severely underpowered devices) still received every continuous animation in the file. On such a display the infinite loops do not read as motion at all: they ghost, tear, and repaint the whole frame for decoration, while the essential working indicators smear between states. The decorative loops therefore stop in this mode (the hero drift, the claim pulse, the recording dot pulse, the spinning reel shake and blur, and the skeleton shimmer sweep), the hero sparkles are hidden like in the reduced-data and reduced-transparency blocks, and each essential indicator takes the static state its reduced-motion rule already defines for it in this file, value for value: the thinking dots hold all three lit, the working segment holds at 88px (half its 176px track) centred, the Create segment holds at its base 40 percent anchored at the inline start edge, and the recording dot holds at full opacity. Fresh-eyes review in this same round closed four more points on the same reference: a centred floating Create segment would have read as a percentage the job never claimed, so the bars now match the reduced-motion shapes exactly instead of inventing a third shape; the skeleton sweep is removed outright and an inset gold edge marks the loading box, the same treatment the reduced-transparency block uses; transitions and the one-shot entry animations collapse to .01ms, because the entry keyframes start from opacity 0 with per card delays, which on a slow repaint is missing content followed by a ghosted half faded card, and the 1s linear arena width transition would smear for a second plus repaint lag; and the spin state dimming every other still mode in this file restores (paytable, spin button, losing reels) is restored here too, because in a still mode state must not be carried by dimming. */
   @media (update: slow){
     *, *::before, *::after{transition-duration:.01ms !important}
@@ -1340,7 +1355,13 @@
     .modecard{border-color:#333333}
     .modecard .enter{background:#333333; color:#ffffff; border-color:#333333}
   }
-@media (max-width:480px){.tabbtn{padding-left:10px; padding-right:10px; font-size:13px; letter-spacing:.04em}}
+@media (max-width:480px){.tabbtn{padding-left:6px; padding-right:6px; font-size:13px; letter-spacing:.02em}}
+  /* iOS scroll shadow fallback (JS lane): when the geometry fallback
+     is active on an element, the background-attachment local cover
+     stack comes off entirely, so only one cue system ever paints an
+     edge. Specificity beats every scheme and preference repaint of
+     the stack, which all use the plain selectors. */
+  #chatlist[data-ss-active], .lbcard[data-ss-active]{background-image:none}
 </style>
 </head>
 <body>
@@ -2009,6 +2030,111 @@ async function checkArenaResultInPlace(){
 }
 function sleep(ms){ return new Promise(res => setTimeout(res, ms)); }
 
+/* ---------- scroll shadow fallback (iOS) ---------- */
+/* The chat list and the lightbox card paint their scroll shadows with
+   background-attachment: local covers (see the CSS note at #chatlist).
+   That technique has been broken in iOS WebKit since iOS 13: the covers
+   do not move, so on iPhone and iPad the shadows either stick at full
+   strength or never appear, and the visitor loses the only cue that
+   the list or the card still holds content in a direction. Only on
+   iOS, this fallback rebuilds the same cue from the scroll geometry
+   itself: an inset shadow is appended to the element's own computed
+   box-shadow (captured once, before any inline shadow is set, so the
+   theme paint and the dialog drop shadow are preserved exactly) for
+   each edge that still has content behind it. MDN, Element
+   scrollHeight: scrollTop is not rounded while scrollHeight and
+   clientHeight are, so an edge counts as reached only within a small
+   threshold, never by exact equality. Non-iOS engines keep the CSS
+   technique untouched: this code returns before touching any style
+   there, so there is no double shadow anywhere else. */
+const SS_IOS = (() => {
+  try{
+    const ua = navigator.userAgent || "";
+    return /iPhone|iPad|iPod/.test(ua) ||
+      (navigator.platform === "MacIntel" && (navigator.maxTouchPoints || 0) > 1);
+  }catch(e){ return false; }
+})();
+function scrollShadowUpdate(el){
+  if(!SS_IOS || !el) return;
+  if(el.dataset.ssBase === undefined){
+    let base = "";
+    try{ base = window.getComputedStyle(el).boxShadow || ""; }catch(e){}
+    el.dataset.ssBase = (base && base !== "none") ? base : "";
+  }
+  /* One sided geometry, per the MDN note above: remaining is how much
+     content still sits below, and a negative scrollTop from iOS rubber
+     band overscroll is clamped to zero before either edge is judged.
+     The threshold is the larger of 6px and 1 percent of the visible
+     height, a dead zone that absorbs the rounding difference, so the
+     cue cannot flicker at an edge during momentum scrolling. */
+  const thr = Math.max(6, el.clientHeight * 0.01);
+  const top = Math.max(0, el.scrollTop);
+  const remaining = el.scrollHeight - el.clientHeight - top;
+  const up = top > thr;
+  const down = el.scrollHeight > el.clientHeight && remaining > thr;
+  const parts = [];
+  if(el.dataset.ssBase) parts.push(el.dataset.ssBase);
+  if(up) parts.push("inset 0 18px 18px -12px rgba(0,0,0,.55)",
+                     "inset 0 18px 18px -12px rgba(227,201,138,.38)");
+  if(down) parts.push("inset 0 -18px 18px -12px rgba(0,0,0,.55)",
+                      "inset 0 -18px 18px -12px rgba(227,201,138,.38)");
+  el.style.boxShadow = parts.join(", ");
+}
+function scrollShadowWatch(el){
+  if(!SS_IOS || !el || el.dataset.ssWatched) return;
+  el.dataset.ssWatched = "1";
+  /* One cue system only on iOS: the attribute takes the broken local
+     cover stack off (CSS rule at the end of the stylesheet), so the
+     geometry cue below never fights a stuck gold shadow. */
+  el.setAttribute("data-ss-active", "1");
+  el.addEventListener("scroll", () => scrollShadowUpdate(el), {passive: true});
+  if(window.MutationObserver)
+    new MutationObserver(() => scrollShadowUpdate(el))
+      .observe(el, {childList: true, subtree: true});
+  if(window.ResizeObserver)
+    new ResizeObserver(() => scrollShadowUpdate(el)).observe(el);
+  scrollShadowUpdate(el);
+}
+if(SS_IOS){
+  /* The captured base shadow goes stale when a system scheme or
+     contrast change repaints the stylesheet: drop the capture and
+     rebuild on any such change, and clear the inline shadow for
+     print so the print layer keeps its shadow free page. */
+  const ssMq = ["(prefers-color-scheme: light)", "(prefers-contrast: more)",
+    "(prefers-contrast: less)", "(forced-colors: active)",
+    "(inverted-colors: inverted)"];
+  for(const q of ssMq){
+    try{
+      const mq = window.matchMedia(q);
+      const onMq = () => {
+        for(const el of document.querySelectorAll("[data-ss-active]")){
+          delete el.dataset.ssBase;
+          scrollShadowUpdate(el);
+        }
+      };
+      if(mq.addEventListener) mq.addEventListener("change", onMq);
+      else if(mq.addListener) mq.addListener(onMq);
+    }catch(e){}
+  }
+  window.addEventListener("beforeprint", () => {
+    for(const el of document.querySelectorAll("[data-ss-active]"))
+      el.style.boxShadow = "";
+  });
+  window.addEventListener("afterprint", () => {
+    for(const el of document.querySelectorAll("[data-ss-active]"))
+      scrollShadowUpdate(el);
+  });
+  window.addEventListener("orientationchange", () => {
+    for(const el of document.querySelectorAll("[data-ss-active]"))
+      scrollShadowUpdate(el);
+  });
+  if(window.visualViewport)
+    window.visualViewport.addEventListener("resize", () => {
+      for(const el of document.querySelectorAll("[data-ss-active]"))
+        scrollShadowUpdate(el);
+    });
+}
+
 /* ---------- tabs ---------- */
 let currentTab = "showcase";
 const TABNAMES = ["home","chat","create","casino","me"];
@@ -2064,6 +2190,7 @@ function showTab(name, isBack){
   }
   if(prev !== name) window.scrollTo(0, isBack ? (panelScroll[name] || 0) : 0);
   updateBackLabels();
+  if(name === "chat") scrollShadowUpdate(document.getElementById("chatlist"));
   if(name === "me") loadMe();
   if(name === "home"){ primeHomeSkeleton(); loadHome(); }
   if(name === "casino"){ loadCasino(); startArenaPoll(); }
@@ -4787,6 +4914,7 @@ async function openView(f){
   lbBody.setAttribute("aria-busy", "true");
   setNote("lbnote", "working", tx("loading_file"));
   lb.hidden = false;
+  scrollShadowUpdate(document.querySelector(".lbcard"));
   document.getElementById("lbtitle").focus();
   try{
     const r = await runJob("view", {id: f.id});
@@ -4794,6 +4922,7 @@ async function openView(f){
     setNote("lbnote", "", "");
     renderViewMedia((r && r.kind) || f.kind, r);
     lbBody.removeAttribute("aria-busy");
+    scrollShadowUpdate(document.querySelector(".lbcard"));
   }catch(e){
     if(seq !== lbSeq) return;
     lbBody.removeAttribute("aria-busy");
@@ -5352,6 +5481,8 @@ async function init(){
   document.getElementById("langsel").addEventListener("change", (e) => onLangPick(e.currentTarget, "langnote"));
   document.getElementById("langsel2").addEventListener("change", (e) => onLangPick(e.currentTarget, "langnote2"));
   buildLangOptions();
+  scrollShadowWatch(document.getElementById("chatlist"));
+  scrollShadowWatch(document.querySelector(".lbcard"));
   document.getElementById("lbclose").addEventListener("click", closeView);
   document.getElementById("lightbox").addEventListener("click", (e) => { if(e.target.id === "lightbox") closeView(); });
   document.addEventListener("keydown", onLightboxKeydown);
