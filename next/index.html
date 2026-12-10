@@ -65,6 +65,11 @@
   html{background:#0b0e13; -webkit-text-size-adjust:100%; text-size-adjust:100%; -webkit-tap-highlight-color:transparent; touch-action:manipulation; scroll-padding-top:calc(var(--sec-strip) + 16px + var(--sai-top)); overscroll-behavior:none; scrollbar-gutter:stable both-edges; scroll-behavior:auto}
   #chatlist{scroll-behavior:smooth}
   html[data-layout="pip"] #chatlist, html[data-layout="grid"] #chatlist{scroll-behavior:auto}
+  /* Scroll anchoring (MDN, overflow-anchor and the scroll anchoring overview, read this round): this property was never stated anywhere in this file, so the browser own anchoring stayed on for every scrolling box. Anchoring picks a descendant of the scrolling box as an anchor node and adjusts the scroll position to compensate for layout changes outside the viewport, keeping the point the visitor is looking at stable; it is enabled by default, MDN documents the section opt out as overflow-anchor:none on the section container element and the whole document opt out as the same value on body, a descendant auto cannot switch anchoring back on for the same container, and a nested scroll container anchors its own scrolling unless it also opts out. The first pass of this round opted out only the chat list, the box whose position the script owns most visibly (it follows arrivals only while the reader is within its own 150px buffer, re-pins on bubble image load only for a following reader, counts unseen replies from the same reader distance, and restores the list after a layout mode change from its own hand built anchor, a saved bubble element plus the offset inside it). The fresh-eyes review in this same round showed the same rival owner on every other box the script restores: the snapshot system writes back the window scroll position and the saved scrollTop and scrollLeft of exactly three inner scrollers (the chat list, the lightbox card and the tab strip), and the tab switch and lightbox close paths land the window with their own instant scrollTo, so the viewport and those two boxes each had two owners too, with the richest layout change triggers in the file (webfont swaps, hero and card image loads, mode cards and Library tiles passing their contain-intrinsic-size estimates on first render, panels showing and hiding, tab labels changing width across the 19 languages). The review also noted the behaviour could not even be consistent: the suppression triggers MDN lists (transform changes like the hero drift animation and the lightbox entry transform, position changes inside the container) switch anchoring off and on mid session, so the same load could hold the visitor place on one visit and not the next. The opt out therefore covers every scroller the script restores, each named explicitly: body for the document, following the MDN document pattern, and one rule per inner scroller, because a nested container is not covered by the body rule. The universal selector pattern MDN shows for a whole document is deliberately NOT used: it would hide which boxes are opted out on purpose and would silently opt out any future nested scroller that has no script owner and is genuinely helped by the default anchoring. The optional @supports wrapper the review offered is also not taken: it changes nothing in a browser that supports the property, the other scroll properties in this cluster (scroll-behavior, overscroll-behavior, scroll-padding) are all stated bare, and a browser without the property simply keeps the default, the same failure mode as every other guard in this cluster. */
+  body{overflow-anchor:none}
+  #chatlist{overflow-anchor:none}
+  .lbcard{overflow-anchor:none}
+  .tabs, #tabs{overflow-anchor:none}
   select, input, textarea, audio{color-scheme:dark}
   /* Native widget accent (MDN accent-color, this round, scope corrected by the fresh-eyes review in the same round): accent-color is the colour browsers apply to the native widgets on the MDN list (checkbox, radio, range, progress), and unless a page sets it those widgets fall back to the platform accent, a blue that appears nowhere else in this brand. This page today has no native checkbox, radio, range or progress element (its toggles, select and buttons are hand painted), so this rule is a guard, not a visible change: it names the brand token explicitly on the root and on each widget family, instead of relying on inheritance alone, so a native range or progress added later, or one sitting inside a container that resets inheritance, still lands on the brand. The token is the same one every preference layer already repaints, so the dark gold, the darkened light scheme gold, the softened less contrast gold and the monochrome grey ladder all carry in without a separate rule per layer; forced colors is the one deliberate exception and names the system AccentColor in its own block below. Audio is NOT on the MDN list: its WebKit parts are hand painted from the same tokens below, and its non-WebKit control face stays user agent painted, which no accent-color rule can reach. */
   :root, input, select, textarea, audio, progress, input[type="checkbox"], input[type="radio"], input[type="range"], input[type="file"], meter{accent-color:var(--accent)}
@@ -3981,6 +3986,8 @@ function clearPendingImg(){
    the same one again. */
 let attachErr = false;
 let lastAttachError = null;
+let lastAttachFile = null;
+let lastAttachRetryFn = null;
 const ATTACH_TYPES = ["image/png", "image/jpeg", "image/webp", "image/gif"];
 const ATTACH_EXTS = [".png", ".jpg", ".jpeg", ".jfif", ".pjpeg", ".pjp", ".webp", ".gif"];
 const ATTACH_MAX_BYTES = 20 * 1024 * 1024;
@@ -4126,9 +4133,26 @@ function renderAttachError(n, shown){
      prose pointing at a button elsewhere: a 48px pick button
      (attach_pick_different, already in all 19 languages) opens
      the same file picker the attach button opens, so a touch
-     visitor can act where the error was read. Retrying the same
-     file is deliberately not offered here, because this renderer
-     does not retain the picked File object. */
+     visitor can act where the error was read. For a timeout the
+     body itself names attaching the same image again as a remedy
+     (attach_timeout_duration), and the picked File is now retained
+     by the change handler, so that remedy is offered first as its
+     own 48px button (attach_retry_prepare, already in all 19
+     languages): per the NN/g error guidelines, preserve the user's
+     input and reduce correction effort instead of forcing a hunt
+     through the file picker for the same file. Deterministic
+     kinds (unsupported, too large, not an image, damaged) never
+     get this button, because their strings say trying the same
+     file again will not help. */
+  if(shown.kind === "attach_timeout" && lastAttachRetryFn){
+    const retryBtn = document.createElement("button");
+    retryBtn.type = "button";
+    retryBtn.className = "retrybtn";
+    retryBtn.textContent = tx("attach_retry_prepare");
+    retryBtn.addEventListener("click", () => { const fn = lastAttachRetryFn; clearAttachError(); if(fn) fn(); });
+    n.appendChild(document.createTextNode(" "));
+    n.appendChild(retryBtn);
+  }
   const pickBtn = document.createElement("button");
   pickBtn.type = "button";
   pickBtn.className = "retrybtn";
@@ -4141,16 +4165,18 @@ function showAttachError(kind, name, detail){
   attachErr = true;
   lastAttachError = {kind: kind || "attach_error", name: name || "", size: (detail && detail.size) || 0, type: (detail && detail.type) || ""};
   const n = document.getElementById("attacherror");
-  if(n){ const shown = lastAttachError; n.textContent = ""; requestAnimationFrame(() => requestAnimationFrame(() => { if(lastAttachError === shown) renderAttachError(n, shown); })); }
+  if(n){ n.className = "note err withretry"; const shown = lastAttachError; n.textContent = ""; requestAnimationFrame(() => requestAnimationFrame(() => { if(lastAttachError === shown) renderAttachError(n, shown); })); }
   const btn = document.getElementById("attachbtn");
   if(btn){ btn.setAttribute("aria-invalid", "true"); btn.setAttribute("aria-describedby", "attachdesc attacherror"); btn.focus(); }
 }
 function clearAttachError(){
   lastAttachError = null;
+  lastAttachRetryFn = null;
+  lastAttachFile = null;
   if(!attachErr) return;
   attachErr = false;
   const n = document.getElementById("attacherror");
-  if(n){ n.textContent = ""; }
+  if(n){ n.textContent = ""; n.className = "note err"; }
   const btn = document.getElementById("attachbtn");
   if(btn){ btn.removeAttribute("aria-invalid"); btn.setAttribute("aria-describedby", "attachdesc"); }
 }
@@ -4250,7 +4276,7 @@ async function attachHasRasterSignature(f){
     return false;
   }catch(e){ return true; }
 }
-function downscaleImage(file){
+function downscaleImage(file, opts){
   return new Promise((res, rej) => {
     const url = URL.createObjectURL(file);
     const img = new Image();
@@ -4264,7 +4290,7 @@ function downscaleImage(file){
     const done = (fn, v) => { clearTimeout(timer); URL.revokeObjectURL(url); fn(v); };
     img.onload = () => {
       try{
-        const max = 1024;
+        const max = (opts && opts.max) ? opts.max : 1024;
         let w = img.naturalWidth, h = img.naturalHeight;
         if(!w || !h) throw new Error("image has no size");
         const sc = Math.min(1, max / Math.max(w, h));
@@ -4275,7 +4301,7 @@ function downscaleImage(file){
         const ctx = cv.getContext("2d");
         if(!ctx) throw new Error("no 2d context");
         ctx.drawImage(img, 0, 0, w, h);
-        const out = cv.toDataURL("image/jpeg", 0.82);
+        const out = cv.toDataURL("image/jpeg", (opts && opts.quality) ? opts.quality : 0.82);
         /* The send meta travels with the result instead of being
            written to the global here: a decode that finishes after
            the visitor pressed Stop must not overwrite the meta of
@@ -8032,6 +8058,18 @@ async function init(){
        attachment could not be picked again in one step. */
     e.target.value = "";
     if(!f) return;
+    await processAttachPick(f);
+  });
+  /* The pick processing lives in this named function, not inside
+     the change listener, so the timeout error can re-run it with
+     the retained File (lastAttachFile) through lastAttachRetryFn
+     without the visitor re-picking the same file. The retry entry
+     is armed only here, at the start of a real processing run, and
+     clearAttachError disarms it, so a stale retry can never fire
+     for a file the visitor has moved on from. */
+  async function processAttachPick(f, opts){
+    lastAttachFile = f;
+    lastAttachRetryFn = () => processAttachPick(f, opts);
     const kind = attachKindFor(f);
     if(kind){ showAttachError(kind, f.name, {size: f.size || 0, type: attachTypeLabel(f)}); return; }
     const abtn = document.getElementById("attachbtn");
@@ -8088,7 +8126,7 @@ async function init(){
     const settleProc = async () => { if(attachProcTimer){ clearTimeout(attachProcTimer); attachProcTimer = null; } if(attachStillTimer){ clearTimeout(attachStillTimer); attachStillTimer = null; } if(attachUnknownTimer){ clearTimeout(attachUnknownTimer); attachUnknownTimer = null; } clearAttachActions(); if(attachProcShownAt){ const wait = 600 - (Date.now() - attachProcShownAt); if(wait > 0) await new Promise(r => setTimeout(r, wait)); } };
     const hadPrev = !!pendingImg;
     try{
-      const img = await downscaleImage(f);
+      const img = await downscaleImage(f, opts);
       await settleProc();
       if(mySeq !== attachSeq) return;
       pendingImg = img.out;
@@ -8104,7 +8142,8 @@ async function init(){
       if(nm) nm.textContent = f.name || "";
       document.getElementById("attachprev").hidden = false;
       updateSendLabel();
-    }catch(err){ await settleProc(); if(mySeq !== attachSeq) return; let kind = err && err.message === "image decode timed out" ? "attach_timeout" : "attach_error"; if(err && err.message === "image decode failed"){ const raster = await attachHasRasterSignature(f); if(mySeq !== attachSeq) return; if(!raster) kind = "attach_decode_not_image"; } setNote("chatstatus", "", ""); showAttachError(kind, f.name, {size: f.size || 0, type: attachTypeLabel(f)}); }
+    }catch(err){ await settleProc(); if(mySeq !== attachSeq) return; let kind = err && err.message === "image decode timed out" ? "attach_timeout" : "attach_error"; if(err && err.message === "image decode failed"){ const raster = await attachHasRasterSignature(f); if(mySeq !== attachSeq) return; if(!raster) kind = "attach_decode_not_image"; } if(kind === "attach_timeout"){ /* A retry that repeats the failed parameters is a loop, not a remedy (fresh-eyes critic, this round): the retained retry for a timeout re-prepares at a smaller target and lower quality, shrinking further on each timeout down to a 512 floor, so the offered action changes the one variable the timeout body itself names, size. */
+        const curMax = (opts && opts.max) ? opts.max : 1024; const nextMax = Math.max(512, curMax - 224); lastAttachRetryFn = () => processAttachPick(f, {max: nextMax, quality: 0.7}); } setNote("chatstatus", "", ""); showAttachError(kind, f.name, {size: f.size || 0, type: attachTypeLabel(f)}); }
     finally{
       if(attachProcTimer){ clearTimeout(attachProcTimer); attachProcTimer = null; }
       if(attachStillTimer){ clearTimeout(attachStillTimer); attachStillTimer = null; }
@@ -8118,7 +8157,7 @@ async function init(){
       if(mbtn) mbtn.disabled = micWasDisabled;
       if(attachErr) abtn.focus();
     }
-  });
+  }
   initMic();
   applyPrefs();
   document.getElementById("sw-sound").addEventListener("click", () => {
