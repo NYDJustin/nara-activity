@@ -1414,6 +1414,8 @@
     .row:has(> input):focus-within{background:rgba(122,92,20,.10); box-shadow:0 0 0 2px #7a5c14, 0 0 0 6px rgba(122,92,20,.10)}
     .machine:has(#prompt):focus-within:not(:has(#prompt:focus)){background:rgba(122,92,20,.10); box-shadow:0 0 0 2px #7a5c14}
     ul.feats li{background:rgba(20,24,31,.10)}
+    /* Feature numbers in the light scheme: they are 14px bold text, so they are normal text under WCAG 1.4.3 and need 4.5 to 1, but they take var(--accent) #8a6a1f, which measures only about 4.1 to 1 on this tinted tile. This scheme already carries a darker gold for small text, var(--accent2) #7a5c14 at about 5.1 to 1 on this tile, and every light pairing darkens accent2 further or holds it, so the numbers follow accent2 here while the dark scheme keeps accent on its dark tile, where it measures about 8 to 1. */
+    ul.feats li::before{color:var(--accent2)}
     #chatlist{background:rgba(20,24,31,.03)}
     .note.working::before{background:rgba(20,24,31,.14)}
     #createbar, .arenabar{background:rgba(20,24,31,.12)}
@@ -1489,7 +1491,7 @@
   /* Light scheme with reduced data: the reduced-data block removes the mode card photographs and replaces them with gradients built from the scheme tokens, so in the light scheme those cards become light surfaces, but the light block above pins every piece of mode card text to the near-white and pale gold it uses on the dark photographs (card colour, title, sub and number), which lands at about 1.1 to 1 on the light gradient and the cards become unreadable exactly for the visitor who asked for the lightweight alternate (MDN: reduced data is a preference for lightweight alternate content, and the alternate has to carry the same content). This combined block repaints the card text in the light scheme ink values, drops the over-photo text shadows that only exist to sit on a photograph, and re-aims the soon pill at the darkened light gold. The Enter pill keeps the light accent fill with its white ink, the section banner keeps its dark fallback and near-white title because reduced data only removes its image, and the Me strip keeps its dark gradient and near-white text for the same reason. */
   @media (prefers-color-scheme: light) and (prefers-reduced-data: reduce){
     .modecard{color:#171b23}
-    .modecard .num{color:#7a5c14}
+    .modecard .num{color:#6f5511}
     .modecard .ttl{text-shadow:none}
     .modecard .sub{color:#43536b; text-shadow:none}
     .modecard.soon .sub{color:#43536b}
@@ -1516,9 +1518,12 @@
   }
   /* Light scheme with less contrast: the light block above sits later in this file than the less block, at the same specificity, so without this combined block it silently cancels the less request on every shared token and gives that visitor the starkest pairing in the file, near-black #171b23 on white. This block re-expresses the softening in light values, following the reference example of dark grey on off-white and the file's own light-plus-more pattern: text steps to #3f4652 (about 8.6 to 1 on the lifted background), muted and placeholder stay above the floor, and the gold darkens only to the strength light surfaces need. Photo surfaces stay untouched, as in the light block itself. */
   @media (prefers-color-scheme: light) and (prefers-contrast: less){
-    :root{color-scheme:light; --bg:#eef0f3; --surface:#f7f8fa; --surface-alt:#e6e9ee; --panel2:#eff1f5; --border:rgba(20,24,31,.14); --text:#3f4652; --muted:#4d5c72; --placeholder:#5a6a82; --accent:#9a7d35; --accent2:#7d641f; --accent-ink:#ffffff; --ok:#2e7d46; --err:#b0503f; scrollbar-color:rgba(154,125,53,.7) rgba(20,24,31,.08)}
+    :root{color-scheme:light; --bg:#eef0f3; --surface:#f7f8fa; --surface-alt:#e6e9ee; --panel2:#eff1f5; --border:rgba(20,24,31,.14); --text:#3f4652; --muted:#4d5c72; --placeholder:#5a6a82; --accent:#7d641f; --accent2:#7d641f; --accent-ink:#ffffff; --ok:#2e7d46; --err:#b0503f; scrollbar-color:rgba(125,100,31,.7) rgba(20,24,31,.08)}
     html{background:#eef0f3}
     .note, #paytable{color:#46536a}
+    /* Fresh-eyes review, this round: the softened accent #9a7d35 put white ink on the primary action family at 3.92 to 1 (Say hi 17px bold, primary 15.5px bold, selected pills, active kind, Enter pill; none of them is large text, so all need 4.5 to 1), so the fill token itself steps to #7d641f, where white measures 5.65 to 1; a preference for less contrast is honoured in the softer text and surfaces of this pairing, not by dropping the main button below the floor. The same review measured two small gold texts on their real composited grounds in this pairing: the feature numbers on their tinted tile at 4.34 to 1 and the coin total on the lightest machine gradient stop at 4.22 to 1, so both step to #6f5511 here (5.41 and 5.26 to 1). */
+    ul.feats li::before{color:#6f5511}
+    .bigcoins{color:#6f5511}
     .card{box-shadow:0 8px 24px rgba(20,24,31,.10)}
   }
   /* Light scheme on a wide gamut display: the color-gamut p3 block sits earlier in this file than the light scheme block, so at the same specificity the later light block silently cancels the gamut tier on exactly the tokens both blocks write, and a light mode visitor on a P3 display got plain sRGB gold. This combined block re-expresses the light tokens in display-p3 at the same lightness as their sRGB light values, following the file pattern for the light plus contrast pairs above. */
@@ -1546,11 +1551,13 @@
   @media (prefers-color-scheme: light) and (prefers-contrast: more) and (prefers-reduced-data: reduce){
     .modecard, #card-chat, #card-create, #card-casino, #card-lib, #card-settings, .modecard.soon{background-image:linear-gradient(160deg, rgba(138,106,31,.30), #ffffff 60%, #f2f4f9) !important; box-shadow:inset 0 0 0 2px rgba(111,85,17,.9)}
     .modecard .sub{color:#2f3d52}
+    /* Fresh-eyes review, this round: this triple lifts the card gradient but never repainted the number, which stayed #6f5511 on the lifted gradient top at about 4.2 to 1 over white and lower over surface-alt; the number steps to this pairing darkest gold #5f470c, about 5.8 to 1 on that top. */
+    .modecard .num{color:#5f470c}
   }
   /* Light scheme with less contrast and reduced data (this round): the light plus reduced-data pair above repaints the mode card text in the stark light literals (title and body #171b23, sub #43536b, number #7a5c14), because on the light reduced-data gradient the pinned near-white photo text was unreadable. A visitor who also asks for less contrast gets that request honoured everywhere else in the light scheme (the light plus less block softens text to #3f4652, muted to #4d5c72, and accent2 to #7d641f), but the pair paints literals, not tokens, so the less block never reaches the cards and they stay the starkest text on the page for exactly the visitor who asked for softer. This triple block sits after both pair blocks so source order arbitrates: the card text is re-expressed in the light plus less values, while the shade removal and the dark Me strip of the pair block still apply because this state is a subset of that pair. The softened values stay well above the text floor on the less gradient (surface-alt #e6e9ee to panel2 #eff1f5): body about 7.8 to 1 at the darkest stop, sub about 5.6 to 1. */
   @media (prefers-color-scheme: light) and (prefers-contrast: less) and (prefers-reduced-data: reduce){
     .modecard{color:#3f4652}
-    .modecard .num{color:#7d641f}
+    .modecard .num{color:#6f5511}
     .modecard .sub{color:#4d5c72}
     .modecard.soon .sub{color:#4d5c72}
     .modecard .soonpill{color:#7d641f; border-color:#9a7d35}
@@ -1586,24 +1593,33 @@
     h2{break-after:avoid}
     p, li{orphans:3; widows:3}
   }
-  /* The scriptless status line lives in the showcase markup with the exact English wording of the existing preview_note string (script overwrites the live note with the visitor language when it runs); it stays hidden in every state where script can answer, and the scripting block below is the only place that shows it, so the none and initial-only states share one explanation instead of the initial-only state getting silence. */
+  /* The scriptless status line lives in the showcase markup with the exact English wording of the existing preview_note string (script overwrites the live note with the visitor language when it runs); it stays hidden in every state where script can answer. It used to be shown by the scripting block below, but that sentence diagnoses a preview visit, not a scripting failure, so a visitor inside Discord whose JavaScript was blocked or only ran at load was told to do the thing they had already done; the scripting block now shows the dedicated scripting-note above the mode cards instead, which carries the preview_no_script wording and the actual recovery steps. */
   .scriptless-note{display:none}
+  /* Scripting-state note: a real element carrying the exact English wording of the existing preview_no_script string, hidden in every state where script can answer, and shown only by the scripting media block below (the noscript style block hides it again, because the noscript paragraph at the top of main already says the same thing in that path). It exists because the media block fires in the initial-only state, where no noscript element ever renders, so without a real element that state had no correct explanation anywhere near the cards it disables. */
+  .scripting-note{display:none; margin:14px 4px 0; font-size:16px; line-height:1.55}
   .bootfailmsg{display:block; margin:14px 4px 0; font-size:16px; line-height:1.55}
   .bootfailmsg[hidden]{display:none}
   /* Scripting unavailable (css.dev, scripting): every other capability layer in this sheet has a written answer, but scripting had none, so a visitor whose Discord frame blocks or disables JavaScript still received the full interactive costume: the tab bar, the gold Say hi button, and the Enter pills on every mode card, all of them dead, because every action in this Activity is wired in script. The reference pattern is plain: controls that only work with JavaScript are hidden when scripting is none, and the plain static alternative stays. The static alternative here already exists and needs no new text: the hero, the welcome copy, the feature grid, and the mode cards read as a plain catalogue once their Enter pills go and the cards stop pretending to be pressable. The empty status note goes too, because without script nothing will ever write to it. Initial-only gets the same treatment, because scripts that ran only during load cannot answer a tap afterwards. */
   @media (scripting: none), (scripting: initial-only){
-    .tabs, button.hibtn, button.primary, .starterbtn, .chipbtn, .pickbtn, .kindbtn, .backbtn, .toolbtn, .retrybtn, #attachx, #chatsend, .modecard .enter, .row input, .row textarea, select, .switch, .resumebar, .langrow, #attachprev, #note, #lightbox{display:none}
+    .tabs, button.hibtn, button.primary, .starterbtn, .chipbtn, .pickbtn, .kindbtn, .backbtn, .toolbtn, .retrybtn, #attachx, #chatsend, .row input, .row textarea, select, .switch, .resumebar, .langrow, #attachprev, #note, #lightbox{display:none}
     .modecard{pointer-events:none; cursor:default; animation:none; transform:none}
     .modecard .shade{backdrop-filter:none; -webkit-backdrop-filter:none}
     /* Mode card demotion (MDN, visibility): the first pass in this block only killed the pointer, so the five mode cards stayed real buttons in the keyboard order and the accessibility tree, announced as pressable controls that can never answer. CSS cannot change an element type, but visibility can retire the button itself: a hidden element cannot receive focus, and its descendants stay painted only where they are explicitly set visible again, so the card box keeps its layout space while the button leaves the tab order. The photograph lives in the button own background, which the hidden box no longer paints, so each shade layer repaints its own card photograph under the same scrim gradient it already carried; the Adventure card is a plain div, was never a button, and needs none of this. */
     button.modecard{visibility:hidden}
     button.modecard .shade, button.modecard .mc{visibility:visible}
     button.modecard .ttl{color:#eef2f8}
+    /* Needs-JavaScript pill (MDN, scripting media feature): the scripting block above used to hide the Enter pill outright, so the five live cards carried no status at all in this state while the Adventure div card beside them still showed its Coming soon pill, and a catalogue whose only labelled card is the unavailable one reads as if the rest might still work. The pill now stays, repainted with the soon pill paint (dark surface, light text, pale border) instead of the gold action paint, and its label is replaced in place: the authored Open text is zero-sized and the after pseudo-element carries the exact English wording of the existing hub_open_needs_js string, the same static-fallback pattern this file already uses for its other scriptless text, because no script runs in this state to localise it. The button stays visibility hidden, so the pill is paint only and never re-enters the tab order or the accessibility tree as a control. */
+    button.modecard .enter{visibility:visible; font-size:0; line-height:0; background:rgba(10,11,16,.92); color:#eef2f8; border:1px solid rgba(255,255,255,.35)}
+    button.modecard .enter::after{content:"Needs JavaScript"; font-size:15px; line-height:1.2; letter-spacing:.03em}
+    button.modecard:not(.wide) .enter{white-space:nowrap; padding:9px 10px 9px 8px}
+    button.modecard:not(.wide) .num{visibility:hidden}
+    button.modecard:not(.wide) .enter::after{font-size:11px; letter-spacing:.02em}
     /* Fresh-eyes follow-through in this same block: the demoted cards sat inside the Home panel, which stays hidden in this state, so the catalogue never painted at all; the panel is shown here as the static catalogue container, and the starter group inside it is hidden whole because its heading and hint would otherwise dangle over a button this block already hides. The rescued shade also repaints the card frame the hidden button no longer paints (its inset gold ring and its cut corners, the same polygon as the base card), so a demoted card stays in the same object family as the Adventure div card beside it. */
     #panel-home[hidden]{display:block !important}
     #homestarters{display:none}
     button.modecard .shade{box-shadow:inset 0 0 0 1px rgba(201,164,92,.40); clip-path:polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px)}
-    .scriptless-note{display:block}
+    .scriptless-note{display:none}
+    .scripting-note{display:block}
     #card-chat .shade{background-image:linear-gradient(0deg, rgba(6,6,10,.96) 0, rgba(6,6,10,.90) 55%, rgba(6,6,10,.45) 80%, rgba(6,6,10,.10) 100%), url('card-chat.jpg'); background-size:cover; background-position:center}
     #card-create .shade{background-image:linear-gradient(0deg, rgba(6,6,10,.96) 0, rgba(6,6,10,.90) 55%, rgba(6,6,10,.45) 80%, rgba(6,6,10,.10) 100%), url('card-create.jpg'); background-size:cover; background-position:center}
     #card-casino .shade{background-image:linear-gradient(0deg, rgba(6,6,10,.96) 0, rgba(6,6,10,.90) 55%, rgba(6,6,10,.45) 80%, rgba(6,6,10,.10) 100%), url('card-casino.jpg'); background-size:cover; background-position:center}
@@ -1708,11 +1724,16 @@
   <noscript>
     <style>
       .noscriptmsg{display:block; margin:14px 4px 0; font-size:16px; line-height:1.55; color:var(--text)}
-      .tabs, button.hibtn, button.primary, .starterbtn, .chipbtn, .pickbtn, .kindbtn, .backbtn, .toolbtn, .retrybtn, #attachx, #chatsend, .modecard .enter, .row input, .row textarea, select, .switch, .resumebar, .langrow, #attachprev, #note, #lightbox{display:none !important}
+      .tabs, button.hibtn, button.primary, .starterbtn, .chipbtn, .pickbtn, .kindbtn, .backbtn, .toolbtn, .retrybtn, #attachx, #chatsend, .row input, .row textarea, select, .switch, .resumebar, .langrow, #attachprev, #note, #lightbox{display:none !important}
       .modecard{pointer-events:none; cursor:default; animation:none; transform:none}
       button.modecard{visibility:hidden}
       button.modecard .shade, button.modecard .mc{visibility:visible}
       button.modecard .ttl{color:#eef2f8}
+      button.modecard .enter{visibility:visible; font-size:0; line-height:0; background:rgba(10,11,16,.92); color:#eef2f8; border:1px solid rgba(255,255,255,.35)}
+      button.modecard .enter::after{content:"Needs JavaScript"; font-size:15px; line-height:1.2; letter-spacing:.03em}
+      button.modecard:not(.wide) .enter{white-space:nowrap; padding:9px 10px 9px 8px}
+      button.modecard:not(.wide) .num{visibility:hidden}
+      button.modecard:not(.wide) .enter::after{font-size:11px; letter-spacing:.02em}
       button.modecard .shade{box-shadow:inset 0 0 0 1px rgba(201,164,92,.40); clip-path:polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px)}
       #card-chat .shade{background-image:linear-gradient(0deg, rgba(6,6,10,.96) 0, rgba(6,6,10,.90) 55%, rgba(6,6,10,.45) 80%, rgba(6,6,10,.10) 100%), url('card-chat.jpg'); background-size:cover; background-position:center}
       #card-create .shade{background-image:linear-gradient(0deg, rgba(6,6,10,.96) 0, rgba(6,6,10,.90) 55%, rgba(6,6,10,.45) 80%, rgba(6,6,10,.10) 100%), url('card-create.jpg'); background-size:cover; background-position:center}
@@ -1724,6 +1745,7 @@
       #panel-home[hidden]{display:block !important}
       #homestarters{display:none}
       .scriptless-note{display:none !important}
+      .scripting-note{display:none !important}
     </style>
     <p class="noscriptmsg" role="status">JavaScript is off, so Nara cannot load here. Turn JavaScript on in your browser or Discord settings, then reopen this Activity from Discord.</p>
   </noscript>
@@ -1792,6 +1814,7 @@
         <div class="note" id="homenote" role="status" aria-live="polite" aria-atomic="true"></div>
       </div>
       <div id="homestarters" role="group" aria-labelledby="homestarterslabel" aria-describedby="homestartersendnote"><h3 id="homestarterslabel">Tap to send one now:</h3><div id="homestartersendnote" class="hint">Choosing a suggestion sends that message to Nara right away. It does not fill the box for editing.</div><button type="button" class="chipbtn starterbtn" data-starter="chat_starter_1" data-homestarter="1" aria-label="Tell me a short fun fact about the Moon, from the opening screen" aria-describedby="homestarterdesc1">Tell me a short fun fact about the Moon</button><span class="sr-only" id="homestarterdesc1" data-desc="chat_starter_1_desc_home">Opens Chat, then sends right away. Nara replies with a short fun fact about the Moon.</span><button type="button" class="chipbtn starterbtn" data-starter="chat_starter_2" data-homestarter="1" aria-label="Make an image of a starry night, from the opening screen" aria-describedby="homestarterdesc2">Make an image of a starry night</button><span class="sr-only" id="homestarterdesc2" data-desc="chat_starter_2_desc_home">Opens Chat, then sends right away. Nara makes an image of a starry night in the chat.</span><button type="button" class="chipbtn starterbtn" data-starter="chat_starter_3" data-homestarter="1" aria-label="Start a word chain game with me, from the opening screen" aria-describedby="homestarterdesc3">Start a word chain game with me</button><span class="sr-only" id="homestarterdesc3" data-desc="chat_starter_3_desc_home">Opens Chat, then sends right away. Nara starts a word chain game with you.</span></div>
+      <p class="scripting-note" role="status">JavaScript is off, so Nara cannot load here. Turn JavaScript on in your browser or Discord settings, then reopen this Activity from Discord.</p>
       <div class="modecards">
         <button class="modecard wide" id="card-chat" type="button" style="background-image:url('card-chat.jpg')">
           <span class="shade"></span><span class="mc">
