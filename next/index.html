@@ -1050,6 +1050,29 @@
     [dir="rtl"] #createbar i{animation:none; transform:none}
     [dir="rtl"] .skel::after{display:none}
   }
+  /* Print (Piccalilli, Printing the web): paged output had no layer at all, and print is the one medium where the night theme defeats itself. Browsers drop background graphics by default when printing, so every surface that carries its meaning in a dark background or a photo loses it on paper: the hero scrim and photo vanish under a white wordmark, the mode card subtitles are hard-coded near-white over their photos, and the chat list is a 62vh scroll box whose overflow never reaches the page. This block flips the tokens to paper values, takes the hero back to a plain ruled heading, hides the navigation and the action button (paper cannot be tapped), opens the scroll containers, and keeps cards and messages whole across page breaks. Fresh-eyes review in this same round widened it: the hide list now covers every control family, not just the showcase four (a print made with the Chat, Create, Casino, or Me panel open would otherwise spend ink on dead controls), the showcase status note stays off paper, the outer .card left the break-inside list because it wraps whole panels including the opened chat list and would force giant blank pages or clipped content, mode cards lose their clip-path and take a solid 1.5pt frame as plain list entries now that their photos are gone, and section headings may not be orphaned at a page foot. The one review suggestion not taken: a print-only line with a retypeable address, because no verified short address for opening Nara exists and a new text element would need the 19 language strings of the language lane. */
+  @page{margin:14mm}
+  @media print{
+    :root{color-scheme:light; --bg:#ffffff; --surface:#ffffff; --surface-alt:#f2f2f2; --panel2:#ffffff; --border:rgba(0,0,0,.45); --text:#14181f; --muted:#3f4a5a; --placeholder:#5a6577; --accent:#7a5c14; --accent2:#7a5c14; --accent-ink:#ffffff; --ok:#146c2e; --err:#a52a1a; scrollbar-color:auto}
+    html, body{background:#ffffff; color:var(--text)}
+    body{background-image:none}
+    main{max-width:none}
+    .hero{min-height:0; background:#ffffff; border-bottom:2px solid #7a5c14; overflow:visible}
+    .hero::before, .hero::after, .hero .spark{display:none}
+    .heroword{position:static; color:#14181f; text-shadow:none; font-size:40px; padding:12px 0 10px}
+    .heroword span{color:#7a5c14; text-shadow:none}
+    .playerchip, .tabs, button.hibtn, button.primary, .starterbtn, .chipbtn, .pickbtn, .kindbtn, .backbtn, .toolbtn, .retrybtn, #attachx, .modecard .enter, .row input, select, textarea, .switch, .resumebar, #lightbox, #note{display:none}
+    .card{box-shadow:none; border:1pt solid #595959}
+    .modecard{background-image:none; clip-path:none; box-shadow:none; border:1.5pt solid #595959}
+    .modecard .ttl{text-shadow:none}
+    .modecard .sub{color:var(--text); text-shadow:none}
+    ul.feats li{border:1pt solid #595959}
+    .note{color:var(--muted)}
+    #chatlist{max-height:none; overflow:visible; background-image:none; box-shadow:inset 0 0 0 1px var(--border)}
+    .modecard, ul.feats li, .msg{break-inside:avoid}
+    h2{break-after:avoid}
+    p, li{orphans:3; widows:3}
+  }
 </style>
 </head>
 <body>
@@ -1167,6 +1190,7 @@
       <div id="chatempty" class="note chatempty"><h2 id="chatemptytitle" class="chatemptytitle">What can I help you with?</h2><div id="chatemptytext">No messages yet. Say hi to Nara to start.</div><div id="chatstarters" role="group" aria-labelledby="chatstarterslabel" aria-describedby="chatstartersendnote"><h3 id="chatstarterslabel">Tap to send one now:</h3><button type="button" class="chipbtn starterbtn" data-starter="chat_starter_1" aria-describedby="chatstarterdesc1">Tell me a short fun fact about the Moon</button><span class="sr-only" id="chatstarterdesc1" data-desc="chat_starter_1_desc">Sends right away. Nara replies with a short fun fact about the Moon.</span><button type="button" class="chipbtn starterbtn" data-starter="chat_starter_2" aria-describedby="chatstarterdesc2">Make an image of a starry night</button><span class="sr-only" id="chatstarterdesc2" data-desc="chat_starter_2_desc">Sends right away. Nara makes an image of a starry night in the chat.</span><button type="button" class="chipbtn starterbtn" data-starter="chat_starter_3" aria-describedby="chatstarterdesc3">Start a word chain game with me</button><span class="sr-only" id="chatstarterdesc3" data-desc="chat_starter_3_desc">Sends right away. Nara starts a word chain game with you.</span><div id="chatstartersendnote" class="hint">Choosing a suggestion sends that message to Nara right away. It does not fill the box for editing.</div></div><div id="chatemptycap">Your AI companion for Discord. Chat with me in 19 languages, ask me to create images, audio and 3D models, play games, and I will remember what matters to you, privately in your DMs.</div></div>
       <div id="chatlist" role="log" aria-live="polite" hidden></div>
       <div class="note" id="chatstatus" role="status" aria-live="polite" aria-atomic="true"></div>
+      <div id="attachactions"></div>
       <div class="note err" id="chaterror" role="alert"></div>
       <span class="sr-only" id="chatsessiondesc">Your session ended and this message was not sent. Copy it first, then close and reopen this Activity from Discord.</span>
       <div class="note err" id="micerror" role="alert"></div>
@@ -1336,7 +1360,7 @@ const FALLBACK_EN = {
   chat_empty:"No messages yet. Say hi to Nara to start.", chat_empty_input:"Write a message first, or tap one of the suggestions above to send it right away.", retry_send:"Send again", session_error:"Your session ended, so this message was not sent. Your coins and creations are safe. To recover: 1. Copy your message now, before you close anything. 2. Close this Activity. 3. Open it again from Discord, then paste your message and send it. If it still does not open, close Discord completely, reopen Discord, and try once more.", offline_error:"You seem to be offline. What you wrote is still here. Reconnect, then try again.",
   chat_empty_title:"What can I help you with?", chat_starters_label:"Tap to send one now:", chat_starter_send_note:"Choosing a suggestion sends that message to Nara right away. It does not fill the box for editing.", chat_starter_1_desc:"Sends right away. Nara replies with a short fun fact about the Moon.", chat_starter_2_desc:"Sends right away. Nara makes an image of a starry night in the chat.", chat_starter_3_desc:"Sends right away. Nara starts a word chain game with you.", chat_starter_1:"Tell me a short fun fact about the Moon", chat_starter_2:"Make an image of a starry night", chat_starter_3:"Start a word chain game with me", chat_not_sent:"Not sent yet. Tap Send again to resend this message.", chat_session_tag:"Session ended", chat_reopen_tag:"Close and reopen", chat_session_safe:"This message was not sent. Copy it before you close, so you do not lose it.", chat_session_short:"Your session ended and this message was not sent. Copy it first, then close and reopen this Activity from Discord.", chat_stopped_tag:"Stopped waiting", chat_stopped:"You stopped waiting. Nara may still finish this reply, but it will not appear here. Your message is still in the chat above. Send again only if you want to ask a second time.", chat_cancel:"Stop waiting", chat_failed_twice:"Nara still could not reply after another try, and the reason is not known. Your message is still in the chat above, and it has not been answered. Wait a moment, then tap \"Send this message again\" once. If this note appears again, close this Activity and open it again from Discord.",
   mic_error_blocked:"Voice input is blocked. Allow microphone access in your browser or Discord settings, then tap the microphone again, or type your message instead.", mic_error_audio:"No microphone could be used. Check that a microphone is connected and not in use by another app, or type your message instead.", mic_error_network:"Voice input needs a connection to its speech service. Reconnect, then try again, or type your message instead.", mic_error_language:"Voice input does not work in this language yet, even though the rest of this screen does. Type your message instead, or switch language and try the microphone again.", mic_error_service:"Voice input is not allowed by this browser or device, even though your microphone permission is on. Type your message instead.", mic_error_aborted:"Voice input stopped before anything was written. Tap the microphone to try again, or type your message instead.", mic_no_speech:"Nothing was heard. Check that your microphone is not muted and is the one selected, move a little closer, and try again, or type your message instead.", mic_listening:"Listening. Speak now.", mic_unsupported:"Voice input is not available in this browser. Type your message instead.", mic_ready:"Stopped. Your words are in the box. Check them, fix anything that looks wrong, then tap Send message. Nothing was sent yet.", mic_pause_recording:"Pause recording", mic_paused:"Paused", mic_paused_note:"Paused. Your words so far are in the box and stay there. Tap Resume recording to keep speaking, or Stop recording to finish.", mic_resume_recording:"Resume recording", mic_stop_recording:"Stop recording", mic_finishing:"Finishing\u2026 Your last words are still being written into the box. Do not send or record again yet.", mic_prompt:"Your browser is asking about the microphone. Tap Allow, then speak.", mic_error:"Voice input did not start. Check your microphone permission in your browser or Discord settings, or type your message instead.", mic_error_grammar:"Voice input could not process that phrasing. Try a shorter sentence, or type your message instead.", mic_error_unknown:"Voice input did not start. Tap the microphone to try again, or type your message instead.",
-  attach_error:"The image \"{name}\" could not be read, so it was not attached. Your message and any image already attached are still here. Pick a different image, or tap \"Attach image\" to try the same one again.", attach_unsupported:"\"{name}\" could not be attached as an image in this browser. Pick a PNG, JPEG, WebP, or GIF image instead. Your message and any image already attached are still here.", attach_hint:"Images: PNG, JPEG, WebP or GIF, up to {limit}.", attach_will_send:"Will send: {size}, JPEG, {dims}", attach_original:"Original: {size}, {type}", attach_replaced:"\"{name}\" is now attached instead. The image that was attached before has been replaced, and your message is still here.", attach_processing:"Processing your image \"{name}\"\u2026", attach_ready:"\"{name}\" is attached and ready to send. Your message is still here.", attach_removed:"\"{name}\" removed. Nothing was sent. Your message is still here.", attach_sent_as:"Will be sent as a JPEG. If it is large, it will be made smaller first. If the image is animated, only its first frame will be sent.", attach_sent_as_deterministic:"Will be sent as a JPEG with its longest side at most 1024 pixels. If the image is animated, only its first frame will be sent.", attach_hint_full:"Attach one image: PNG, JPEG, WebP or GIF. The {limit} limit applies to the original file, before it is processed. It will be sent as a JPEG with its longest side at most 1024 pixels, and an animated image will be sent as its first frame only.", attach_file_size:"Size: {size}", attach_file_format:"Format: {type}", attach_too_large:"\"{name}\" is too large to attach. Images up to {limit} can be attached. Pick a smaller image. Your message and any image already attached are still here.",
+  attach_error:"The image \"{name}\" could not be read, so it was not attached. Your message and any image already attached are still here. Pick a different image, or tap \"Attach image\" to try the same one again.", attach_unsupported:"\"{name}\" could not be attached as an image in this browser. Pick a PNG, JPEG, WebP, or GIF image instead. Your message and any image already attached are still here.", attach_hint:"Images: PNG, JPEG, WebP or GIF, up to {limit}.", attach_will_send:"Will send: {size}, JPEG, {dims}", attach_original:"Original: {size}, {type}", attach_replaced:"\"{name}\" is now attached instead. The image that was attached before has been replaced, and your message is still here.", attach_processing:"Processing your image \"{name}\"\u2026", attach_processing_detail:"Preparing \"{name}\": shrinking it so its longest side is at most 1024 pixels and converting it to JPEG\u2026", attach_processing_still:"Still preparing \"{name}\"\u2026 Nothing has been sent, and your message is still here.", attach_processing_unknown:"Preparing \"{name}\" is taking longer than usual, and this page cannot confirm whether it finished. Nothing has been sent yet, and your message is still here. Stop preparing, then attach the image again to try once more.", attach_cancel:"Stop preparing this image", attach_cancelled:"\"{name}\" was not attached. Preparing stopped on this page, nothing was sent, and your message is still here. Attach the image again only if you still want to send it.", attach_ready:"\"{name}\" is attached and ready to send. Your message is still here.", attach_removed:"\"{name}\" removed. Nothing was sent. Your message is still here.", attach_sent_as:"Will be sent as a JPEG. If it is large, it will be made smaller first. If the image is animated, only its first frame will be sent.", attach_sent_as_deterministic:"Will be sent as a JPEG with its longest side at most 1024 pixels. If the image is animated, only its first frame will be sent.", attach_hint_full:"Attach one image: PNG, JPEG, WebP or GIF. The {limit} limit applies to the original file, before it is processed. It will be sent as a JPEG with its longest side at most 1024 pixels, and an animated image will be sent as its first frame only.", attach_file_size:"Size: {size}", attach_file_format:"Format: {type}", attach_too_large:"\"{name}\" is too large to attach. Images up to {limit} can be attached. Pick a smaller image. Your message and any image already attached are still here.",
   working_resumed_checking:"Welcome back. Nara is still working on the reply to your message above, and she is checking on it again now. The time you were away does not count toward the wait, your message is still here, and you do not need to do anything.", working_resumed_create:"Welcome back. Nara is still working on your {kind} from your description, and she is checking on it again now. You do not need to do anything. The finished result will be saved in your Library.", working_resumed_view:"Welcome back. Nara is checking on your creation again now. The time you were away does not count toward the wait, and you do not need to do anything. Your creation is still saved in your Library.", job_timeout_view:"This opening did not finish in time, so this page is no longer waiting. Nothing is lost: your creation is still saved in your Library. Tap \"Keep waiting for this creation\" to keep waiting for the same creation to open: waiting more does not use any of today's creations. Or tap \"Stop waiting\": you can open this creation again later from your Library.", view_stopped:"You stopped waiting. This page is no longer waiting to open this creation. Your creation is still saved in your Library, and opening it again does not use any of today's creations.", job_expired_note:"This wait has ended and Nara cannot reconnect to it. Nothing here was sent, spun, joined, or claimed a second time. For coins, your balance is the final record: check it in the Casino or the Me panel before trying again.", chat_background_note:"You can open another tab or minimise Discord now. Your message stays in the chat above. Come back to this tab to see the reply here: if you stop waiting, a finished reply will not appear here.", create_background_note:"You can open another tab now. This creation keeps running, and the finished result will be saved in your Library.",
   tab_home:"Home", hub_enter:"Enter", hub_open:"Open {screen}",
   hub_chat_sub:"Talk with Nara, she remembers you",
@@ -4878,6 +4902,9 @@ async function init(){
     const sbtn = document.getElementById("chatsend"); if(sbtn) sbtn.disabled = true;
     const xbtn = document.getElementById("attachx"); if(xbtn) xbtn.disabled = true;
     const aprev = document.getElementById("attachprev"); if(aprev) aprev.setAttribute("aria-busy", "true");
+    /* The mic writes to the same chatstatus note, so it is locked
+       too for the duration; its prior disabled state is restored. */
+    const mbtn = document.getElementById("micbtn"); const micWasDisabled = mbtn ? mbtn.disabled : false; if(mbtn) mbtn.disabled = true;
     const mySeq = ++attachSeq;
     /* Immediate feedback is the disabled busy button itself. The
        named processing note only appears if preparation is still
@@ -4887,9 +4914,34 @@ async function init(){
        land after the outcome it was waiting for. Once shown it stays
        at least 600ms, so a finish just after the threshold cannot
        flash it for a few dozen milliseconds either. */
-    let attachProcTimer = null; let attachProcShownAt = 0;
-    attachProcTimer = setTimeout(() => { attachProcTimer = null; attachProcShownAt = Date.now(); setNote("chatstatus", "working", tx("attach_processing", {name: f.name || ""})); }, 1000);
-    const settleProc = async () => { if(attachProcTimer){ clearTimeout(attachProcTimer); attachProcTimer = null; } if(attachProcShownAt){ const wait = 600 - (Date.now() - attachProcShownAt); if(wait > 0) await new Promise(r => setTimeout(r, wait)); } };
+    let attachProcTimer = null; let attachStillTimer = null; let attachUnknownTimer = null; let attachProcShownAt = 0;
+    const actionsEl = document.getElementById("attachactions");
+    const clearAttachActions = () => { if(actionsEl) actionsEl.innerHTML = ""; };
+    /* Cancel lives in its own plain action container, never inside
+       the chatstatus live region (the Me panel rule), and works by
+       the generation guard that already exists: bumping attachSeq
+       makes the in-flight completion land silently, pendingImg is
+       only ever assigned after that check, so a previous attachment
+       and the draft survive a cancel untouched. */
+    const cancelAttach = () => { attachSeq++; if(attachProcTimer){ clearTimeout(attachProcTimer); attachProcTimer = null; } if(attachStillTimer){ clearTimeout(attachStillTimer); attachStillTimer = null; } if(attachUnknownTimer){ clearTimeout(attachUnknownTimer); attachUnknownTimer = null; } clearAttachActions(); abtn.disabled = false; abtn.removeAttribute("aria-busy"); if(sbtn && !chatBusy) sbtn.disabled = false; if(xbtn) xbtn.disabled = false; if(aprev) aprev.removeAttribute("aria-busy"); if(mbtn) mbtn.disabled = micWasDisabled; setNote("chatstatus", "", tx("attach_cancelled", {name: f.name || ""})); abtn.focus(); };
+    const showCancelBtn = () => { if(!actionsEl || actionsEl.firstChild) return; const b = document.createElement("button"); b.type = "button"; b.className = "retrybtn"; b.textContent = tx("attach_cancel"); b.addEventListener("click", cancelAttach); actionsEl.appendChild(b); };
+    /* A multi-megabyte file will never finish instantly, so its
+       detail note and Stop button appear at once; small files keep
+       the 1 second anti-flash delay. */
+    const procDelay = (f.size || 0) > 2097152 ? 0 : 1000;
+    attachProcTimer = setTimeout(() => { attachProcTimer = null; attachProcShownAt = Date.now(); setNote("chatstatus", "working", tx("attach_processing_detail", {name: f.name || ""})); showCancelBtn(); }, procDelay);
+    /* Still running at 5 seconds: say so, and reassure that nothing
+       was sent and the draft is intact (Apple HIG progress guidance:
+       a process that looks stalled needs feedback, and the note text
+       must name what is actually happening, not a vague loading).
+       The still note re-arms attachProcShownAt, so settleProc holds
+       the outcome at least 600ms after it too and it cannot flash. */
+    attachStillTimer = setTimeout(() => { attachStillTimer = null; attachProcShownAt = Date.now(); setNote("chatstatus", "working", tx("attach_processing_still", {name: f.name || ""})); showCancelBtn(); }, 5000);
+    /* At 10 seconds the honest ceiling tier: this page cannot
+       confirm the preparation finished, and the Stop path is the
+       way out, ahead of the 15 second decode timeout error. */
+    attachUnknownTimer = setTimeout(() => { attachUnknownTimer = null; attachProcShownAt = Date.now(); setNote("chatstatus", "working", tx("attach_processing_unknown", {name: f.name || ""})); showCancelBtn(); }, 10000);
+    const settleProc = async () => { if(attachProcTimer){ clearTimeout(attachProcTimer); attachProcTimer = null; } if(attachStillTimer){ clearTimeout(attachStillTimer); attachStillTimer = null; } if(attachUnknownTimer){ clearTimeout(attachUnknownTimer); attachUnknownTimer = null; } clearAttachActions(); if(attachProcShownAt){ const wait = 600 - (Date.now() - attachProcShownAt); if(wait > 0) await new Promise(r => setTimeout(r, wait)); } };
     const hadPrev = !!pendingImg;
     try{
       const img = await downscaleImage(f);
@@ -4910,11 +4962,15 @@ async function init(){
     }catch(err){ await settleProc(); if(mySeq !== attachSeq) return; showAttachError("attach_error", f.name); }
     finally{
       if(attachProcTimer){ clearTimeout(attachProcTimer); attachProcTimer = null; }
+      if(attachStillTimer){ clearTimeout(attachStillTimer); attachStillTimer = null; }
+      if(attachUnknownTimer){ clearTimeout(attachUnknownTimer); attachUnknownTimer = null; }
+      clearAttachActions();
       abtn.disabled = false;
       abtn.removeAttribute("aria-busy");
       if(sbtn && !chatBusy) sbtn.disabled = false;
       if(xbtn) xbtn.disabled = false;
       if(aprev) aprev.removeAttribute("aria-busy");
+      if(mbtn) mbtn.disabled = micWasDisabled;
       if(attachErr) abtn.focus();
     }
   });
