@@ -2,8 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0b0e13">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b0e13">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#eceff4">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Nara</title>
 <script type="importmap">
@@ -477,7 +478,12 @@
   .heroword{animation:wordIn .8s cubic-bezier(.16,1,.3,1) .1s backwards}
   @keyframes wordIn{from{opacity:0; transform:translateY(16px)}to{opacity:1; transform:none}}
   @media (prefers-reduced-motion: reduce){
-    *{animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important}
+    *{animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; animation-delay:0s !important; transition-delay:0s !important}
+    /* The update slow and none blocks already kill the hero drift and sparks by name; this block only froze them as a side effect of the duration rule above, which left the sparks as one frame flashes at random delays and the skeleton shimmer parked mid sweep. Same explicit still treatment here: no drift, no sparks, and the skeleton keeps the inset gold edge marker the other still blocks use. */
+    .hero::before{animation:none}
+    .hero .spark{display:none}
+    .skel::after{display:none}
+    .skel{box-shadow:inset 0 0 0 1px rgba(227,201,138,.35)}
     .note.working::after{left:50%; transform:translateX(-50%); width:88px}
     #createbar i{transform:none; width:40%}
     /* The spinning reel blur is a filter, not an animation, so the global freeze above never touched it: a reduced-motion visitor watched blurred, unreadable symbols for the whole spin. The blur is removed and the gold spinning wash stays as the static state signal. */
@@ -908,6 +914,66 @@
     .note.session{border-color:#c3cedd; color:#eef1f6; background:rgba(139,147,165,.16)}
     .note.session:not(:empty)::before{background-color:#c3cedd}
   }
+  /* Less contrast (prefers-contrast.com, Respect your users' contrast preference): this file hardens for visitors who ask for more contrast but had no answer at all for the opposite ask. Light-sensitive visitors, including many people with migraines or photophobia, get the starkest pairing in the file by default: near-white text #edf0f5 on a near-black wall #0b0e13, a saturated gold accent, hairline borders at full strength and hard card shadows. Following the reference recipe for less (soften everything, no pure extremes, and keep the default floor intact rather than using the preference as an excuse to drop below it), this block compresses the range from both ends: the wall lifts, the text steps down, the gold desaturates a step, borders and shadows soften, and every text pairing stays above the WCAG floor the reference insists on first (body text stays above 10 to 1, muted stays above 6 to 1 on the lifted wall). */
+  @media (prefers-contrast: less){
+    :root{--bg:#161a21; --surface:#1b202a; --surface-alt:#232936; --panel2:#181d26; --border:rgba(255,255,255,.06); --text:#d9dee7; --muted:#9fabbd; --placeholder:#8494ab; --accent:#bda26e; --accent2:#d9c08f; --ok:#8fd4ae; --err:#d48374; scrollbar-color:rgba(189,162,110,.7) rgba(255,255,255,.08)}
+    html{background:#161a21}
+    .card{box-shadow:0 8px 24px rgba(0,0,0,.28)}
+    /* Fresh-eyes review in this same round: the token pass above governed only the surfaces a visitor looks at second. The first viewport is photo paint, and it was untouched: pure white #fff wordmark with a doubled black halo, near-white #eef2f8 card lines on .96 near-black fades, and glowing sparks pulsing over the hero, the one stimulus this preference exists to remove. The photo fades below take the lifted wall colour rgba(22,26,33) at slightly lower strengths and the over-photo text steps down to the softened text values, with worst-case pairings still near 9 to 1 because the text sits in the strong-stop zone. The spark is hidden, following this file's own precedent in five other preference blocks, and the claim pulse is removed rather than reduced: a pulsing brightness on the primary action is a luminance oscillation, which is the stimulus itself, and the button stays identifiable by fill, label and position. */
+    .heroword{color:#e6eaf0; text-shadow:0 2px 14px rgba(0,0,0,.45)}
+    .heroword span{color:var(--accent2); text-shadow:0 2px 14px rgba(0,0,0,.45)}
+    .hero::after{background:linear-gradient(180deg, rgba(22,26,33,0) 0, rgba(22,26,33,.82) 34%, rgba(22,26,33,.92) 72%, var(--bg) 100%)}
+    .hero .spark{display:none}
+    .modecard .sub, .modecard.soon .sub{color:#d9dee7; text-shadow:0 1px 5px rgba(0,0,0,.55)}
+    .modecard .ttl{text-shadow:0 2px 8px rgba(0,0,0,.45)}
+    .modecard .shade, .modecard.soon .shade{background:linear-gradient(0deg, rgba(22,26,33,.94) 0, rgba(22,26,33,.87) 55%, rgba(22,26,33,.42) 80%, rgba(22,26,33,.10) 100%)}
+    .libtile .scrim{background:linear-gradient(0deg, rgba(22,26,33,.95) 0, rgba(22,26,33,.95) 45%, rgba(22,26,33,.68) 68%, rgba(22,26,33,.42) 100%)}
+    .secbanner::after{background:linear-gradient(0deg, rgba(22,26,33,.93) 0, rgba(22,26,33,.87) 34%, rgba(22,26,33,0) 64%)}
+    .secbanner .sectitle{text-shadow:0 2px 8px rgba(0,0,0,.5)}
+    .secbanner{background-color:#141922}
+    .reel.win{box-shadow:0 0 10px rgba(189,162,110,.32)}
+    #homeclaim:not(:disabled), #claimbtn:not(:disabled){animation:none}
+    #chatlist{box-shadow:inset 0 0 0 1px var(--border), inset 0 -18px 18px -12px rgba(217,192,143,.32)}
+    .lbcard{box-shadow:0 18px 44px rgba(0,0,0,.45), inset 0 0 0 1px rgba(189,162,110,.38), inset 0 -14px 14px -14px rgba(217,192,143,.28)}
+    #lbclose{box-shadow:0 -10px 18px rgba(22,26,33,.4)}
+    .modecard:not(:disabled):hover{box-shadow:inset 0 0 0 1px rgba(189,162,110,.6), inset 0 0 0 999px rgba(217,192,143,.05), 0 8px 20px rgba(0,0,0,.3)}
+    .skel::after{background:linear-gradient(100deg, rgba(217,192,143,.03) 30%, rgba(217,192,143,.10) 50%, rgba(217,192,143,.03) 70%)}
+    /* The same review found the softened tokens were not even the paint used in several places: the placeholder rule is hard-coded #9fb0c6 so the softened --placeholder token changed nothing visible, .note and the casino paytable are hard-coded #c3cedd brighter than the softened text ceiling, selection kept the near-black accent ink as a background, the webkit scrollbar thumbs are hard-coded at the old brighter gold, and the casino machine bottom stop #0c0f16 was darker than the default wall itself. Those paints take the softened values here; the accent ink steps to #2a2110 so selected text is dark brown-grey, not near-black. */
+    .note, #paytable{color:#bfc9d8}
+    .row input::placeholder{color:#8494ab}
+    ::selection{background:var(--accent); color:#2a2110; text-shadow:none}
+    button.hibtn::selection, button.primary::selection, .chipbtn.sel::selection, .pickbtn.sel::selection, .kindbtn.active::selection, .modecard .enter::selection, #attachx::selection{background:#2a2110; color:var(--accent2)}
+    .row input::selection{background:var(--accent2); color:#2a2110}
+    #chatlist, .lbcard{scrollbar-color:rgba(189,162,110,.7) rgba(255,255,255,.08)}
+    #chatlist::-webkit-scrollbar-thumb, .lbcard::-webkit-scrollbar-thumb, html::-webkit-scrollbar-thumb{background:rgba(189,162,110,.68); border:1px solid rgba(22,26,33,.9); background-clip:padding-box}
+    #chatlist::-webkit-scrollbar-thumb:hover, .lbcard::-webkit-scrollbar-thumb:hover, html::-webkit-scrollbar-thumb:hover{background:rgba(189,162,110,.82); border:1px solid rgba(22,26,33,.9); background-clip:padding-box}
+    .tabs{scrollbar-color:rgba(189,162,110,.7) rgba(255,255,255,.08)}
+    .tabs::-webkit-scrollbar-thumb{background:rgba(189,162,110,.72); border:1px solid rgba(22,26,33,.9); background-clip:padding-box}
+    .machine{background:linear-gradient(180deg, #1d2330, #161a21)}
+    .playerchip{background:rgba(22,26,33,.88); border-color:rgba(189,162,110,.38)}
+    .chip{background:rgba(27,32,42,.78); border-color:rgba(189,162,110,.3)}
+    .claimcard{background:linear-gradient(120deg, rgba(189,162,110,.13), rgba(189,162,110,.04) 60%); border-color:rgba(189,162,110,.4)}
+    /* Focus: only the hard-coded core softens. Thickness, offset and the outer ring stay exactly as they are, because thinning the ring would trade the light-sensitivity fix for a focus-visibility regression; the softened gold is still about 9 to 1 against the lifted wall. */
+    .modecard:focus-visible,.libtile:focus-visible,button.hibtn:focus-visible,button.primary:focus-visible,.backbtn:focus-visible,.toolbtn:focus-visible,.chipbtn:focus-visible,.pickbtn:focus-visible,.kindbtn:focus-visible,.switch:focus-visible,.starterbtn:focus-visible,.retrybtn:focus-visible,#attachx:focus-visible{box-shadow:inset 0 0 0 3px var(--accent2), inset 0 0 0 5px rgba(22,26,33,.72), 0 0 0 2px rgba(217,192,143,.42)}
+    select.langsel:focus-visible{box-shadow:inset 0 0 0 2px var(--accent2), inset 0 0 0 4px rgba(22,26,33,.72)}
+    /* Status paint: the hard-coded failed, stopped, session and recording values take the softened hues, while every non-hue signal stays exactly as it was (solid versus dashed borders, the double session ring, the tick, exclamation and reopen glyphs, the REC word and dot). The error discs darken to #8a3d2f so the white mark on them rises from about 3.2 to 1 to about 5.5 to 1 instead of lightening the mark. The session rules stay last so the terminal state keeps its slate identity on top of the failed base, the same ordering the more block uses. */
+    .msg.me.failed{background:rgba(212,131,116,.18); box-shadow:0 0 0 3px rgba(212,131,116,.20)}
+    .msg.me.failed .notsent, .msg.me.failed .chatretry{color:#e6b3a6; border-color:#e6b3a6}
+    .msg.me.failed .chatretry{background:rgba(22,26,33,.32)}
+    .note.err:not(:empty)::before, .msg.me.failed .notsent::before{background-color:#8a3d2f}
+    .msg.me.failed.stopped, .msg.me.failed:not(:has(.notsent)){background:rgba(189,162,110,.09); box-shadow:0 0 0 3px rgba(217,192,143,.15)}
+    .toolbtn.rec{color:#e59a8d; border-color:#e59a8d; background:rgba(212,131,116,.13)}
+    .toolbtn.rec::before{background:#e59a8d}
+    .toolbtn.rec::after{color:#e59a8d}
+    .row input.sessionlocked{border-color:#9aa5ba; background:rgba(139,147,165,.13)}
+    .row input.sessionlocked::placeholder{color:#dde3ec}
+    .msg.me.failed.session{background:rgba(139,147,165,.20); border-color:#9aa5ba; box-shadow:0 0 0 3px rgba(155,166,186,.28), 0 0 0 5px rgba(217,192,143,.42)}
+    .msg.me.failed.session .notsent{color:#dde3ec}
+    .msg.me.failed.session .notsent::before{background-color:var(--accent2)}
+    .msg.me.failed.session .reopentag{color:var(--accent2); border-color:var(--accent2); background:rgba(22,26,33,.32)}
+    .note.session{color:#bfc9d8; border-color:#7e8a9f; background:rgba(139,147,165,.08)}
+    .note.session:not(:empty)::before{background-color:var(--accent2)}
+  }
   @media (prefers-reduced-transparency: reduce){
     *{backdrop-filter:none !important; -webkit-backdrop-filter:none !important}
     .chip{background:rgb(16,18,26)}
@@ -938,6 +1004,12 @@
     #chatlist, .lbcard{background-image:none}
   }
   /* Reduced data: a visitor who asked their system for lightweight content still received every decorative photograph in the file, about 625 KB of card, banner and hero art (the six jpgs total about 625 KB), because no prefers-reduced-data block existed at all, while the motion, transparency and contrast preferences each have a written layer. MDN defines the reduce value as the user expressing a preference for lightweight alternate content, and its CSS pattern is to drop heavy decorations while keeping the same content and function. The decorative photographs are therefore the ones that go: the hero art, the mode card art (inline styles, so the override carries !important), the section banner art and the Me strip art. Each surface keeps a branded stand-in from tokens it already uses, a gold washed indigo gradient on the cards and the hero word, titles, numbers and pills untouched, so the reduced path is lighter, never lesser. User content is not decoration and stays: Library thumbnails, chat images, avatars and result images all keep loading. The head follows the other half of the MDN pattern: the hero preload and the font and CDN preconnects carry media no-preference, because a preload is fetched before CSS runs and no CSS rule can cancel it (measured: without the gate the reduce path still downloaded the 131 KB hero it never paints). The Google Fonts stylesheet itself is deliberately not gated: in a browser that does not implement this feature an unknown media feature can make the link query fail outright, which would cost every visitor the webfonts, while a skipped preload or preconnect costs nothing but a later fetch. Inside the block, fresh-eyes review closed three leaks in the same pass: the RTL Me strip rule outranks the plain strip rule, so it gets its own mirrored gradient here; the Nara avatar marker keeps a letter glyph instead of a blank disc; and each mode card gets its own strength of gold wash, so the six cards stay scannable by relative brightness instead of turning into six identical boxes, while the empty hero and banner bands stop charging their full photo height. */
+  /* Less contrast with reduced transparency: the transparency block above reimposes the hardest photo fades in the file (rgba(6,6,10) at 1, .99 and .97), so a visitor who asked for both softer contrast and no translucency got the strongest near-black scrims of all. This combined block restores the softened wall-colour fades at the transparency block's own stronger strengths. */
+  @media (prefers-contrast: less) and (prefers-reduced-transparency: reduce){
+    .modecard .shade, .modecard.soon .shade{background:linear-gradient(0deg, rgba(22,26,33,1) 6%, rgba(22,26,33,.97) 52%, rgba(22,26,33,.94) 82%)}
+    .hero::after{background:linear-gradient(180deg, rgba(22,26,33,.50) 0, rgba(22,26,33,.93) 34%, rgba(22,26,33,.97) 72%, var(--bg) 100%)}
+    .libtile .scrim{background:linear-gradient(0deg, rgba(22,26,33,.97) 18%, rgba(22,26,33,.93) 60%)}
+  }
   @media (prefers-reduced-data: reduce){
     .hero::before{background-image:none; animation:none}
     .hero{min-height:96px}
@@ -1073,6 +1145,94 @@
     h2{break-after:avoid}
     p, li{orphans:3; widows:3}
   }
+  /* Light colour scheme (MDN, prefers-color-scheme): every neighbouring preference layer had its block (contrast, transparency, data, forced colours, inverted colours, update, print) but the scheme preference itself had none, so a visitor whose system and Discord client run light still got the night tokens, a hard-coded dark html background, dark browser scrollbars and form controls (color-scheme: dark is declared unconditionally), and hard-coded near-white secondary text (.note and the casino paytable in #c3cedd) that only works on dark surfaces. This block flips the flat tokens to paper values and darkens the brand gold until it carries text on white, declares color-scheme: light so scrollbars and controls follow, and repaints the handful of hard-coded light-on-dark fills and tracks. Photo surfaces keep their artwork and scrims exactly as in the inverted colours layer: the hero, mode cards and Library tiles are pictures with their own shade, not theme surfaces, and their over-photo text stays near-white on that shade. The gold primary keeps white text in this scheme through --accent-ink, the same move the print block makes. */
+  @media (prefers-color-scheme: light){
+    :root{color-scheme:light; --bg:#eceff4; --surface:#ffffff; --surface-alt:#e4e9f1; --panel2:#f2f4f9; --border:rgba(20,24,31,.18); --text:#171b23; --muted:#43536b; --placeholder:#57687f; --accent:#8a6a1f; --accent2:#7a5c14; --accent-ink:#ffffff; --ok:#146c2e; --err:#b03324; scrollbar-color:rgba(138,106,31,.85) rgba(20,24,31,.12)}
+    select, input, textarea, audio{color-scheme:light}
+    html{background:#eceff4}
+    .card{box-shadow:0 10px 30px rgba(20,24,31,.14)}
+    .note{color:#3d4a5f}
+    #paytable{color:#3d4a5f}
+    .row input::placeholder{color:#57687f}
+    ul.feats li{background:rgba(20,24,31,.07)}
+    #chatlist{background:rgba(20,24,31,.03)}
+    .note.working::before{background:rgba(20,24,31,.14)}
+    #createbar, .arenabar{background:rgba(20,24,31,.12)}
+    .tabbtn:not(:disabled):not(.active):hover{background:rgba(20,24,31,.05)}
+    html::-webkit-scrollbar-track{background:rgba(20,24,31,.08)}
+    html::-webkit-scrollbar-thumb{background:rgba(138,106,31,.80); border:1px solid rgba(255,255,255,.9); background-clip:padding-box}
+    html::-webkit-scrollbar-thumb:hover{background:rgba(138,106,31,.95); border:1px solid rgba(255,255,255,.9); background-clip:padding-box}
+    #chatlist::-webkit-scrollbar-track, .lbcard::-webkit-scrollbar-track, .tabs::-webkit-scrollbar-track{background:rgba(20,24,31,.10)}
+    #chatlist::-webkit-scrollbar-thumb, .lbcard::-webkit-scrollbar-thumb{background:rgba(138,106,31,.80); border:1px solid rgba(255,255,255,.9); background-clip:padding-box}
+    /* Fresh-eyes coverage pass in this same round: the first pass flipped the showcase and left the deeper flat surfaces, states and baked glyphs in the night scheme. The hero fade ends in the dark page colour again here so the white wordmark keeps its backing (the photograph itself is untouched, a photo surface like the mode cards and Library tiles, whose shades and near-white over-photo text stay; the section banner is the same, a photograph with a shade, so its dark fallback colour stays too, and the player chip sits on that hero photograph, so its dark pill stays). The casino machine, back button, suggestion chips, toggle, and lightbox scrim are flat surfaces and flip. Disabled and session states take light recipes with visible edges, the input border and the select chevron (a baked data URL stroke) repaint, the remaining scrollbar-color declarations and the tab thumb follow, the chat scroll shadows soften to the ink colour, and the audio timeline and volume slider take the darkened gold. */
+    .hero::after{background:linear-gradient(180deg, rgba(6,6,10,0) 0, rgba(6,6,10,.88) 34%, rgba(6,6,10,.96) 72%, #0b0e13 100%)}
+    .machine{background:linear-gradient(180deg, #ffffff, #eef1f6); box-shadow:inset 0 0 0 1px rgba(138,106,31,.45)}
+    .backbtn{background:#ffffff; border-color:rgba(138,106,31,.6)}
+    .chip{background:rgba(255,255,255,.85); border-color:rgba(138,106,31,.4)}
+    .switch{background:#c3cedd; border-color:rgba(20,24,31,.25)}
+    .switch i{background:#ffffff}
+    .switch i::after{background:#43536b}
+    #lightbox{background:rgba(23,27,35,.48)}
+    .chipbtn:disabled, .pickbtn:disabled, .kindbtn:disabled, .toolbtn:disabled, .backbtn:disabled, .starterbtn:disabled, .retrybtn:disabled, select.langsel:disabled, .row input:disabled{color:#43536b; background-color:rgba(20,24,31,.06); border-color:rgba(20,24,31,.28)}
+    button.hibtn:disabled, button.primary:disabled, #attachx:disabled{background:#e3d9bd; color:#54430f}
+    .modecard:disabled .enter{background:#e3d9bd; color:#54430f}
+    .note.session{color:#2f3d52; border-color:#57687f; background:rgba(87,104,127,.10)}
+    .msg.me.failed.session{background:rgba(87,104,127,.16); border-color:#57687f; box-shadow:0 0 0 3px rgba(87,104,127,.25), 0 0 0 5px rgba(138,106,31,.5)}
+    .msg.me.failed.session .notsent{color:#171b23}
+    .msg.me.failed.session .reopentag{color:#7a5c14; border-color:#7a5c14; background:rgba(255,255,255,.35)}
+    .row input.sessionlocked{border-color:#57687f; background:rgba(87,104,127,.16)}
+    .row input.sessionlocked::placeholder{color:#2f3d52}
+    .tabbtn:disabled{border-bottom:2px dashed rgba(67,83,107,.55)}
+    .row input{border-color:rgba(20,24,31,.32)}
+    select.langsel{border-color:rgba(122,92,20,.55); background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 8.5l7 7 7-7' fill='none' stroke='%237a5c14' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+    #chatlist{scrollbar-color:rgba(138,106,31,.85) rgba(20,24,31,.10)}
+    .tabs{scrollbar-color:rgba(138,106,31,.85) rgba(20,24,31,.10)}
+    .tabs::-webkit-scrollbar-thumb{background:rgba(138,106,31,.80); border:1px solid rgba(255,255,255,.9); background-clip:padding-box}
+    #chatlist, .lbcard{background-image:linear-gradient(var(--surface) 30%, rgba(20,24,31,0)), linear-gradient(rgba(20,24,31,0), var(--surface) 70%), radial-gradient(farthest-side at 50% 0, rgba(20,24,31,.28), rgba(20,24,31,0)), radial-gradient(farthest-side at 50% 100%, rgba(20,24,31,.28), rgba(20,24,31,0))}
+    audio::-webkit-media-controls-timeline{background-color:#8a6a1f}
+    audio::-webkit-media-controls-volume-slider{background-color:#8a6a1f}
+  }
+  /* Light scheme with more contrast: the contrast block sits earlier in this file, so without this combined block the light block above, later at the same specificity, silently cancels its lift on exactly the tokens it exists to lift (the failure this file already guards for contrast paired with reduced data and with reduced transparency). The pair therefore gets its own later block with the lift re-expressed in light values. */
+  @media (prefers-color-scheme: light) and (prefers-contrast: more){
+    :root{--muted:#2f3d52; --placeholder:#3d4f6a; --border:rgba(20,24,31,.48); --accent:#6f5511; --accent2:#5f470c; --err:#8f2415; --ok:#0d5223; scrollbar-color:#6f5511 rgba(20,24,31,.22)}
+    .row input{border-color:rgba(20,24,31,.55)}
+    ul.feats li{background:rgba(20,24,31,.10)}
+  }
+  /* Light scheme with reduced transparency: the transparency block kills every backdrop filter globally, so what remains for the pair is the flat composite paint, following that block's own pattern on dark: the claim card tint becomes its flat composited colour over the white surface, and the suggestion chip becomes solid white. */
+  @media (prefers-color-scheme: light) and (prefers-reduced-transparency: reduce){
+    .claimcard, [dir="rtl"] .claimcard{background:rgb(246,240,229)}
+    .chip{background:#ffffff}
+  }
+  /* Light scheme with less contrast: the light block above sits later in this file than the less block, at the same specificity, so without this combined block it silently cancels the less request on every shared token and gives that visitor the starkest pairing in the file, near-black #171b23 on white. This block re-expresses the softening in light values, following the reference example of dark grey on off-white and the file's own light-plus-more pattern: text steps to #3f4652 (about 8.6 to 1 on the lifted background), muted and placeholder stay above the floor, and the gold darkens only to the strength light surfaces need. Photo surfaces stay untouched, as in the light block itself. */
+  @media (prefers-color-scheme: light) and (prefers-contrast: less){
+    :root{color-scheme:light; --bg:#eef0f3; --surface:#f7f8fa; --surface-alt:#e6e9ee; --panel2:#eff1f5; --border:rgba(20,24,31,.14); --text:#3f4652; --muted:#4d5c72; --placeholder:#5a6a82; --accent:#9a7d35; --accent2:#7d641f; --accent-ink:#ffffff; --ok:#2e7d46; --err:#b0503f; scrollbar-color:rgba(154,125,53,.7) rgba(20,24,31,.08)}
+    html{background:#eef0f3}
+    .note, #paytable{color:#46536a}
+    .card{box-shadow:0 8px 24px rgba(20,24,31,.10)}
+  }
+  /* Print (Piccalilli, Printing the web): paged output had no layer at all, and print is the one medium where the night theme defeats itself. Browsers drop background graphics by default when printing, so every surface that carries its meaning in a dark background or a photo loses it on paper: the hero scrim and photo vanish under a white wordmark, the mode card subtitles are hard-coded near-white over their photos, and the chat list is a 62vh scroll box whose overflow never reaches the page. This block flips the tokens to paper values, takes the hero back to a plain ruled heading, hides the navigation and the action button (paper cannot be tapped), opens the scroll containers, and keeps cards and messages whole across page breaks. Fresh-eyes review in this same round widened it: the hide list now covers every control family, not just the showcase four (a print made with the Chat, Create, Casino, or Me panel open would otherwise spend ink on dead controls), the showcase status note stays off paper, the outer .card left the break-inside list because it wraps whole panels including the opened chat list and would force giant blank pages or clipped content, mode cards lose their clip-path and take a solid 1.5pt frame as plain list entries now that their photos are gone, and section headings may not be orphaned at a page foot. The one review suggestion not taken: a print-only line with a retypeable address, because no verified short address for opening Nara exists and a new text element would need the 19 language strings of the language lane. */
+  @page{margin:14mm}
+  @media print{
+    :root{color-scheme:light; --bg:#ffffff; --surface:#ffffff; --surface-alt:#f2f2f2; --panel2:#ffffff; --border:rgba(0,0,0,.45); --text:#14181f; --muted:#3f4a5a; --placeholder:#5a6577; --accent:#7a5c14; --accent2:#7a5c14; --accent-ink:#ffffff; --ok:#146c2e; --err:#a52a1a; scrollbar-color:auto}
+    html, body{background:#ffffff; color:var(--text)}
+    body{background-image:none}
+    main{max-width:none}
+    .hero{min-height:0; background:#ffffff; border-bottom:2px solid #7a5c14; overflow:visible}
+    .hero::before, .hero::after, .hero .spark{display:none}
+    .heroword{position:static; color:#14181f; text-shadow:none; font-size:40px; padding:12px 0 10px}
+    .heroword span{color:#7a5c14; text-shadow:none}
+    .playerchip, .tabs, button.hibtn, button.primary, .starterbtn, .chipbtn, .pickbtn, .kindbtn, .backbtn, .toolbtn, .retrybtn, #attachx, .modecard .enter, .row input, select, textarea, .switch, .resumebar, #lightbox, #note{display:none}
+    .card{box-shadow:none; border:1pt solid #595959}
+    .modecard{background-image:none; clip-path:none; box-shadow:none; border:1.5pt solid #595959}
+    .modecard .ttl{text-shadow:none}
+    .modecard .sub{color:var(--text); text-shadow:none}
+    ul.feats li{border:1pt solid #595959}
+    .note{color:var(--muted)}
+    #chatlist{max-height:none; overflow:visible; background-image:none; box-shadow:inset 0 0 0 1px var(--border)}
+    .modecard, ul.feats li, .msg{break-inside:avoid}
+    h2{break-after:avoid}
+    p, li{orphans:3; widows:3}
+  }
 </style>
 </head>
 <body>
@@ -1167,7 +1327,7 @@
       </div>
       <div class="langrow">
         <label for="langsel" id="langlabel"></label>
-        <select class="langsel" id="langsel"></select>
+        <span class="sr-only" id="langdesc">Changes the language of this screen.</span><select class="langsel" id="langsel" aria-describedby="langdesc"></select>
       </div>
       <div class="note" id="langnote" role="status" aria-live="polite"></div>
     </div>
@@ -1180,7 +1340,7 @@
         <li id="feat_play">Play games and casino</li>
         <li id="feat_memory">Private memory in your DMs</li>
       </ul>
-      <button class="hibtn" id="hi" type="button">Say hi to Nara</button>
+      <span class="sr-only" id="sayhidesc">Sends a greeting to Nara in your DMs. Nara will reply there.</span><button class="hibtn" id="hi" type="button" aria-describedby="sayhidesc">Say hi to Nara</button>
       <div class="note" id="note" role="status" aria-live="polite"></div>
     </div>
 
@@ -1194,21 +1354,21 @@
       <div class="note err" id="chaterror" role="alert"></div>
       <span class="sr-only" id="chatsessiondesc">Your session ended and this message was not sent. Copy it first, then close and reopen this Activity from Discord.</span>
       <div class="note err" id="micerror" role="alert"></div>
-      <div id="attachprev" role="group" aria-labelledby="attachname" aria-describedby="attachwillsend attachoriginal attachsentas" hidden><img id="attachimg" alt="" width="94" height="94" loading="lazy" decoding="async"><button id="attachx" type="button" aria-label="Remove attached image">&#215;</button><div id="attachname" style="margin-top:8px; font-size:16px; line-height:1.5; color:var(--muted); max-width:320px; overflow-wrap:anywhere"></div><div id="attachwillsend" style="margin-top:4px; font-size:16px; line-height:1.5; color:var(--text); max-width:320px"></div><div id="attachoriginal" style="margin-top:4px; font-size:16px; line-height:1.5; color:var(--muted); max-width:320px"></div><div id="attachsentas" style="margin-top:8px; font-size:16px; line-height:1.5; font-weight:600; color:var(--muted); max-width:320px">Will be sent as a JPEG with its longest side at most 1024 pixels. If the image is animated, only its first frame will be sent.</div><div class="toolcap" id="attachxcap" style="text-align:start; margin-top:6px; font-size:16px; line-height:1.5">Remove attached image</div></div>
+      <div id="attachprev" role="group" aria-labelledby="attachname" aria-describedby="attachsentas" hidden><img id="attachimg" alt="" width="94" height="94" loading="lazy" decoding="async"><button id="attachx" type="button" aria-label="Remove attached image">&#215;</button><div id="attachname" style="margin-top:8px; font-size:16px; line-height:1.5; color:var(--muted); max-width:320px; overflow-wrap:anywhere"></div><div id="attachwillsend" style="margin-top:4px; font-size:16px; line-height:1.5; color:var(--text); max-width:320px"></div><div id="attachoriginal" style="margin-top:4px; font-size:16px; line-height:1.5; color:var(--muted); max-width:320px"></div><div id="attachsentas" style="margin-top:8px; font-size:16px; line-height:1.5; font-weight:600; color:var(--muted); max-width:320px">Will be sent as a JPEG with its longest side at most 1024 pixels. If the image is animated, only its first frame will be sent.</div><div class="toolcap" id="attachxcap" style="text-align:start; margin-top:6px; font-size:16px; line-height:1.5">Remove attached image</div></div>
       <label class="createlabel" id="chatinputlabel" for="chatinput">Your message to Nara</label>
-      <div class="hint" id="attachhint" style="text-align:start">Attach one image: PNG, JPEG, WebP or GIF. The 20 MB limit applies to the original file, before it is processed. It will be sent as a JPEG with its longest side at most 1024 pixels, and an animated image will be sent as its first frame only.</div>
+      <span class="sr-only" id="attachdesc">One image: PNG, JPEG, WebP or GIF, up to 20 MB.</span><div class="hint" id="attachhint" style="text-align:start">Attach one image: PNG, JPEG, WebP or GIF. The 20 MB limit applies to the original file, before it is processed. It will be sent as a JPEG with its longest side at most 1024 pixels, and an animated image will be sent as its first frame only.</div>
       <div class="row" style="margin-top:0">
         <!-- Attach is image only here, unlike the Discord composer plus that attaches any file, so its glyph is a picture (frame, sun, ridge) in the same inline 24 grid stroke 2 as the microphone beside it, matching its Attach image caption, not a plus that reads as add or create. -->
-        <span class="toolwrap"><button class="toolbtn" id="attachbtn" type="button" aria-label="Attach image" aria-describedby="attachhint"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M20 15l-3.2-3.2L9 19"/><path d="M18.5 15.5v5M16 18h5"/></svg></button><span class="toolcap" id="attachcap">Attach image</span></span>
-        <span class="toolwrap"><button class="toolbtn" id="micbtn" type="button" aria-label="Start voice input" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><span class="toolcap" id="miccap">Voice input</span></span>
+        <span class="toolwrap"><button class="toolbtn" id="attachbtn" type="button" aria-label="Attach image" aria-describedby="attachdesc"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M20 15l-3.2-3.2L9 19"/><path d="M18.5 15.5v5M16 18h5"/></svg></button><span class="toolcap" id="attachcap">Attach image</span></span>
+        <span class="sr-only" id="micdesc">Speak, and your words go into the message box.</span><span class="toolwrap"><button class="toolbtn" id="micbtn" type="button" aria-label="Start voice input" aria-pressed="false" aria-describedby="micdesc"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><span class="toolcap" id="miccap">Voice input</span></span>
         <span class="toolwrap" id="micpausewrap" hidden><button class="toolbtn" id="micpausebtn" type="button" aria-label="Pause recording" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path id="micpausebars" d="M9 5v14M15 5v14"/><path id="micplaytri" d="M8 5l11 7-11 7z" hidden/></svg></button><span class="toolcap" id="micpausecap">Pause recording</span></span>
-        <input id="chatinput" type="text" autocomplete="off" aria-required="true" aria-describedby="chatexamplehint" aria-details="memorynote" placeholder="Talk to Nara...">
+        <input id="chatinput" type="text" autocomplete="off" aria-required="true" aria-details="memorynote" placeholder="Talk to Nara...">
         <button class="primary" id="chatsend" type="button">Send message</button>
       </div>
       <div class="note err" id="attacherror" role="alert"></div>
       <div class="note err" id="chatinputerror" role="alert"></div>
       <div class="hint" id="chatexamplehint" style="text-align:start" hidden></div>
-      <input id="chatfile" type="file" accept=".png,.jpg,.jpeg,.webp,.gif,image/png,image/jpeg,image/webp,image/gif" aria-describedby="attachhint" hidden>
+      <input id="chatfile" type="file" accept=".png,.jpg,.jpeg,.webp,.gif,image/png,image/jpeg,image/webp,image/gif" hidden>
     </div>
 
     <div id="panel-create" class="panel" role="tabpanel" aria-labelledby="tabbtn-create" tabindex="-1" hidden>
@@ -1283,12 +1443,12 @@
       <div class="note err" id="liberror" role="alert"></div>
       <div id="libactions"></div>
       <div class="libgrid" id="liblist"></div>
-      <button class="hibtn" id="hi2" type="button"></button>
+      <button class="hibtn" id="hi2" type="button" aria-describedby="sayhidesc"></button>
       <div class="note" id="note2" role="status" aria-live="polite"></div>
     </div>
     <div id="panel-settings" class="panel" tabindex="-1" hidden>
       <div class="secbanner sb-set"><div class="secbar"><button class="backbtn" type="button" data-back aria-label="Back to previous screen">&#8249;</button><span class="sectitle" id="sectitle-set"></span></div></div>
-      <div class="setrow"><span id="setlanglabel"></span><select class="langsel" id="langsel2"></select></div>
+      <div class="setrow"><span id="setlanglabel"></span><select class="langsel" id="langsel2" aria-describedby="langdesc"></select></div>
       <div class="note" id="langnote2" role="status" aria-live="polite"></div>
       <div class="setrow"><span id="setsoundlabel"></span><button class="switch" id="sw-sound" type="button" role="switch" aria-checked="true" aria-labelledby="setsoundlabel"><i></i></button></div>
       <div class="setrow"><span id="setmotionlabel"></span><button class="switch" id="sw-motion" type="button" role="switch" aria-checked="true" aria-labelledby="setmotionlabel"><i></i></button></div>
@@ -1360,7 +1520,7 @@ const FALLBACK_EN = {
   chat_empty:"No messages yet. Say hi to Nara to start.", chat_empty_input:"Write a message first, or tap one of the suggestions above to send it right away.", retry_send:"Send again", session_error:"Your session ended, so this message was not sent. Your coins and creations are safe. To recover: 1. Copy your message now, before you close anything. 2. Close this Activity. 3. Open it again from Discord, then paste your message and send it. If it still does not open, close Discord completely, reopen Discord, and try once more.", offline_error:"You seem to be offline. What you wrote is still here. Reconnect, then try again.",
   chat_empty_title:"What can I help you with?", chat_starters_label:"Tap to send one now:", chat_starter_send_note:"Choosing a suggestion sends that message to Nara right away. It does not fill the box for editing.", chat_starter_1_desc:"Sends right away. Nara replies with a short fun fact about the Moon.", chat_starter_2_desc:"Sends right away. Nara makes an image of a starry night in the chat.", chat_starter_3_desc:"Sends right away. Nara starts a word chain game with you.", chat_starter_1:"Tell me a short fun fact about the Moon", chat_starter_2:"Make an image of a starry night", chat_starter_3:"Start a word chain game with me", chat_not_sent:"Not sent yet. Tap Send again to resend this message.", chat_session_tag:"Session ended", chat_reopen_tag:"Close and reopen", chat_session_safe:"This message was not sent. Copy it before you close, so you do not lose it.", chat_session_short:"Your session ended and this message was not sent. Copy it first, then close and reopen this Activity from Discord.", chat_stopped_tag:"Stopped waiting", chat_stopped:"You stopped waiting. Nara may still finish this reply, but it will not appear here. Your message is still in the chat above. Send again only if you want to ask a second time.", chat_cancel:"Stop waiting", chat_failed_twice:"Nara still could not reply after another try, and the reason is not known. Your message is still in the chat above, and it has not been answered. Wait a moment, then tap \"Send this message again\" once. If this note appears again, close this Activity and open it again from Discord.",
   mic_error_blocked:"Voice input is blocked. Allow microphone access in your browser or Discord settings, then tap the microphone again, or type your message instead.", mic_error_audio:"No microphone could be used. Check that a microphone is connected and not in use by another app, or type your message instead.", mic_error_network:"Voice input needs a connection to its speech service. Reconnect, then try again, or type your message instead.", mic_error_language:"Voice input does not work in this language yet, even though the rest of this screen does. Type your message instead, or switch language and try the microphone again.", mic_error_service:"Voice input is not allowed by this browser or device, even though your microphone permission is on. Type your message instead.", mic_error_aborted:"Voice input stopped before anything was written. Tap the microphone to try again, or type your message instead.", mic_no_speech:"Nothing was heard. Check that your microphone is not muted and is the one selected, move a little closer, and try again, or type your message instead.", mic_listening:"Listening. Speak now.", mic_unsupported:"Voice input is not available in this browser. Type your message instead.", mic_ready:"Stopped. Your words are in the box. Check them, fix anything that looks wrong, then tap Send message. Nothing was sent yet.", mic_pause_recording:"Pause recording", mic_paused:"Paused", mic_paused_note:"Paused. Your words so far are in the box and stay there. Tap Resume recording to keep speaking, or Stop recording to finish.", mic_resume_recording:"Resume recording", mic_stop_recording:"Stop recording", mic_finishing:"Finishing\u2026 Your last words are still being written into the box. Do not send or record again yet.", mic_prompt:"Your browser is asking about the microphone. Tap Allow, then speak.", mic_error:"Voice input did not start. Check your microphone permission in your browser or Discord settings, or type your message instead.", mic_error_grammar:"Voice input could not process that phrasing. Try a shorter sentence, or type your message instead.", mic_error_unknown:"Voice input did not start. Tap the microphone to try again, or type your message instead.",
-  attach_error:"The image \"{name}\" could not be read, so it was not attached. Your message and any image already attached are still here. Pick a different image, or tap \"Attach image\" to try the same one again.", attach_unsupported:"\"{name}\" could not be attached as an image in this browser. Pick a PNG, JPEG, WebP, or GIF image instead. Your message and any image already attached are still here.", attach_hint:"Images: PNG, JPEG, WebP or GIF, up to {limit}.", attach_will_send:"Will send: {size}, JPEG, {dims}", attach_original:"Original: {size}, {type}", attach_replaced:"\"{name}\" is now attached instead. The image that was attached before has been replaced, and your message is still here.", attach_processing:"Processing your image \"{name}\"\u2026", attach_processing_detail:"Preparing \"{name}\": shrinking it so its longest side is at most 1024 pixels and converting it to JPEG\u2026", attach_processing_still:"Still preparing \"{name}\"\u2026 Nothing has been sent, and your message is still here.", attach_processing_unknown:"Preparing \"{name}\" is taking longer than usual, and this page cannot confirm whether it finished. Nothing has been sent yet, and your message is still here. Stop preparing, then attach the image again to try once more.", attach_cancel:"Stop preparing this image", attach_cancelled:"\"{name}\" was not attached. Preparing stopped on this page, nothing was sent, and your message is still here. Attach the image again only if you still want to send it.", attach_ready:"\"{name}\" is attached and ready to send. Your message is still here.", attach_removed:"\"{name}\" removed. Nothing was sent. Your message is still here.", attach_sent_as:"Will be sent as a JPEG. If it is large, it will be made smaller first. If the image is animated, only its first frame will be sent.", attach_sent_as_deterministic:"Will be sent as a JPEG with its longest side at most 1024 pixels. If the image is animated, only its first frame will be sent.", attach_hint_full:"Attach one image: PNG, JPEG, WebP or GIF. The {limit} limit applies to the original file, before it is processed. It will be sent as a JPEG with its longest side at most 1024 pixels, and an animated image will be sent as its first frame only.", attach_file_size:"Size: {size}", attach_file_format:"Format: {type}", attach_too_large:"\"{name}\" is too large to attach. Images up to {limit} can be attached. Pick a smaller image. Your message and any image already attached are still here.",
+  attach_error:"The image \"{name}\" could not be read, so it was not attached. Your message and any image already attached are still here. Pick a different image, or tap \"Attach image\" to try the same one again.", attach_unsupported:"\"{name}\" could not be attached as an image in this browser. Pick a PNG, JPEG, WebP, or GIF image instead. Your message and any image already attached are still here.", attach_hint:"Images: PNG, JPEG, WebP or GIF, up to {limit}.", attach_hint_short:"One image: PNG, JPEG, WebP or GIF, up to {limit}.", mic_desc_short:"Speak, and your words go into the message box.", lang_desc_short:"Changes the language of this screen.", say_hi_desc:"Sends a greeting to Nara in your DMs. Nara will reply there.", attach_will_send:"Will send: {size}, JPEG, {dims}", attach_original:"Original: {size}, {type}", attach_replaced:"\"{name}\" is now attached instead. The image that was attached before has been replaced, and your message is still here.", attach_processing:"Processing your image \"{name}\"\u2026", attach_processing_detail:"Preparing \"{name}\": shrinking it so its longest side is at most 1024 pixels and converting it to JPEG\u2026", attach_processing_still:"Still preparing \"{name}\"\u2026 Nothing has been sent, and your message is still here.", attach_processing_unknown:"Preparing \"{name}\" is taking longer than usual, and this page cannot confirm whether it finished. Nothing has been sent yet, and your message is still here. Stop preparing, then attach the image again to try once more.", attach_cancel:"Stop preparing this image", attach_cancelled:"\"{name}\" was not attached. Preparing stopped on this page, nothing was sent, and your message is still here. Attach the image again only if you still want to send it.", attach_ready:"\"{name}\" is attached and ready to send. Your message is still here.", attach_removed:"\"{name}\" removed. Nothing was sent. Your message is still here.", attach_sent_as:"Will be sent as a JPEG. If it is large, it will be made smaller first. If the image is animated, only its first frame will be sent.", attach_sent_as_deterministic:"Will be sent as a JPEG with its longest side at most 1024 pixels. If the image is animated, only its first frame will be sent.", attach_hint_full:"Attach one image: PNG, JPEG, WebP or GIF. The {limit} limit applies to the original file, before it is processed. It will be sent as a JPEG with its longest side at most 1024 pixels, and an animated image will be sent as its first frame only.", attach_file_size:"Size: {size}", attach_file_format:"Format: {type}", attach_too_large:"\"{name}\" is too large to attach. Images up to {limit} can be attached. Pick a smaller image. Your message and any image already attached are still here.",
   working_resumed_checking:"Welcome back. Nara is still working on the reply to your message above, and she is checking on it again now. The time you were away does not count toward the wait, your message is still here, and you do not need to do anything.", working_resumed_create:"Welcome back. Nara is still working on your {kind} from your description, and she is checking on it again now. You do not need to do anything. The finished result will be saved in your Library.", working_resumed_view:"Welcome back. Nara is checking on your creation again now. The time you were away does not count toward the wait, and you do not need to do anything. Your creation is still saved in your Library.", job_timeout_view:"This opening did not finish in time, so this page is no longer waiting. Nothing is lost: your creation is still saved in your Library. Tap \"Keep waiting for this creation\" to keep waiting for the same creation to open: waiting more does not use any of today's creations. Or tap \"Stop waiting\": you can open this creation again later from your Library.", view_stopped:"You stopped waiting. This page is no longer waiting to open this creation. Your creation is still saved in your Library, and opening it again does not use any of today's creations.", job_expired_note:"This wait has ended and Nara cannot reconnect to it. Nothing here was sent, spun, joined, or claimed a second time. For coins, your balance is the final record: check it in the Casino or the Me panel before trying again.", chat_background_note:"You can open another tab or minimise Discord now. Your message stays in the chat above. Come back to this tab to see the reply here: if you stop waiting, a finished reply will not appear here.", create_background_note:"You can open another tab now. This creation keeps running, and the finished result will be saved in your Library.",
   tab_home:"Home", hub_enter:"Enter", hub_open:"Open {screen}",
   hub_chat_sub:"Talk with Nara, she remembers you",
@@ -1473,6 +1633,10 @@ function applyStrings(){
   document.getElementById("attachxcap").textContent = tx("a11y_remove_attachment");
   document.getElementById("attachsentas").textContent = tx("attach_sent_as_deterministic");
   document.getElementById("attachhint").textContent = tx("attach_hint_full", {limit: attachLimitText()});
+  document.getElementById("attachdesc").textContent = tx("attach_hint_short", {limit: attachLimitText()});
+  document.getElementById("micdesc").textContent = tx("mic_desc_short");
+  document.getElementById("langdesc").textContent = tx("lang_desc_short");
+  document.getElementById("sayhidesc").textContent = tx("say_hi_desc");
   renderAttachMeta();
   if(lastAttachError){ const n2 = document.getElementById("attacherror"); if(n2){ n2.textContent = tx(lastAttachError.kind, {name: lastAttachError.name, limit: attachLimitText()}); } }
   document.getElementById("attachbtn").setAttribute("aria-label", tx("a11y_attach_image"));
@@ -1808,6 +1972,26 @@ const FAIL_STATES = ["error","failed","failure","cancelled","canceled"];
    caller can show the session copy (close and reopen the Activity)
    instead of a retry button that is guaranteed to fail again. */
 let sessionDead = false;
+/* One owner for the chat field description list, mirroring
+   updateCreateDescribedBy: an id is listed only while its element
+   actually carries readable text. The example hint starts hidden
+   and empty, so listing it statically described the field by
+   nothing; the empty-submit error is listed only while its state
+   flag is set; the locked composer keeps the short session
+   summary first, with the example hint appended only once it is
+   visible. Every writer of this field description goes through
+   here, so no path can resurrect a dead or empty reference. */
+function updateChatDescribedBy(){
+  const inp = document.getElementById("chatinput");
+  if(!inp) return;
+  const ids = [];
+  if(inp.classList.contains("sessionlocked")) ids.push("chatsessiondesc");
+  else if(chatEmptyErr) ids.push("chatinputerror");
+  const ex = document.getElementById("chatexamplehint");
+  if(ex && !ex.hidden && ex.textContent) ids.push("chatexamplehint");
+  if(ids.length) inp.setAttribute("aria-describedby", ids.join(" "));
+  else inp.removeAttribute("aria-describedby");
+}
 /* One owner for the terminal composer state. Every path that
    learns the session is dead must end in the same place: the
    placeholder states the session reason, the persistent label
@@ -1827,9 +2011,9 @@ function lockSessionComposer(){
   if(el){
     el.placeholder = chatPlaceholderText();
     el.removeAttribute("aria-label");
-    el.setAttribute("aria-describedby", "chatsessiondesc");
-    el.setAttribute("aria-details", "chaterror");
     el.classList.add("sessionlocked");
+    el.setAttribute("aria-details", "chaterror");
+    updateChatDescribedBy();
   }
   chatLock(true);
 }
@@ -2400,6 +2584,7 @@ function addMsg(cls, text, imgUrl){
   list.hidden = false;
   const exhint = document.getElementById("chatexamplehint");
   if(exhint) exhint.hidden = false;
+  updateChatDescribedBy();
   const d = document.createElement("div");
   d.className = "msg " + cls;
   d.textContent = text;
@@ -2491,7 +2676,7 @@ function showAttachError(kind, name){
   const n = document.getElementById("attacherror");
   if(n){ const shown = lastAttachError; n.textContent = ""; requestAnimationFrame(() => requestAnimationFrame(() => { if(lastAttachError === shown) n.textContent = tx(shown.kind, {name: shown.name, limit: attachLimitText()}); })); }
   const btn = document.getElementById("attachbtn");
-  if(btn){ btn.setAttribute("aria-invalid", "true"); btn.setAttribute("aria-describedby", "attachhint attacherror"); btn.focus(); }
+  if(btn){ btn.setAttribute("aria-invalid", "true"); btn.setAttribute("aria-describedby", "attachdesc attacherror"); btn.focus(); }
 }
 function clearAttachError(){
   lastAttachError = null;
@@ -2500,7 +2685,7 @@ function clearAttachError(){
   const n = document.getElementById("attacherror");
   if(n){ n.textContent = ""; }
   const btn = document.getElementById("attachbtn");
-  if(btn){ btn.removeAttribute("aria-invalid"); btn.setAttribute("aria-describedby", "attachhint"); }
+  if(btn){ btn.removeAttribute("aria-invalid"); btn.setAttribute("aria-describedby", "attachdesc"); }
 }
 let pendingAttachMeta = null;
 let pendingSendMeta = null;
@@ -2545,9 +2730,23 @@ function renderAttachMeta(){
   const ws = document.getElementById("attachwillsend");
   const og = document.getElementById("attachoriginal");
   if(!ws || !og) return;
-  if(!pendingAttachMeta){ ws.textContent = ""; og.textContent = ""; return; }
-  og.textContent = (pendingAttachMeta.size > 0 && pendingAttachMeta.type) ? tx("attach_original", {size: fmtFileSize(pendingAttachMeta.size), type: pendingAttachMeta.type}) : "";
-  ws.textContent = pendingSendMeta ? tx("attach_will_send", {size: fmtFileSize(pendingSendMeta.bytes), dims: pendingSendMeta.w + "\u00d7" + pendingSendMeta.h}) : "";
+  if(!pendingAttachMeta){ ws.textContent = ""; og.textContent = ""; }
+  else{
+    og.textContent = (pendingAttachMeta.size > 0 && pendingAttachMeta.type) ? tx("attach_original", {size: fmtFileSize(pendingAttachMeta.size), type: pendingAttachMeta.type}) : "";
+    ws.textContent = pendingSendMeta ? tx("attach_will_send", {size: fmtFileSize(pendingSendMeta.bytes), dims: pendingSendMeta.w + "\u00d7" + pendingSendMeta.h}) : "";
+  }
+  /* The preview group lists only the parts that currently carry
+     text, plus attachsentas, which is always filled: listing the
+     two meta lines while they were empty described the group by
+     a promise, not by information. */
+  const grp = document.getElementById("attachprev");
+  if(grp){
+    const ids = [];
+    if(ws.textContent) ids.push("attachwillsend");
+    if(og.textContent) ids.push("attachoriginal");
+    ids.push("attachsentas");
+    grp.setAttribute("aria-describedby", ids.join(" "));
+  }
 }
 function dataUrlBytes(u){
   const i = String(u || "").indexOf(",");
@@ -2671,7 +2870,7 @@ function showMicError(kind){
   micErrorKind = key;
   writeMicError(tx(key));
   const btn = document.getElementById("micbtn");
-  if(btn) btn.setAttribute("aria-describedby", "micerror");
+  if(btn) btn.setAttribute("aria-describedby", "micdesc micerror");
 }
 /* Chat failure text has its own primed alert container, separate
    from chatstatus. Until this round chatFailNote flipped chatstatus
@@ -2725,7 +2924,7 @@ function clearMicError(){
     const el = document.getElementById("micerror");
     if(el) el.textContent = "";
     const btn = document.getElementById("micbtn");
-    if(btn) btn.removeAttribute("aria-describedby");
+    if(btn) btn.setAttribute("aria-describedby", "micdesc");
   }
   /* Only a soft mic note lives on chatstatus, so only that state
      clears it; a hard error never wrote there, and whatever the
@@ -2844,10 +3043,10 @@ function showChatEmptyError(){
   const inp = document.getElementById("chatinput");
   chatEmptyErr = true;
   inp.setAttribute("aria-invalid", "true");
-  inp.setAttribute("aria-describedby", "chatinputerror chatexamplehint");
+  updateChatDescribedBy();
   const e = document.getElementById("chatinputerror");
   e.textContent = "";
-  requestAnimationFrame(() => requestAnimationFrame(() => { if(chatEmptyErr) e.textContent = tx("chat_empty_input"); }));
+  requestAnimationFrame(() => requestAnimationFrame(() => { if(chatEmptyErr){ e.textContent = tx("chat_empty_input"); updateChatDescribedBy(); } }));
   inp.focus();
 }
 function clearChatEmptyError(){
@@ -2858,7 +3057,7 @@ function clearChatEmptyError(){
   /* Restore the original link instead of removing it: the field
      started out described by the memory note, and deleting the
      attribute left it described by nothing after one empty submit. */
-  inp.setAttribute("aria-describedby", "chatexamplehint");
+  updateChatDescribedBy();
   const e = document.getElementById("chatinputerror");
   e.textContent = "";
 }
@@ -2884,7 +3083,7 @@ async function sendChat(){
   const ae = document.getElementById("attacherror");
   if(ae){ ae.textContent = ""; }
   const ab2 = document.getElementById("attachbtn");
-  if(ab2){ ab2.removeAttribute("aria-invalid"); ab2.setAttribute("aria-describedby", "attachhint"); }
+  if(ab2){ ab2.removeAttribute("aria-invalid"); ab2.setAttribute("aria-describedby", "attachdesc"); }
   lastAttachError = null;
   setNote("chatstatus", "", "");
   const img = pendingImg;
@@ -3295,15 +3494,42 @@ async function show3D(container, url){
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
     let raf = 0, alive = true;
+    let still = stillMode();
+    const renderOnce = () => {
+      if(!alive || document.hidden) return;
+      controls.update();
+      renderer.render(scene, camera);
+    };
     const loop = () => {
       if(!alive) return;
+      /* Live re-check, not just the sample at open: if the visitor
+         turns motion off (in-app switch or OS) while a model is open,
+         the loop stops on the next frame, damping goes off, and one
+         still frame is rendered instead of the camera gliding on. */
+      if(!still && stillMode()){
+        still = true;
+        controls.enableDamping = false;
+        controls.addEventListener("change", renderOnce);
+        renderOnce();
+        return;
+      }
       if(!document.hidden){
         controls.update();
         renderer.render(scene, camera);
       }
       raf = requestAnimationFrame(loop);
     };
-    loop();
+    /* In still mode there is no continuous render loop and no damping
+       glide: the model renders once, and again only when the visitor
+       themselves drags or zooms (the controls change event), so the
+       viewer is fully usable without motion the visitor did not make. */
+    if(still){
+      controls.enableDamping = false;
+      controls.addEventListener("change", renderOnce);
+      renderOnce();
+    }else{
+      loop();
+    }
     viewerCleanup = () => {
       alive = false;
       cancelAnimationFrame(raf);
@@ -3324,6 +3550,7 @@ async function show3D(container, url){
       camera.updateProjectionMatrix();
       controls.target.set(0, 0, 0);
       controls.update();
+      if(still) renderOnce();
     }, undefined, () => {
       container.textContent = tx("create_error");
       setNote("createstatus", "err", tx("create_error"));
@@ -4684,12 +4911,20 @@ async function doSpin(){
   document.getElementById("slotmachine").setAttribute("aria-busy", "true");
   const reels = [0, 1, 2].map(i => document.getElementById("reel" + i));
   for(const r of reels){ r.classList.add("spinning"); r.classList.remove("win"); }
-  spinTimer = setInterval(() => {
-    if(document.hidden) return;
-    for(const r of reels)
-      r.textContent = SLOT_SYMS[Math.floor(Math.random() * SLOT_SYMS.length)];
-    sfx("tick");
-  }, 90);
+  /* In still mode the glyph cycle never starts: the reels keep the
+     gold spinning wash from the CSS still layers as the state signal
+     and the result render replaces the glyphs when the job lands. The
+     tick also re-checks, so turning motion off mid spin stops the
+     cycle within one tick instead of running to the end of the spin. */
+  if(!stillMode()){
+    spinTimer = setInterval(() => {
+      if(stillMode()){ clearInterval(spinTimer); spinTimer = null; return; }
+      if(document.hidden) return;
+      for(const r of reels)
+        r.textContent = SLOT_SYMS[Math.floor(Math.random() * SLOT_SYMS.length)];
+      sfx("tick");
+    }, 90);
+  }
   const spinWorking = tx("casino_spinning") + " " + tx("casino_bet_option", {n: fmtNum(slotBet)});
   let spinStoppedWaiting = false;
   let spinCheckPending = false;
@@ -5116,8 +5351,26 @@ function savePrefs(){
   try{ localStorage.setItem("nara_prefs", JSON.stringify(PREFS)); }
   catch(e){ }
 }
+/* The CSS still layers (prefers-reduced-motion, body.nomotion, update
+   slow and none) can only stop CSS animations: the loops this script
+   drives itself (the 90ms slot glyph cycle and the 3D viewer render
+   loop) kept running for exactly the visitors those layers exist for.
+   stillMode is the single JS gate for them: the in-app motion toggle,
+   the OS reduce setting, or a slow update display all mean still. */
+function stillMode(){
+  if(!PREFS.motion) return true;
+  try{
+    if(window.matchMedia("(prefers-reduced-motion: reduce)").matches) return true;
+    if(window.matchMedia("(update: slow)").matches) return true;
+  }catch(e){ }
+  return false;
+}
 function applyPrefs(){
   document.body.classList.toggle("nomotion", !PREFS.motion);
+  /* Spark elements are created by script, so the CSS still layers
+     cannot remove ones that already exist: when the page is in still
+     mode, take them out of the DOM entirely. */
+  if(stillMode()) document.querySelectorAll(".hero .spark").forEach(el => el.remove());
   const sw1 = document.getElementById("sw-sound");
   if(sw1){ sw1.classList.toggle("on", PREFS.sound);
     sw1.setAttribute("aria-checked", String(PREFS.sound)); }
@@ -5162,7 +5415,7 @@ document.addEventListener("click", (e) => {
 });
 (function(){
   const hero = document.querySelector(".hero");
-  if(hero && PREFS.motion){
+  if(hero && !stillMode()){
     for(let i = 0; i < 14; i++){
       const sp = document.createElement("i");
       sp.className = "spark";
