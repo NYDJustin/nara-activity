@@ -97,8 +97,9 @@
   .note.ok, .note.err, .note.working, .note.session{-webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale}
   /* App shell fills its frame (Protocore AppShell: an application frame is full viewport height by default, bounded by a minimum height rather than a fixed height so taller content still grows the page and nothing is ever clipped). This page is the root of an app inside the Discord frame, but the shell only grew as tall as its content: on any frame taller than the showcase, the card surface ended mid-frame and the rest of the frame was flat page background, so the app read as a leaflet floating in an empty frame. main is now a column at least one frame tall and the card grows to meet the bottom padding, so the surface the visitor is reading fills the frame at every height, while content taller than the frame pushes the page taller exactly as before. In the connected app state the card is transparent, so the growth is invisible there and only the boot and preview surface gains the fill. */
   main{width:100%; max-width:560px; min-height:100vh; min-height:100svh; min-height:100dvh; display:flex; flex-direction:column; padding:0 max(18px, var(--sai-right)) calc(40px + var(--sai-bottom)) max(18px, var(--sai-left))}
+  /* Stacking isolation (MDN, isolation, read this round): the initial value auto creates a stacking context only when some other property happens to require one, and this hero carries none of those on itself (its clip, filters and transforms live on its children and on other containers), so its layered children (artwork z-index 0, scrim and sparks z-index 1, wordmark z-index 2) were competing in the page root context against the player chip (z-index 2), the resume bar (z-index 5) and the section banners (z-index 6), with ties settled by document order instead of by the hero design. isolation:isolate makes the hero create its own stacking context, so those three layers are ordered only inside the hero and can never paint over, or be painted over by, a neighbouring surface on a tie. Fresh-eyes review in this same round widened the pass to every layered container: the attachment preview carried a z-index 2 remove button with no context at all (it tied the player chip in the root and lost to the sticky banners), the Library tile and mode card were confined only by a clip-path that the forced colors and print layers in this same file remove, and the section banner and lightbox were confined only as side effects, so all six now declare isolation:isolate on their own base rules, the skeleton and working note declare it as a guard for any future layered child, and the floating chat jump pill, whose job is to stay tappable above scrolling content, takes z-index 7 so its tie with the sticky section banner at 6 is settled by intent instead of document order. Isolation is deliberately NOT added to main, the cards or the panels: confining a whole panel would trap its sticky children inside that panel and change how they compete with the lightbox. */
   .hero{
-    position:relative; overflow:hidden;
+    position:relative; overflow:hidden; isolation:isolate;
     margin:0 calc(-1 * max(18px, var(--sai-right))) 0 calc(-1 * max(18px, var(--sai-left))); border-bottom:1px solid rgba(201,164,92,.35);
     background-color:var(--surface-alt);
     background-image:linear-gradient(180deg, rgba(11,14,19,.06) 45%, rgba(11,14,19,.55) 100%);
@@ -166,7 +167,7 @@
   .note.ok,.note.err{font-weight:700}
   .note.ok:not(:empty)::before{content:""; display:inline-flex; width:var(--status-disc); height:var(--status-disc); margin-inline-end:7px; border-radius:50%; background-color:var(--ok, #7be3a8); background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20d%3D%27M5%2013l4%204L19%207%27%20fill%3D%27none%27%20stroke%3D%27%23171106%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%2F%3E%3C%2Fsvg%3E"); background-size:var(--status-glyph); background-position:center; background-repeat:no-repeat; vertical-align:-3px}
   .note.err:not(:empty)::before{content:""; display:inline-flex; width:var(--status-disc); height:var(--status-disc); margin-inline-end:7px; border-radius:50%; background-color:var(--err, #e06c5b); background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20d%3D%27M12%205.5V13%27%20fill%3D%27none%27%20stroke%3D%27%23fff%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%2F%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2717%27%20r%3D%271.7%27%20fill%3D%27%23fff%27%2F%3E%3C%2Fsvg%3E"); background-size:var(--status-glyph); background-position:center; background-repeat:no-repeat; vertical-align:-3px}
-  .note.working{position:relative; color:var(--text); font-size:15px; font-weight:600; padding-bottom:15px}
+  .note.working{position:relative; isolation:isolate; color:var(--text); font-size:15px; font-weight:600; padding-bottom:15px}
   .note.working::before{content:""; position:absolute; left:50%; bottom:3px; width:176px; height:4px; border-radius:99px; transform:translateX(-50%); background:rgba(255,255,255,.08)}
   .note.working::after{content:""; position:absolute; left:50%; bottom:3px; width:58px; height:4px; border-radius:99px; background:var(--accent2, #e3c98a); animation:workingBar 1.1s ease-in-out infinite alternate}
   @keyframes workingBar{from{transform:translateX(-88px)}to{transform:translateX(30px)}}
@@ -359,7 +360,7 @@
   /* The hero wordmark is the same Latin logotype in every locale, so it takes the trim unscoped: its 18px floor offset now measures from the baseline the letters stand on instead of from the font descent space below it. */
   .heroword{text-box-trim:trim-both; text-box-edge:cap alphabetic}
   /* Jump to latest is a floating pill over the chat log, not a bar in the flow: it is pulled up over the log bottom end by its own height plus an 8px gap and gives that height back below, so showing or hiding it never moves a line or pushes the composer down. As a pill it drops the clipped corners of in-flow primary buttons and carries its own shadow so it reads as floating above the bubbles. */
-  #chatjump{width:fit-content; max-width:100%; margin:-56px auto 8px; padding:12px 20px; font-size:14.5px; white-space:nowrap; text-wrap:nowrap; clip-path:none; border-radius:999px; box-shadow:0 10px 28px rgba(0,0,0,.5), 0 0 0 1px rgba(227,201,138,.35); position:relative; z-index:6}
+  #chatjump{width:fit-content; max-width:100%; margin:-56px auto 8px; padding:12px 20px; font-size:14.5px; white-space:nowrap; text-wrap:nowrap; clip-path:none; border-radius:999px; box-shadow:0 10px 28px rgba(0,0,0,.5), 0 0 0 1px rgba(227,201,138,.35); position:relative; z-index:7}
   /* The pill carries its direction on its face: a drawn down chevron in the same 24 grid stroke style as the panel tool icons, as a CSS pseudo element so the script that rewrites the button label cannot wipe it. Single line is guaranteed by the nowrap above, because the negative margin compensation is sized for exactly one 48px line. */
   #chatjump::before{content:""; display:inline-block; width:18px; height:18px; margin-inline-end:8px; vertical-align:-4px; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231a1405' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 9l7 7 7-7'/%3E%3C/svg%3E") center/contain no-repeat}
   .kindbtn{
@@ -428,7 +429,7 @@
   }
   p.tag, ul.feats li{text-align:start}
   /* The lightbox scrim was a flat .74 dim and nothing else: on a page that is already near black, dimming alone barely separates the dialog from the content behind it, so the page stays almost as legible and prominent as the card. Material 3 dialog guidance gives the scrim one job, making the surfaces behind the container less prominent so attention lands on the dialog. The house already uses backdrop blur for exactly this separation on the floating chip and player chip (6px), so the scrim takes a 7px blur, a saturate of .6, and a deeper .85 dim (fresh-eyes review measured the first 3px pass and found the hero text behind still readable word by word, which is exactly what a scrim must prevent): the page behind keeps only its block silhouettes as context and stops competing with the dialog. The prefers-reduced-transparency block below already strips every backdrop filter and makes this background solid, so reduced-transparency visitors keep a flat opaque scrim. */
-  #lightbox{position:fixed; inset:0; overflow:hidden; touch-action:none; overscroll-behavior:none; height:100vh; height:100dvh; background:rgba(5,6,9,.85); backdrop-filter:blur(7px) saturate(.6); -webkit-backdrop-filter:blur(7px) saturate(.6); display:flex; align-items:center; justify-content:center; padding:max(18px, var(--sai-top)) max(18px, var(--sai-right)) max(18px, var(--sai-bottom)) max(18px, var(--sai-left)); z-index:50}
+  #lightbox{position:fixed; isolation:isolate; inset:0; overflow:hidden; touch-action:none; overscroll-behavior:none; height:100vh; height:100dvh; background:rgba(5,6,9,.85); backdrop-filter:blur(7px) saturate(.6); -webkit-backdrop-filter:blur(7px) saturate(.6); display:flex; align-items:center; justify-content:center; padding:max(18px, var(--sai-top)) max(18px, var(--sai-right)) max(18px, var(--sai-bottom)) max(18px, var(--sai-left)); z-index:50}
   #lightbox[hidden]{display:none}
   /* Dialog entry: the viewer toggles from display:none, so without a starting style it snaps in at full opacity while every panel eases in with panelIn. The backdrop fades and the card rises a few px from the starting values below; @starting-style supplies the from state for an element with no previous rendered state (MDN). Browsers without it keep the previous instant appearance, and the global reduced-motion rule collapses both transitions. */
   #lightbox{opacity:1; transition:opacity .22s ease-out}
@@ -460,7 +461,7 @@
   .chip{line-height:1.4; background:rgba(16,18,26,.92); border:1px solid rgba(201,164,92,.35); border-radius:99px; padding:8px 14px; font-size:14px; color:var(--muted); backdrop-filter:blur(6px); max-width:100%; box-sizing:border-box}
   .chip b{color:var(--accent2); font-weight:700}
   .modecards{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:6px}
-  .modecard{position:relative; overflow:hidden; min-height:158px; display:block; text-align:start; width:100%; padding:0; background-color:var(--surface-alt); background-size:cover; background-position:center; cursor:pointer; font:inherit; color:var(--text); border:none; clip-path:polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px); box-shadow:inset 0 0 0 1px var(--gold-line)}
+  .modecard{position:relative; isolation:isolate; overflow:hidden; min-height:158px; display:block; text-align:start; width:100%; padding:0; background-color:var(--surface-alt); background-size:cover; background-position:center; cursor:pointer; font:inherit; color:var(--text); border:none; clip-path:polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px); box-shadow:inset 0 0 0 1px var(--gold-line)}
   .modecard.wide{grid-column:1/-1}
   #card-chat{min-height:224px}
   #card-create{min-height:176px}
@@ -585,7 +586,7 @@
   .plist{margin:8px 0; font-size:14.5px; line-height:1.55}
   .plist div{display:flex; justify-content:space-between; padding:5px 0; border-bottom:1px solid var(--border)}
   .chip.skel{min-width:92px; min-height:30px}
-  .skel{position:relative; overflow:hidden; color:transparent !important; pointer-events:none}
+  .skel{position:relative; isolation:isolate; overflow:hidden; color:transparent !important; pointer-events:none}
   .skel *{visibility:hidden}
   .skel::after{content:""; position:absolute; inset:0; background:linear-gradient(100deg, rgba(227,201,138,.04) 30%, rgba(227,201,138,.16) 50%, rgba(227,201,138,.04) 70%); animation:shimmer 1.1s infinite}
   @keyframes shimmer{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
@@ -649,7 +650,7 @@
   .libempty::before{content:""; display:block; width:148px; height:64px; border-radius:999px; background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23e3c98a%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Crect%20x%3D%273%27%20y%3D%275%27%20width%3D%2718%27%20height%3D%2714%27%20rx%3D%272%27%2F%3E%3Ccircle%20cx%3D%279%27%20cy%3D%2710%27%20r%3D%271.6%27%2F%3E%3Cpath%20d%3D%27M3%2017l5-5%204%204%203-3%206%206%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"), url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23e3c98a%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M12%203l8%204.5v9L12%2021l-8-4.5v-9L12%203z%27%2F%3E%3Cpath%20d%3D%27M4%207.5l8%204.5%208-4.5%27%2F%3E%3Cpath%20d%3D%27M12%2012v9%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"), url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23e3c98a%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M4%209v6h4l5%204V5L8%209H4z%27%2F%3E%3Cpath%20d%3D%27M16%209a4%204%200%20010%206%27%2F%3E%3Cpath%20d%3D%27M18.5%206.5a8%208%200%20010%2011%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"), linear-gradient(rgba(201,164,92,.08), rgba(201,164,92,.08)); background-repeat:no-repeat; background-size:32px 32px, 32px 32px, 32px 32px, 100% 100%; background-position:calc(50% - 44px) center, center, calc(50% + 44px) center, center; box-shadow:inset 0 0 0 1px rgba(201,164,92,.35); opacity:.9}
   .libempty span{max-width:60ch; color:var(--text); font-size:16.5px; line-height:1.6; text-wrap:pretty}
   .libempty button.primary{flex:none; padding:14px 24px; font-size:16px; margin-top:6px}
-  .libtile{position:relative; min-height:104px; padding:12px; text-align:start; color:var(--text); font:inherit; cursor:pointer; background:linear-gradient(150deg, var(--surface-alt), var(--panel2)); border:none; box-shadow:inset 0 0 0 1px rgba(201,164,92,.6); clip-path:polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px); overflow:hidden; display:flex; flex-direction:column; justify-content:flex-end; gap:2px}
+  .libtile{position:relative; isolation:isolate; min-height:104px; padding:12px; text-align:start; color:var(--text); font:inherit; cursor:pointer; background:linear-gradient(150deg, var(--surface-alt), var(--panel2)); border:none; box-shadow:inset 0 0 0 1px rgba(201,164,92,.6); clip-path:polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px); overflow:hidden; display:flex; flex-direction:column; justify-content:flex-end; gap:2px}
   /* Library tile titles were 2-line clamped with no reveal anywhere, the same no-reveal truncation family as the mode card subtitles above: a long file name, or any title under a text-spacing override, lost its ending silently. The title now wraps in full and the tile (a min-height flex column) grows with it. */
   .libtile .lt{font-weight:700; font-size:15px; line-height:1.35; display:block; position:relative; z-index:1}
   /* Library tile kind is text over a busy thumbnail, not text on a solid surface: it was the smallest informational text in the file (12px, regular weight) sitting on a scrim that had already faded to .12 by 60 percent, so the busiest part of the artwork could still fight the label. Text-over-image guidance (CoreReflex legibility tips) is that the type must beat the busiest part of the picture in contrast, weight, and size, and that a gradient scrim must reach its strength where the words land. The kind therefore rises to the 13.5px secondary floor this file uses for hints, at weight 700 with slightly tighter tracking so longer localised kind words still fit the tile, and the scrim below is strengthened in the text zone only. */
@@ -657,7 +658,7 @@
   .libtile .newbadge{position:absolute; top:8px; inset-inline-start:8px; z-index:2; background:var(--accent2); color:#14100a; font-size:14px; line-height:1.3; font-weight:700; letter-spacing:.04em; padding:4px 10px; border-radius:999px; pointer-events:none}
   .libtile img.thumb{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 30%; opacity:.9; background:var(--surface-alt)}
   .libtile .scrim{position:absolute; inset:0; background:linear-gradient(0deg, rgba(6,6,10,.97) 0, rgba(6,6,10,.97) 45%, rgba(6,6,10,.72) 68%, rgba(6,6,10,.45) 100%)}
-  .secbanner{min-height:110px; margin:0 0 16px; background-color:#0d1017; background-size:cover; background-position:center 35%; position:sticky; top:-48px; z-index:6; display:flex; align-items:flex-end; padding:12px 14px; box-shadow:inset 0 0 0 1px rgba(201,164,92,.35), inset 0 -16px 16px -16px rgba(0,0,0,.9); clip-path:polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px)}
+  .secbanner{isolation:isolate; min-height:110px; margin:0 0 16px; background-color:#0d1017; background-size:cover; background-position:center 35%; position:sticky; top:-48px; z-index:6; display:flex; align-items:flex-end; padding:12px 14px; box-shadow:inset 0 0 0 1px rgba(201,164,92,.35), inset 0 -16px 16px -16px rgba(0,0,0,.9); clip-path:polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px)}
   .secbanner::after{content:""; position:absolute; inset:0; background:linear-gradient(0deg, rgba(6,6,10,.95) 0, rgba(6,6,10,.9) 34%, rgba(6,6,10,0) 64%)}
   .secbanner .secbar{margin:0; position:relative; z-index:1}
   /* The section banner is a photograph with its own dark shade in every scheme (the light scheme block keeps its dark fallback on purpose), so its title is over-photo text and must not inherit the scheme text token: in the light scheme that token flips to near-black and the title went dark on the dark shade, unreadable in the Chat, Create and Casino banners. It takes the same near-white the mode card sub and the hero word already use on their photographs. */
@@ -740,7 +741,7 @@
   @keyframes recPulse{0%,100%{opacity:1}50%{opacity:.3}}
   .toolbtn.rec::after{content:"REC"; position:absolute; left:50%; bottom:4px; transform:translateX(calc(-50% + 6px)); font-size:11px; font-weight:800; letter-spacing:.08em; line-height:1; color:#ff8585}
   /* Attachment preview metadata is decision text, not a caption: the name, size, format and sent-as lines are what a visitor checks before sending, but they were the smallest informational text in the file at 12px on a 1.35 line in muted, stacked with 2px gaps. GOV.UK removed even its 14 point (12px on small screens) from the type scale for accessibility and its smallest point is now 16px, so the four lines now sit at the 16px body size on a 1.5 line, the block widens from 240px to 320px so long localised wording and file names wrap less, the gaps between the four facts open up (8px, 4px, 4px, 8px), and the sent-as line, the one that states a lossy change to the visitor file, carries weight 600. The remove caption under the block matches at 16px, and the attachment hint above the composer, which states the hard size limit, is raised to 16px on its own scoped rule; the shared hint class stays 13.5px for the other panels. The muted colour itself was measured by fresh-eyes review at about 8.6 to 1 on the card surface, so size and spacing were the defect, not contrast. */
-  #attachprev{position:relative; margin:14px 0 2px; width:max-content; max-width:320px}
+  #attachprev{position:relative; isolation:isolate; margin:14px 0 2px; width:max-content; max-width:320px}
   /* The attachment preview was the one image surface with no frame layer at all: no background token and no stroke, so a dark or transparent edged upload sat undefined on the card, its only boundary the corner cut. It takes the family letterbox token behind the image and an inset stroke in the same border token its sibling image surfaces use; the inset shadow follows the clip-path cut corners where a plain border would be clipped away. */
   #attachprev img{width:94px; height:94px; object-fit:contain; object-position:50% 50%; display:block; background:var(--panel2); box-shadow:inset 0 0 0 1px var(--border); clip-path:polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px)}
   #attachx{position:absolute; top:-9px; right:-9px; width:44px; height:44px; border-radius:50%; background:var(--accent); color:#171208; border:none; font-size:0; line-height:1; cursor:pointer; z-index:2; display:flex; align-items:center; justify-content:center; transition:transform .1s ease, filter .15s ease}
@@ -2263,7 +2264,7 @@ const FALLBACK_EN = {
   create_connection_error:"Nara could not be reached, so this creation's result is not known yet. Your description is still in the box. Check your connection. It may still finish on its own and appear in your Library, so check there before making it again. Making it again uses another one of today's creations.",
   me_language:"Language", me_language_mode:"Language mode: {mode}", me_language_mode_auto:"Language mode: Auto ({name})", me_usage:"Chats today",
   download:"Download", download_named:"Download {name}", library_view:"View in Library", view3d_hint:"Drag to spin, scroll to zoom.",
-  create_done_image:"Your image is ready and saved in your Library.", create_done_audio:"Your audio is ready and saved in your Library.", create_done_model3d:"Your 3D model is ready and saved in your Library.", create_another:"Create another", create_another_named:"Create another {kind}", library_view_named:"View your {kind} in the Library", create_check_library:"Check my Library for this {kind}", create_check_found:"Found in your Library: {title}. You do not need to create this {kind} again.", create_check_not_found:"Not in your Library yet: no {kind} from this description was found. It may still finish on its own, so wait a little, then check again. Creating it again uses another one of today's creations.", create_confirm_quote:"Your description: \"{prompt}\"", create_confirm_cost:"This is a new creation, not a retry of the first one. It uses another one of today's creations. Your description is still in the box above: check it, change it if you need to, then tap \"Create a new {kind}, using 1 more of today's creations\" below.", confirm_create_heading:"Create a new {kind}?", create_confirm_changed:"Your description changed, so this confirmation no longer applies. A new creation uses another one of today's creations. Check the new text, then tap \"Create a new {kind}, using 1 more of today's creations\" if you still want a new creation.", create_check_view_found:"View the found {kind}: {title}", create_check_again:"Check my Library again for this {kind}", create_check_found_title:"Found in your Library", create_check_not_found_title:"Not in your Library yet", library_check_error_title:"Your Library could not be checked", confirm_create_costly:"Create a new {kind}, using 1 more of today's creations", confirm_back_safe:"Go back without creating again", resumebar_dismiss:"Hide this notice", create_generate_desc:"Sends your description to Nara to create. This uses one of today's creations.",
+  create_done_image:"Your image is ready and saved in your Library.", create_done_audio:"Your audio is ready and saved in your Library.", create_done_model3d:"Your 3D model is ready and saved in your Library.", create_another:"Create another", create_another_named:"Create another {kind}", library_view_named:"View your {kind} in the Library", create_check_library:"Check my Library for this {kind}", create_check_found:"Found in your Library: {title}. You do not need to create this {kind} again.", create_check_not_found:"Not in your Library yet: no {kind} from this description was found. It may still finish on its own, so wait a little, then check again. Creating it again uses another one of today's creations.", create_confirm_quote:"Your description: \"{prompt}\"", create_confirm_cost:"This is a new creation, not a retry of the first one. It uses another one of today's creations. Your description is still in the box above: check it, change it if you need to, then tap \"Create a new {kind}, using 1 more of today's creations\" below.", confirm_create_heading:"Create a new {kind}?", create_confirm_changed:"Your description changed, so this confirmation no longer applies. A new creation uses another one of today's creations. Check the new text, then tap \"Create a new {kind}, using 1 more of today's creations\" if you still want a new creation.", create_check_view_found:"View the found {kind}: {title}", create_check_again:"Check my Library again for this {kind}", create_check_checking_title:"Checking your Library for this {kind}…", library_check_error:"The check failed, so the result is unknown. That does not mean this {kind} is missing, and nothing you entered was lost. Tap \"Check my Library again for this {kind}\" to run the check again.", create_again_step:"Create again: confirm first, uses 1 more of today's creations", create_check_found_title:"Found in your Library", create_check_not_found_title:"Not in your Library yet", library_check_error_title:"Your Library could not be checked", confirm_create_costly:"Create a new {kind}, using 1 more of today's creations", confirm_back_safe:"Go back without creating again", resumebar_dismiss:"Hide this notice", create_generate_desc:"Sends your description to Nara to create. This uses one of today's creations.",
   me_coins:"Coins", me_moonstones:"Moonstones", me_coins_value:"Coins: {n}", me_moonstones_value:"Moonstones: {n}", me_usage_value:"Chats today: {n}",
   me_premium:"Nara Premium member", claim:"Claim daily coins",
   claim_done:"Daily coins claimed", claim_got:"You got", claim_got_amount:"Coins received: {n}", claim_button_amount:"Claim daily coins · {n}", spin_button_amount:"Spin · Bet {n} coins", arena_join_button_detail:"Join · Guess {pick} · {stake} coins",
@@ -5314,7 +5315,7 @@ function createFailNote(msg, kindKey, promptText, displayMsg, headingKey){
   n.className = "note err withretry";
   const span = document.createElement("span");
   span.tabIndex = -1;
-  function render(text, buttons, focusEl, headingText, state){
+  function render(text, buttons, focusEl, headingText, state, noFocus){
     if(state !== undefined) n.className = "note withretry" + (state ? " " + state : "");
     n.textContent = "";
     let headingEl = null;
@@ -5328,6 +5329,7 @@ function createFailNote(msg, kindKey, promptText, displayMsg, headingKey){
     span.textContent = text;
     n.appendChild(span);
     for(const b of buttons) n.appendChild(b);
+    if(noFocus) return;
     try{ n.scrollIntoView({block: "nearest"}); }catch(e){}
     const target = focusEl || headingEl || span;
     try{ target.focus({preventScroll: true}); }catch(e){ try{ target.focus(); }catch(e2){} }
@@ -5338,8 +5340,8 @@ function createFailNote(msg, kindKey, promptText, displayMsg, headingKey){
     b.addEventListener("click", fn);
     return b;
   }
-  function createBtn(){
-    return makeBtn("retrybtn", tx("retry_create"), showConfirm);
+  function createBtn(cls){
+    return makeBtn(cls || "retrybtn", tx("create_again_step"), showConfirm);
   }
   /* The snapshot this confirmation covers. It starts as the failed
      attempt's description and is the only text the confirm button
@@ -5406,14 +5408,43 @@ function createFailNote(msg, kindKey, promptText, displayMsg, headingKey){
     n.insertBefore(costSpan, back);
   }
   async function runCheck(){
-    const busy = makeBtn("primary", tx("loading_library"), () => {});
-    busy.disabled = true;
+    /* The checking state names the actual job in its body (the
+       checking title key), not the generic Library loading text:
+       the body is what the live region announces, and this check
+       is a targeted lookup for one kind and description, not a
+       load of the whole Library screen (Material Design 3
+       progress indicators: an indicator communicates the status
+       of the specific ongoing process). The state is transient,
+       so it does not steal focus or scroll (noFocus); the three
+       terminal renders below still move focus as before. Its one
+       control is real: Stop waiting (chat_cancel) returns to this
+       failure note unchanged, and a 60 second ceiling, the same
+       window the job poller uses, lands on the failed check
+       render below instead of sliding the working bar forever.
+       The underlying fetch may still settle later; a late success
+       only warms the Library cache and renders nothing here. */
+    let stopCheck = null;
+    const stopped = new Promise((res) => { stopCheck = res; });
+    const stopBtn = makeBtn("retrybtn", tx("chat_cancel"), () => stopCheck("stopped"));
     n.setAttribute("aria-busy", "true");
-    render(tx("loading_library"), [busy], undefined, undefined, "working");
+    render(tx("create_check_checking_title", {kind: kindName}), [stopBtn], undefined, undefined, "working", true);
     let lib = null;
-    try{ libCache = null; lib = await getLibrary(); }catch(e){ lib = null; }
+    let outcome = "done";
+    try{
+      libCache = null;
+      outcome = await Promise.race([
+        getLibrary().then((v) => { lib = v; return "done"; }, () => "done"),
+        stopped,
+        sleep(60000).then(() => "timeout")
+      ]);
+    }catch(e){ lib = null; }
     n.removeAttribute("aria-busy");
     if(!document.body.contains(n)) return;
+    if(outcome === "stopped"){
+      createFailNote(msg, kindKey, promptText, undefined, headingKey);
+      return;
+    }
+    if(outcome === "timeout") lib = null;
     if(!lib){
       /* A failed check is inconclusive, so the costly path is not
          offered from it: only checking again, until a check has
@@ -5424,8 +5455,11 @@ function createFailNote(msg, kindKey, promptText, displayMsg, headingKey){
          action can never take. The coin variant (error_coins)
          has no caller here, because every coin action in this
          file (spin, arena join, daily claim) already carries
-         its own unknown outcome copy. */
-      render(tx("error"), [
+         its own unknown outcome copy. The body is now the
+         dedicated library_check_error: the result is unknown,
+         not not found, nothing entered was lost, and it names
+         the exact Check again button rendered below it. */
+      render(tx("library_check_error", {kind: kindName}), [
         makeBtn("primary", tx("create_check_again", {kind: kindName}), runCheck)
       ], undefined, tx("library_check_error_title"), "err");
       return;
@@ -5434,12 +5468,12 @@ function createFailNote(msg, kindKey, promptText, displayMsg, headingKey){
     if(found){
       render(tx("create_check_found", {kind: kindName, title: found.title || tx("viewer_untitled")}), [
         makeBtn("primary", tx("create_check_view_found", {kind: kindName, title: found.title || tx("viewer_untitled")}), () => { openView(found); }),
-        createBtn()
+        createBtn("chipbtn")
       ], undefined, tx("create_check_found_title"), "ok");
     }else{
       render(tx("create_check_not_found", {kind: kindName}), [
-        makeBtn("primary", tx("create_check_again", {kind: kindName}), runCheck),
-        createBtn()
+        makeBtn("chipbtn", tx("create_check_again", {kind: kindName}), runCheck),
+        createBtn("primary")
       ], undefined, tx("create_check_not_found_title"), "");
     }
   }
