@@ -105,12 +105,13 @@
   ul.feats li{
     background:rgba(255,255,255,.03); border:1px solid var(--border);
     border-radius:12px; padding:11px 12px; margin:0; font-size:15.5px; line-height:1.4;
-    display:flex; align-items:center; gap:10px; min-height:52px; text-wrap:balance;
+    display:flex; align-items:flex-start; gap:10px; min-height:52px; text-wrap:balance;
   }
+  /* Top aligned (fresh-eyes review, this round): with centred alignment the number floated at the middle of a tall wrapped tile, far from the first line it labels. It now sits beside the first line, offset 3px so its cap height meets the text cap height. Bands that keep single line tiles state their own centring explicitly. */
   ul.feats li::before{
     counter-increment:feat; content:counter(feat, decimal-leading-zero);
     font-family:var(--font-disp); font-weight:700; font-size:14px;
-    letter-spacing:.18em; color:var(--accent); flex:0 0 28px;
+    letter-spacing:.18em; color:var(--accent); flex:0 0 28px; padding-top:3px;
   }
   button.hibtn{
     width:100%; margin-top:16px; padding:15px 18px; font-size:17px; font-weight:700;
@@ -742,7 +743,8 @@
     ul.feats li{min-height:60px; align-items:center}
     ul.feats li::before{align-self:center}
     ul.feats{grid-template-columns:repeat(4,1fr)}
-    p.tag{max-width:88ch}
+    /* 72ch, inside the 60 to 80 character comfortable reading band (Atlassian typography guidance, this round); 88ch ran the intro across almost the whole wide card. */
+    p.tag{max-width:72ch}
     .machine{max-width:640px; margin-inline:auto}
   }
   @media (max-height:760px){
@@ -905,8 +907,8 @@
   html[data-layout="pip"] .card, html[data-layout="grid"] .card{padding:12px 16px; margin-top:8px}
   html[data-layout="pip"] h1, html[data-layout="grid"] h1{font-size:21px; margin-bottom:2px}
   html[data-layout="grid"] p.tag{display:none}
-  /* Fresh-eyes review in the same round: deleting the pitch entirely left pip with a name, a tab row and an exit button, and made pip and grid indistinguishable. Pip now keeps the tagline as a single clamped line (the value in one breath, at a 14.5px tile reading size), and grid keeps the feature grid itself as its scannable overview, compacted to a 2 by 2 mini grid, so each mode recomposes differently instead of both deleting the same things. */
-  html[data-layout="pip"] p.tag{display:-webkit-box; -webkit-line-clamp:1; -webkit-box-orient:vertical; overflow:hidden; font-size:14.5px}
+  /* Fresh-eyes review in the same round: deleting the pitch entirely left pip with a name, a tab row and an exit button, and made pip and grid indistinguishable. Pip keeps the tagline and grid keeps the feature grid itself as its scannable overview, compacted to a 2 by 2 mini grid, so each mode recomposes differently instead of both deleting the same things. The pip tagline used to be clamped to a single line, which silently cut most of its meaning in longer languages with no way to expand it, and truncation without an expand option is the pattern the Atlassian typography guidance forbids. It now wraps in full at the 14.5px tile reading size: the tile scrolls, so two or three wrapped lines cost scroll depth, not lost meaning. */
+  html[data-layout="pip"] p.tag{display:block; overflow:visible; font-size:14.5px}
   html[data-layout="pip"] .tabs, html[data-layout="grid"] .tabs{margin-top:10px}
   html[data-layout="pip"] .tabbtn, html[data-layout="grid"] .tabbtn{padding-left:10px; padding-right:10px; letter-spacing:.04em}
   html[data-layout="pip"] #panel-showcase h2, html[data-layout="pip"] #panel-showcase ul.feats, html[data-layout="grid"] #panel-showcase h2{display:none}
@@ -1603,11 +1605,15 @@
   .scriptless-note{display:none}
   /* Scripting-state note: a real element carrying the exact English wording of the existing preview_no_script string, hidden in every state where script can answer, and shown only by the scripting media block below (the noscript style block hides it again, because the noscript paragraph at the top of main already says the same thing in that path). It exists because the media block fires in the initial-only state, where no noscript element ever renders, so without a real element that state had no correct explanation anywhere near the cards it disables. */
   .scripting-note{display:none; margin:14px 4px 0; font-size:16px; line-height:1.55}
+  .scripting-initial-note{display:none; margin:14px 4px 0; font-size:16px; line-height:1.55}
   .bootfailmsg{display:block; margin:14px 4px 0; font-size:16px; line-height:1.55}
   .bootfailmsg[hidden]{display:none}
+  #bootfailretry[hidden]{display:none}
+  #bootfailretry{margin:10px 4px 0}
   /* Scripting unavailable (css.dev, scripting): every other capability layer in this sheet has a written answer, but scripting had none, so a visitor whose Discord frame blocks or disables JavaScript still received the full interactive costume: the tab bar, the gold Say hi button, and the Enter pills on every mode card, all of them dead, because every action in this Activity is wired in script. The reference pattern is plain: controls that only work with JavaScript are hidden when scripting is none, and the plain static alternative stays. The static alternative here already exists and needs no new text: the hero, the welcome copy, the feature grid, and the mode cards read as a plain catalogue once their Enter pills go and the cards stop pretending to be pressable. The empty status note goes too, because without script nothing will ever write to it. Initial-only gets the same treatment, because scripts that ran only during load cannot answer a tap afterwards. */
   @media (scripting: none), (scripting: initial-only){
     .tabs, button.hibtn, button.primary, .starterbtn, .chipbtn, .pickbtn, .kindbtn, .backbtn, .toolbtn, .retrybtn, #attachx, #chatsend, .row input, .row textarea, select, .switch, .resumebar, .langrow, #attachprev, #note, #lightbox{display:none}
+    #panel-showcase{display:none}
     .modecard{pointer-events:none; cursor:default; animation:none; transform:none}
     .modecard .shade{backdrop-filter:none; -webkit-backdrop-filter:none}
     /* Mode card demotion (MDN, visibility): the first pass in this block only killed the pointer, so the five mode cards stayed real buttons in the keyboard order and the accessibility tree, announced as pressable controls that can never answer. CSS cannot change an element type, but visibility can retire the button itself: a hidden element cannot receive focus, and its descendants stay painted only where they are explicitly set visible again, so the card box keeps its layout space while the button leaves the tab order. The photograph lives in the button own background, which the hidden box no longer paints, so each shade layer repaints its own card photograph under the same scrim gradient it already carried; the Adventure card is a plain div, was never a button, and needs none of this. */
@@ -1633,6 +1639,12 @@
     #card-settings .shade{background-image:linear-gradient(0deg, rgba(6,6,10,.96) 0, rgba(6,6,10,.90) 55%, rgba(6,6,10,.45) 80%, rgba(6,6,10,.10) 100%), url('hero-nara.jpg'); background-size:cover; background-position:center}
     .hero::before{animation:none}
     .hero .spark{display:none}
+  }
+  /* Initial-only split (WHATWG HTML, scripting): the combined block above treats none and initial-only alike for demoting controls, which is right, but their explanations differ: in none, scripts never ran, while in initial-only scripts ran only during load, so telling that visitor to turn JavaScript on misdiagnoses a setting that is already on. This later block therefore swaps only the wording in initial-only: the none note hides, a dedicated initial-only note shows, and the card pill names the real requirement. The initial-only note is a real element whose text script can localise during the load window, the one degraded state where localisation is still possible. */
+  @media (scripting: initial-only){
+    .scripting-note{display:none}
+    .scripting-initial-note{display:block}
+    button.modecard .enter::after{content:"Needs JavaScript the whole time"}
   }
   /* Monochrome: a visitor on a monochrome output device (an e-ink frame or a monochrome display, MDN monochrome media feature, any nonzero bits per pixel) received the colour theme unchanged, so every distinction this file paints by hue alone collapsed to whatever luminance those hues happen to carry. Measured on the default tokens, muted text (about .46 relative luminance) and the gold accent (about .40) land on nearly the same grey, and the gold tint of a sent own message and the red tint of a failed one are within .03 of each other, so a scan down the chat list cannot tell a sent bubble from a failed one by fill at all. This block rebuilds the token ladder by luminance alone: placeholder about .22, muted about .34, error about .52, accent about .64, ok about .80 and text about .90, each step separated from its neighbours and each text step still above 4.5 to 1 on the surface token. The error discs switch to the dark glyph the ok disc already uses, because a white mark on the lifted error grey falls to about 2 to 1. The failed bubble fill lifts to a white .28 tint so it stands about twice as bright as the sent bubble fill, on top of its existing 2px border, halo and wording. Borders rise to white .34 so card and panel edges that were drawn partly by hue contrast survive as pure luminance edges. */
   @media screen and (monochrome){
@@ -1731,6 +1743,7 @@
     <style>
       .noscriptmsg{display:block; margin:14px 4px 0; font-size:16px; line-height:1.55; color:var(--text)}
       .tabs, button.hibtn, button.primary, .starterbtn, .chipbtn, .pickbtn, .kindbtn, .backbtn, .toolbtn, .retrybtn, #attachx, #chatsend, .row input, .row textarea, select, .switch, .resumebar, .langrow, #attachprev, #note, #lightbox{display:none !important}
+      #panel-showcase{display:none !important}
       .modecard{pointer-events:none; cursor:default; animation:none; transform:none}
       button.modecard{visibility:hidden}
       button.modecard .shade, button.modecard .mc{visibility:visible}
@@ -1752,6 +1765,7 @@
       #homestarters{display:none}
       .scriptless-note{display:none !important}
       .scripting-note{display:none !important}
+      .scripting-initial-note{display:none !important}
     </style>
     <p class="noscriptmsg" role="status">JavaScript is off, so Nara cannot load here. Turn JavaScript on in your browser or Discord settings, then reopen this Activity from Discord.</p>
   </noscript>
@@ -1767,6 +1781,8 @@
           var bootText = msg.textContent;
           msg.textContent = "";
           msg.hidden = false;
+          var bootBtn = document.getElementById("bootfailretry");
+          if (bootBtn) { bootBtn.hidden = false; bootBtn.onclick = function(){ location.reload(); }; }
           setTimeout(function(){ msg.textContent = bootText; }, 30);
         }
         var card = document.querySelector("section.card");
@@ -1785,6 +1801,7 @@
     <div class="heroword">NARA<span>.</span></div>
   </div>
   <section class="card" aria-busy="true">
+    <p class="bootfailmsg" role="status" hidden>JavaScript did not finish loading, so Nara cannot load here. Check your connection, then reopen this Activity from Discord.</p><button class="retrybtn" id="bootfailretry" type="button" hidden>Start again</button>
     <div id="headblock">
     <h1><span id="greeting">Hi, I'm Nara</span><span class="who" id="who"></span></h1>
     <p class="tag" id="tagline">Your AI companion for Discord. Chat with me in 19 languages, ask me to create images, audio and 3D models, play games, and I will remember what matters to you, privately in your DMs.</p>
@@ -1821,6 +1838,7 @@
       </div>
       <div id="homestarters" role="group" aria-labelledby="homestarterslabel" aria-describedby="homestartersendnote"><h3 id="homestarterslabel">Tap to send one now:</h3><div id="homestartersendnote" class="hint">Choosing a suggestion sends that message to Nara right away. It does not fill the box for editing.</div><button type="button" class="chipbtn starterbtn" data-starter="chat_starter_1" data-homestarter="1" aria-label="Tell me a short fun fact about the Moon, from the opening screen" aria-describedby="homestarterdesc1">Tell me a short fun fact about the Moon</button><span class="sr-only" id="homestarterdesc1" data-desc="chat_starter_1_desc_home">Opens Chat, then sends right away. Nara replies with a short fun fact about the Moon.</span><button type="button" class="chipbtn starterbtn" data-starter="chat_starter_2" data-homestarter="1" aria-label="Make an image of a starry night, from the opening screen" aria-describedby="homestarterdesc2">Make an image of a starry night</button><span class="sr-only" id="homestarterdesc2" data-desc="chat_starter_2_desc_home">Opens Chat, then sends right away. Nara makes an image of a starry night in the chat.</span><button type="button" class="chipbtn starterbtn" data-starter="chat_starter_3" data-homestarter="1" aria-label="Start a word chain game with me, from the opening screen" aria-describedby="homestarterdesc3">Start a word chain game with me</button><span class="sr-only" id="homestarterdesc3" data-desc="chat_starter_3_desc_home">Opens Chat, then sends right away. Nara starts a word chain game with you.</span></div>
       <p class="scripting-note" role="status">JavaScript is off, so Nara cannot load here. Turn JavaScript on in your browser or Discord settings, then reopen this Activity from Discord.</p>
+      <p class="scripting-initial-note" id="scriptinginitialnote" role="status">Scripts only ran while this page was loading, so Nara cannot keep working or answer here. Reopen this Activity from Discord so it loads again with scripts running the whole time.</p>
       <div class="modecards">
         <button class="modecard wide" id="card-chat" type="button" style="background-image:url('card-chat.jpg')">
           <span class="shade"></span><span class="mc">
@@ -1873,7 +1891,6 @@
     </div>
 
     <div id="panel-showcase" role="region" aria-labelledby="showcase_title" tabindex="-1">
-      <p class="noscriptmsg bootfailmsg" role="status" hidden>JavaScript did not finish loading, so Nara cannot load here. Check your connection, then reopen this Activity from Discord.</p>
       <h2 id="showcase_title">What I can do</h2>
       <ul class="feats">
         <li id="feat_chat">Chat in 19 languages</li>
@@ -2022,7 +2039,7 @@ const LANG_NAMES = {
 };
 // English fallback copy for the v2 keys, used only if strings.json does not carry them yet.
 const FALLBACK_EN = {
-  boot_loading:"Starting Nara…",
+  boot_loading:"Starting Nara…", boot_script_timeout:"JavaScript did not finish loading, so Nara cannot load here. Check your connection, then reopen this Activity from Discord.", scripting_initial_note:"Scripts only ran while this page was loading, so Nara cannot keep working or answer here. Reopen this Activity from Discord so it loads again with scripts running the whole time.", hub_open_needs_js_initial:"Needs JavaScript the whole time",
   boot_error_title:"Nara could not start", boot_retry_start:"Start again", boot_error:"This was on our side, not yours. Nothing was lost, because nothing had started yet. Tap \"Start again\". If Nara still does not start, close this Activity and open it again from Discord. If it still does not start, close Discord completely, reopen Discord, and try once more.", boot_error_auth_rejected:"Discord did not accept this start. Close this Activity and open it again from Discord. If it is still refused, close Discord completely, reopen Discord, and try once more.", boot_slow:"Still starting. Nara is taking longer than usual to open. Keep waiting a little longer. Nothing is lost, and this is not a failure yet.", boot_progress:"Step {n} of {total}: {stage}", boot_error_stage:"Step {n} of {total} did not finish: {stage}.", boot_stage_strings:"Loading your language", boot_stage_sdk:"Loading Discord", boot_stage_ready:"Waiting for Discord to be ready", boot_stage_authorize:"Asking Discord for permission", boot_stage_authenticate:"Confirming your sign-in", boot_unreachable:"Nara could not connect inside Discord, so this page is not live. Nothing was lost, because nothing had started yet. Close this Activity and open it again from Discord. If it still does not connect, close Discord completely, reopen Discord, and try once more.",
   error:"That step did not finish, and nothing you entered was lost. If this was a coin action, check your coin balance before trying again, in case the first try already went through. Then tap \"Try again\".",
   feat_chat:"Chat in 19 languages",
@@ -2180,6 +2197,8 @@ function applyStrings(){
   for(const k of ["tagline","showcase_title","feat_chat","feat_create","feat_play","feat_memory"])
     document.getElementById(k).textContent = tx(k);
   document.getElementById("greeting").textContent = tx("greeting");
+  const bfMsg = document.querySelector(".bootfailmsg"); if(bfMsg) bfMsg.textContent = tx("boot_script_timeout");
+  const siNote = document.getElementById("scriptinginitialnote"); if(siNote) siNote.textContent = tx("scripting_initial_note");
   document.getElementById("hi").textContent = tx("say_hi");
   document.getElementById("hi2").textContent = tx("say_hi");
   document.getElementById("tabbtn-chat").textContent = tx("tab_chat");
