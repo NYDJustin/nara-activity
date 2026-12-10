@@ -110,7 +110,7 @@
   /* The mic alert container stays rendered from page load so its
      live region is registered before any error arrives; while it
      is empty it must not reserve note space in the panel. */
-  #micerror:empty, #chaterror:empty{min-height:0; margin-top:0}
+  #micerror:empty, #chaterror:empty, #attacherror:empty, #chatinputerror:empty, #createinputerror:empty, #profileerror:empty, #liberror:empty{min-height:0; margin-top:0}
   .note.ok{color:var(--ok)} .note.err{color:var(--err)}
   /* Status discs (round 79, visual lane): the 18px success, error, stopped and session discs are drawn icons on a 24 grid with a 12px live area and a bold stroke for their small size, not font glyphs (check, exclamation, question and refresh characters) whose weight and optical size change with the platform font. The disc colour still carries the state and the wording beside it carries the meaning, following the Atlassian iconography pattern of small status icons beside field validation text. */
   .note.ok,.note.err{font-weight:700}
@@ -862,12 +862,18 @@
     select.langsel{appearance:auto; -webkit-appearance:auto; background-image:none; clip-path:none; padding-inline-end:10px}
   }
   @media (prefers-contrast: more){
-    :root{--muted:#d3dce8; --border:rgba(255,255,255,.38); --err:#ff9d8f; --ok:#9df0bd}
-    .tabbtn:disabled,.chipbtn:disabled,.pickbtn:disabled,.kindbtn:disabled,.toolbtn:disabled,.backbtn:disabled,.libtile:disabled,button.hibtn:disabled,button.primary:disabled,.modecard:disabled,.retrybtn:disabled,#attachx:disabled,.switch:disabled,select.langsel:disabled,.row input:disabled,.starterbtn:disabled{opacity:.85; color:#c9d4e2; border-style:dashed; border-color:rgba(255,255,255,.38)}
+    :root{--muted:#d3dce8; --placeholder:#c2cedd; --accent:#e3c98a; --accent2:#f2cd7e; --border:rgba(255,255,255,.38); --err:#ff9d8f; --ok:#9df0bd; scrollbar-color:#f2cd7e rgba(255,255,255,.28)}
+    .tabbtn.active{background:rgba(201,164,92,.18)}
+    /* The disabled rules in this block still spoke the pre-unification dialect (one .85 fade plus dashed borders on every family) that the base disabled system removed: navigation, flat controls, gold actions and photo surfaces each have their own recipe there, at full opacity with solid borders, and MDN's own prefers-contrast example moves a dashed outline to solid at higher contrast, never the reverse. This block now lifts only the colours of those same recipes: flat families keep full opacity, a solid neutral border at this block's lifted .38 strength and the lifted label, photo surfaces keep a solid frame instead of a dashed one, and the card pill keeps its dark-gold fill with the lifted gold label instead of going transparent. Fresh-eyes review in this same round closed the one exception the first pass tried to keep: the tab bottom cue. In the showcase state every tab is disabled, so that dashed line is the main navigation line on the page, and the MDN example applies to it most of all; in this block it becomes a solid 3px line in the lifted label colour, and the active disabled tab takes the lifted gold with its inset line to match. The base dashed cue stays for visitors who did not ask for more contrast. */
+    .chipbtn:disabled,.pickbtn:disabled,.kindbtn:disabled,.toolbtn:disabled,.backbtn:disabled,.retrybtn:disabled,select.langsel:disabled,.row input:disabled,.starterbtn:disabled{opacity:1; color:#c9d4e2; border-style:solid; border-color:rgba(255,255,255,.38)}
+    .tabbtn:disabled{opacity:1; color:#d3dce8; border-bottom:3px solid #d3dce8}
+    .tabbtn.active:disabled{color:#f2cd7e; border-bottom:3px solid #f2cd7e; box-shadow:inset 0 -3px 0 #f2cd7e}
+    button.hibtn:disabled,button.primary:disabled,#attachx:disabled{opacity:1; color:#e8dcc0; border-style:solid; border-color:rgba(255,255,255,.38)}
+    .switch:disabled{opacity:1}
     .modecard:disabled .ttl{opacity:1}
     .row input::placeholder{color:#c2cedd; opacity:1}
-    .modecard:disabled,.libtile:disabled{border:1px dashed rgba(255,255,255,.38); box-shadow:none}
-    .modecard:disabled .enter{background:transparent; color:var(--muted)}
+    .modecard:disabled,.libtile:disabled{border:1px solid rgba(255,255,255,.38); box-shadow:inset 0 0 0 1px rgba(255,255,255,.38)}
+    .modecard:disabled .enter{background:#3a362a; color:#e8dcc0}
     .starterbtn:disabled::after{background-color:transparent; background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20d%3D%27M4%2012h15M13%205.5L19.5%2012%2013%2018.5%27%20fill%3D%27none%27%20stroke%3D%27%23d3dce8%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%2F%3E%3C%2Fsvg%3E")}
     .backbtn:disabled::before{background:var(--muted)}
     .switch:disabled i{background:var(--muted)}
@@ -879,6 +885,10 @@
     h2, ul.feats li::before, .modecard .num{color:#f2cd7e}
     .card, ul.feats li, ul.lib li, .msg.nara, .kindbtn, .row input{border-width:1.5px}
     :focus-visible{outline-width:3px}
+    /* Fresh-eyes review in this round: the width lift above only reached generic elements, because almost every real control in this file replaces its outline with an inset gold box-shadow ring, so a visitor who asked for more contrast got the identical focus ring as everyone else. Following the forced-colors pattern in this file, the clipped families get a real outline back in this block, in the lifted gold, with a dark outer halo so the ring stays visible over photo cards; the tab keeps its inset bottom line, thickened, under the same outline. */
+    .modecard:focus-visible,.libtile:focus-visible,button.hibtn:focus-visible,button.primary:focus-visible,.backbtn:focus-visible,.toolbtn:focus-visible,.chipbtn:focus-visible,.pickbtn:focus-visible,.kindbtn:focus-visible,.switch:focus-visible,.starterbtn:focus-visible,.retrybtn:focus-visible,#attachx:focus-visible,select.langsel:focus-visible{outline:3px solid #f2cd7e; outline-offset:2px; box-shadow:0 0 0 5px #0b0e13}
+    .tabbtn:focus-visible{outline:3px solid #f2cd7e; outline-offset:2px; box-shadow:inset 0 -4px 0 #f2cd7e}
+    .row input:focus-visible{outline:3px solid #f2cd7e; outline-offset:1px; border-color:#f2cd7e}
     /* Fresh-eyes follow-through in the same block: the other Chat states were painted hard-coded too, so they never lifted either. Sent and stopped are lifted as a pair and pushed further apart (the two states a visitor most easily confuses: solid lifted border and .24 fill for sent, dashed bright gold and a .45 halo for stopped), the failed fill and halo lift with its border, and the error discs are inverted to a dark ground because the lifted var(--err) behind a white mark drops the mark to about 2 to 1. The plain note, the working track, and the idle thinking dots lift too, and the session rules below stay last so the terminal state keeps its own slate identity on top of the failed base. */
     .msg.me{border-color:rgba(201,164,92,.75); background:rgba(201,164,92,.24)}
     .msg.me.failed{background:rgba(224,108,91,.34); box-shadow:0 0 0 3px rgba(255,157,143,.5)}
@@ -968,6 +978,34 @@
   :lang(ar) .claimcard .ct, :lang(hi) .claimcard .ct, :lang(ja) .claimcard .ct, :lang(ko) .claimcard .ct, :lang(th) .claimcard .ct, :lang(vi) .claimcard .ct, :lang(zh) .claimcard .ct,
   :lang(ar) h3, :lang(hi) h3, :lang(ja) h3, :lang(ko) h3, :lang(th) h3, :lang(vi) h3, :lang(zh) h3,
   :lang(ar) #lbtitle, :lang(hi) #lbtitle, :lang(ja) #lbtitle, :lang(ko) #lbtitle, :lang(th) #lbtitle, :lang(vi) #lbtitle, :lang(zh) #lbtitle{letter-spacing:0; text-transform:none}
+  /* Combined preference states (fresh-eyes review, this round): the reduced-data and reduced-transparency blocks come after the contrast block in this file, so for a visitor who combines more contrast with either of them, the later, lighter layer silently won on shared properties and the contrast request was lost exactly on the surfaces it was meant to lift. These combined rules sit last in the sheet so the pair wins together: reduced-data cards keep their lightweight gradient shape but at lifted gold strength with a lifted inset frame, and the reduced-transparency claim card and chip keep their flat composite paint but gain the lifted gold frame and brighter ground. */
+  @media (prefers-contrast: more) and (prefers-reduced-data: reduce){
+    .modecard,#card-chat,#card-create,#card-casino,#card-lib,#card-settings,.modecard.soon{background-image:linear-gradient(160deg, rgba(242,205,126,.45), #1c212b 60%, #10131a) !important; box-shadow:inset 0 0 0 2px rgba(242,205,126,.9)}
+    .heroword{color:#fff}
+    .heroword span{color:#f2cd7e}
+  }
+  @media (prefers-contrast: more) and (prefers-reduced-transparency: reduce){
+    .claimcard,[dir="rtl"] .claimcard{background:rgb(62,56,44); border:1px solid rgba(242,205,126,.75)}
+    .chip{background:rgb(16,18,26); border-color:rgba(242,205,126,.9); color:#edf0f5}
+  }
+  /* Inverted colours: every other system preference in this sheet already has a written layer (motion, transparency, contrast, data, forced colours), but inverted-colors had none at all, so a visitor whose system inverts all pixels (the MDN inverted-colors feature) got the raw inversion: photographs inverted along with the interface, and every shadow in the file rendered as a highlight, which MDN names as the side effect that cuts readability. Pure image carriers are counter-inverted so the artwork and the visitor's own pictures keep their true colours: the hero photo layer (a standalone pseudo element with no text of its own), avatars, Library thumbnails, chat images, the attachment preview and lightbox media. Surfaces that carry text over a photo background (mode cards, section banners, the Me strip) are not filtered, because filtering the element would invert its text layer too. Decorative shadows flatten in this mode for the same MDN reason: a dark shadow under inversion is a light halo, so cards and the hero word keep their borders and scrims and lose the shadow layer. */
+  @media (inverted-colors: inverted){
+    .hero::before{filter:invert(1)}
+    .playerchip img, .mehead img, .mestrip img, .libtile img.thumb, .msg img.chatimg, #attachimg, #lbbody img, #lbbody video, #lbbody canvas{filter:invert(1)}
+    .card, .modecard, .libtile, .claimcard{box-shadow:none}
+    .heroword, .heroword span{text-shadow:none}
+    /* Fresh-eyes review in this same round widened the first pass on the exact points the reference names. The shadow flattening now reaches every text that leans on a black shadow (mode card titles and subs, section banner titles, the lightbox card) and every halo that carries state (failed message halos, the win reel glow), because all of them flip to light halos in this mode; the win reel keeps its signal as a solid gold outline instead, the same border-carries-the-state pattern the forced-colors block uses. The hero sparkles are hidden: their gold glow inverts to a dark smudge. Backdrop blur is stripped from the floating chips and the lightbox, since blur over an inverted backdrop lightens text areas unpredictably, and the lightbox scrim is pinned to its flat dark paint. Text-bearing photo surfaces (mode cards, section banners, the Me strip) cannot be counter-inverted without inverting their text too, so following the review's safer alternative their photo is removed in this mode and the flat surface stays; the mode card photos are inline styles, so the removal carries !important, the same override the reduced-data block already uses for them. The hero word gets a solid dark backing with padding instead of a shadow, so its readability no longer depends on shadow colour at all, and the hero fade gradient goes with it. Primary gold buttons gain an inset outline and an underlined label in this mode, so the main action stays distinguishable by shape even after its gold inverts. */
+    .modecard .ttl, .modecard .sub, .secbanner .sectitle{text-shadow:none}
+    .lbcard, .msg.me.failed, .msg.me.failed.stopped, .msg.me.failed.session{box-shadow:none}
+    .reel.win{box-shadow:none; outline:2px solid var(--accent)}
+    .hero .spark{display:none}
+    .chip, .playerchip, #lightbox, .modecard .shade{backdrop-filter:none; -webkit-backdrop-filter:none}
+    #lightbox{background:rgba(5,6,9,.92)}
+    .modecard, .secbanner, .mestrip{background-image:none !important; background-color:var(--surface-alt)}
+    .hero::after{background:none}
+    .heroword{background:rgba(6,6,10,.85); padding:4px 10px}
+    button.hibtn, button.primary{outline:3px solid currentColor; outline-offset:-3px; text-decoration:underline; text-underline-offset:4px}
+  }
 </style>
 </head>
 <body>
@@ -1085,8 +1123,8 @@
       <div id="chatempty" class="note chatempty"><h2 id="chatemptytitle" class="chatemptytitle">What can I help you with?</h2><div id="chatemptytext">No messages yet. Say hi to Nara to start.</div><div id="chatstarters" role="group" aria-labelledby="chatstarterslabel" aria-describedby="chatstartersendnote"><h3 id="chatstarterslabel">Tap to send one now:</h3><button type="button" class="chipbtn starterbtn" data-starter="chat_starter_1" aria-describedby="chatstarterdesc1">Tell me a short fun fact about the Moon</button><span class="sr-only" id="chatstarterdesc1" data-desc="chat_starter_1_desc">Sends right away. Nara replies with a short fun fact about the Moon.</span><button type="button" class="chipbtn starterbtn" data-starter="chat_starter_2" aria-describedby="chatstarterdesc2">Make an image of a starry night</button><span class="sr-only" id="chatstarterdesc2" data-desc="chat_starter_2_desc">Sends right away. Nara makes an image of a starry night in the chat.</span><button type="button" class="chipbtn starterbtn" data-starter="chat_starter_3" aria-describedby="chatstarterdesc3">Start a word chain game with me</button><span class="sr-only" id="chatstarterdesc3" data-desc="chat_starter_3_desc">Sends right away. Nara starts a word chain game with you.</span><div id="chatstartersendnote" class="hint">Choosing a suggestion sends that message to Nara right away. It does not fill the box for editing.</div></div><div id="chatemptycap">Your AI companion for Discord. Chat with me in 19 languages, ask me to create images, audio and 3D models, play games, and I will remember what matters to you, privately in your DMs.</div></div>
       <div id="chatlist" role="log" aria-live="polite" hidden></div>
       <div class="note" id="chatstatus" role="status" aria-live="polite" aria-atomic="true"></div>
-      <div class="note err" id="chaterror" role="alert" aria-live="assertive" aria-atomic="true"></div>
-      <div class="note err" id="micerror" role="alert" aria-live="assertive" aria-atomic="true"></div>
+      <div class="note err" id="chaterror" role="alert"></div>
+      <div class="note err" id="micerror" role="alert"></div>
       <div id="attachprev" role="group" aria-labelledby="attachname" aria-describedby="attachwillsend attachoriginal attachsentas" hidden><img id="attachimg" alt="" width="94" height="94" loading="lazy" decoding="async"><button id="attachx" type="button" aria-label="Remove attached image">&#215;</button><div id="attachname" style="margin-top:8px; font-size:16px; line-height:1.5; color:var(--muted); max-width:320px; overflow-wrap:anywhere"></div><div id="attachwillsend" style="margin-top:4px; font-size:16px; line-height:1.5; color:var(--text); max-width:320px"></div><div id="attachoriginal" style="margin-top:4px; font-size:16px; line-height:1.5; color:var(--muted); max-width:320px"></div><div id="attachsentas" style="margin-top:8px; font-size:16px; line-height:1.5; font-weight:600; color:var(--muted); max-width:320px">Will be sent as a JPEG with its longest side at most 1024 pixels. If the image is animated, only its first frame will be sent.</div><div class="toolcap" id="attachxcap" style="text-align:start; margin-top:6px; font-size:16px; line-height:1.5">Remove attached image</div></div>
       <label class="createlabel" id="chatinputlabel" for="chatinput">Your message to Nara</label>
       <div class="hint" id="attachhint" style="text-align:start">Attach one image: PNG, JPEG, WebP or GIF. The 20 MB limit applies to the original file, before it is processed. It will be sent as a JPEG with its longest side at most 1024 pixels, and an animated image will be sent as its first frame only.</div>
@@ -1098,8 +1136,8 @@
         <input id="chatinput" type="text" autocomplete="off" aria-required="true" aria-describedby="chatexamplehint memorynote" placeholder="Talk to Nara...">
         <button class="primary" id="chatsend" type="button">Send message</button>
       </div>
-      <div class="note err" id="attacherror" role="alert" hidden></div>
-      <div class="note err" id="chatinputerror" role="alert" hidden></div>
+      <div class="note err" id="attacherror" role="alert"></div>
+      <div class="note err" id="chatinputerror" role="alert"></div>
       <div class="hint" id="chatexamplehint" style="text-align:start" hidden></div>
       <input id="chatfile" type="file" accept=".png,.jpg,.jpeg,.webp,.gif,image/png,image/jpeg,image/webp,image/gif" aria-describedby="attachhint" hidden>
     </div>
@@ -1112,7 +1150,7 @@
       <div class="row" style="margin-top:0">
         <input id="prompt" type="text" autocomplete="off" aria-required="true" aria-describedby="createkindhint">
       </div>
-      <div class="note err" id="createinputerror" role="alert" hidden></div>
+      <div class="note err" id="createinputerror" role="alert"></div>
       <div class="hint" id="createexamplehint" hidden></div>
       <div class="row kinds" id="createkinds" role="group" aria-label="Type to create">
         <button class="kindbtn active" id="kind-image" type="button" data-kind="image" aria-pressed="true">Image</button>
@@ -1170,10 +1208,14 @@
       <button class="primary wide" id="claimbtn" type="button" hidden></button>
       <div class="note" id="claimnote" role="status" aria-live="polite"></div>
       <div class="note" id="profilenote" role="status" aria-live="polite" aria-atomic="true"></div>
+      <div class="note err" id="profileerror" role="alert"></div>
+      <div id="profileactions"></div>
       <div class="note" id="libnote" role="status" aria-live="polite" aria-atomic="true"></div>
+      <div class="note err" id="liberror" role="alert"></div>
+      <div id="libactions"></div>
       <div class="libgrid" id="liblist"></div>
       <button class="hibtn" id="hi2" type="button"></button>
-      <div class="note" id="note2"></div>
+      <div class="note" id="note2" role="status" aria-live="polite"></div>
     </div>
     <div id="panel-settings" class="panel" tabindex="-1" hidden>
       <div class="secbanner sb-set"><div class="secbar"><button class="backbtn" type="button" data-back aria-label="Back to previous screen">&#8249;</button><span class="sectitle" id="sectitle-set"></span></div></div>
@@ -1363,7 +1405,7 @@ function applyStrings(){
   document.getElementById("attachsentas").textContent = tx("attach_sent_as_deterministic");
   document.getElementById("attachhint").textContent = tx("attach_hint_full", {limit: attachLimitText()});
   renderAttachMeta();
-  if(lastAttachError){ const n2 = document.getElementById("attacherror"); if(n2){ n2.hidden = false; n2.textContent = tx(lastAttachError.kind, {name: lastAttachError.name, limit: attachLimitText()}); } }
+  if(lastAttachError){ const n2 = document.getElementById("attacherror"); if(n2){ n2.textContent = tx(lastAttachError.kind, {name: lastAttachError.name, limit: attachLimitText()}); } }
   document.getElementById("attachbtn").setAttribute("aria-label", tx("a11y_attach_image"));
   document.getElementById("attachcap").textContent = tx("attach_image_caption");
   document.getElementById("miccap").textContent = tx("voice_input_caption");
@@ -2372,7 +2414,7 @@ function showAttachError(kind, name){
   attachErr = true;
   lastAttachError = {kind: kind || "attach_error", name: name || ""};
   const n = document.getElementById("attacherror");
-  if(n){ n.hidden = false; n.textContent = tx(kind || "attach_error", {name: name || "", limit: attachLimitText()}); }
+  if(n){ const shown = lastAttachError; n.textContent = ""; requestAnimationFrame(() => requestAnimationFrame(() => { if(lastAttachError === shown) n.textContent = tx(shown.kind, {name: shown.name, limit: attachLimitText()}); })); }
   const btn = document.getElementById("attachbtn");
   if(btn){ btn.setAttribute("aria-invalid", "true"); btn.setAttribute("aria-describedby", "attachhint attacherror"); btn.focus(); }
 }
@@ -2381,7 +2423,7 @@ function clearAttachError(){
   if(!attachErr) return;
   attachErr = false;
   const n = document.getElementById("attacherror");
-  if(n){ n.hidden = true; n.textContent = ""; }
+  if(n){ n.textContent = ""; }
   const btn = document.getElementById("attachbtn");
   if(btn){ btn.removeAttribute("aria-invalid"); btn.setAttribute("aria-describedby", "attachhint"); }
 }
@@ -2729,8 +2771,8 @@ function showChatEmptyError(){
   inp.setAttribute("aria-invalid", "true");
   inp.setAttribute("aria-describedby", "chatinputerror chatexamplehint memorynote");
   const e = document.getElementById("chatinputerror");
-  e.textContent = tx("chat_empty_input");
-  e.hidden = false;
+  e.textContent = "";
+  requestAnimationFrame(() => requestAnimationFrame(() => { if(chatEmptyErr) e.textContent = tx("chat_empty_input"); }));
   inp.focus();
 }
 function clearChatEmptyError(){
@@ -2744,7 +2786,6 @@ function clearChatEmptyError(){
   inp.setAttribute("aria-describedby", "chatexamplehint memorynote");
   const e = document.getElementById("chatinputerror");
   e.textContent = "";
-  e.hidden = true;
 }
 async function sendChat(){
   const inp = document.getElementById("chatinput");
@@ -2766,7 +2807,7 @@ async function sendChat(){
   chatLock(true);
   attachErr = false;
   const ae = document.getElementById("attacherror");
-  if(ae){ ae.hidden = true; ae.textContent = ""; }
+  if(ae){ ae.textContent = ""; }
   const ab2 = document.getElementById("attachbtn");
   if(ab2){ ab2.removeAttribute("aria-invalid"); ab2.setAttribute("aria-describedby", "attachhint"); }
   lastAttachError = null;
@@ -3298,7 +3339,7 @@ function updateCreateDescribedBy(){
   if(!promptEl) return;
   const ids = [];
   const er = document.getElementById("createinputerror");
-  if(er && !er.hidden) ids.push("createinputerror");
+  if(er && er.textContent) ids.push("createinputerror");
   ids.push("createkindhint");
   const ex = document.getElementById("createexamplehint");
   if(ex && !ex.hidden) ids.push("createexamplehint");
@@ -3347,8 +3388,8 @@ function showCreateEmptyError(){
   createEmptyErr = true;
   promptEl.setAttribute("aria-invalid", "true");
   const e = document.getElementById("createinputerror");
-  e.textContent = tx("create_empty_prompt_short");
-  e.hidden = false;
+  e.textContent = "";
+  requestAnimationFrame(() => requestAnimationFrame(() => { if(createEmptyErr){ e.textContent = tx("create_empty_prompt_short"); updateCreateDescribedBy(); } }));
   updateCreateDescribedBy();
   promptEl.focus();
 }
@@ -3359,7 +3400,6 @@ function clearCreateEmptyError(){
   promptEl.removeAttribute("aria-invalid");
   const e = document.getElementById("createinputerror");
   e.textContent = "";
-  e.hidden = true;
   updateCreateDescribedBy();
 }
 /* Create failure note. The failure text advises checking the
@@ -3613,30 +3653,63 @@ function avatarUrl(u){
   try{ idx = Number((BigInt(u.id) >> 22n) % 6n); }catch(e){}
   return "https://cdn.discordapp.com/embed/avatars/" + idx + ".png";
 }
+/* Hard failures on the Me panel (profile, Library, session) are
+   announced from dedicated primed alert containers, the same
+   pattern Chat and Create already use: profileerror and liberror
+   are rendered empty from page load, carry role alert for their
+   whole life, and hold text only. The status notes (profilenote,
+   libnote) keep role status for loading, counts, and summaries,
+   and no code flips a live region's role or live value at runtime:
+   a region re-registered mid-life, or an alert paired with an
+   explicit polite value, announces weakly or not at all. Retry
+   buttons live in plain sibling containers (profileactions,
+   libactions) outside every live region, so they are discovered
+   as controls, not read out as part of an announcement. Writes
+   follow the established clear first, inject two frames later
+   pattern, guarded by the stored text, so a repeated identical
+   failure is announced again. */
+const meAlertText = {profileerror: "", liberror: ""};
+function writeMeAlert(id, text, session){
+  const el = document.getElementById(id);
+  if(!el) return;
+  meAlertText[id] = text;
+  el.className = session ? "note session" : "note err";
+  el.textContent = "";
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    if(meAlertText[id] === text) el.textContent = text;
+  }));
+}
+function clearMeAlert(id){
+  if(!meAlertText[id]) return;
+  meAlertText[id] = "";
+  const el = document.getElementById(id);
+  if(el) el.textContent = "";
+}
+function clearMeActions(id){
+  const el = document.getElementById(id);
+  if(el) el.innerHTML = "";
+}
 function showProfileError(cause){
-  const n = document.getElementById("profilenote");
-  if(!n) return;
-  n.setAttribute("aria-live", "polite");
+  clearMeActions("profileactions");
   if(isSessionErr(cause)){
     /* Session copy and no Retry: loadMe would fail the same way.
-       The note wears the session class, not the generic error
+       The alert wears the session class, not the generic error
        class, so it reads as reopen, not retry. */
-    n.className = "note session"; n.textContent = tx("session_error");
+    writeMeAlert("profileerror", tx("session_error"), true);
     return;
   }
-  n.className = "note err withretry"; n.textContent = "";
-  const span = document.createElement("span");
-  span.textContent = tx("profile_error");
+  writeMeAlert("profileerror", tx("profile_error"), false);
   const btn = document.createElement("button");
   btn.type = "button"; btn.className = "retrybtn"; btn.textContent = tx("retry_profile");
   btn.addEventListener("click", () => { meLoaded = false; loadMe(); });
-  n.appendChild(span); n.appendChild(btn);
+  document.getElementById("profileactions").appendChild(btn);
 }
 async function loadMe(){
   if(meLoading) return;
   if(!accessToken){ showProfileError(); return; }
   if(meLoaded){ if(!libLoaded) await loadLibraryList(); return; }
   meLoading = true;
+  clearMeAlert("profileerror"); clearMeActions("profileactions");
   document.getElementById("mestrip").setAttribute("aria-busy", "true");
   const strip = document.getElementById("mestrip");
   if(strip) strip.classList.add("skel");
@@ -3684,8 +3757,7 @@ function saveLibKnown(ids){
 async function loadLibraryList(){
   if(libLoading) return;
   libLoading = true;
-  const noteEl = document.getElementById("libnote");
-  noteEl.setAttribute("role", "status"); noteEl.setAttribute("aria-live", "polite");
+  clearMeAlert("liberror"); clearMeActions("libactions");
   setNote("libnote", "working", tx("loading_library"));
   const listEl = document.getElementById("liblist");
   listEl.innerHTML = "";
@@ -3806,29 +3878,22 @@ async function loadLibraryList(){
     ul2.innerHTML = ""; ul2.setAttribute("aria-busy", "false");
     if(isSessionErr(e)){
       /* No Retry button here either: it would resend the same dead
-         token. The session copy is the whole recovery path. */
-      const sn = document.getElementById("libnote");
-      sn.setAttribute("role", "alert"); sn.setAttribute("aria-live", "polite");
-      setNote("libnote", "err", tx("session_error"));
+         token. The session copy is the whole recovery path, and it
+         is announced from the primed liberror alert, not written
+         over the libnote status region. */
+      setNote("libnote", "", "");
+      writeMeAlert("liberror", tx("session_error"), true);
       libLoading = false;
       return;
     }
-    const n = document.getElementById("libnote");
-    n.setAttribute("aria-live", "polite");
-    n.className = "note err withretry";
-    n.textContent = "";
-    const head = document.createElement("span");
-    head.textContent = tx("library_error_heading");
-    const detail = document.createElement("span");
-    detail.textContent = tx("library_error_detail");
+    setNote("libnote", "", "");
+    writeMeAlert("liberror", tx("library_error_heading") + " " + tx("library_error_detail"), false);
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "retrybtn";
     btn.textContent = tx("retry_load_library");
     btn.addEventListener("click", () => { loadLibraryList(); });
-    n.appendChild(head);
-    n.appendChild(detail);
-    n.appendChild(btn);
+    document.getElementById("libactions").appendChild(btn);
   }
   libLoading = false;
 }
