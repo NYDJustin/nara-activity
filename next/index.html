@@ -140,6 +140,8 @@
   .note.err.withretry,.note.withretry{display:flex; flex-direction:column; align-items:center; gap:12px}
   .note.err{text-align:start}
   .note.err.withretry .retrybtn{margin-left:0}
+  .booterrtitle{margin:0; font-size:17px; line-height:1.35; text-align:center}
+  .booterrstage{display:block; font-size:14.5px; line-height:1.5; text-align:center}
   .resumebar{margin-top:14px; padding:12px 14px; border:1px solid var(--border); border-radius:12px; background:var(--panel2); display:flex; flex-direction:column; gap:10px; align-items:stretch; font-size:14.5px; line-height:1.5}
   .resumebar[hidden]{display:none}
   .resumebar{position:sticky; top:10px; z-index:5}
@@ -402,13 +404,15 @@
   .modecard .sub{display:block; color:#eef2f8; font-size:15.5px; font-weight:600; line-height:1.5; text-shadow:0 1px 6px rgba(0,0,0,.85), 0 0 2px rgba(0,0,0,.9)}
   /* Mode card subtitles used to be line-clamped (2 lines on the half-width cards, 1 line on the Soon card), which silently ellipsised real text: at 390px the Casino subtitle already ended "Slots and the shared dice..." in the authored spacing, and under a WCAG 1.4.12 text-spacing override (line height 1.5, letter spacing .12em, word spacing .16em) it degraded to "Slots and the shar..." and the Soon subtitle lost its ending the same way, with no mechanism anywhere to reveal the cut text. The subtitles now wrap in full at every width (the 360px band below already unclamped the half-width cards; this makes that the rule everywhere and extends it to the Soon card): the text block sits at the card bottom and grows upward into the photo, the card shade already darkens that whole lower area, and the title and number keep their places above it. */
   .modecard:not(.wide) .sub{display:block}
-  .modecard .enter{position:absolute; white-space:nowrap; max-width:calc(100% - 28px); overflow:hidden; text-overflow:ellipsis; box-sizing:border-box; bottom:14px; inset-inline-end:14px; background:var(--accent); color:var(--accent-ink); padding:11px 17px 11px 12px; font-family:var(--font-disp); font-size:15px; line-height:1.2; font-weight:600; letter-spacing:.12em; text-transform:uppercase; clip-path:polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%)}
+  /* Card action labels wrap, never truncate (Fluent 2 Label guidance, this round): a label longer than its container wraps onto the next line and never truncates. The half-width cards already took this recipe below, and the mode card subtitles and Library tile titles were unclamped in their own rounds; the wide card enter pill and the soon pill were the last two ellipsis rules left in this file. Their current labels are short, but the one-line box had no reveal mechanism at all: under a WCAG 1.4.12 text-spacing override (word spacing .16em and letter spacing added on top of this pill own .12em tracking) or with any longer future label, the ending would vanish silently, the exact failure the earlier rounds closed everywhere else. Every enter pill now shares the half-card recipe: wrap in full, the tighter .03em tracking the file already uses for long pill labels, centred lines; the pill is shrink-to-fit up to its max-width, so short labels stay one line and only a label that would have been cut grows a second line. */
+  .modecard .enter{position:absolute; white-space:normal; max-width:calc(100% - 28px); overflow:visible; box-sizing:border-box; bottom:14px; inset-inline-end:14px; background:var(--accent); color:var(--accent-ink); padding:11px 17px 11px 12px; font-family:var(--font-disp); font-size:15px; line-height:1.25; font-weight:600; letter-spacing:.03em; text-transform:uppercase; text-align:center; clip-path:polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%)}
   .modecard:not(.wide) .enter{bottom:auto; top:12px}
-  /* The same no-reveal truncation family on the half-width cards' action pill: nowrap plus ellipsis already cut "Open Casino" to "OPEN C..." at 390px in the authored spacing (15px Oswald at .12em tracking is wider than the half card's pill allowance), and the spacing override cut it further. On the half-width cards the pill now wraps to two lines instead of ellipsising, with the tighter .03em tracking the file already uses for long pill labels, so the full action label is always visible; the wide cards keep the one-line pill, which fits their full width allowance. */
+  /* The same no-reveal truncation family on the half-width cards' action pill: nowrap plus ellipsis already cut "Open Casino" to "OPEN C..." at 390px in the authored spacing (15px Oswald at .12em tracking is wider than the half card's pill allowance), and the spacing override cut it further. On the half-width cards the pill now wraps to two lines instead of ellipsising, with the tighter .03em tracking the file already uses for long pill labels, so the full action label is always visible; the wide cards take the same recipe from the base rule above since the Fluent 2 round. */
   .modecard:not(.wide) .enter{white-space:normal; overflow:visible; text-overflow:clip; letter-spacing:.03em; line-height:1.25; text-align:center}
-  .modecard .enter.long{font-size:15px; letter-spacing:.03em}
+  /* Long pills lose the arrow (fresh-eyes review, this round): the .long class is already added by script to any pill label over 16 characters, which on the half-width cards is exactly the set that wraps. A wrapped pill kept the one-line arrow clip, whose pointed tip sits at the middle of the end side, precisely where the middle wrapped line ends, so the shape itself could eat the text the wrap had just saved. Long pills therefore drop the clip for a plain 8px radius and take symmetric padding; one-line pills keep the arrow silhouette untouched. */
+  .modecard .enter.long{font-size:15px; letter-spacing:.03em; clip-path:none; border-radius:8px; padding:10px 14px}
   .modecard.wide .enter,.modecard.wide .soonpill{bottom:auto; top:12px}
-  .modecard .soonpill{max-width:calc(100% - 28px); overflow:hidden; text-overflow:ellipsis; box-sizing:border-box; white-space:nowrap; position:absolute; bottom:14px; inset-inline-end:14px; background:rgba(10,11,16,.94); color:var(--accent2); border:1px solid var(--accent); padding:10px 12px; font-size:15px; line-height:1.2; font-weight:700; clip-path:polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%)}
+  .modecard .soonpill{max-width:calc(100% - 28px); overflow:visible; box-sizing:border-box; white-space:normal; text-align:center; position:absolute; bottom:14px; inset-inline-end:14px; background:rgba(10,11,16,.94); color:var(--accent2); border:1px solid var(--accent); padding:10px 12px; font-size:15px; line-height:1.25; font-weight:700; clip-path:polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%)}
   .modecard.soon{cursor:default; box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
   .modecard.soon .shade{background:linear-gradient(0deg, rgba(6,6,10,.96) 0, rgba(6,6,10,.88) 38%, rgba(6,6,10,.28) 68%, rgba(6,6,10,.08) 100%); backdrop-filter:saturate(.45) brightness(.92); -webkit-backdrop-filter:saturate(.45) brightness(.92)}
   .modecard.soon .num{color:var(--muted)}
@@ -417,7 +421,8 @@
   .modecard.soon .soonpill{top:12px; bottom:auto; padding:10px 10px; font-size:15px; line-height:1.2; background:rgba(10,11,16,.92); color:var(--text); border-color:rgba(255,255,255,.35)}
   /* Soon lock joins the round 72 icon set: same 24 grid, stroke 2, round caps, drawn as a mask so its paint follows the pill state instead of the platform emoji font, whose lock renders in a different style and colour on every platform. */
   .modecard.soon .soonpill::before{content:""; display:inline-block; width:16px; height:16px; margin-inline-end:6px; vertical-align:-3px; background:var(--accent2); -webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Crect%20x%3D%275%27%20y%3D%2711%27%20width%3D%2714%27%20height%3D%279%27%20rx%3D%272%27%2F%3E%3Cpath%20d%3D%27M8%2011V7a4%204%200%200%201%208%200v4%27%2F%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2715.5%27%20r%3D%271.5%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"); mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Crect%20x%3D%275%27%20y%3D%2711%27%20width%3D%2714%27%20height%3D%279%27%20rx%3D%272%27%2F%3E%3Cpath%20d%3D%27M8%2011V7a4%204%200%200%201%208%200v4%27%2F%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2715.5%27%20r%3D%271.5%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"); -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat; -webkit-mask-position:center; mask-position:center; -webkit-mask-size:contain; mask-size:contain}
-  .modecard.wide .sub{padding-inline-end:118px}
+  /* The wide subtitle reserve is released (fresh-eyes review, this round): the 118px end reserve protected the bottom corner where the wide pill used to sit, but the wide enter and soon pills both moved to top:12px in the rules above, so the reserve protected an empty corner and only narrowed the subtitle, pushing long localised subtitles into extra lines that grow up toward the pill at the top. The soon card already released its own reserve in its rule below; the wide Chat subtitle now does the same. */
+  .modecard.wide .sub{padding-inline-end:0}
   /* Soon card de-emphasis (Material Design, states): a state must be emphasised according to its priority, and a disabled or unavailable component should be deemphasised in the UI, through colour and reduced elevation, not presented at the same weight as the things that work. The Adventure card was the one exception in this grid: a full width card at the full 158px card height with a 25px title, indistinguishable in weight from the five doors that open, so a first time visitor reads six equal promises and one of them is a dead end. It now reads as a footnote strip instead of a door: 84px tall with an extra 8px of separation above it and a fainter inset frame, its title steps down to 18px, its subtitle steps down to 14px in the softer slate and clamps to one line across the full strip width (the 118px pill reserve is released, because the pill no longer sits over the text line), and its art desaturates further, with a solid dark wash under the shade gradient carrying the muting so it survives the modes that switch backdrop-filter off, the filter itself deepened to saturate .22 and brightness .75 as a booster only. Fresh eyes review in the same round caught the largest remaining offender: the Coming soon pill wore the exact arrow silhouette, position, and height of the gold Open pills, so a shape scanner read six equal buttons. The pill is de-buttoned: no arrow clip, a plain rounded shape, 6px by 10px padding at 14px, a faint white wash with muted text and a muted 14px lock, because gold and the arrow shape mean tappable everywhere else in this file without exception. The card itself stays in the grid and stays announced, because what is coming is real information; only its claim on the eye shrinks to match the fact that nothing can be done with it yet. */
   .modecard.soon{min-height:84px; margin-top:8px; box-shadow:inset 0 0 0 1px rgba(255,255,255,.10)}
   .modecard.soon .ttl{font-size:18px}
@@ -934,6 +939,7 @@
   [dir="rtl"] .setrow{box-shadow:inset -3px 0 0 var(--accent), inset 0 0 0 1px var(--border)}
   [dir="rtl"] .backbtn{transform:scaleX(-1)}
   [dir="rtl"] .modecard .enter{clip-path:polygon(10px 0, 100% 0, 100% 100%, 10px 100%, 0 50%); padding:11px 12px 11px 17px}
+  [dir="rtl"] .modecard .enter.long{clip-path:none}
   [dir="rtl"] .modecard .soonpill{clip-path:polygon(10px 0, 100% 0, 100% 100%, 10px 100%, 0 50%)}
   [dir="rtl"] .modecard.soon .soonpill{clip-path:none}
   [dir="rtl"] #attachx{right:auto; left:-9px}
@@ -1611,7 +1617,7 @@
     /* Needs-JavaScript pill (MDN, scripting media feature): the scripting block above used to hide the Enter pill outright, so the five live cards carried no status at all in this state while the Adventure div card beside them still showed its Coming soon pill, and a catalogue whose only labelled card is the unavailable one reads as if the rest might still work. The pill now stays, repainted with the soon pill paint (dark surface, light text, pale border) instead of the gold action paint, and its label is replaced in place: the authored Open text is zero-sized and the after pseudo-element carries the exact English wording of the existing hub_open_needs_js string, the same static-fallback pattern this file already uses for its other scriptless text, because no script runs in this state to localise it. The button stays visibility hidden, so the pill is paint only and never re-enters the tab order or the accessibility tree as a control. */
     button.modecard .enter{visibility:visible; font-size:0; line-height:0; background:rgba(10,11,16,.92); color:#eef2f8; border:1px solid rgba(255,255,255,.35)}
     button.modecard .enter::after{content:"Needs JavaScript"; font-size:15px; line-height:1.2; letter-spacing:.03em}
-    button.modecard:not(.wide) .enter{white-space:nowrap; padding:9px 10px 9px 8px}
+    button.modecard:not(.wide) .enter{white-space:normal; text-align:center; padding:9px 10px 9px 8px}
     button.modecard:not(.wide) .num{visibility:hidden}
     button.modecard:not(.wide) .enter::after{font-size:11px; letter-spacing:.02em}
     /* Fresh-eyes follow-through in this same block: the demoted cards sat inside the Home panel, which stays hidden in this state, so the catalogue never painted at all; the panel is shown here as the static catalogue container, and the starter group inside it is hidden whole because its heading and hint would otherwise dangle over a button this block already hides. The rescued shade also repaints the card frame the hidden button no longer paints (its inset gold ring and its cut corners, the same polygon as the base card), so a demoted card stays in the same object family as the Adventure div card beside it. */
@@ -1731,7 +1737,7 @@
       button.modecard .ttl{color:#eef2f8}
       button.modecard .enter{visibility:visible; font-size:0; line-height:0; background:rgba(10,11,16,.92); color:#eef2f8; border:1px solid rgba(255,255,255,.35)}
       button.modecard .enter::after{content:"Needs JavaScript"; font-size:15px; line-height:1.2; letter-spacing:.03em}
-      button.modecard:not(.wide) .enter{white-space:nowrap; padding:9px 10px 9px 8px}
+      button.modecard:not(.wide) .enter{white-space:normal; text-align:center; padding:9px 10px 9px 8px}
       button.modecard:not(.wide) .num{visibility:hidden}
       button.modecard:not(.wide) .enter::after{font-size:11px; letter-spacing:.02em}
       button.modecard .shade{box-shadow:inset 0 0 0 1px rgba(201,164,92,.40); clip-path:polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px)}
@@ -2017,7 +2023,7 @@ const LANG_NAMES = {
 // English fallback copy for the v2 keys, used only if strings.json does not carry them yet.
 const FALLBACK_EN = {
   boot_loading:"Starting Nara…",
-  boot_error:"Nara could not finish starting. Nothing was lost, because nothing had started yet. Close this Activity and open it again from Discord. If it still does not start, close Discord completely, reopen Discord, and try once more.", boot_error_auth_rejected:"Discord did not accept this start. Close this Activity and open it again from Discord. If it is still refused, close Discord completely, reopen Discord, and try once more.", boot_slow:"Still starting. Nara is taking longer than usual to open. Keep waiting a little longer. Nothing is lost, and this is not a failure yet.", boot_progress:"Step {n} of {total}: {stage}", boot_error_stage:"Step {n} of {total} did not finish: {stage}.", boot_stage_strings:"Loading your language", boot_stage_sdk:"Loading Discord", boot_stage_ready:"Waiting for Discord to be ready", boot_stage_authorize:"Asking Discord for permission", boot_stage_authenticate:"Confirming your sign-in", boot_unreachable:"Nara could not connect inside Discord, so this page is not live. Nothing was lost, because nothing had started yet. Close this Activity and open it again from Discord. If it still does not connect, close Discord completely, reopen Discord, and try once more.",
+  boot_error_title:"Nara could not start", boot_retry_start:"Start again", boot_error:"This was on our side, not yours. Nothing was lost, because nothing had started yet. Tap \"Start again\". If Nara still does not start, close this Activity and open it again from Discord. If it still does not start, close Discord completely, reopen Discord, and try once more.", boot_error_auth_rejected:"Discord did not accept this start. Close this Activity and open it again from Discord. If it is still refused, close Discord completely, reopen Discord, and try once more.", boot_slow:"Still starting. Nara is taking longer than usual to open. Keep waiting a little longer. Nothing is lost, and this is not a failure yet.", boot_progress:"Step {n} of {total}: {stage}", boot_error_stage:"Step {n} of {total} did not finish: {stage}.", boot_stage_strings:"Loading your language", boot_stage_sdk:"Loading Discord", boot_stage_ready:"Waiting for Discord to be ready", boot_stage_authorize:"Asking Discord for permission", boot_stage_authenticate:"Confirming your sign-in", boot_unreachable:"Nara could not connect inside Discord, so this page is not live. Nothing was lost, because nothing had started yet. Close this Activity and open it again from Discord. If it still does not connect, close Discord completely, reopen Discord, and try once more.",
   error:"That step did not finish, and nothing you entered was lost. If this was a coin action, check your coin balance before trying again, in case the first try already went through. Then tap \"Try again\".",
   feat_chat:"Chat in 19 languages",
   feat_create:"Create images, audio and 3D",
@@ -7063,26 +7069,39 @@ function showBootError(kind, err){
   n.className = "note err withretry";
   n.setAttribute("role", "alert");
   n.textContent = "";
+  const title = document.createElement("h2");
+  title.className = "booterrtitle";
+  title.textContent = tx("boot_error_title");
   const span = document.createElement("span");
   const mainText = tx(kind === "auth" ? "boot_error_auth_rejected" : kind === "unreachable" ? "boot_unreachable" : "boot_error");
+  span.textContent = mainText;
   const stageInfo = bootStageForError(err);
-  span.textContent = stageInfo ? tx("boot_error_stage", {n: stageInfo.n, total: 5, stage: tx(stageInfo.key)}) + " " + mainText : mainText;
+  const stageSr = document.createElement("span");
+  stageSr.className = "booterrstage";
+  if(stageInfo) stageSr.textContent = tx("boot_error_stage", {n: stageInfo.n, total: 5, stage: tx(stageInfo.key)});
   const btn = document.createElement("button");
   btn.type = "button";
   btn.className = "retrybtn";
-  btn.textContent = tx("retry");
+  btn.textContent = tx("boot_retry_start");
   btn.addEventListener("click", () => { try{ location.reload(); }catch(e){ } });
+  n.appendChild(title);
   n.appendChild(span);
-  n.appendChild(document.createTextNode(" "));
+  if(stageInfo) n.appendChild(stageSr);
   n.appendChild(btn);
   const hiBtn = document.getElementById("hi");
   if(hiBtn) hiBtn.disabled = true;
+  /* A failed boot is not a showcase: hide the feature list and
+     the disabled primary button so the failure, its stage line,
+     and its one action are the whole panel (critic, this round). */
+  const feats = document.querySelector("#panel-showcase ul.feats");
+  if(feats) feats.hidden = true;
+  if(hiBtn) hiBtn.style.display = "none";
   /* The error note sits below the fold in a small Discord frame:
      move focus to it so keyboard and screen reader visitors land
      on the failure and its action instead of on a page that still
      looks like a showcase with a disabled button. */
-  n.setAttribute("tabindex", "-1");
-  try{ n.focus(); }catch(e){ }
+  title.setAttribute("tabindex", "-1");
+  try{ title.focus(); }catch(e){ }
 }
 async function init(){
   window.__naraInitStarted = true;
@@ -7130,7 +7149,7 @@ async function init(){
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "retrybtn";
-    btn.textContent = tx("retry");
+    btn.textContent = tx("boot_retry_start");
     btn.addEventListener("click", () => { try{ location.reload(); }catch(e){ } });
     bn.appendChild(span);
     bn.appendChild(document.createTextNode(" "));
