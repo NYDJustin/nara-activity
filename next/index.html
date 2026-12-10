@@ -47,10 +47,10 @@
   /* Display font CJK fallback (CJK typography guide, sajjad.me, read this round): the display stack named no CJK family at all, so Japanese, Chinese and Korean headings fell through to the generic sans-serif and the browser picked whatever CJK face happened to be first on the system, in whatever regional glyph form. Han unification means one code point is drawn differently per language, so each language gets its own display stack here: the Latin display faces stay first for Latin glyphs and digits, then that language platform faces in the guide table (ja: Hiragino Sans, Yu Gothic, Meiryo, Noto Sans JP; zh: PingFang SC, Noto Sans SC, Microsoft YaHei, with SC deliberately before any JP face; ko: Apple SD Gothic Neo, Noto Sans KR, Malgun Gothic), then the generic family. The variable is restated on the root under each language, so every surface that reads var(--font-disp) inherits the right stack with no surface list to miss one. */
   :root:lang(ja){--font-disp:"Oswald","Oswald Fallback","Plus Jakarta Sans","Jakarta Fallback","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,"Noto Sans JP","Noto Sans CJK JP",sans-serif; --font-body:"Plus Jakarta Sans","Jakarta Fallback","Segoe UI",system-ui,-apple-system,Roboto,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,"Noto Sans JP","Noto Sans CJK JP",sans-serif}
   :root:lang(zh){--font-disp:"Oswald","Oswald Fallback","Plus Jakarta Sans","Jakarta Fallback","PingFang SC","Noto Sans SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif; --font-body:"Plus Jakarta Sans","Jakarta Fallback","Segoe UI",system-ui,-apple-system,Roboto,"PingFang SC","Noto Sans SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
-  :root:lang(zh-Hant){--font-disp:"Oswald","Oswald Fallback","Plus Jakarta Sans","Jakarta Fallback","PingFang TC","Noto Sans TC","Microsoft JhengHei","Noto Sans CJK TC",sans-serif; --font-body:"Plus Jakarta Sans","Jakarta Fallback","Segoe UI",system-ui,-apple-system,Roboto,"PingFang TC","Noto Sans TC","Microsoft JhengHei","Noto Sans CJK TC",sans-serif}
+  :root[data-chinese-faces="tc"]{--font-disp:"Oswald","Oswald Fallback","Plus Jakarta Sans","Jakarta Fallback","PingFang TC","Noto Sans TC","Microsoft JhengHei","Noto Sans CJK TC",sans-serif; --font-body:"Plus Jakarta Sans","Jakarta Fallback","Segoe UI",system-ui,-apple-system,Roboto,"PingFang TC","Noto Sans TC","Microsoft JhengHei","Noto Sans CJK TC",sans-serif}
   :root:lang(ko){--font-disp:"Oswald","Oswald Fallback","Plus Jakarta Sans","Jakarta Fallback","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","Noto Sans CJK KR",sans-serif; --font-body:"Plus Jakarta Sans","Jakarta Fallback","Segoe UI",system-ui,-apple-system,Roboto,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","Noto Sans CJK KR",sans-serif}
   :root:lang(ar){--font-disp:"Segoe UI",Tahoma,"Noto Sans Arabic",sans-serif; --font-body:"Segoe UI",Tahoma,"Noto Sans Arabic","Plus Jakarta Sans","Jakarta Fallback",Arial,sans-serif}
-  /* Fresh-eyes review in this same round widened the first pass on four points. First, body text is what a visitor actually reads (chat bubbles, tagline, notes, card sub text), and its one shared stack listed the JP face before KR before SC, so Chinese and Korean readers got Japanese glyph forms for shared Han code points: body text now reads var(--font-body), restated per language above exactly like the display stack, and the shared base stack names no CJK family at all, because any single shared order puts one of the three languages first and harms the other two. The Arabic, Devanagari and Thai faces stay in the base stack: those scripts share no Han code points. Second, Chinese is split: plain zh keeps the Simplified stack (the strings in this app are Simplified and the language logic today only ever produces zh), and a zh-Hant rule for Traditional faces (PingFang TC, Noto Sans TC, Microsoft JhengHei) is stated now so it fires the moment a Traditional locale reaches the root; until the language logic stops collapsing Traditional locales into zh, that rule is present but unreachable, recorded honestly here and in the round log, not claimed as delivered Traditional support. Third, the orphan stacks that bypassed both variables (the two starter labels and the Library tile kind label) now read var(--font-body). Fourth, the RTL block no longer restates font families keyed to dir: its body rule is deleted and its heading rule keeps only its weight, so headings and body keep the per language variables in RTL too, and Arabic gets its faces from the :lang(ar) restatement above instead. */
+  /* Fresh-eyes review in this same round widened the first pass on four points. First, body text is what a visitor actually reads (chat bubbles, tagline, notes, card sub text), and its one shared stack listed the JP face before KR before SC, so Chinese and Korean readers got Japanese glyph forms for shared Han code points: body text now reads var(--font-body), restated per language above exactly like the display stack, and the shared base stack names no CJK family at all, because any single shared order puts one of the three languages first and harms the other two. The Arabic, Devanagari and Thai faces stay in the base stack: those scripts share no Han code points. Second, Chinese is split: plain zh keeps the Simplified stack (the strings in this app are Simplified and the language logic today only ever produces zh), and a Traditional faces rule (PingFang TC, Noto Sans TC, Microsoft JhengHei) is stated now; the fungsi lane later rehooked that rule from :lang(zh-Hant) to a data-chinese-faces="tc" attribute set from the visitor locale, because the document tag must keep saying zh while the strings are Simplified, so the rule is live as typography routing and is still not Traditional translation support. Third, the orphan stacks that bypassed both variables (the two starter labels and the Library tile kind label) now read var(--font-body). Fourth, the RTL block no longer restates font families keyed to dir: its body rule is deleted and its heading rule keeps only its weight, so headings and body keep the per language variables in RTL too, and Arabic gets its faces from the :lang(ar) restatement above instead. */
   *{box-sizing:border-box}
   html.pagehidden *, html.pagehidden *::before, html.pagehidden *::after{animation-play-state:paused !important}
   ::selection{background:var(--accent); color:var(--accent-ink); text-shadow:none}
@@ -122,7 +122,7 @@
     letter-spacing:.18em; color:var(--accent); flex:0 0 28px; padding-top:3px;
   }
   button.hibtn{
-    width:100%; margin-top:16px; padding:15px 18px; font-size:17px; font-weight:700;
+    width:100%; margin-top:16px; padding:15px 18px; font-size:17px; font-weight:700; line-height:1.25;
     color:var(--accent-ink); background:var(--accent);
     border:none; border-radius:0; clip-path:polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px); cursor:pointer;
   }
@@ -146,6 +146,8 @@
   @keyframes workingBar{from{transform:translateX(-88px)}to{transform:translateX(30px)}}
   /* Essential micro labels sit at the 14px label floor: the Retry button label, the Library NEW badge, and the tool captions under the Create tool buttons were the last visible labels at 12 to 13px, below the label minimum in the SubUX label typography guidance, while every neighbouring label already sits at 14px or above. */
   .retrybtn{margin-left:10px; min-width:48px; min-height:48px; padding:4px 14px; display:inline-flex; align-items:center; justify-content:center; box-sizing:border-box; border-radius:999px; border:1px solid var(--err); background:transparent; color:var(--err); font-size:14px; cursor:pointer}
+  #arenapausebtn{margin-left:0; color:var(--accent2); border-color:var(--border)}
+  #arenapausebtn[aria-pressed="true"]{background:var(--accent2); color:#171207; border-color:var(--accent2)}
   .note.err.withretry,.note.withretry{display:flex; flex-direction:column; align-items:center; gap:12px}
   .note.err{text-align:start}
   .note.err.withretry .retrybtn{margin-left:0}
@@ -313,6 +315,15 @@
   }
   button.primary:disabled{opacity:1; background:#3a362a; color:#b8ad8d; box-shadow:none; cursor:default}
   button.primary.wide{width:100%; margin-top:12px}
+  /* Text box trim (MDN text-box-trim, read this round): every padded single-line label in this file is measured from its font line box, not from its glyphs, so the visible letters sit off centre by whatever half leading and font ascent the current face carries, and the tab label already compensates by hand with uneven padding (11px over, 9px under). trim-both with cap alphabetic cuts the line box to the cap height at the top and the baseline at the bottom, so padding and min-height measure from the letters a visitor actually sees, and the same padding centres the label in every face. The trim is declared per element because the property is not inherited. Scope is deliberate: it applies only under the Latin script locales (en id de es fr it nl pl pt tr vi), whose fonts carry the cap and alphabetic metrics the edges name; the other eight locales keep the untrimmed box rather than having Arabic, Thai, Devanagari, CJK or Cyrillic glyphs measured against a Latin cap line. Descenders and below baseline marks in those Latin locales hang below the trimmed box into the padding, which every surface here carries at least 8px of. #chatjump is excluded: its negative margin is sized against exactly one untrimmed 48px line and its chevron aligns to the untrimmed baseline. Browsers without the property ignore both declarations and keep today's layout exactly. */
+  :is(:lang(en),:lang(id),:lang(de),:lang(es),:lang(fr),:lang(it),:lang(nl),:lang(pl),:lang(pt),:lang(tr),:lang(vi)) :is(.tabbtn,button.primary:not(#chatjump),button.hibtn,.chipbtn,.pickbtn){text-box-trim:trim-both; text-box-edge:cap alphabetic}
+  /* Fresh-eyes execution, same round, inside the trim gate so the untrimmed fallback keeps its hand calibration exactly: (1) the tab label kept its uneven 11px over 9px padding, a manual half leading compensation that double corrects once the trim is real, so inside this gate the tab padding goes symmetric 10px over 10px and the trim alone centres the label; (2) the feature numbers are CSS counters in the decimal-leading-zero style, always Latin digits in the Oswald face whatever the locale, so their trim needs no language gate: with the trim measuring the number from its own cap line, the 3px padding-top offset that chased the neighbouring text cap height in round 131 comes off inside this gate only. */
+  @supports (text-box-trim: trim-both){
+    :is(:lang(en),:lang(id),:lang(de),:lang(es),:lang(fr),:lang(it),:lang(nl),:lang(pl),:lang(pt),:lang(tr),:lang(vi)) .tabbtn{padding-top:10px; padding-bottom:10px}
+    ul.feats li::before{padding-top:0; text-box-trim:trim-both; text-box-edge:cap alphabetic}
+  }
+  /* The hero wordmark is the same Latin logotype in every locale, so it takes the trim unscoped: its 18px floor offset now measures from the baseline the letters stand on instead of from the font descent space below it. */
+  .heroword{text-box-trim:trim-both; text-box-edge:cap alphabetic}
   /* Jump to latest is a floating pill over the chat log, not a bar in the flow: it is pulled up over the log bottom end by its own height plus an 8px gap and gives that height back below, so showing or hiding it never moves a line or pushes the composer down. As a pill it drops the clipped corners of in-flow primary buttons and carries its own shadow so it reads as floating above the bubbles. */
   #chatjump{width:fit-content; max-width:100%; margin:-56px auto 8px; padding:12px 20px; font-size:14.5px; white-space:nowrap; text-wrap:nowrap; clip-path:none; border-radius:999px; box-shadow:0 10px 28px rgba(0,0,0,.5), 0 0 0 1px rgba(227,201,138,.35); position:relative; z-index:6}
   /* The pill carries its direction on its face: a drawn down chevron in the same 24 grid stroke style as the panel tool icons, as a CSS pseudo element so the script that rewrites the button label cannot wipe it. Single line is guaranteed by the nowrap above, because the negative margin compensation is sized for exactly one 48px line. */
@@ -964,6 +975,16 @@
   [dir="rtl"] .modecard .soonpill{clip-path:polygon(10px 0, 100% 0, 100% 100%, 10px 100%, 0 50%)}
   [dir="rtl"] .modecard.soon .soonpill{clip-path:none}
   [dir="rtl"] #attachx{right:auto; left:-9px}
+  /* Coarse pointer (MDN, pointer media feature, read this round): the feature tests how accurate the primary pointing device is, and MDN's own pattern sizes the same control larger for a coarse pointer (a finger) than for a fine one (a mouse). This file had no pointer block at all: every control was sized once for both, and the one control that sits below the 48px floor the touch rounds set is the attachment remove button at 44px, kept there for fine pointers so it does not cover more of the 94px preview than it must. On a coarse primary pointer it grows past that floor (the fresh-eyes widening below takes it to 52px), and its offset moves out by half the size gain per side, so the disc centre stays exactly on the preview corner it has always sat on (13px in from the corner at every size) and only the rim reaches further. The close glyph keeps its 20px live area, centred as before. Fine pointers keep the 44px disc exactly. */
+  /* Fresh-eyes execution, same round: the review widened this layer on four points and closed one false alarm. (1) The 4px step was too small to feel: the disc now grows to 52px on coarse pointers, offset out to -13px so its centre stays on the same preview corner point (13px in, as at 44px and at 48px), and the close glyph keeps its 20px live area. (2) Hybrid devices: the same sizing is restated under any-pointer coarse, the feature MDN points to for a secondary finger beside a fine primary pointer, so a touch laptop or tablet gets the finger sizes even when its primary pointer reports fine. (3) Coverage: the controls a finger touches constantly join the layer, the tab, chip and pick buttons rise from the 48px floor to 52px, the chat input label row rises from 44px to the 48px floor, and the tab strip and composer row gaps open from 8px to 12px so taller targets are not packed at cursor density. Primary buttons are deliberately not raised: the floating jump pill's negative margin is calibrated to exactly one 48px line, and the in-flow primaries already meet the floor. (4) The switch track stays 40px tall on purpose and is not a missed target: its ::before hit area already extends 6px past the track on every side (80 by 52px), and growing the visible track would break the calibrated handle sizes, travel and disabled geometry that carry its state cues; the skeleton chips the review listed are non-interactive loading placeholders, not targets. */
+  @media (pointer: coarse), (any-pointer: coarse){
+    #attachx{top:-13px; right:-13px; width:52px; height:52px}
+    [dir="rtl"] #attachx{left:-13px}
+    .tabbtn, .chipbtn, .pickbtn{min-height:52px}
+    #chatinputlabel{min-height:48px}
+    .tabs{gap:12px}
+    .row{gap:12px}
+  }
   [dir="rtl"] .retrybtn{margin-left:0; margin-right:10px}
   [dir="rtl"] .note.err.withretry .retrybtn{margin-right:0}
   [dir="rtl"] button.hibtn,[dir="rtl"] button.primary,[dir="rtl"] .toolbtn{clip-path:polygon(0 0, calc(100% - 9px) 0, 100% 9px, 100% 100%, 9px 100%, 0 calc(100% - 9px))}
@@ -2030,6 +2051,7 @@
       <p class="note err" id="arenastale" role="status" aria-live="polite" aria-atomic="true" hidden></p>
       <button class="retrybtn" id="arenastalebtn" type="button" hidden></button>
       <p class="note" id="arenalastupdate"></p>
+      <div role="group" aria-label="Arena updates" id="arenaupdatesgroup"><button class="retrybtn" id="arenapausebtn" type="button" aria-pressed="false">Pause arena updates</button><p class="note" id="arenapausednote" role="status" aria-live="polite" aria-atomic="true" hidden>Arena updates paused. The round timer on the server keeps running.</p></div>
       <div class="arenabar" role="progressbar" aria-labelledby="arenatitle" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="arenabarfill"></i></div>
       <div class="plist" id="arenaplayers"></div>
       <p class="note" id="arenapot"></p>
@@ -2134,7 +2156,7 @@ const FALLBACK_EN = {
   working_resumed_create_short:"Welcome back. Nara is still working on your creation and checking it again. Nothing is lost.",
   working_resumed_slots_short:"Welcome back. Nara is checking that same spin again. Waiting here does not bet again.",
   working_resumed_arena_short:"Welcome back. Nara is checking your arena entry. It may already be finished.",
-  arena_stale_note:"This arena view may be out of date. The last update did not arrive, so the round, pot, and players shown are from the last update that worked. The round timer on the server keeps running, and this round may already have ended. Do not join from this view yet. Wait for a fresh update, then check the round and your coin balance before joining.", arena_stale_short:"Arena view out of date. Showing the last update that worked. The server timer keeps running, so do not join from this view yet.", arena_fresh_note:"Arena view updated. This is the latest round, pot, and players. You can join from this view now.", arena_last_update:"Last successful update: {time}", arena_last_update_age:"Last successful update: {age}",
+  arena_stale_note:"This arena view may be out of date. The last update did not arrive, so the round, pot, and players shown are from the last update that worked. The round timer on the server keeps running, and this round may already have ended. Do not join from this view yet. Wait for a fresh update, then check the round and your coin balance before joining.", arena_stale_short:"Arena view out of date. Showing the last update that worked. The server timer keeps running, so do not join from this view yet.", arena_fresh_note:"Arena view updated. This is the latest round, pot, and players. You can join from this view now.", arena_last_update:"Last successful update: {time}", arena_last_update_age:"Last successful update: {age}", arena_pause_updates:"Pause arena updates", arena_resume_updates:"Resume arena updates", arena_updates_label:"Arena updates", arena_updates_paused:"Arena updates paused. The round timer on the server keeps running.",
   working_resumed_claim_short:"Welcome back. Nara is checking that same daily claim again. Waiting here does not claim twice.",
   working_resumed_view_short:"Welcome back. Nara is checking your saved creation again. It is still in your Library.",
   home_pending_note:"Welcome back. Still waiting from your last visit ({n}): {tasks}. Nothing was sent, spun, joined, or claimed again while you were away. Open it to see its current state.",
@@ -2214,6 +2236,41 @@ function pickLang(raw){
   const p = String(raw).toLowerCase().split("-")[0];
   return SUPPORTED.includes(p) ? p : "en";
 }
+/* The strings lookup above can only ever produce the base code zh:
+   the strings in this app are Simplified Chinese, so the document
+   language tag must keep saying zh. W3C, Choosing a language tag:
+   a script subtag belongs in a tag only when it adds distinguishing
+   information about the content, and the tag stays as short as the
+   distinction requires. Tagging this page zh-Hant would assert a
+   script the strings do not have, and screen readers, translation
+   tools and search indexing read that tag, not only CSS. The
+   Traditional font faces the visual lane states (PingFang TC, Noto
+   Sans TC, Microsoft JhengHei) are therefore routed without the
+   language tag: assignLang records the visitor locale script
+   distinction in chineseFaces, and applyStrings mirrors it to a
+   data attribute that the font stack selector reads instead of
+   :lang(). Script parsing follows the reference decisions in
+   order: an explicit script subtag wins (Hans stays Simplified,
+   Hant routes Traditional), and region inference from TW, HK or
+   MO applies only when the locale carries no script subtag at
+   all. Strings, speech and formatting keep reading lang. This is
+   typography routing, not Traditional translation support: the
+   strings themselves remain Simplified. */
+let chineseFaces = null;
+function pickChineseFaces(raw, base){
+  if(base !== "zh") return null;
+  let parts = [];
+  try{ parts = Intl.getCanonicalLocales(String(raw || ""))[0].toLowerCase().split("-"); }
+  catch(e){ parts = String(raw || "").toLowerCase().split("-"); }
+  if(parts.includes("hans")) return "sc";
+  if(parts.includes("hant")) return "tc";
+  if(parts.includes("tw") || parts.includes("hk") || parts.includes("mo")) return "tc";
+  return "sc";
+}
+function assignLang(raw){
+  lang = pickLang(raw);
+  chineseFaces = pickChineseFaces(raw, lang);
+}
 function tx(k, vars){
   let out = null;
   if(S){
@@ -2250,6 +2307,8 @@ function chatPlaceholderText(){
 }
 function applyStrings(){
   document.documentElement.lang = lang;
+  if(chineseFaces) document.documentElement.dataset.chineseFaces = chineseFaces;
+  else delete document.documentElement.dataset.chineseFaces;
   document.documentElement.dir = (lang === "ar") ? "rtl" : "ltr";
   for(const k of ["tagline","showcase_title","feat_chat","feat_create","feat_play","feat_memory"])
     document.getElementById(k).textContent = tx(k);
@@ -2287,6 +2346,7 @@ function applyStrings(){
   document.getElementById("paytable").textContent = tx("casino_paytable");
   document.getElementById("arenatitle").textContent = tx("arena_title");
   document.getElementById("arenasub").textContent = tx("arena_sub");
+  syncArenaPauseUI();
   /* joinbtn label is set by updateMoneyButtonLabels above */
   document.getElementById("cardlib-t").textContent = tx("hub_library");
   document.getElementById("sectitle-chat").textContent = tx("tab_chat");
@@ -2441,7 +2501,7 @@ function applyStrings(){
   renderLangNotes();
 }
 async function loadStrings(){
-  lang = pickLang(navigator.language); numLocale = navigator.language || null;
+  assignLang(navigator.language);
   try{
     const r = await fetch("strings.json", {cache:"no-cache"});
     if(!r.ok) throw new Error("strings " + r.status);
@@ -5529,10 +5589,12 @@ function renderLibCount(){
 function syncLangFromProfile(p){
   if(!p || !p.lang) return;
   const l = pickLang(p.lang);
+  const prevLang = lang, prevFaces = chineseFaces;
+  assignLang(p.lang);
   langSelValue = p.lang_manual ? l : "auto";
   if(!p.lang_manual) lastLangNote = {auto: true, kind: "ok"};
   else if(lastLangNote && lastLangNote.auto) lastLangNote = null;
-  if(l !== lang){ lang = l; applyStrings(); }
+  if(lang !== prevLang || chineseFaces !== prevFaces) applyStrings();
   buildLangOptions();
 }
 
@@ -5714,8 +5776,8 @@ async function onLangPick(sel, noteId){
     const res = await runJob("setlang", {choice: v});
     profileCache = null;
     langSelValue = v;
-    if(v !== "auto") lang = v;
-    else if(res && res.lang) lang = pickLang(res.lang);
+    if(v !== "auto") assignLang(v);
+    else if(res && res.lang) assignLang(res.lang);
     lastLangNote = (v === "auto") ? {auto: true, kind: "ok"} : {kind: "ok", key: "lang_changed"};
     lastLangRetry = null;
     applyStrings(); buildLangOptions();
@@ -6014,9 +6076,10 @@ async function doHi(btn, noteId){
 let casinoLoaded = false, casinoLoading = false, slotBet = 50, arenaPick = 4, arenaStake = 50, arenaRoundId = null;
 let arenaTimer = null, spinTimer = null, joinInFlight = false;
 let arenaStale = false, arenaLastOkAt = null;
+let arenaPaused = false;
 let arenaDataSig = null, arenaAgeTimer = null;
 const SLOT_SYMS = ["🍒", "🍋", "🔔", "⭐", "💎"];
-let numFmtLang = null, numFmt = null, numLocale = null;
+let numFmtLang = null, numFmt = null;
 function setBoldValue(el, key, value){ if(!el) return; const parts = tx(key, {n: "\u0001"}).split("\u0001"); el.textContent = ""; parts.forEach((part, i) => { if(part) el.appendChild(document.createTextNode(part)); if(i < parts.length - 1){ const b = document.createElement("b"); b.textContent = value; el.appendChild(b); } }); }
 function fmtNum(n){ const v = Number(n); if(!isFinite(v)) return String(n); const loc = lang || "en"; try{ if(numFmtLang !== loc){ numFmt = new Intl.NumberFormat(loc, {maximumFractionDigits: 0}); numFmtLang = loc; } return numFmt.format(v); }catch(e){ return String(v); } }
 function updateMoneyButtonLabels(){
@@ -6264,7 +6327,7 @@ function renderArena(a){
   /* The casino load gate also holds here: an arena poll that
      lands while the casino load itself failed must not switch
      Join back on over stakes that were never loaded. */
-  jb.disabled = jbWillDisable || !casinoLoaded || arenaStale;
+  jb.disabled = jbWillDisable || !casinoLoaded || arenaStale || arenaPaused;
   /* The 4 second poll must not silently overwrite a stopped or
      stuck note that carries an action button: that note belongs
      to the visitor's unresolved wait, not to the poll. The
@@ -6348,7 +6411,7 @@ function markArenaFresh(a, sigChanged){
     /* The join gate in renderArena ran while the stale flag was
        still up, so a recovery render would leave Join off over
        fresh data. Recompute the same gate now the flag is down. */
-    if(wasStale) jb.disabled = !!(a && a.joined) || joinInFlight || !casinoLoaded;
+    if(wasStale) jb.disabled = !!(a && a.joined) || joinInFlight || !casinoLoaded || arenaPaused;
   }
   const rb = document.getElementById("arenastalebtn");
   if(rb) rb.hidden = true;
@@ -6356,7 +6419,7 @@ function markArenaFresh(a, sigChanged){
     const vel = document.getElementById(vid);
     if(vel) vel.removeAttribute("aria-describedby");
   }
-  if(wasStale) document.querySelectorAll("#pickrow button, #arenastakes button").forEach(b => { b.disabled = false; });
+  if(wasStale && !arenaPaused) document.querySelectorAll("#pickrow button, #arenastakes button").forEach(b => { b.disabled = false; });
   renderArenaAge();
   if(wasStale){
     const note = document.getElementById("arenanote");
@@ -6401,7 +6464,57 @@ function markArenaStale(){
   const hasBtn = !!(note && note.querySelector && note.querySelector("button"));
   if(note && !hasBtn) setNote("arenanote", "", tx("arena_stale_short"));
 }
+/* Pause control for the 4 second arena poll (WCAG 2.2.2 Pause,
+   Stop, Hide: auto-updating information presented in parallel
+   with other content needs a mechanism to pause it). Pausing
+   stops this page fetching and re-rendering, it does not stop
+   the round: the paused note carries that warning from
+   arena_updates_paused, and Join locks while paused because
+   joining from values the visitor chose to freeze is the
+   stale trap in a second costume. Resuming jumps straight to current data
+   (the real-time case in the WCAG guidance), it never replays
+   the snapshots that arrived while paused. */
+function syncArenaPauseUI(){
+  const btn = document.getElementById("arenapausebtn");
+  const grp = document.getElementById("arenaupdatesgroup");
+  const note = document.getElementById("arenapausednote");
+  if(grp) grp.setAttribute("aria-label", tx("arena_updates_label"));
+  if(btn){ btn.textContent = tx(arenaPaused ? "arena_resume_updates" : "arena_pause_updates"); btn.setAttribute("aria-pressed", arenaPaused ? "true" : "false"); }
+  if(note){ note.textContent = tx("arena_updates_paused"); note.hidden = !arenaPaused; }
+}
+function setArenaPaused(on){
+  arenaPaused = !!on;
+  syncArenaPauseUI();
+  const jb = document.getElementById("joinbtn");
+  if(arenaPaused){
+    /* Only Join locks (fresh-eyes critic, this round): the
+       guess and stake choices are local state, not a bet, so
+       the visitor who paused to read and think can still
+       prepare them. Join stays off because it would act on
+       the frozen snapshot. */
+    if(jb) jb.disabled = true;
+    return;
+  }
+  /* Resume: fetch current data first. renderArena and
+     markArenaFresh recompute the join gate from that fresh
+     snapshot; if the fetch fails, markArenaStale keeps the
+     slip locked and says why. */
+  if(currentTab === "casino" && accessToken){
+    const prevRound = arenaRoundId;
+    refreshArena().then(() => {
+      /* Mark the jump when the round moved while paused
+         (critic, this round), reusing the existing fresh
+         note and never overwriting a note with an action. */
+      if(prevRound !== null && arenaRoundId !== prevRound){
+        const note = document.getElementById("arenanote");
+        const hasBtn = !!(note && note.querySelector && note.querySelector("button"));
+        if(note && !hasBtn) setNote("arenanote", "", tx("arena_fresh_note"));
+      }
+    });
+  }
+}
 async function refreshArena(){
+  if(arenaPaused) return;
   if(currentTab !== "casino" || !accessToken || document.hidden) return;
   try{ renderArena(await runJob("arena", {})); }
   catch(e){
@@ -6430,11 +6543,11 @@ function armArenaAgeWatch(){
   if(arenaAgeTimer) return;
   arenaAgeTimer = setInterval(() => {
     if(currentTab !== "casino" || document.hidden) return;
-    if(arenaLastOkAt !== null && Date.now() - arenaLastOkAt > 12000) markArenaStale();
+    if(!arenaPaused && arenaLastOkAt !== null && Date.now() - arenaLastOkAt > 12000) markArenaStale();
     /* The age line must keep ageing while polls fail or stall, not
        freeze at the value of the last render: a frozen age would
        repeat the original stale trap in the freshness line itself. */
-    if(arenaLastOkAt !== null) renderArenaAge();
+    if(arenaLastOkAt !== null && !arenaPaused) renderArenaAge();
   }, 1000);
 }
 function startArenaPoll(){
@@ -6450,6 +6563,7 @@ function stopArenaPoll(){
   if(arenaTimer){ clearInterval(arenaTimer); arenaTimer = null; }
 }
 document.getElementById("arenastalebtn").addEventListener("click", () => { refreshArena(); });
+document.getElementById("arenapausebtn").addEventListener("click", () => { setArenaPaused(!arenaPaused); });
 /* Media the visitor started should not keep playing from a frame
    they can no longer see or control: an audio creation in Create or
    in the Library viewer keeps sounding after the visitor switches
@@ -6508,7 +6622,7 @@ document.addEventListener("visibilitychange", () => {
      five seconds or more away earns the resume note, once, on
      this return only. */
   if(hiddenForMs >= 5000) showResumedWaitNotes();
-  if(arenaPollWanted && currentTab === "casino" && !arenaTimer){
+  if(arenaPollWanted && !arenaPaused && currentTab === "casino" && !arenaTimer){
     /* First visible paint shows the true aged value before the
        returning poll lands, not the age from before the hide. */
     renderArenaAge();
@@ -7535,7 +7649,7 @@ async function init(){
         document.getElementById("who").textContent = ", " + p.name;
         document.getElementById("mename").textContent = p.name;
       }
-      if(p && p.lang){ lang = pickLang(p.lang); applyStrings(); }
+      if(p && p.lang){ assignLang(p.lang); applyStrings(); }
     }catch(e){ setNote("note", "err", "dev: " + ((e && e.message) || e)); }
     return;
   }
@@ -7575,7 +7689,7 @@ async function init(){
     if(auth && auth.user){
       document.getElementById("who").textContent = ", " + (auth.user.global_name || auth.user.username);
     }
-    if(auth && auth.locale){ lang = pickLang(auth.locale); numLocale = auth.locale; applyStrings(); }
+    if(auth && auth.locale){ assignLang(auth.locale); applyStrings(); }
     setNote("note", "", "");
     enterApp(auth);
   }catch(e){
