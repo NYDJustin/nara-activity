@@ -462,6 +462,8 @@
   .playerchip{max-width:calc(100% - 28px - var(--sai-left) - var(--sai-right))}
   #lbbody{min-height:168px}
   #lbbody img{width:100%; aspect-ratio:4/3; object-fit:contain; background:var(--panel2); border-radius:12px; border:1px solid var(--border)}
+  /* The viewer video takes a themed box of its own (MDN, object-fit, read this round): object-fit applies to replaced elements such as img and video, and its initial value is fill, which stretches content to the box. The preference layers of this file already treat a viewer video as a first class media surface (the forced colors and data saver filter lists name #lbbody video beside #lbbody img and #lbbody canvas), but the base layer gave it no box at all, so a video in the viewer would sit at its intrinsic size, 300 by 150 before metadata and native resolution after it, unboxed and able to overflow the 520px card and the narrow frame, while its image sibling reserves a themed 4/3 box and its audio sibling a themed 54px box. The video now reserves a panel2 box with the same border and radius as the image beside it, at 16/9 rather than 4/3 (fresh-eyes review, this round): video frames are routinely 16/9, so the box ratio matches the content ratio and the contain fit below letterboxes only the exceptions instead of every ordinary video. */
+  #lbbody video{width:100%; aspect-ratio:16/9; object-fit:contain; background:var(--panel2); border-radius:12px; border:1px solid var(--border)}
   ul.lib li{cursor:pointer}
   .chips{display:flex; gap:8px; flex-wrap:wrap; margin:2px 0 14px}
   /* Chip fill: raised from .72 to the .92 the narrow-frame band already uses, as alpha insurance measured by fresh eyes: at .72 the muted chip text fell to about 3.6 to 1 if the chip ever sat over a bright backing, while at .92 it holds about 7 to 1 there and is unchanged on its normal card surface. */
@@ -563,6 +565,8 @@
   .playerchip{position:absolute; top:calc(14px + var(--sai-top)); inset-inline-end:max(14px, var(--sai-right)); z-index:2; display:flex; align-items:center; gap:9px; margin:0; background:rgba(9,10,15,.88); border:1px solid rgba(201,164,92,.45); padding:5px 12px 5px 5px; backdrop-filter:blur(6px); clip-path:polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px)}
   [dir="rtl"] .playerchip{padding:5px 5px 5px 12px; inset-inline-end:max(14px, var(--sai-left))}
   .playerchip img{width:30px; height:30px; border-radius:50%; border:2px solid var(--accent); background:var(--surface-alt); object-fit:cover; object-position:50% 30%; flex:none; display:block}
+  /* The two named avatars declare their own fit (fresh-eyes review, this round): #homeavatar and #avatar each live inside exactly one ancestor rule today (.playerchip img above and .mestrip img below), so their cover fit at 50% 30% arrived by nesting rather than by declaration, and any future move of either element out of its ancestor would drop it to the initial fill and stretch the face. Both elements now state the identical values themselves; the computed paint today does not change at all, and the ancestor rules stay for any other image those containers ever hold. */
+  #homeavatar, #avatar{object-fit:cover; object-position:50% 30%}
   .playerchip .pn{font-weight:700; font-size:16px}
   .playerchip .pp{color:var(--accent2); font-size:14px; font-weight:700}
   h3{margin:20px 0 4px; font-size:18px; font-family:var(--font-disp); font-weight:600; letter-spacing:.07em; text-transform:uppercase}
@@ -2286,6 +2290,8 @@ const FALLBACK_EN = {
   job_timeout_slots:"Still waiting for this spin. Tap \"Keep waiting for this spin\" to keep waiting for the same spin: waiting more does not spin again or place a second bet. Or tap \"Stop waiting\": the spin may still finish on its own, so check your coin balance in the Casino before spinning again.", job_timeout_arena:"Still waiting for your arena entry. Tap \"Keep waiting for this arena entry\" to keep waiting for the same entry: waiting more does not join again or stake more coins. Or tap \"Stop waiting\": your entry may still go through on its own, so check the arena in the Casino before joining again.", job_timeout_claim:"Still waiting for this claim. Tap \"Keep waiting for this claim\" to keep waiting for the same claim: waiting more does not claim a second time. Or tap \"Stop waiting\": the claim may still finish on its own, so check your coin balance in the Me panel before claiming again.",
   job_recovered_note:"Nara found this unfinished result and is checking it again. This reconnects to the same result: nothing was sent, spun, joined, or claimed a second time.", slots_wait_note:"Your spin is running. The \"Stop waiting\" button only stops this page waiting: the spin may still finish on its own, and stopping does not place a second bet. Check your coin balance in the Casino before spinning again.", arena_wait_note:"Your arena entry is running. The \"Stop waiting\" button only stops this page waiting: your entry may still go through on its own, and stopping does not stake more coins. Check the arena in the Casino before joining again.", claim_wait_note:"Your claim is running. The \"Stop waiting\" button only stops this page waiting: the claim may still finish on its own, and stopping does not claim a second time. Check your coin balance in the Me panel before claiming again.", working_resumed_slots:"Welcome back. This is the spin you started with a {stake} coin bet. Nara is checking that same spin again now, and you do not need to do anything. Waiting here does not spin again or place a second bet. If this check cannot confirm the result, check your coin balance in the Casino before spinning again.", working_resumed_arena:"Welcome back. This is your arena entry for round {n}: {pick} with {stake} coins. The round timer kept running while you were away, so this entry may already be finished. Nara is checking its result now. Waiting here does not join again or stake more coins.", working_resumed_claim:"Welcome back. This is your daily claim of {n} coins. Nara is checking that same claim again now, and you do not need to do anything. Waiting here does not claim a second time. If this check cannot confirm it, check your coin balance in the Me panel before claiming again.", casino_spin_error_unknown:"This spin did not finish on this screen, and its result is not known yet. Your bet may already have been placed, so do not spin again yet. Check your coin balance in the Casino first, and wait for this spin to show a final result there. A lower balance alone does not prove the spin is finished, because the bet is taken before the result is final.", arena_join_error_unknown:"Your arena entry did not finish on this screen, and its result is not known yet. Your stake may already have been taken, so do not join again yet. Check the arena in the Casino first. If your name is in the player list, your entry went through.",
   view_error:"This creation did not open, but it is still saved in your library. Tap Open this creation again, or close and try a different creation.",
+  session_error_title:"Your session ended",
+  view_session_error:"This creation did not open. Your coins and creations are safe, and this creation is still saved in your Library. To recover: 1. Close this Activity. 2. Open it again from Discord. 3. Open this creation again from your Library. If it still does not open, close Discord completely, reopen Discord, and try once more.", view_session_error_named:"Your session ended, so this creation did not open: {title} ({kind}). Your coins and creations are safe, and {title} is still saved in your Library. To recover: 1. Close this Activity. 2. Open it again from Discord. 3. In your Library, open {title} again. If it still does not open, close Discord completely, reopen Discord, and try once more.",
   library_empty:"No creations yet. Create your first image, audio or 3D model with Nara and it will show up here.",
   library_error_heading:"Your library could not be loaded",
   library_error_detail:"Your creations are safe. Tap Load library again.",
@@ -5774,6 +5780,9 @@ async function loadLibraryList(){
     if(libKnownIds === null) libKnownIds = loadLibKnown();
     const firstLoad = !libKnownIds;
     const known = new Set(libKnownIds || []);
+    let returnViewId = null;
+    try{ returnViewId = localStorage.getItem("nara-return-view"); if(returnViewId) localStorage.removeItem("nara-return-view"); }catch(e){ }
+    let returnTile = null;
     let newCount = 0, libNewTotal = 0; const libNewTitles = [];
     for(const f of files){
       const tile = document.createElement("button");
@@ -5797,11 +5806,19 @@ async function loadLibraryList(){
         }
       }
       tile.addEventListener("click", () => { if(badgeEl) badgeEl.remove(); openView(f); });
+      if(returnViewId && fid && fid === returnViewId) returnTile = tile;
       ul.appendChild(tile);
       if(f.kind === "image") _lazyThumb(tile, f);
     }
     const allIds = files.map(f => (f && f.id !== undefined && f.id !== null) ? String(f.id) : null).filter(Boolean);
     libKnownIds = allIds;
+    if(returnTile){
+      /* One-shot return from a viewer session error: the marker
+         was already removed above whether or not its tile was
+         found, so a later ordinary Library visit is never
+         hijacked by a stale marker. */
+      try{ returnTile.scrollIntoView({block: "nearest", behavior: stillMode() ? "instant" : "smooth"}); returnTile.focus({preventScroll: true}); }catch(e){ }
+    }
     if(files.length && libNewTotal > 0){
       setNote("libnote", "", "");
       const announce = () => {
@@ -6381,8 +6398,41 @@ async function openView(f){
     lbBody.removeAttribute("aria-busy");
     const n = document.getElementById("lbnote");
     if(isSessionErr(e)){
-      n.className = "note err";
-      n.textContent = tx("session_error");
+      /* The viewer has no message to copy or resend, so the chat
+         session_error copy is wrong here: it sends the visitor
+         hunting for a message that does not exist in this flow.
+         The viewer keys state that this creation did not open,
+         that coins and creations are safe, and that the creation
+         is still saved in the Library, then name the return route
+         to this same creation after reopening (session timeout
+         pattern: never retry an expired action blindly, state
+         what is preserved, restore the intended task). The named
+         variant is used only when both the title and a known kind
+         label exist; anything else falls back to the plain key. */
+      const knownKind = f.kind === "image" || f.kind === "audio" || f.kind === "model3d";
+      /* Fresh-eyes executions, same round: (1) the heading key
+         that already exists (session_error_title) goes on its own
+         line, so the cause reads in one second and this branch no
+         longer looks like a plain open failure that mysteriously
+         lacks the Retry its two neighbour branches carry; (2) a
+         creation without a title is named by the same Untitled
+         label the dialog title already shows, so the named
+         variant still identifies which creation to reopen; (3)
+         the creation id is kept as a one-shot return marker, so
+         the Library render after reopening can bring the visitor
+         back to this same tile instead of leaving step 3 of the
+         copy as memorisation. */
+      n.className = "note err withretry";
+      n.textContent = "";
+      const hspan = document.createElement("span");
+      hspan.textContent = tx("session_error_title");
+      const bspan = document.createElement("span");
+      bspan.textContent = knownKind
+        ? tx("view_session_error_named", {title: f.title || tx("viewer_untitled"), kind: tx(createKindLabelKey(f.kind))})
+        : tx("view_session_error");
+      n.appendChild(hspan);
+      n.appendChild(bspan);
+      if(f.id !== undefined && f.id !== null){ try{ localStorage.setItem("nara-return-view", String(f.id)); }catch(e){ } }
       return;
     }
     if(e && e.code === "timeout"){
