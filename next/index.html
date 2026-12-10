@@ -1233,6 +1233,14 @@
     h2{break-after:avoid}
     p, li{orphans:3; widows:3}
   }
+  /* Scripting unavailable (css.dev, scripting): every other capability layer in this sheet has a written answer, but scripting had none, so a visitor whose Discord frame blocks or disables JavaScript still received the full interactive costume: the tab bar, the gold Say hi button, and the Enter pills on every mode card, all of them dead, because every action in this Activity is wired in script. The reference pattern is plain: controls that only work with JavaScript are hidden when scripting is none, and the plain static alternative stays. The static alternative here already exists and needs no new text: the hero, the welcome copy, the feature grid, and the mode cards read as a plain catalogue once their Enter pills go and the cards stop pretending to be pressable. The empty status note goes too, because without script nothing will ever write to it. Initial-only gets the same treatment, because scripts that ran only during load cannot answer a tap afterwards. */
+  @media (scripting: none), (scripting: initial-only){
+    .tabs, button.hibtn, button.primary, .starterbtn, .chipbtn, .pickbtn, .kindbtn, .backbtn, .toolbtn, .retrybtn, #attachx, #chatsend, .modecard .enter, .row input, .row textarea, select, .switch, .resumebar, .langrow, #attachprev, #note, #lightbox{display:none}
+    .modecard{pointer-events:none; cursor:default; animation:none; transform:none}
+    .modecard .shade{backdrop-filter:none; -webkit-backdrop-filter:none}
+    .hero::before{animation:none}
+    .hero .spark{display:none}
+  }
 </style>
 </head>
 <body>
@@ -1481,6 +1489,7 @@ const FALLBACK_EN = {
   attach_image_caption:"Attach image", voice_input_caption:"Voice input", chat_placeholder_example:"Example: \"Tell me a short fun fact about the Moon\"",
   chat_thinking:"Nara is thinking...",
   chat_error:"Nara could not reply to that message. Your message is still in the chat above. Tap Send again to resend it.",
+  chat_connection_error:"Nara could not be reached. Your message is still in the chat above. Check your connection, then try sending again.",
   chat_fallback_reply:"No reply from Nara arrived, so this note is standing in for one. Your message is still in the chat above. Tap Send again to resend it.",
   chat_low_confidence:"Nara does not have a clear answer to that question yet. Your message is still in the chat above. Add one detail, such as a name, a date, or what you want the answer for, then send it again. Or tap one of the suggestions above to see the kind of question Nara can answer.",
   mic_error:"Voice input did not start. Check your microphone permission in your browser or Discord settings, or type your message instead.",
@@ -2309,6 +2318,22 @@ function routeRecoveredJob(rec, result){
    recovery there; pageshow is the one event that fires for it. */
 window.addEventListener("pageshow", (e) => {
   if(e.persisted && accessToken){ pendingRecovered = false; recoverPendingJob(); }
+});
+/* The offline chat error is a snapshot taken at fail time: with no
+   listener it stayed on screen unchanged after the connection came
+   back, and the visitor had to guess when Send again was worth
+   pressing. The online event is only a hint (MDN: a LAN can read
+   online with no internet), so it never resends by itself, a chat
+   write whose response was lost may already have been processed.
+   It only brings the failed bubble's own Send again button back
+   into view, without stealing focus from whatever the visitor is
+   doing now. The announcement that the connection is back needs
+   its own strings key, recorded as a need for the language lane. */
+window.addEventListener("online", () => {
+  if(chatErrorKey !== "offline_error") return;
+  const failed = document.querySelectorAll(".msg.failed .chatretry");
+  const btn = failed && failed.length ? failed[failed.length - 1] : null;
+  if(btn && btn.scrollIntoView) btn.scrollIntoView({block: "nearest"});
 });
 
 /* Poll one job in honest 60 second windows. When a window lapses
@@ -3146,7 +3171,7 @@ async function deliverChat(payload, bubble, failures){
     think.remove();
     if(stop.stopped || stuckStopped) chatFailNote(payload, bubble, failures, true);
     else if(isSessionErr(e)) chatFailNote(payload, bubble, failures + 1, false, true);
-    else chatFailNote(payload, bubble, failures + 1);
+    else chatFailNote(payload, bubble, failures + 1, false, false, !!(e && e.message === "job network"));
   }
   document.getElementById("panel-chat").removeAttribute("aria-busy");
 }
@@ -3229,7 +3254,7 @@ function ensureChatFallback(bubble){
 function removeChatFallback(bubble){
   if(bubble && bubble._chatFallback){ bubble._chatFallback.remove(); bubble._chatFallback = null; }
 }
-function chatFailNote(payload, bubble, failures, stopped, session){
+function chatFailNote(payload, bubble, failures, stopped, session, network){
   failures = failures || 1;
   if(bubble){
     bubble.classList.add("failed");
@@ -3304,7 +3329,16 @@ function chatFailNote(payload, bubble, failures, stopped, session){
     else removeChatFallback(bubble);
   }
   const offline = (typeof navigator !== "undefined" && navigator.onLine === false);
-  const key = session ? "session_error" : (stopped ? "" : (offline ? "offline_error" : (failures >= 2 ? "chat_failed_twice" : "chat_error")));
+  /* A failed fetch is stronger evidence than navigator.onLine,
+     which MDN warns is only a hint (a LAN can read online with no
+     internet): when runJob surfaces "job network" and the browser
+     does not itself report offline, the copy names the connection
+     instead of the generic unknown failure. The failed-twice
+     escalation wins over both readings on a repeat, because its
+     reopen advice is the part a second failure needs, and an
+     offline reading that never changes would otherwise loop the
+     same sentence forever (fresh-eyes critic, this round). */
+  const key = session ? "session_error" : (stopped ? "" : (failures >= 2 ? "chat_failed_twice" : (offline ? "offline_error" : (network ? "chat_connection_error" : "chat_error"))));
   const n = document.getElementById("chatstatus");
   if(session){
     /* No Send again button: the token is gone, so a resend would

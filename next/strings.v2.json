@@ -310,6 +310,8 @@
   "attach_cancel": "إيقاف تجهيز هذه الصورة",
   "attach_cancelled": "لم يتم إرفاق «{name}». توقف التجهيز في هذه الصفحة، ولم يتم إرسال أي شيء، ورسالتك ما زالت هنا. أرفق الصورة مرة أخرى فقط إذا كنت ما زلت تريد إرسالها.",
   "attach_processing_unknown": "يستغرق تجهيز صورتك «{name}» وقتًا أطول من المعتاد، ولا تستطيع هذه الصفحة تأكيد ما إذا كان قد انتهى. لم يتم إرسال أي شيء بعد، ورسالتك ما زالت هنا. أوقف التجهيز، ثم أرفق الصورة مرة أخرى للمحاولة مرة أخرى.",
+  "attach_processing_detail_safe": "يستغرق تجهيز صورتك «{name}»: يتم تصغيرها بحيث لا يتجاوز أطول جانب فيها 1024 بكسل وتحويلها إلى JPEG. لم يتم إرسال أي شيء بعد، ورسالتك ما زالت هنا.",
+  "attach_processing_still_bound": "ما زال تجهيز صورتك «{name}» جاريًا… ينتهي هذا عادة في غضون 15 ثانية تقريبًا. لم يتم إرسال أي شيء، ورسالتك ما زالت هنا.",
   "attach_ready": "«{name}» مرفقة الآن وجاهزة للإرسال. رسالتك ما زالت هنا.",
   "attach_removed": "تمت إزالة «{name}». لم يُرسل أي شيء. رسالتك ما زالت هنا."
  },
@@ -624,6 +626,8 @@
   "attach_cancel": "Vorbereiten dieses Bildes stoppen",
   "attach_cancelled": "„{name}“ wurde nicht angehängt. Das Vorbereiten wurde auf dieser Seite gestoppt, es wurde nichts gesendet, und deine Nachricht ist noch da. Hänge das Bild nur dann erneut an, wenn du es noch senden möchtest.",
   "attach_processing_unknown": "Das Vorbereiten von „{name}“ dauert länger als üblich, und diese Seite kann nicht bestätigen, ob es fertig wurde. Es wurde noch nichts gesendet, und deine Nachricht ist noch da. Stoppe das Vorbereiten und hänge das Bild erneut an, um es noch einmal zu versuchen.",
+  "attach_processing_detail_safe": "„{name}“ wird vorbereitet: Es wird so verkleinert, dass seine längste Seite höchstens 1024 Pixel misst, und in JPEG umgewandelt. Es wurde noch nichts gesendet, und deine Nachricht ist noch da.",
+  "attach_processing_still_bound": "„{name}“ wird noch vorbereitet… Das ist normalerweise innerhalb von etwa 15 Sekunden fertig. Es wurde nichts gesendet, und deine Nachricht ist noch da.",
   "attach_ready": "„{name}“ ist angehängt und bereit zum Senden. Deine Nachricht ist noch da.",
   "attach_removed": "„{name}“ wurde entfernt. Es wurde nichts gesendet. Deine Nachricht ist noch da."
  },
@@ -938,6 +942,8 @@
   "attach_cancel": "Stop preparing this image",
   "attach_cancelled": "\"{name}\" was not attached. Preparing stopped on this page, nothing was sent, and your message is still here. Attach the image again only if you still want to send it.",
   "attach_processing_unknown": "Preparing \"{name}\" is taking longer than usual, and this page cannot confirm whether it finished. Nothing has been sent yet, and your message is still here. Stop preparing, then attach the image again to try once more.",
+  "attach_processing_detail_safe": "Preparing \"{name}\": shrinking it so its longest side is at most 1024 pixels and converting it to JPEG. Nothing has been sent yet, and your message is still here.",
+  "attach_processing_still_bound": "Still preparing \"{name}\"… This usually finishes within about 15 seconds. Nothing has been sent, and your message is still here.",
   "attach_ready": "\"{name}\" is attached and ready to send. Your message is still here.",
   "attach_removed": "\"{name}\" removed. Nothing was sent. Your message is still here."
  },
@@ -1252,6 +1258,8 @@
   "attach_cancel": "Dejar de preparar esta imagen",
   "attach_cancelled": "«{name}» no se adjuntó. La preparación se detuvo en esta página, no se envió nada y tu mensaje sigue aquí. Adjunta la imagen de nuevo solo si aún quieres enviarla.",
   "attach_processing_unknown": "Preparar «{name}» está tardando más de lo habitual, y esta página no puede confirmar si terminó. Aún no se ha enviado nada y tu mensaje sigue aquí. Deja de preparar y adjunta la imagen de nuevo para intentarlo otra vez.",
+  "attach_processing_detail_safe": "Preparando «{name}»: se reduce para que su lado más largo mida 1024 píxeles como máximo y se convierte a JPEG. Aún no se ha enviado nada y tu mensaje sigue aquí.",
+  "attach_processing_still_bound": "Preparando «{name}» todavía… Esto suele terminar en unos 15 segundos. No se ha enviado nada y tu mensaje sigue aquí.",
   "attach_ready": "«{name}» está adjunta y lista para enviar. Tu mensaje sigue aquí.",
   "attach_removed": "«{name}» se ha eliminado. No se envió nada. Tu mensaje sigue aquí."
  },
@@ -1566,6 +1574,8 @@
   "attach_cancel": "Arrêter de préparer cette image",
   "attach_cancelled": "« {name} » n'a pas été jointe. La préparation s'est arrêtée sur cette page, rien n'a été envoyé, et ton message est toujours là. Joins l'image de nouveau seulement si tu veux toujours l'envoyer.",
   "attach_processing_unknown": "La préparation de « {name} » prend plus de temps que d'habitude, et cette page ne peut pas confirmer si elle est terminée. Rien n'a encore été envoyé, et ton message est toujours là. Arrête la préparation, puis joins l'image de nouveau pour réessayer.",
+  "attach_processing_detail_safe": "Préparation de « {name} » : réduction pour que son plus long côté mesure 1024 pixels au maximum et conversion en JPEG. Rien n'a encore été envoyé, et ton message est toujours là.",
+  "attach_processing_still_bound": "Préparation de « {name} » toujours en cours… Cela se termine habituellement en 15 secondes environ. Rien n'a été envoyé, et ton message est toujours là.",
   "attach_ready": "« {name} » est jointe et prête à être envoyée. Ton message est toujours là.",
   "attach_removed": "« {name} » a été retirée. Rien n'a été envoyé. Ton message est toujours là."
  },
@@ -1880,6 +1890,8 @@
   "attach_cancel": "यह छवि तैयार करना रोकिए",
   "attach_cancelled": "«{name}» संलग्न नहीं हुई। इस पेज पर तैयारी रुक गई, कुछ भी नहीं भेजा गया, और आपका संदेश अभी भी यहाँ है। छवि को फिर से केवल तभी संलग्न कीजिए जब आप उसे अब भी भेजना चाहें।",
   "attach_processing_unknown": "«{name}» तैयार करने में सामान्य से अधिक समय लग रहा है, और यह पेज पुष्टि नहीं कर सकता कि वह पूरी हुई या नहीं। अभी तक कुछ भी नहीं भेजा गया है, और आपका संदेश अभी भी यहाँ है। तैयारी रोकिए, फिर एक बार फिर कोशिश करने के लिए छवि फिर से संलग्न कीजिए।",
+  "attach_processing_detail_safe": "«{name}» तैयार की जा रही है: इसे इस तरह छोटा किया जा रहा है कि इसकी सबसे लंबी भुजा अधिकतम 1024 पिक्सेल हो, और इसे JPEG में बदला जा रहा है। अभी तक कुछ भी नहीं भेजा गया है, और आपका संदेश अभी भी यहाँ है।",
+  "attach_processing_still_bound": "«{name}» अभी भी तैयार की जा रही है… यह आमतौर पर लगभग 15 सेकंड में पूरी हो जाती है। कुछ भी नहीं भेजा गया है, और आपका संदेश अभी भी यहाँ है।",
   "attach_ready": "«{name}» संलग्न है और भेजने के लिए तैयार है। आपका संदेश अभी भी यहाँ है।",
   "attach_removed": "«{name}» हटा दी गई है। कुछ भी नहीं भेजा गया। आपका संदेश अभी भी यहाँ है।"
  },
@@ -2194,6 +2206,8 @@
   "attach_cancel": "Berhenti menyiapkan gambar ini",
   "attach_cancelled": "\"{name}\" tidak terlampir. Penyiapan berhenti di halaman ini, belum ada yang terkirim, dan pesanmu tetap di sini. Lampirkan lagi gambarnya hanya jika kamu masih ingin mengirimnya.",
   "attach_processing_unknown": "Menyiapkan \"{name}\" lebih lama dari biasanya, dan halaman ini tidak bisa memastikan apakah penyiapan itu selesai. Belum ada yang terkirim, dan pesanmu tetap di sini. Berhenti menyiapkan, lalu lampirkan lagi gambarnya untuk mencoba sekali lagi.",
+  "attach_processing_detail_safe": "Menyiapkan \"{name}\": gambar diperkecil agar sisi terpanjangnya paling besar 1024 piksel dan diubah menjadi JPEG. Belum ada yang terkirim, dan pesanmu tetap di sini.",
+  "attach_processing_still_bound": "Masih menyiapkan \"{name}\"… Ini biasanya selesai dalam waktu sekitar 15 detik. Belum ada yang terkirim, dan pesanmu tetap di sini.",
   "attach_ready": "\"{name}\" terlampir dan siap dikirim. Pesanmu tetap di sini.",
   "attach_removed": "\"{name}\" sudah dilepas. Tidak ada yang terkirim. Pesanmu tetap di sini."
  },
@@ -2508,6 +2522,8 @@
   "attach_cancel": "Smetti di preparare questa immagine",
   "attach_cancelled": "«{name}» non è stata allegata. La preparazione si è fermata su questa pagina, non è stato inviato nulla e il tuo messaggio è ancora qui. Allega di nuovo l'immagine solo se vuoi ancora inviarla.",
   "attach_processing_unknown": "La preparazione di «{name}» sta richiedendo più tempo del solito, e questa pagina non può confermare se sia finita. Non è stato ancora inviato nulla e il tuo messaggio è ancora qui. Smetti di preparare, poi allega di nuovo l'immagine per riprovare.",
+  "attach_processing_detail_safe": "Preparazione di «{name}»: viene ridotta in modo che il lato più lungo misuri al massimo 1024 pixel e convertita in JPEG. Non è stato ancora inviato nulla e il tuo messaggio è ancora qui.",
+  "attach_processing_still_bound": "Preparazione di «{name}» ancora in corso… Di solito finisce entro circa 15 secondi. Non è stato inviato nulla e il tuo messaggio è ancora qui.",
   "attach_ready": "«{name}» è allegata e pronta per l'invio. Il tuo messaggio è ancora qui.",
   "attach_removed": "«{name}» è stata rimossa. Non è stato inviato nulla. Il tuo messaggio è ancora qui."
  },
@@ -2822,6 +2838,8 @@
   "attach_cancel": "この画像の用意を中止する",
   "attach_cancelled": "「{name}」は添付されませんでした。このページでの用意は止まり、何も送信されておらず、メッセージはそのまま残っています。まだ送りたい場合だけ、画像をもう一度添付してください。",
   "attach_processing_unknown": "画像「{name}」の用意がいつもより長くかかっていて、終わったかどうかこのページでは確認できないよ。まだ何も送られていないし、メッセージはそのまま残っているよ。用意を中止して、画像をもう一度添付して試してね。",
+  "attach_processing_detail_safe": "画像「{name}」を用意しているよ。最も長い辺が最大1024ピクセルになるよう縮小して、JPEGに変換しているよ。まだ何も送られていないし、メッセージはそのまま残っているよ。",
+  "attach_processing_still_bound": "画像「{name}」をまだ用意しているよ…ふだんは15秒ほどで終わるよ。何も送られていないし、メッセージはそのまま残っているよ。",
   "attach_ready": "「{name}」が添付されて、送る準備ができたよ。メッセージはそのまま残っているよ。",
   "attach_removed": "「{name}」を取り除いたよ。何も送られていないよ。メッセージはそのまま残っているよ。"
  },
@@ -3136,6 +3154,8 @@
   "attach_cancel": "이 이미지 준비 중단",
   "attach_cancelled": "\"{name}\" 이미지가 첨부되지 않았어요. 이 페이지에서 준비가 멈췄고, 아무것도 보내지 않았으며, 메시지는 그대로 남아 있어요. 아직 보내고 싶을 때만 이미지를 다시 첨부하세요.",
   "attach_processing_unknown": "\"{name}\" 이미지를 준비하는 데 평소보다 오래 걸리고 있어요. 이 페이지에서는 준비가 끝났는지 확인할 수 없어요. 아직 아무것도 보내지 않았고, 메시지는 그대로 남아 있어요. 준비를 중단한 뒤, 이미지를 다시 첨부해 한 번 더 시도해 보세요.",
+  "attach_processing_detail_safe": "\"{name}\" 이미지를 준비하고 있어요. 가장 긴 변이 최대 1024픽셀이 되도록 줄이고 JPEG로 변환하고 있어요. 아직 아무것도 보내지 않았고, 메시지는 그대로 남아 있어요.",
+  "attach_processing_still_bound": "\"{name}\" 이미지를 아직 준비하고 있어요… 보통 약 15초 안에 끝나요. 아무것도 보내지 않았고, 메시지는 그대로 남아 있어요.",
   "attach_ready": "\"{name}\" 이미지가 첨부되어 보낼 준비가 됐어요. 메시지는 그대로 남아 있어요.",
   "attach_removed": "\"{name}\" 이미지가 제거됐어요. 아무것도 전송되지 않았어요. 메시지는 그대로 남아 있어요."
  },
@@ -3450,6 +3470,8 @@
   "attach_cancel": "Stop met het voorbereiden van deze afbeelding",
   "attach_cancelled": "\"{name}\" is niet bijgevoegd. Het voorbereiden is op deze pagina gestopt, er is niets verzonden en je bericht staat er nog. Voeg de afbeelding alleen opnieuw bij als je die nog wilt verzenden.",
   "attach_processing_unknown": "Het voorbereiden van \"{name}\" duurt langer dan gebruikelijk, en deze pagina kan niet bevestigen of het klaar is. Er is nog niets verzonden en je bericht staat er nog. Stop met voorbereiden en voeg de afbeelding opnieuw bij om het nog eens te proberen.",
+  "attach_processing_detail_safe": "„{name}” wordt voorbereid: het wordt verkleind zodat de langste zijde hoogstens 1024 pixels meet, en omgezet naar JPEG. Er is nog niets verzonden en je bericht staat er nog.",
+  "attach_processing_still_bound": "„{name}” wordt nog voorbereid… Dit is meestal binnen ongeveer 15 seconden klaar. Er is niets verzonden en je bericht staat er nog.",
   "attach_ready": "\"{name}\" is bijgevoegd en klaar om te verzenden. Je bericht staat er nog.",
   "attach_removed": "\"{name}\" is verwijderd. Er is niets verzonden. Je bericht staat er nog."
  },
@@ -3764,6 +3786,8 @@
   "attach_cancel": "Przestań przygotowywać ten obraz",
   "attach_cancelled": "Obraz „{name}” nie został załączony. Przygotowywanie zatrzymało się na tej stronie, nic nie zostało wysłane, a twoja wiadomość nadal tu jest. Załącz obraz ponownie tylko, jeśli nadal chcesz go wysłać.",
   "attach_processing_unknown": "Przygotowywanie obrazu „{name}” trwa dłużej niż zwykle, a ta strona nie może potwierdzić, czy się zakończyło. Nic jeszcze nie zostało wysłane, a twoja wiadomość nadal tu jest. Przestań przygotowywać, a potem załącz obraz ponownie, aby spróbować jeszcze raz.",
+  "attach_processing_detail_safe": "Przygotowywanie „{name}”: obraz jest zmniejszany tak, aby jego najdłuższy bok miał co najwyżej 1024 piksele, i konwertowany do JPEG. Nic jeszcze nie zostało wysłane, a twoja wiadomość nadal tu jest.",
+  "attach_processing_still_bound": "Nadal przygotowywanie „{name}”… Zwykle kończy się to w ciągu około 15 sekund. Nic nie zostało wysłane, a twoja wiadomość nadal tu jest.",
   "attach_ready": "Obraz „{name}” jest załączony i gotowy do wysłania. Twoja wiadomość nadal tu jest.",
   "attach_removed": "Obraz „{name}” został usunięty. Nic nie zostało wysłane. Twoja wiadomość nadal tu jest."
  },
@@ -4078,6 +4102,8 @@
   "attach_cancel": "Parar de preparar esta imagem",
   "attach_cancelled": "\"{name}\" não foi anexada. A preparação parou nesta página, nada foi enviado e sua mensagem continua aqui. Anexe a imagem de novo apenas se você ainda quiser enviá-la.",
   "attach_processing_unknown": "Preparar \"{name}\" está demorando mais que o habitual, e esta página não pode confirmar se terminou. Nada foi enviado ainda e sua mensagem continua aqui. Pare de preparar e anexe a imagem de novo para tentar mais uma vez.",
+  "attach_processing_detail_safe": "Preparando \"{name}\": a imagem está sendo reduzida para que seu lado mais longo tenha no máximo 1024 pixels e convertida para JPEG. Nada foi enviado ainda, e sua mensagem continua aqui.",
+  "attach_processing_still_bound": "Ainda preparando \"{name}\"… Isso geralmente termina em cerca de 15 segundos. Nada foi enviado, e sua mensagem continua aqui.",
   "attach_ready": "\"{name}\" está anexada e pronta para enviar. Sua mensagem continua aqui.",
   "attach_removed": "A imagem \"{name}\" foi removida. Nada foi enviado. Sua mensagem continua aqui."
  },
@@ -4392,6 +4418,8 @@
   "attach_cancel": "Перестать готовить это изображение",
   "attach_cancelled": "Изображение «{name}» не прикрепилось. Подготовка остановилась на этой странице, ничего не отправлено, и твоё сообщение на месте. Прикрепи изображение снова, только если всё ещё хочешь его отправить.",
   "attach_processing_unknown": "Подготовка изображения «{name}» занимает больше времени, чем обычно, и эта страница не может подтвердить, закончилась ли она. Ничего ещё не отправлено, и твоё сообщение на месте. Перестань готовить, затем прикрепи изображение снова, чтобы попробовать ещё раз.",
+  "attach_processing_detail_safe": "Подготовка «{name}»: изображение уменьшается так, чтобы его самая длинная сторона была не больше 1024 пикселей, и преобразуется в JPEG. Ничего ещё не отправлено, и твоё сообщение всё ещё здесь.",
+  "attach_processing_still_bound": "«{name}» всё ещё готовится… Обычно это заканчивается примерно за 15 секунд. Ничего не отправлено, и твоё сообщение всё ещё здесь.",
   "attach_ready": "Изображение «{name}» прикреплено и готово к отправке. Твоё сообщение на месте.",
   "attach_removed": "Прикреплённое изображение «{name}» удалено. Ничего не было отправлено. Твоё сообщение на месте."
  },
@@ -4706,6 +4734,8 @@
   "attach_cancel": "หยุดเตรียมรูปภาพนี้",
   "attach_cancelled": "\"{name}\" ไม่ได้แนบไปค่ะ การเตรียมหยุดในหน้านี้ ยังไม่มีอะไรถูกส่งไป และข้อความของคุณยังอยู่ที่นี่ค่ะ แนบรูปภาพอีกครั้งเฉพาะเมื่อคุณยังต้องการส่งเท่านั้นค่ะ",
   "attach_processing_unknown": "การเตรียมรูปภาพ \"{name}\" ใช้เวลานานกว่าปกติค่ะ และหน้านี้ยืนยันไม่ได้ว่าการเตรียมเสร็จหรือยังค่ะ ยังไม่มีอะไรถูกส่งไป และข้อความของคุณยังอยู่ที่นี่ค่ะ หยุดเตรียม แล้วแนบรูปภาพอีกครั้งเพื่อลองอีกครั้งค่ะ",
+  "attach_processing_detail_safe": "กำลังเตรียมรูปภาพ \"{name}\" ค่ะ: ย่อให้ด้านที่ยาวที่สุดยาวไม่เกิน 1024 พิกเซลและแปลงเป็น JPEG ค่ะ ยังไม่มีอะไรถูกส่งไป และข้อความของคุณยังอยู่ที่นี่ค่ะ",
+  "attach_processing_still_bound": "ยังคงเตรียมรูปภาพ \"{name}\" อยู่ค่ะ… ปกติจะเสร็จภายในประมาณ 15 วินาทีค่ะ ยังไม่มีอะไรถูกส่งไป และข้อความของคุณยังอยู่ที่นี่ค่ะ",
   "attach_ready": "\"{name}\" แนบแล้วและพร้อมส่งค่ะ ข้อความของคุณยังอยู่ที่นี่ค่ะ",
   "attach_removed": "\"{name}\" ถูกลบออกแล้วค่ะ ยังไม่มีอะไรถูกส่ง ข้อความของคุณยังอยู่ที่นี่ค่ะ"
  },
@@ -5020,6 +5050,8 @@
   "attach_cancel": "Bu resmi hazırlamayı durdur",
   "attach_cancelled": "\"{name}\" eklenmedi. Hazırlık bu sayfada durdu, hiçbir şey gönderilmedi ve mesajın hâlâ burada. Resmi yalnızca hâlâ göndermek istiyorsan tekrar ekle.",
   "attach_processing_unknown": "\"{name}\" resmini hazırlamak normalden uzun sürüyor ve bu sayfa hazırlığın bitip bitmediğini doğrulayamıyor. Henüz hiçbir şey gönderilmedi ve mesajın hâlâ burada. Hazırlamayı durdur, sonra bir kez daha denemek için resmi tekrar ekle.",
+  "attach_processing_detail_safe": "\"{name}\" hazırlanıyor: en uzun kenarı en fazla 1024 piksel olacak şekilde küçültülüyor ve JPEG'e dönüştürülüyor. Henüz hiçbir şey gönderilmedi ve mesajın hâlâ burada.",
+  "attach_processing_still_bound": "\"{name}\" hâlâ hazırlanıyor… Bu genellikle yaklaşık 15 saniye içinde biter. Hiçbir şey gönderilmedi ve mesajın hâlâ burada.",
   "attach_ready": "\"{name}\" eklendi ve göndermeye hazır. Mesajın hâlâ burada.",
   "attach_removed": "\"{name}\" kaldırıldı. Hiçbir şey gönderilmedi. Mesajın hâlâ burada."
  },
@@ -5334,6 +5366,8 @@
   "attach_cancel": "Припинити готувати це зображення",
   "attach_cancelled": "Зображення «{name}» не прикріпилося. Підготовка зупинилася на цій сторінці, нічого не надіслано, і твоє повідомлення на місці. Прикріпи зображення знову, лише якщо все ще хочеш його надіслати.",
   "attach_processing_unknown": "Підготовка зображення «{name}» триває довше, ніж зазвичай, і ця сторінка не може підтвердити, чи вона закінчилася. Нічого ще не надіслано, і твоє повідомлення на місці. Припини готувати, потім прикріпи зображення знову, щоб спробувати ще раз.",
+  "attach_processing_detail_safe": "Підготовка «{name}»: зображення зменшується так, щоб його найдовша сторона була не більше 1024 пікселів, і перетворюється на JPEG. Нічого ще не надіслано, і твоє повідомлення все ще тут.",
+  "attach_processing_still_bound": "«{name}» все ще готується… Зазвичай це завершується приблизно за 15 секунд. Нічого не надіслано, і твоє повідомлення все ще тут.",
   "attach_ready": "Зображення «{name}» прикріплене й готове до надсилання. Твоє повідомлення на місці.",
   "attach_removed": "Прикріплене зображення «{name}» видалено. Нічого не було надіслано. Твоє повідомлення на місці."
  },
@@ -5648,6 +5682,8 @@
   "attach_cancel": "Dừng chuẩn bị hình ảnh này",
   "attach_cancelled": "\"{name}\" chưa được đính kèm. Việc chuẩn bị đã dừng trên trang này, chưa có gì được gửi đi và tin nhắn của bạn vẫn còn ở đây. Chỉ đính kèm lại hình ảnh nếu bạn vẫn muốn gửi nó.",
   "attach_processing_unknown": "Chuẩn bị hình ảnh \"{name}\" đang lâu hơn thường lệ, và trang này không thể xác nhận nó đã xong hay chưa. Chưa có gì được gửi đi và tin nhắn của bạn vẫn còn ở đây. Dừng chuẩn bị, rồi đính kèm lại hình ảnh để thử thêm một lần nữa.",
+  "attach_processing_detail_safe": "Đang chuẩn bị \"{name}\": thu nhỏ để cạnh dài nhất tối đa 1024 pixel và chuyển sang JPEG. Chưa có gì được gửi đi, và tin nhắn của bạn vẫn ở đây.",
+  "attach_processing_still_bound": "Vẫn đang chuẩn bị \"{name}\"… Việc này thường xong trong khoảng 15 giây. Chưa có gì được gửi đi, và tin nhắn của bạn vẫn ở đây.",
   "attach_ready": "\"{name}\" đã được đính kèm và sẵn sàng để gửi. Tin nhắn của bạn vẫn còn ở đây.",
   "attach_removed": "\"{name}\" đã bị gỡ bỏ. Chưa có gì được gửi. Tin nhắn của bạn vẫn còn ở đây."
  },
@@ -5957,11 +5993,13 @@
   "chat_send_with_image": "发送带图片的消息",
   "sent_image_caption": "你发送的图片",
   "attach_processing": "正在准备你的图片“{name}”…",
-  "attach_processing_detail": "正在准备图片“{name}”：将其缩小到最长边最长1024像素，并转换为JPEG…",
+  "attach_processing_detail": "正在准备图片“{name}”：将其缩小到最长边最多1024像素，并转换为JPEG…",
   "attach_processing_still": "仍在准备图片“{name}”…什么都还没有发送，你的消息还在。",
   "attach_cancel": "停止准备这张图片",
   "attach_cancelled": "“{name}”没有附上。准备已在本页停止，什么都还没有发送，你的消息还在。只有仍想发送时，才重新附上这张图片。",
   "attach_processing_unknown": "准备图片“{name}”比平时更久，本页无法确认它是否已完成。什么都还没有发送，你的消息还在。停止准备，然后重新附上这张图片再试一次。",
+  "attach_processing_detail_safe": "正在准备“{name}”：将其缩小到最长边最多1024像素，并转换为JPEG。尚未发送任何内容，你的消息仍在这里。",
+  "attach_processing_still_bound": "仍在准备“{name}”…通常会在约15秒内完成。尚未发送任何内容，你的消息仍在这里。",
   "attach_ready": "“{name}”已附上，随时可以发送。你的消息还在。",
   "attach_removed": "图片“{name}”已移除。什么都没有发送，你的消息还在。"
  }
