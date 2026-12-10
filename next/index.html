@@ -207,7 +207,15 @@
   .msg{
     max-width:min(85%, 66ch); padding:10px 13px; border-radius:14px; font-size:15.5px;
     line-height:1.45; white-space:pre-wrap; word-break:normal;
+    /* Bidirectional text (MDN, unicode-bidi): a chat bubble is visitor and Nara wording in any of the 19 languages, so its direction belongs to its own first strong character, not to the document direction the interface happens to be in. An Arabic reply inside a left to right interface, or an English reply inside an Arabic interface, otherwise inherits the parent direction and its opening and closing punctuation can land on the wrong end of the line. plaintext lets each bubble calculate its own directionality from its content (Unicode rules P2 and P3) without considering the parent state or the direction property. This declaration paints no alignment by itself: bubble side stays with the sender classes, only the ordering inside the bubble follows its own text. */
+    unicode-bidi:plaintext;
   }
+  /* Bidirectional text, the rest of the visitor surfaces (fresh-eyes review, this round): the bubble was the only protected surface, while the same visitor wording stands unprotected in the library tile and viewer titles and body, the profile name line, the attachment preview lines that carry the visitor file name and its facts, and the note and resume lines that interpolate a prompt, a name, or a file name for this visitor. Those standalone blocks take plaintext on the same reasoning as the bubble: each calculates its own direction from its own first strong character. Pure interface notes calculate the same direction as the document from their own text, so the shared .note rule is safe for them. */
+  .libtile .lt, #lbtitle, #lbbody, #mename, #attachname, #attachwillsend, #attachoriginal, .note, .resumebar{unicode-bidi:plaintext}
+  /* Bidirectional text, inline tokens (fresh-eyes review, this round): a visitor name or value that sits beside other fields in one row must not reorder its neighbours, and its neighbours must not reorder it. isolate makes the container treat the token as one neutral object while the token resolves its own runs internally. This is deliberately isolate, not plaintext, on these inline tokens, and deliberately nothing on their parent rows (.playerchip, .plist div, #arenaplayers > div, .setrow): a parent holds several fields in the interface language plus the visitor token, so one first strong character for the whole row would force one field ordering onto all of them. The same separation applies inside a bubble, where the not-sent, stopped, and reopen tags and the retry button are interface language children of a bubble whose direction now follows the message itself, so each tag is its own unit instead of a continuation of the message text. */
+  .playerchip .pn, .playerchip .pp, #who, .plist div > span, #arenaplayers > div > span, .setrow > span, a.dllink, .msg .notsent, .msg .stoppedtag, .msg .reopentag, .msg .chatretry{unicode-bidi:isolate}
+  /* Bidirectional text, entry fields (fresh-eyes review, this round): a typed or pasted prompt is visitor text at its rawest, so the chat and create fields calculate their own direction from what is typed, and the two fields also carry dir="auto" in the markup so the same first strong rule applies before this stylesheet is read. Values deliberately not used anywhere in this file, recorded so a later round does not add them by mistake: bidi-override and isolate-override, which would force ordering strictly by the direction property and break natural mixed text; and plaintext on pure interface labels (.tabbtn, .sectitle, .libtile .lk, .modecard .ttl, .modecard .num, .modecard .enter) or on multi field containers (.tabs, .libtile as a whole, .playerchip, .plist div, #arenaplayers > div, .setrow), whose direction must follow the document and the layout around them. */
+  .row input, .row textarea{unicode-bidi:plaintext}
   /* Failed own message: Discord's own failed-send treatment keeps the message visible to its sender at full strength and marks the bubble itself red, with the failure wording attached, because the sender still has to read what did not go through and decide whether to send it again. Fading the whole bubble to .55 borrowed this file's disabled opacity, so a failed message read as an inert, disabled thing, and the fade also halved its attached not-sent label (var(--err) at 13px bold), the one line that explains the state, exactly when it had to be read. The bubble now stays at full opacity, its fill shifts from the own-message gold tint to a stronger error tint (.22, so the failed fill is visibly distant from the successful gold fill in a scan down the list), its border doubles to 2px in full var(--err) with the padding stepped down 1px on each side so the bubble does not grow, and a soft error halo pulls the eye to this exact bubble. Failure is carried by the bubble's own red treatment plus its text label, never by dimming alone. Alignment on the sender side and the tightened sender corner keep it reading as an own message. */
   .msg.me.failed{border:2px solid var(--err); background:rgba(224,108,91,.22); padding:9px 12px; box-shadow:0 0 0 3px rgba(224,108,91,.25)}
   /* The not-sent label inside a failed bubble gets the same second signal the error notes already use (the .note.err warning disc: a white mark on an 18px error disc), because at the stronger failed fill the plain var(--err) label colour falls below the 4.5 to 1 floor for its 13px bold text. Inside the failed bubble only, the label lifts to #f2a090 (about 6.4 to 1 on the composited failed fill), becomes a flex row, and carries the disc, so the state reads by shape and wording, not by red alone. */
@@ -396,7 +404,7 @@
   }
   p.tag, ul.feats li{text-align:start}
   /* The lightbox scrim was a flat .74 dim and nothing else: on a page that is already near black, dimming alone barely separates the dialog from the content behind it, so the page stays almost as legible and prominent as the card. Material 3 dialog guidance gives the scrim one job, making the surfaces behind the container less prominent so attention lands on the dialog. The house already uses backdrop blur for exactly this separation on the floating chip and player chip (6px), so the scrim takes a 7px blur, a saturate of .6, and a deeper .85 dim (fresh-eyes review measured the first 3px pass and found the hero text behind still readable word by word, which is exactly what a scrim must prevent): the page behind keeps only its block silhouettes as context and stops competing with the dialog. The prefers-reduced-transparency block below already strips every backdrop filter and makes this background solid, so reduced-transparency visitors keep a flat opaque scrim. */
-  #lightbox{position:fixed; inset:0; overscroll-behavior:none; height:100vh; height:100dvh; background:rgba(5,6,9,.85); backdrop-filter:blur(7px) saturate(.6); -webkit-backdrop-filter:blur(7px) saturate(.6); display:flex; align-items:center; justify-content:center; padding:max(18px, var(--sai-top)) max(18px, var(--sai-right)) max(18px, var(--sai-bottom)) max(18px, var(--sai-left)); z-index:50}
+  #lightbox{position:fixed; inset:0; overflow:hidden; touch-action:none; overscroll-behavior:none; height:100vh; height:100dvh; background:rgba(5,6,9,.85); backdrop-filter:blur(7px) saturate(.6); -webkit-backdrop-filter:blur(7px) saturate(.6); display:flex; align-items:center; justify-content:center; padding:max(18px, var(--sai-top)) max(18px, var(--sai-right)) max(18px, var(--sai-bottom)) max(18px, var(--sai-left)); z-index:50}
   #lightbox[hidden]{display:none}
   /* Dialog entry: the viewer toggles from display:none, so without a starting style it snaps in at full opacity while every panel eases in with panelIn. The backdrop fades and the card rises a few px from the starting values below; @starting-style supplies the from state for an element with no previous rendered state (MDN). Browsers without it keep the previous instant appearance, and the global reduced-motion rule collapses both transitions. */
   #lightbox{opacity:1; transition:opacity .22s ease-out}
@@ -527,6 +535,10 @@
   h3{margin:20px 0 4px; font-size:18px; font-family:var(--font-disp); font-weight:600; letter-spacing:.07em; text-transform:uppercase}
   .bigcoins{font-size:23px; font-weight:600; font-family:var(--font-disp); letter-spacing:0; color:var(--accent2); margin-top:4px}
   .chip, .bigcoins, #castats, #paytable, .plist, #arenaplayers, #arenapot, .claimcard, .mestrip .muted, .chipbtn, .pickbtn, .note, .playerchip .pp, .modecard .num{font-variant-numeric:tabular-nums lining-nums}
+  /* Hanging punctuation (MDN hanging-punctuation, this round): running prose in this Activity regularly opens with a quote or bracket, in chat bubbles most of all, and in the 19 languages those openers take many forms (guillemets, low-high quotes, CJK brackets, Arabic quotes). Without this property the opener sits inside the text box and pushes the first real letter in, so a quoted message starts visibly indented against every unquoted line beside it. first lets an opening bracket or quote at the start of the first formatted line hang outside the box, and last does the same for a closing bracket or quote at the end of the last line, so the letters themselves form the straight edge. The property is inherited, so naming the prose containers carries it to the text inside them. Support today is Safari only: Chromium and Firefox ignore the declaration and keep exactly the previous layout, so this is a progressive alignment refinement, never a layout dependency. */
+  .msg, .note, p, .plist, h1, h2, h3, .sectitle, #lbtitle, ul.feats li, .modecard .ttl, .starterbtn, .chatemptytitle, .hint, .resumebar, #paytable, .libempty span, .claimcard .ct{hanging-punctuation:first last}
+  /* Fresh-eyes review, this round, three scope decisions on the rule above: (1) the selector list was widened from the first four prose containers to every heading, card title, feature tile, starter, hint and paytable surface, because strings in the 19 languages can open with a bracket or quote on any of them; two surfaces were deliberately left out, .modecard .sub and .libtile .lt, because both parents (.modecard, .libtile) clip with overflow:hidden and a clip-path, and no Safari render is available in this environment to prove a hung glyph lands inside their padding instead of under the clip. (2) force-end is deliberately NOT used: it would force a closing mark to hang even when it does not fit, which on a chat bubble can push the mark against the bubble border; last only hangs a closing mark on the last formatted line. (3) .plist stays in the list even though its rows are flex: the declaration is inert there today, removing it was not verifiable from the file alone, and it costs nothing if a row later carries direct text. Japanese and Chinese get allow-end added on the same surface list as their line-break:strict rule below, because end of line stops and commas (fullwidth full stop and comma among them) are the marks the reference names for hanging at line end, and the convention is strongest in CJK text; without justification the value is inert in the other languages, so it is stated only where it can act. */
+  :lang(ja) .msg, :lang(ja) p.tag, :lang(ja) .note, :lang(ja) .hint, :lang(ja) #memorynote, :lang(ja) #paytable, :lang(ja) .modecard .sub, :lang(ja) .libtile .lt, :lang(zh) .msg, :lang(zh) p.tag, :lang(zh) .note, :lang(zh) .hint, :lang(zh) #memorynote, :lang(zh) #paytable, :lang(zh) .modecard .sub, :lang(zh) .libtile .lt{hanging-punctuation:first last allow-end}
   .chipsel .chipbtn{min-width:64px; text-align:center}
   .reels{display:flex; gap:10px; justify-content:center; margin:14px 0 8px}
   .reel{width:74px; height:74px; border-radius:14px; background:var(--surface-alt); border:1px solid var(--border); display:flex; align-items:center; justify-content:center; font-size:38px}
@@ -735,6 +747,8 @@
   #lbtitle{font-family:var(--font-disp); text-transform:uppercase; letter-spacing:.05em; font-size:20px; margin-bottom:10px}
   #chatlist{background:rgba(255,255,255,.02); box-shadow:inset 0 0 0 1px var(--border); padding:12px 10px; min-height:180px}
   #chatlist, .lbcard{background-image:linear-gradient(var(--surface) 30%, rgba(20,24,31,0)), linear-gradient(rgba(20,24,31,0), var(--surface) 70%), radial-gradient(farthest-side at 50% 0, rgba(227,201,138,.38), rgba(227,201,138,0)), radial-gradient(farthest-side at 50% 100%, rgba(227,201,138,.38), rgba(227,201,138,0)); background-repeat:no-repeat; background-position:50% 0, 50% 100%, 50% 0, 50% 100%; background-size:100% 40px, 100% 40px, 100% 16px, 100% 16px; background-attachment:local, local, scroll, scroll; overscroll-behavior:contain; scrollbar-gutter:stable; scrollbar-width:auto; scrollbar-color:rgba(227,201,138,.85) rgba(255,255,255,.10)}
+  /* The card alone steps up from contain to none (fresh-eyes review, this round): contain stops the chain to the page but still lets the card itself bounce at its ends, which reads as the page behind trying to move. The chat list keeps contain from the shared rule above; only the dialog card, the one surface whose overscroll must read as fully held, loses the bounce too. */
+  .lbcard{overscroll-behavior:none}
   /* Scroll shadows must only appear on an edge that still has content behind it (CSS-Tricks, Scroll Shadows: the local covers hide each shadow at its end, and a shadow shows only while that direction can still scroll). The gold bottom glow here was an inset box-shadow, which no cover can ever hide: it painted at full strength at the end of the list and even when the list did not overflow at all, claiming more messages below where there were none. It is removed; the black scroll shadows in the shared background above, which do follow the cover technique, carry the cue honestly in both directions, and the list gains matching bottom scroll padding so the last bubble clears the shadow zone at the end exactly as the first clears it at the top. */
   /* Fresh-eyes follow-through, same round: the reference pairing rule is one number in both places, the depth of the edge zone and the scroll padding of the same container. The cover gradients above run 40px deep, but this list only inset its scroll targets by 12px, so a bubble reached by focus or scrollIntoView stopped 28px inside the shaded zone. The list now insets by the full 40px; wheel and touch scrolling are unaffected, and the manual JS jump offset is recorded as a handover to the function lane, not edited here. */
   #chatlist{box-shadow:inset 0 0 0 1px var(--border); scroll-padding-top:40px; scroll-padding-bottom:40px}
@@ -2028,7 +2042,7 @@
         <span class="toolwrap"><button class="toolbtn" id="attachbtn" type="button" aria-label="Attach image" aria-describedby="attachdesc"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M20 15l-3.2-3.2L9 19"/><path d="M18.5 15.5v5M16 18h5"/></svg></button><span class="toolcap" id="attachcap">Attach image</span></span>
         <span class="sr-only" id="micdesc">Speak, and your words go into the message box.</span><span class="toolwrap"><button class="toolbtn" id="micbtn" type="button" aria-label="Start voice input" aria-pressed="false" aria-describedby="micdesc"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><span class="toolcap" id="miccap">Voice input</span></span>
         <span class="toolwrap" id="micpausewrap" hidden><button class="toolbtn" id="micpausebtn" type="button" aria-label="Pause recording" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path id="micpausebars" d="M9 5v14M15 5v14"/><path id="micplaytri" d="M8 5l11 7-11 7z" hidden/></svg></button><span class="toolcap" id="micpausecap">Pause recording</span></span>
-        <input id="chatinput" type="text" autocomplete="off" enterkeyhint="send" aria-required="true" aria-details="memorynote" placeholder="Talk to Nara...">
+        <input id="chatinput" type="text" dir="auto" autocomplete="off" enterkeyhint="send" aria-required="true" aria-details="memorynote" placeholder="Talk to Nara...">
         <button class="primary" id="chatsend" type="button">Send message</button>
       </div>
       <div class="note err" id="attacherror" role="alert"></div>
@@ -2043,7 +2057,7 @@
       <label class="createlabel" id="createpromptlabel" for="prompt">What to create</label>
       <div class="hint" id="createkindhint" style="text-align:start; margin:0 0 8px">Describe the scene, the style, and the mood. Add lighting, colors, or a point of view for a closer match.</div>
       <div class="row" style="margin-top:0">
-        <input id="prompt" type="text" autocomplete="off" enterkeyhint="go" aria-required="true" aria-describedby="createkindhint">
+        <input id="prompt" type="text" dir="auto" autocomplete="off" enterkeyhint="go" aria-required="true" aria-describedby="createkindhint">
       </div>
       <div class="note err" id="createinputerror" role="alert"></div>
       <div class="hint" id="createexamplehint" hidden></div>
@@ -2248,7 +2262,7 @@ const FALLBACK_EN = {
   chat_empty:"No messages yet. Say hi to Nara to start.", chat_empty_input:"Write a message first, or tap one of the suggestions above to send it right away.", retry_send:"Send this message again", retry_send_in_bubble:"Send this message again, in the failed message", retry_send_in_note:"Send this message again, in the error note", library_open_named:"Open {title}, {kind}", session_error:"Your session ended, so this message was not sent. Your coins and creations are safe. To recover: 1. Copy your message now, before you close anything. 2. Close this Activity. 3. Open it again from Discord, then paste your message and send it. If it still does not open, close Discord completely, reopen Discord, and try once more.", offline_error:"You seem to be offline. What you wrote is still here. Reconnect, then try again.",
   chat_empty_title:"What can I help you with?", chat_starters_label:"Tap to send one now:", chat_starter_send_note:"Choosing a suggestion sends that message to Nara right away. It does not fill the box for editing.", chat_starter_1_desc:"Sends right away. Nara replies with a short fun fact about the Moon.", chat_starter_1_desc_home:"Opens Chat, then sends right away. Nara replies with a short fun fact about the Moon.", chat_starter_1_name_home:"Tell me a short fun fact about the Moon, from the opening screen", chat_starter_2_name_home:"Make an image of a starry night, from the opening screen", chat_starter_3_name_home:"Start a word chain game with me, from the opening screen", chat_starter_2_desc_home:"Opens Chat, then sends right away. Nara makes an image of a starry night in the chat.", chat_starter_3_desc_home:"Opens Chat, then sends right away. Nara starts a word chain game with you.", chat_starter_2_desc:"Sends right away. Nara makes an image of a starry night in the chat.", chat_starter_3_desc:"Sends right away. Nara starts a word chain game with you.", chat_starter_1:"Tell me a short fun fact about the Moon", chat_starter_2:"Make an image of a starry night", chat_starter_3:"Start a word chain game with me", chat_not_sent:"Not sent yet. Tap Send again to resend this message.", chat_session_tag:"Session ended", chat_reopen_tag:"Close and reopen", chat_session_safe:"This message was not sent. Copy it before you close, so you do not lose it.", chat_session_short:"Your session ended and this message was not sent. Copy it first, then close and reopen this Activity from Discord.", chat_stopped_tag:"Stopped waiting", chat_stopped:"You stopped waiting. Nara may still finish this reply, but it will not appear here. Your message is still in the chat above. Send again only if you want to ask a second time.", chat_cancel:"Stop waiting", chat_failed_twice:"Nara still could not reply after another try, and the reason is not known. Your message is still in the chat above, and it has not been answered. Wait a moment, then tap \"Send this message again\" once. If this note appears again, close this Activity and open it again from Discord.",
   mic_error_blocked:"Voice input is blocked. Allow microphone access in your browser or Discord settings, then tap the microphone again, or type your message instead.", mic_error_audio:"No microphone could be used. Check that a microphone is connected and not in use by another app, or type your message instead.", mic_error_network:"Voice input needs a connection to its speech service. Reconnect, then try again, or type your message instead.", mic_error_language:"Voice input does not work in this language yet, even though the rest of this screen does, including typing in this language. Type your message instead, or switch language and try the microphone again.", mic_error_service:"Voice input is not allowed by this browser or device, even though your microphone permission is on. Typing works as usual in this language, and every other part of this screen still works. To use voice, open this Activity in a different browser or device, or type your message instead.", mic_error_aborted:"Voice input stopped before anything was written. Tap the microphone to try again, or type your message instead.", mic_no_speech_title:"Nothing was heard", mic_unsupported_title:"Voice input is not available in this browser", mic_no_speech:"Nothing was heard. Check that your microphone is not muted and is the one selected, move a little closer, and try again, or type your message instead.", mic_listening:"Listening. Speak now.", mic_unsupported:"Voice input is not available in this browser. Type your message instead.", mic_ready:"Stopped. Your words are in the box. Check them, fix anything that looks wrong, then tap Send message. Nothing was sent yet.", mic_pause_recording:"Pause recording", mic_paused:"Paused", mic_paused_note:"Paused. Your words so far are in the box and stay there. Tap Resume recording to keep speaking, or Stop recording to finish.", mic_resume_recording:"Resume recording", mic_stop_recording:"Stop recording", mic_finishing:"Finishing\u2026 Your last words are still being written into the box. Do not send or record again yet.", mic_prompt:"Your browser is asking about the microphone. Tap Allow, then speak.", mic_error:"Voice input did not start. Check your microphone permission in your browser or Discord settings, or type your message instead.", mic_error_grammar:"Voice input could not process that phrasing. Try a shorter sentence, or type your message instead.", mic_error_unknown:"Voice input did not start, and the reason is not known. Tap the microphone once more. If it still does not start, check that your microphone is not muted, then type your message instead.",
-  attach_error_title:"That image was not attached", attach_error:"The image \"{name}\" could not be read, so it was not attached. Your message and any image already attached are still here. Pick a different image, or tap \"Attach image\" to try the same one again.", attach_unsupported:"\"{name}\" could not be attached as an image in this browser. Pick a PNG, JPEG, WebP, or GIF image instead. Your message and any image already attached are still here.", attach_hint:"Images: PNG, JPEG, WebP or GIF, up to {limit}.", attach_hint_short:"One image: PNG, JPEG, WebP or GIF, up to {limit}.", mic_desc_short:"Speak, and your words go into the message box.", lang_desc_short:"Changes the language of this screen.", lang_desc_home:"On the Home screen. Changes the language of this screen.", lang_desc_settings:"In Settings. Changes the language of this screen.", lang_label_home:"Language, Home screen", lang_label_settings:"Language, Settings", say_hi_name_library:"Say hi to Nara in your DMs, from your Library", say_hi_name_home:"Say hi to Nara in your DMs, from the opening screen", claim_name_home:"Claim daily coins, from the opening screen", claim_name_library:"Claim daily coins, from your Library", say_hi_desc:"Sends a greeting to Nara in your DMs. Nara will reply there.", say_hi_desc_home:"On the opening screen. Sends a greeting to Nara in your DMs. Nara will reply there.", say_hi_desc_library:"In your Library. Sends a greeting to Nara in your DMs. Nara will reply there.", attach_will_send:"Will send: {size}, JPEG, {dims}", attach_original:"Original: {size}, {type}", attach_replaced:"\"{name}\" is now attached instead. The image that was attached before has been replaced, and your message is still here.", attach_processing:"Processing your image \"{name}\"\u2026", attach_processing_detail:"Preparing \"{name}\": shrinking it so its longest side is at most {pixels} pixels and converting it to JPEG\u2026", attach_processing_detail_safe:"Preparing \"{name}\": shrinking it so its longest side is at most {pixels} pixels and converting it to JPEG. Nothing has been sent yet, and your message is still here.", attach_processing_still:"Still preparing \"{name}\"\u2026 Nothing has been sent, and your message is still here.", attach_processing_still_bound:"Still preparing \"{name}\"\u2026 This usually finishes within about 15 seconds. Nothing has been sent, and your message is still here.", attach_processing_left_10:"Still preparing \"{name}\"\u2026 About 10 seconds left. Nothing has been sent, and your message is still here.", attach_processing_left_5:"Still preparing \"{name}\"\u2026 About 5 seconds left. Nothing has been sent, and your message is still here.", attach_processing_unknown:"Preparing \"{name}\" is taking longer than usual, and this page cannot confirm whether it finished. Nothing has been sent yet, and your message is still here. Stop preparing, then attach the image again to try once more.", attach_timeout:"Preparing \"{name}\" took too long, so it stopped and the image was not attached. Your image may be fine, it just took too long to prepare. Nothing has been sent, and your message is still here. Attach the image again, or pick a smaller image.", attach_cancel:"Stop preparing this image", attach_cancelled:"\"{name}\" was not attached. Preparing stopped on this page, nothing was sent, and your message is still here. Attach the image again only if you still want to send it.", attach_ready:"\"{name}\" is attached and ready to send. Your message is still here.", attach_removed:"\"{name}\" removed. Nothing was sent. Your message is still here.", attach_sent_as:"Will be sent as a JPEG. If it is large, it will be made smaller first. If the image is animated, only its first frame will be sent.", attach_sent_as_deterministic:"Will be sent as a JPEG with its longest side at most {pixels} pixels. If the image is animated, only its first frame will be sent.", attach_hint_full:"Attach one image: PNG, JPEG, WebP or GIF. The {limit} limit applies to the original file, before it is processed. It will be sent as a JPEG with its longest side at most {pixels} pixels, and an animated image will be sent as its first frame only.", attach_file_size:"Size: {size}", attach_file_format:"Format: {type}", attach_too_large:"\"{name}\" is too large to attach. Images up to {limit} can be attached. Pick a smaller image. Your message and any image already attached are still here.",
+  attach_error_title:"That image was not attached", attach_error:"The image \"{name}\" could not be read, so it was not attached. Your message and any image already attached are still here. Pick a different image, or tap \"Attach image\" to try the same one again.", attach_unsupported:"\"{name}\" could not be attached as an image in this browser. Pick a PNG, JPEG, WebP, or GIF image instead. Your message and any image already attached are still here.", attach_hint:"Images: PNG, JPEG, WebP or GIF, up to {limit}.", attach_hint_short:"One image: PNG, JPEG, WebP or GIF, up to {limit}.", mic_desc_short:"Speak, and your words go into the message box.", lang_desc_short:"Changes the language of this screen.", lang_desc_home:"On the Home screen. Changes the language of this screen.", lang_desc_settings:"In Settings. Changes the language of this screen.", lang_label_home:"Language, Home screen", lang_label_settings:"Language, Settings", say_hi_name_library:"Say hi to Nara in your DMs, from your Library", say_hi_name_home:"Say hi to Nara in your DMs, from the opening screen", claim_name_home:"Claim daily coins, from the opening screen", claim_name_library:"Claim daily coins, from your Library", say_hi_desc:"Sends a greeting to Nara in your DMs. Nara will reply there.", say_hi_desc_home:"On the opening screen. Sends a greeting to Nara in your DMs. Nara will reply there.", say_hi_desc_library:"In your Library. Sends a greeting to Nara in your DMs. Nara will reply there.", attach_will_send:"Will send: {size}, JPEG, {dims}", attach_original:"Original: {size}, {type}", attach_replaced:"\"{name}\" is now attached instead. The image that was attached before has been replaced, and your message is still here.", attach_processing:"Processing your image \"{name}\"\u2026", attach_processing_detail:"Preparing \"{name}\": shrinking it so its longest side is at most {pixels} pixels and converting it to JPEG\u2026", attach_processing_detail_safe:"Preparing \"{name}\": shrinking it so its longest side is at most {pixels} pixels and converting it to JPEG. Nothing has been sent yet, and your message is still here.", attach_processing_still:"Still preparing \"{name}\"\u2026 Nothing has been sent, and your message is still here.", attach_processing_still_bound:"Still preparing \"{name}\"\u2026 This usually finishes within about 15 seconds. Nothing has been sent, and your message is still here.", attach_processing_left_10:"Still preparing \"{name}\"\u2026 About 10 seconds left. Nothing has been sent, and your message is still here.", attach_processing_left_5:"Still preparing \"{name}\"\u2026 About 5 seconds left. Nothing has been sent, and your message is still here.", attach_processing_unknown:"Preparing \"{name}\" is taking longer than usual, and this page cannot confirm whether it finished. Nothing has been sent yet, and your message is still here. Stop preparing, then attach the image again to try once more.", attach_timeout:"Preparing \"{name}\" took too long, so it stopped and the image was not attached. Your image may be fine, it just took too long to prepare. Nothing has been sent, and your message is still here. Attach the image again, or pick a smaller image.", attach_timeout_duration:"\"{name}\" was not attached. Preparing it stopped after {seconds} seconds. Your image may be fine, it just took too long to prepare. Nothing has been sent, and your message is still here. Attach the image again, or pick a smaller image.", attach_unsupported_not_image:"\"{name}\" is not an image file, so it was not attached. Pick a PNG, JPEG, WebP or GIF image instead. Your message and any image already attached are still here.", attach_cancel:"Stop preparing this image", attach_cancelled:"\"{name}\" was not attached. Preparing stopped on this page, nothing was sent, and your message is still here. Attach the image again only if you still want to send it.", attach_ready:"\"{name}\" is attached and ready to send. Your message is still here.", attach_removed:"\"{name}\" removed. Nothing was sent. Your message is still here.", attach_sent_as:"Will be sent as a JPEG. If it is large, it will be made smaller first. If the image is animated, only its first frame will be sent.", attach_sent_as_deterministic:"Will be sent as a JPEG with its longest side at most {pixels} pixels. If the image is animated, only its first frame will be sent.", attach_hint_full:"Attach one image: PNG, JPEG, WebP or GIF. The {limit} limit applies to the original file, before it is processed. It will be sent as a JPEG with its longest side at most {pixels} pixels, and an animated image will be sent as its first frame only.", attach_file_size:"Size: {size}", attach_file_format:"Format: {type}", attach_too_large:"\"{name}\" is {size}. That is over the {limit} limit, which applies to the original file before it is resized. Pick an image of {limit} or smaller, or resize or compress this image to {limit} or smaller and attach it again. Your message and any image already attached are still here.",
   working_resumed_checking:"Welcome back. Nara is still working on the reply to your message above, and she is checking on it again now. The time you were away does not count toward the wait, your message is still here, and you do not need to do anything.", working_resumed_create:"Welcome back. Nara is still working on your {kind} from your description, and she is checking on it again now. You do not need to do anything. The finished result will be saved in your Library.", working_resumed_view:"Welcome back. Nara is checking on your creation again now. The time you were away does not count toward the wait, and you do not need to do anything. Your creation is still saved in your Library.", job_timeout_view:"This opening did not finish in time, so this page is no longer waiting. Nothing is lost: your creation is still saved in your Library. Tap \"Keep waiting for this creation\" to keep waiting for the same creation to open: waiting more does not use any of today's creations. Or tap \"Stop waiting\": you can open this creation again later from your Library.", view_stopped:"You stopped waiting. This page is no longer waiting to open this creation. Your creation is still saved in your Library, and opening it again does not use any of today's creations.", job_expired_note:"This wait has ended and Nara cannot reconnect to it. Nothing here was sent, spun, joined, or claimed a second time. For coins, your balance is the final record: check it in the Casino or the Me panel before trying again.", chat_background_note:"You can open another tab or minimise Discord now. Your message stays in the chat above. Come back to this tab to see the reply here: if you stop waiting, a finished reply will not appear here.", create_background_note:"You can open another tab now. This creation keeps running, and the finished result will be saved in your Library.",
   tab_home:"Home", hub_enter:"Enter", hub_open:"Open {screen}",
   hub_chat_sub:"Talk with Nara, she remembers you",
@@ -3255,7 +3269,7 @@ function routeRecoveredJob(rec, result){
       setNote("homenote", "ok", tx("claim_got_amount", {n: fmtNum(result.amount)}));
   }else if(kind === "view"){
     const lb = document.getElementById("lightbox");
-    if(lb.hidden) lbReturnFocus = document.activeElement;
+    if(lb.hidden){ lbReturnFocus = document.activeElement; lockLbScroll(); }
     document.getElementById("lbtitle").textContent = tx("viewer_untitled");
     const lbBody = document.getElementById("lbbody");
     lbBody.innerHTML = "";
@@ -3268,6 +3282,12 @@ function routeRecoveredJob(rec, result){
 /* A bfcache restore does not rerun init, so enterApp never calls
    recovery there; pageshow is the one event that fires for it. */
 window.addEventListener("pageshow", (e) => {
+  /* Rebalance the viewer scroll lock (fresh-eyes review, this
+     round): if a restore ever finds the dialog already hidden
+     while its lock is still held, release the lock here rather
+     than leaving the page unscrollable for the rest of the
+     session. A restore that finds the dialog open keeps both. */
+  if(lbScrollLock && document.getElementById("lightbox").hidden) unlockLbScroll();
   if(e.persisted && accessToken){ pendingRecovered = false; recoverPendingJob(); }
 });
 /* The offline chat error is a snapshot taken at fail time: with no
@@ -3911,12 +3931,24 @@ function attachLimitText(){
   catch(e){ return "20 MB"; }
 }
 function attachPixelsText(){ return fmtNum(1024); }
+const ATTACH_IMAGE_EXTS_EXTRA = [".heic", ".heif", ".bmp", ".tif", ".tiff", ".svg", ".avif", ".ico"];
 function attachKindFor(f){
-  if(f.type && !ATTACH_TYPES.includes(f.type)) return "attach_unsupported";
+  if(f.type && !ATTACH_TYPES.includes(f.type)){
+    /* A file that is not an image at all gets its own body
+       (attach_unsupported_not_image, 19 languages): the generic
+       unsupported body blames this browser, which is the wrong
+       correction suggestion when the pick itself is not an image.
+       Per WCAG 3.3.3 Error Suggestion, a known correction must be
+       the one that matches the actual error. An image type the
+       browser cannot decode (for example HEIC) stays on the
+       generic unsupported body. */
+    return f.type.startsWith("image/") ? "attach_unsupported" : "attach_unsupported_not_image";
+  }
   if(f.size && f.size > ATTACH_MAX_BYTES) return "attach_too_large";
   if(f.type) return "";
   const nm = (f.name || "").toLowerCase();
-  return ATTACH_EXTS.some((x) => nm.endsWith(x)) ? "" : "attach_unsupported";
+  if(ATTACH_EXTS.some((x) => nm.endsWith(x))) return "";
+  return ATTACH_IMAGE_EXTS_EXTRA.some((x) => nm.endsWith(x)) ? "attach_unsupported" : "attach_unsupported_not_image";
 }
 /* The attach alert leads with its title, like the chat and profile
    alerts already do: attach_error_title names the item in error
@@ -3952,10 +3984,18 @@ function renderAttachError(n, shown){
      format that was detected. Other kinds carry no measured
      offender, so they append nothing. */
   const sizeTxt = (shown.size > 0) ? fmtFileSize(shown.size) : "";
-  n.appendChild(document.createTextNode(tx(shown.kind, {name: shown.name, limit: attachLimitText(), size: sizeTxt, type: shown.type || ""})));
+  /* The decode ceiling is a known 15 seconds, so a timeout now
+     renders attach_timeout_duration with that exact bound as
+     {seconds} instead of the vaguer attach_timeout body: per
+     WCAG 3.3.3 the known correction (attach again, or pick a
+     smaller image) must sit beside the exact limit that was hit.
+     The stored kind stays attach_timeout, so the language
+     re-render and every caller keep one kind name. */
+  const bodyKey = shown.kind === "attach_timeout" ? "attach_timeout_duration" : shown.kind;
+  n.appendChild(document.createTextNode(tx(bodyKey, {name: shown.name, limit: attachLimitText(), size: sizeTxt, type: shown.type || "", seconds: fmtNum(15)})));
   if(shown.kind === "attach_too_large" && sizeTxt){
     n.appendChild(document.createTextNode(" " + tx("attach_file_size", {size: sizeTxt})));
-  }else if(shown.kind === "attach_unsupported" && shown.type){
+  }else if((shown.kind === "attach_unsupported" || shown.kind === "attach_unsupported_not_image") && shown.type){
     n.appendChild(document.createTextNode(" " + tx("attach_file_format", {type: shown.type})));
   }else if(shown.kind === "attach_error" && shown.type){
     /* The decode catch knows the picked file type too: naming it
@@ -3963,12 +4003,34 @@ function renderAttachError(n, shown){
        need different next picks. */
     n.appendChild(document.createTextNode(" " + tx("attach_file_format", {type: shown.type})));
   }else if(shown.kind === "attach_timeout" && sizeTxt){
-    /* A timeout names no duration yet (that needs a new strings
-       key, logged for the language lane), but the file size is
-       the one actionable value: it tells the visitor whether a
+    /* A timeout also names the file size, the one actionable
+       value beside its duration: it tells the visitor whether a
        smaller pick is the realistic remedy. */
     n.appendChild(document.createTextNode(" " + tx("attach_file_size", {size: sizeTxt})));
   }
+  /* When the pick breaks two known rules at once (a wrong format
+     that is also over the size limit), attachKindFor can only
+     return the first kind, but the renderer must not withhold
+     the second known correction until a second failed round:
+     per WCAG 3.3.3 every known correction is given at once, so
+     the too large body follows the format body here. */
+  if((shown.kind === "attach_unsupported" || shown.kind === "attach_unsupported_not_image") && shown.size > ATTACH_MAX_BYTES){
+    n.appendChild(document.createTextNode(" " + tx("attach_too_large", {name: shown.name, limit: attachLimitText(), size: sizeTxt, type: shown.type || ""})));
+  }
+  /* The correction lives inside the alert itself, not only as
+     prose pointing at a button elsewhere: a 48px pick button
+     (attach_pick_different, already in all 19 languages) opens
+     the same file picker the attach button opens, so a touch
+     visitor can act where the error was read. Retrying the same
+     file is deliberately not offered here, because this renderer
+     does not retain the picked File object. */
+  const pickBtn = document.createElement("button");
+  pickBtn.type = "button";
+  pickBtn.className = "retrybtn";
+  pickBtn.textContent = tx("attach_pick_different");
+  pickBtn.addEventListener("click", () => { const f = document.getElementById("chatfile"); if(f) f.click(); });
+  n.appendChild(document.createTextNode(" "));
+  n.appendChild(pickBtn);
 }
 function showAttachError(kind, name, detail){
   attachErr = true;
@@ -6115,10 +6177,50 @@ function renderViewMedia(kind, r){
 }
 let lbReturnFocus = null;
 let lbSeq = 0;
+/* While the viewer dialog is open the page behind it must not
+   scroll. The scrim and the card already carry overscroll rules,
+   but those only stop scroll chaining at a boundary: a wheel or
+   touch that starts on the scrim, and the space or arrow keys
+   while focus sits on the dialog title, scroll the document
+   itself, so the visitor returns to a Library grid that has
+   drifted away from the tile they opened. MDN's overscroll page
+   names the remedy for this exact case: a container with
+   overflow hidden is always at its scroll boundary, so chaining
+   stops, and that state "can be used to prevent background
+   scrolling while a dialog or overlay is open". The lock is
+   therefore the root scrollers themselves, taken only on the
+   hidden to visible transition (a Retry inside the dialog calls
+   openView again and must not overwrite the saved values), and
+   released by closeView, the one exit every close path
+   (Close button, backdrop tap, Escape) already funnels through,
+   with one pageshow rebalance guard if a restore ever finds the
+   dialog hidden while the lock is still held.
+   The saved scroll position is restored on release in case a
+   focus or layout step moved it while the lock was held. The
+   root already reserves a stable scrollbar gutter, so hiding the
+   page scrollbar for the lock does not shift the layout. */
+let lbScrollLock = null;
+function lockLbScroll(){
+  if(lbScrollLock) return;
+  const de = document.documentElement, bd = document.body;
+  if(!de || !bd) return;
+  lbScrollLock = {html: de.style.overflow, body: bd.style.overflow, y: window.scrollY || 0};
+  de.style.overflow = "hidden";
+  bd.style.overflow = "hidden";
+}
+function unlockLbScroll(){
+  if(!lbScrollLock) return;
+  const saved = lbScrollLock;
+  lbScrollLock = null;
+  const de = document.documentElement, bd = document.body;
+  if(de) de.style.overflow = saved.html;
+  if(bd) bd.style.overflow = saved.body;
+  if((window.scrollY || 0) !== saved.y) window.scrollTo(0, saved.y);
+}
 async function openView(f){
   const lb = document.getElementById("lightbox");
   const seq = ++lbSeq;
-  if(lb.hidden) lbReturnFocus = document.activeElement;
+  if(lb.hidden){ lbReturnFocus = document.activeElement; lockLbScroll(); }
   document.getElementById("lbtitle").textContent = f.title || tx("viewer_untitled");
   const lbBody = document.getElementById("lbbody");
   lbBody.innerHTML = "";
@@ -6188,6 +6290,11 @@ function closeView(){
     if(grid){ grid.setAttribute("tabindex", "-1"); grid.focus(); }
   }
   lbReturnFocus = null;
+  /* The lock is released last (fresh-eyes review, this round):
+     while it is held the focus return above cannot drag the page,
+     and the saved scroll position that unlockLbScroll restores is
+     then the final word on where the visitor lands. */
+  unlockLbScroll();
 }
 function onLightboxKeydown(e){
   const lb = document.getElementById("lightbox");
