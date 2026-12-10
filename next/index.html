@@ -885,20 +885,28 @@
     .playerchip{background:rgb(9,10,15)}
     .backbtn{background:rgb(16,18,26)}
     #lightbox{background:rgb(5,6,9)}
-    .modecard .shade{background:linear-gradient(0deg, rgba(6,6,10,1) 6%, rgba(6,6,10,.98) 52%, rgba(6,6,10,.95) 82%)}
-    .modecard.soon .shade{background:linear-gradient(0deg, rgba(6,6,10,.98) 6%, rgba(6,6,10,.96) 52%, rgba(6,6,10,.92) 82%)}
+    .modecard .shade{background:linear-gradient(0deg, rgba(6,6,10,1) 6%, rgba(6,6,10,.99) 52%, rgba(6,6,10,.97) 82%)}
+    /* The locked card shade was weaker than the normal card shade in this block (.98/.96/.92 against 1/.99/.97), so the card whose visitor most needs to read that it is unavailable got the most translucent scrim of its family here; it now carries the identical paint. */
+    .modecard.soon .shade{background:linear-gradient(0deg, rgba(6,6,10,1) 6%, rgba(6,6,10,.99) 52%, rgba(6,6,10,.97) 82%)}
     .modecard.soon .ttl{opacity:1}
     .modecard .soonpill{background:rgb(10,11,16)}
     .modecard.soon .soonpill{background:rgb(10,11,16)}
-    .secbanner::after{background:linear-gradient(0deg, rgba(6,6,10,.98) 0, rgba(6,6,10,.96) 34%, rgba(6,6,10,.92) 64%)}
-    .libtile .scrim{background:linear-gradient(0deg, rgba(6,6,10,.98) 18%, rgba(6,6,10,.92) 60%)}
-    .hero{background-image:linear-gradient(180deg, rgba(11,14,19,.85) 45%, rgba(11,14,19,.97) 100%)}
-    .hero::after{background:radial-gradient(440px 190px at 10% 100%, rgba(6,6,10,.97), rgba(6,6,10,.9) 72%), linear-gradient(180deg, rgba(11,14,19,0), var(--bg))}
-    [dir="rtl"] .hero::after{background:radial-gradient(440px 190px at 90% 100%, rgba(6,6,10,.97), rgba(6,6,10,.9) 72%), linear-gradient(180deg, rgba(11,14,19,0), var(--bg))}
-    .mestrip{background-image:linear-gradient(90deg, rgba(9,10,15,.98) 25%, rgba(9,10,15,.95))}
-    [dir="rtl"] .mestrip{background-image:linear-gradient(270deg, rgba(9,10,15,.98) 25%, rgba(9,10,15,.95))}
-    .sb-set{background-image:linear-gradient(rgba(6,6,10,.96), rgba(6,6,10,.96)), url('hero-nara.jpg')}
+    .secbanner::after{background:linear-gradient(0deg, rgba(6,6,10,.99) 0, rgba(6,6,10,.98) 34%, rgba(6,6,10,.96) 64%)}
+    .libtile .scrim{background:linear-gradient(0deg, rgba(6,6,10,.99) 18%, rgba(6,6,10,.96) 60%)}
+    .hero{background-image:linear-gradient(180deg, rgba(11,14,19,.92) 45%, rgba(11,14,19,1) 100%)}
+    /* The hero scrim in this block was the one surface the round 85 linear band never reached: it still carried the old radial patch (440x190, fading to .9 at 72 percent), a spot that thins exactly where the wordmark ends, so a visitor who asked their system to reduce transparency (MDN: minimize translucent layer effects, make translucent surfaces more opaque to improve contrast and readability) got the weakest, patchiest version of the text backing in the file. It takes the same full width linear band as the base rule, at this block's stronger strengths: .96 where the base band has .88 (34 percent) and a fully opaque 1 where the base has .96 (72 percent). The band is symmetric, so the RTL rule is the same paint, not a mirrored radial. */
+    .hero::after{background:linear-gradient(180deg, rgba(6,6,10,.55) 0, rgba(6,6,10,.96) 34%, rgba(6,6,10,1) 72%, var(--bg) 100%)}
+    [dir="rtl"] .hero::after{background:linear-gradient(180deg, rgba(6,6,10,.55) 0, rgba(6,6,10,.96) 34%, rgba(6,6,10,1) 72%, var(--bg) 100%)}
+    .mestrip{background-image:linear-gradient(90deg, rgba(9,10,15,1) 25%, rgba(9,10,15,.98))}
+    [dir="rtl"] .mestrip{background-image:linear-gradient(270deg, rgba(9,10,15,1) 25%, rgba(9,10,15,.98))}
+    .sb-set{background-image:linear-gradient(rgba(6,6,10,.98), rgba(6,6,10,.98)), url('hero-nara.jpg')}
     .reel.spinning{filter:none}
+    /* Fresh-eyes follow-through in this block: three more layered effects the block never mentioned. The skeleton shimmer is a translucent gold sweep (.04 to .16) moving over the loading boxes forever, so it goes, following the forced-colors pattern in this file, and an inset gold edge marks the loading state instead; the hero sparkles are a glowing translucent layer over the photo, hidden here as the reduced-data and forced-colors blocks already hide them; the claim card tint (.16 gold falling to .05 over the card surface) becomes its flat composited colour rgb(49,46,41), the MDN pattern of a translucent box made opaque, in both gradient directions. The scroll fades on the chat list and the lightbox card are translucent layers painted over scrolling text, so they are removed here and the solid surface underneath carries the scroll. */
+    .skel::after, [dir="rtl"] .skel::after{display:none}
+    .skel{box-shadow:inset 0 0 0 1px rgba(227,201,138,.35)}
+    .hero .spark{display:none}
+    .claimcard, [dir="rtl"] .claimcard{background:rgb(49,46,41)}
+    #chatlist, .lbcard{background-image:none}
   }
   /* Reduced data: a visitor who asked their system for lightweight content still received every decorative photograph in the file, about 625 KB of card, banner and hero art (the six jpgs total about 625 KB), because no prefers-reduced-data block existed at all, while the motion, transparency and contrast preferences each have a written layer. MDN defines the reduce value as the user expressing a preference for lightweight alternate content, and its CSS pattern is to drop heavy decorations while keeping the same content and function. The decorative photographs are therefore the ones that go: the hero art, the mode card art (inline styles, so the override carries !important), the section banner art and the Me strip art. Each surface keeps a branded stand-in from tokens it already uses, a gold washed indigo gradient on the cards and the hero word, titles, numbers and pills untouched, so the reduced path is lighter, never lesser. User content is not decoration and stays: Library thumbnails, chat images, avatars and result images all keep loading. The head follows the other half of the MDN pattern: the hero preload and the font and CDN preconnects carry media no-preference, because a preload is fetched before CSS runs and no CSS rule can cancel it (measured: without the gate the reduce path still downloaded the 131 KB hero it never paints). The Google Fonts stylesheet itself is deliberately not gated: in a browser that does not implement this feature an unknown media feature can make the link query fail outright, which would cost every visitor the webfonts, while a skipped preload or preconnect costs nothing but a later fetch. Inside the block, fresh-eyes review closed three leaks in the same pass: the RTL Me strip rule outranks the plain strip rule, so it gets its own mirrored gradient here; the Nara avatar marker keeps a letter glyph instead of a blank disc; and each mode card gets its own strength of gold wash, so the six cards stay scannable by relative brightness instead of turning into six identical boxes, while the empty hero and banner bands stop charging their full photo height. */
   @media (prefers-reduced-data: reduce){
@@ -1221,7 +1229,7 @@ const FALLBACK_EN = {
   chat_empty:"No messages yet. Say hi to Nara to start.", chat_empty_input:"Write a message first, or tap one of the suggestions above to send it right away.", retry_send:"Send again", session_error:"Your session has expired. A message you were sending did not go through. Copy anything you typed before you close, so you do not lose it. Your coins and creations are safe. Then close this Activity and open it again from Discord.", offline_error:"You seem to be offline. What you wrote is still here. Reconnect, then try again.",
   chat_empty_title:"What can I help you with?", chat_starters_label:"Tap to send one now:", chat_starter_send_note:"Choosing a suggestion sends that message to Nara right away. It does not fill the box for editing.", chat_starter_1_desc:"Sends right away. Nara replies with a short fun fact about the Moon.", chat_starter_2_desc:"Sends right away. Nara makes an image of a starry night in the chat.", chat_starter_3_desc:"Sends right away. Nara starts a word chain game with you.", chat_starter_1:"Tell me a short fun fact about the Moon", chat_starter_2:"Make an image of a starry night", chat_starter_3:"Start a word chain game with me", chat_not_sent:"Not sent yet. Tap Send again to resend this message.", chat_session_tag:"Session ended", chat_reopen_tag:"Close and reopen", chat_session_safe:"This message was not sent. Copy it before you close, so you do not lose it.", chat_stopped_tag:"Stopped waiting", chat_stopped:"You stopped waiting. Nara may still finish this reply, but it will not appear here. Your message is still in the chat above. Send again only if you want to ask a second time.", chat_cancel:"Stop waiting", chat_failed_twice:"Nara still could not reply after another try. Your message is still in the chat above. Check your connection, or try again later.",
   mic_error_blocked:"Voice input is blocked. Allow microphone access in your browser or Discord settings, then tap the microphone again, or type your message instead.", mic_error_audio:"No microphone could be used. Check that a microphone is connected and not in use by another app, or type your message instead.", mic_error_network:"Voice input needs a connection to its speech service. Reconnect, then try again, or type your message instead.", mic_error_language:"Voice input does not work in this language yet, even though the rest of this screen does. Type your message instead, or switch language and try the microphone again.", mic_error_service:"Voice input is not allowed by this browser or device, even though your microphone permission is on. Type your message instead.", mic_error_aborted:"Voice input stopped before anything was written. Tap the microphone to try again, or type your message instead.", mic_no_speech:"Nothing was heard. Check that your microphone is not muted and is the one selected, move a little closer, and try again, or type your message instead.", mic_listening:"Listening. Speak now.", mic_unsupported:"Voice input is not available in this browser. Type your message instead.", mic_ready:"Stopped. Your words are in the box. Check them, fix anything that looks wrong, then tap Send message. Nothing was sent yet.", mic_pause_recording:"Pause recording", mic_paused:"Paused", mic_paused_note:"Paused. Your words so far are in the box and stay there. Tap Resume recording to keep speaking, or Stop recording to finish.", mic_resume_recording:"Resume recording", mic_stop_recording:"Stop recording", mic_finishing:"Finishing\u2026 Your last words are still being written into the box. Do not send or record again yet.", mic_prompt:"Your browser is asking about the microphone. Tap Allow, then speak.", mic_error:"Voice input did not start. Check your microphone permission in your browser or Discord settings, or type your message instead.", mic_error_grammar:"Voice input could not process that phrasing. Try a shorter sentence, or type your message instead.", mic_error_unknown:"Voice input did not start. Tap the microphone to try again, or type your message instead.",
-  attach_error:"The image \"{name}\" could not be read, so it was not attached. Your message and any image already attached are still here. Pick a different image, or tap \"Attach image\" to try the same one again.", attach_unsupported:"\"{name}\" could not be attached as an image in this browser. Pick a PNG, JPEG, WebP, or GIF image instead. Your message and any image already attached are still here.", attach_hint:"Images: PNG, JPEG, WebP or GIF, up to {limit}.", attach_will_send:"Will send: {size}, JPEG, {dims}", attach_original:"Original: {size}, {type}", attach_replaced:"\"{name}\" is now attached instead. The image that was attached before has been replaced, and your message is still here.", attach_sent_as:"Will be sent as a JPEG. If it is large, it will be made smaller first. If the image is animated, only its first frame will be sent.", attach_sent_as_deterministic:"Will be sent as a JPEG with its longest side at most 1024 pixels. If the image is animated, only its first frame will be sent.", attach_hint_full:"Attach one image: PNG, JPEG, WebP or GIF. The {limit} limit applies to the original file, before it is processed. It will be sent as a JPEG with its longest side at most 1024 pixels, and an animated image will be sent as its first frame only.", attach_file_size:"Size: {size}", attach_file_format:"Format: {type}", attach_too_large:"\"{name}\" is too large to attach. Images up to {limit} can be attached. Pick a smaller image. Your message and any image already attached are still here.",
+  attach_error:"The image \"{name}\" could not be read, so it was not attached. Your message and any image already attached are still here. Pick a different image, or tap \"Attach image\" to try the same one again.", attach_unsupported:"\"{name}\" could not be attached as an image in this browser. Pick a PNG, JPEG, WebP, or GIF image instead. Your message and any image already attached are still here.", attach_hint:"Images: PNG, JPEG, WebP or GIF, up to {limit}.", attach_will_send:"Will send: {size}, JPEG, {dims}", attach_original:"Original: {size}, {type}", attach_replaced:"\"{name}\" is now attached instead. The image that was attached before has been replaced, and your message is still here.", attach_processing:"Processing your image \"{name}\"\u2026", attach_ready:"\"{name}\" is attached and ready to send. Your message is still here.", attach_removed:"\"{name}\" removed. Nothing was sent. Your message is still here.", attach_sent_as:"Will be sent as a JPEG. If it is large, it will be made smaller first. If the image is animated, only its first frame will be sent.", attach_sent_as_deterministic:"Will be sent as a JPEG with its longest side at most 1024 pixels. If the image is animated, only its first frame will be sent.", attach_hint_full:"Attach one image: PNG, JPEG, WebP or GIF. The {limit} limit applies to the original file, before it is processed. It will be sent as a JPEG with its longest side at most 1024 pixels, and an animated image will be sent as its first frame only.", attach_file_size:"Size: {size}", attach_file_format:"Format: {type}", attach_too_large:"\"{name}\" is too large to attach. Images up to {limit} can be attached. Pick a smaller image. Your message and any image already attached are still here.",
   working_resumed_checking:"Welcome back. Nara is still working on the reply to your message above, and she is checking on it again now. The time you were away does not count toward the wait, your message is still here, and you do not need to do anything.", working_resumed_create:"Welcome back. Nara is still working on your {kind} from your description, and she is checking on it again now. You do not need to do anything. The finished result will be saved in your Library.", working_resumed_view:"Welcome back. Nara is checking on your creation again now. The time you were away does not count toward the wait, and you do not need to do anything. Your creation is still saved in your Library.", job_timeout_view:"This opening did not finish in time, so this page is no longer waiting. Nothing is lost: your creation is still saved in your Library. Tap \"Keep waiting for this creation\" to keep waiting for the same creation to open: waiting more does not use any of today's creations. Or tap \"Stop waiting\": you can open this creation again later from your Library.", view_stopped:"You stopped waiting. This page is no longer waiting to open this creation. Your creation is still saved in your Library, and opening it again does not use any of today's creations.", job_expired_note:"This wait has ended and Nara cannot reconnect to it. Nothing here was sent, spun, joined, or claimed a second time. For coins, your balance is the final record: check it in the Casino or the Me panel before trying again.", chat_background_note:"You can open another tab or minimise Discord now. Your message stays in the chat above. Come back to this tab to see the reply here: if you stop waiting, a finished reply will not appear here.", create_background_note:"You can open another tab now. This creation keeps running, and the finished result will be saved in your Library.",
   tab_home:"Home", hub_enter:"Enter", hub_open:"Open {screen}",
   hub_chat_sub:"Talk with Nara, she remembers you",
@@ -2262,6 +2270,9 @@ function addMsg(cls, text, imgUrl){
   return d;
 }
 let pendingImg = null;
+/* Generation counter for attachment picks: a completion whose pick
+   has been superseded or cancelled must never resurrect a preview. */
+let attachSeq = 0;
 /* Starter chips send their full prompt through the normal send path,
    so every guard applies unchanged: the busy flag is set synchronously
    inside sendChat before any await, which makes a double tap on a chip
@@ -4605,7 +4616,10 @@ async function init(){
   document.getElementById("attachbtn").addEventListener("click", () =>
     document.getElementById("chatfile").click());
   document.getElementById("attachx").addEventListener("click", () => {
+    attachSeq++;
+    const removedName = (document.getElementById("attachname") || {}).textContent || "";
     clearPendingImg();
+    if(removedName) setNote("chatstatus", "", tx("attach_removed", {name: removedName}));
     document.getElementById("attachbtn").focus();
   });
   document.getElementById("chatfile").addEventListener("change", async (e) => {
@@ -4621,11 +4635,32 @@ async function init(){
     const abtn = document.getElementById("attachbtn");
     abtn.disabled = true;
     abtn.setAttribute("aria-busy", "true");
-    setNote("chatstatus", "working", tx("loading"));
+    /* Lock the race while processing: Send would otherwise send the
+       previous image (or none) because pendingImg is only replaced
+       when the await finishes, and Remove would be undone by the
+       completion landing afterwards. Both are restored in finally. */
+    const sbtn = document.getElementById("chatsend"); if(sbtn) sbtn.disabled = true;
+    const xbtn = document.getElementById("attachx"); if(xbtn) xbtn.disabled = true;
+    const aprev = document.getElementById("attachprev"); if(aprev) aprev.setAttribute("aria-busy", "true");
+    const mySeq = ++attachSeq;
+    /* Immediate feedback is the disabled busy button itself. The
+       named processing note only appears if preparation is still
+       running after about 1 second (NN/g: a progress indicator for
+       actions over about 1 second; under that it only flashes), and
+       it is cancelled on both success and failure so it can never
+       land after the outcome it was waiting for. Once shown it stays
+       at least 600ms, so a finish just after the threshold cannot
+       flash it for a few dozen milliseconds either. */
+    let attachProcTimer = null; let attachProcShownAt = 0;
+    attachProcTimer = setTimeout(() => { attachProcTimer = null; attachProcShownAt = Date.now(); setNote("chatstatus", "working", tx("attach_processing", {name: f.name || ""})); }, 1000);
+    const settleProc = async () => { if(attachProcTimer){ clearTimeout(attachProcTimer); attachProcTimer = null; } if(attachProcShownAt){ const wait = 600 - (Date.now() - attachProcShownAt); if(wait > 0) await new Promise(r => setTimeout(r, wait)); } };
     const hadPrev = !!pendingImg;
     try{
-      pendingImg = await downscaleImage(f);
-      setNote("chatstatus", "", hadPrev ? tx("attach_replaced", {name: f.name || ""}) : "");
+      const img = await downscaleImage(f);
+      await settleProc();
+      if(mySeq !== attachSeq) return;
+      pendingImg = img;
+      setNote("chatstatus", "ok", hadPrev ? tx("attach_replaced", {name: f.name || ""}) : tx("attach_ready", {name: f.name || ""}));
       clearAttachError();
       clearChatEmptyError();
       document.getElementById("attachimg").src = pendingImg;
@@ -4636,10 +4671,14 @@ async function init(){
       if(nm) nm.textContent = f.name || "";
       document.getElementById("attachprev").hidden = false;
       updateSendLabel();
-    }catch(err){ showAttachError("attach_error", f.name); }
+    }catch(err){ await settleProc(); if(mySeq !== attachSeq) return; showAttachError("attach_error", f.name); }
     finally{
+      if(attachProcTimer){ clearTimeout(attachProcTimer); attachProcTimer = null; }
       abtn.disabled = false;
       abtn.removeAttribute("aria-busy");
+      if(sbtn && !chatBusy) sbtn.disabled = false;
+      if(xbtn) xbtn.disabled = false;
+      if(aprev) aprev.removeAttribute("aria-busy");
       if(attachErr) abtn.focus();
     }
   });
