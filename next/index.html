@@ -143,6 +143,8 @@
   .note.err.withretry .retrybtn{margin-left:0}
   .booterrtitle{margin:0; font-size:17px; line-height:1.35; text-align:center}
   .booterrstage{display:block; font-size:14.5px; line-height:1.5; text-align:center}
+  .booterrfallback{display:block; font-size:14.5px; line-height:1.5; text-align:center}
+  .errheading{display:block; font-weight:700; font-size:15px; line-height:1.4; margin-bottom:2px}
   .resumebar{margin-top:14px; padding:12px 14px; border:1px solid var(--border); border-radius:12px; background:var(--panel2); display:flex; flex-direction:column; gap:10px; align-items:stretch; font-size:14.5px; line-height:1.5}
   .resumebar[hidden]{display:none}
   .resumebar{position:sticky; top:10px; z-index:5}
@@ -188,7 +190,7 @@
   #chatlist{display:flex; flex-direction:column; gap:8px; max-height:62vh; max-height:62svh; max-height:62dvh; overflow-y:auto; padding:4px 2px}
   .msg{
     max-width:min(85%, 66ch); padding:10px 13px; border-radius:14px; font-size:15.5px;
-    line-height:1.45; white-space:pre-wrap; word-break:break-word;
+    line-height:1.45; white-space:pre-wrap; word-break:normal;
   }
   /* Failed own message: Discord's own failed-send treatment keeps the message visible to its sender at full strength and marks the bubble itself red, with the failure wording attached, because the sender still has to read what did not go through and decide whether to send it again. Fading the whole bubble to .55 borrowed this file's disabled opacity, so a failed message read as an inert, disabled thing, and the fade also halved its attached not-sent label (var(--err) at 13px bold), the one line that explains the state, exactly when it had to be read. The bubble now stays at full opacity, its fill shifts from the own-message gold tint to a stronger error tint (.22, so the failed fill is visibly distant from the successful gold fill in a scan down the list), its border doubles to 2px in full var(--err) with the padding stepped down 1px on each side so the bubble does not grow, and a soft error halo pulls the eye to this exact bubble. Failure is carried by the bubble's own red treatment plus its text label, never by dimming alone. Alignment on the sender side and the tightened sender corner keep it reading as an own message. */
   .msg.me.failed{border:2px solid var(--err); background:rgba(224,108,91,.22); padding:9px 12px; box-shadow:0 0 0 3px rgba(224,108,91,.25)}
@@ -265,6 +267,11 @@
     border-radius:12px; outline:none; min-width:0;
   }
   .row input{caret-color:var(--accent2)}
+  /* Browser autofill must not repaint the field off brand (MDN, :autofill, read this round): when the browser fills a field itself, its own stylesheet forces a pale blue background and fieldtext colour with !important, and the background of the currently selected autofilled field cannot be overridden directly at all. The cover that does work is a large inset box-shadow in the field fill token plus -webkit-text-fill-color for the glyphs, with the background transition held open so the user agent paint never flashes through. Both paints come from the tokens every scheme layer already repaints (panel2 and text), so an autofilled Chat or Create field stays night indigo and gold in the dark scheme and pale in the light scheme with no per layer restatement; the one exception is forced colors, whose block below states its own system paint for this state, because that mode strips box-shadow by construction. The caret keeps the gold the base rule above already gives it. */
+  .row input:-webkit-autofill, .row input:-webkit-autofill:hover, .row input:-webkit-autofill:focus, .row input:-webkit-autofill:active, .row input:autofill, .row textarea:-webkit-autofill, .row textarea:autofill{-webkit-text-fill-color:var(--text); color:var(--text); caret-color:var(--accent2); box-shadow:0 0 0 1000px var(--panel2) inset; transition:background-color 9999s ease-in-out 0s}
+  /* State safety for the cover (fresh-eyes review, this round): the invalid rule below is equal specificity and later, so an autofilled field marked invalid would have lost the inset cover to its 1px outer ring and shown the user agent interior; the combined selector keeps both shadows, cover inside and error ring outside. A session locked field keeps the cover too, its dashed border is the state signal that survives autofill, since its translucent slate background cannot be composited into a shadow colour that stays true in both schemes. A disabled field takes the shared disabled recipe instead: no cover, placeholder grey glyphs. In the dark monochrome layer the cover fill stays the dark root panel2 by design, that layer repaints the text token only. */
+  .row input[aria-invalid="true"]:-webkit-autofill, .row input[aria-invalid="true"]:autofill{box-shadow:0 0 0 1000px var(--panel2) inset, 0 0 0 1px var(--err)}
+  .row input:disabled:-webkit-autofill, .row input:disabled:autofill{box-shadow:none; -webkit-text-fill-color:#8595ad}
   .row input::placeholder{color:#9fb0c6; opacity:1; font-style:normal}
   /* One container in every state: the empty text fields used to switch their border to dashed while empty and solid once filled, but a dashed border reads as an unavailable, provisional control, so the Chat composer and Create prompt, the two fields a first time visitor is invited to type into, read as disabled exactly when they are empty and waiting. Material 3 text fields keep one container outline for the empty and populated states and let colour carry the state change instead, so the border stays solid here too; focus gold and the error outline below still mark focus and invalid, and the placeholder text itself already says the field is empty. */
   .row input{border-style:solid}
@@ -381,6 +388,8 @@
   #lbtitle, ul.lib li, .libtile .lt, #mename, .playerchip .pn{overflow-wrap:anywhere}
   #who, a.dllink, .playerchip .pp, .sectitle, .claimcard .ct, #arenaplayers>div>span, .plist div>span{overflow-wrap:anywhere}
   .msg, .note, .hint, #castats, .chip, .muted, .modecard .ttl, .modecard .sub{overflow-wrap:break-word}
+  /* Emergency exit for the surfaces that had none (fresh-eyes review, this round): the heading, feature tiles, memory note, empty Library line, starter buttons and chat empty title carried neither overflow-wrap nor word-break, so one long unspaced token in any language could push past its card on a narrow frame. They take the same break-word emergency as the family above; ordinary words are untouched, only a token too long for its own line may break. The bubble pair is now stated cleanly in two places by kind: word-break:normal in the .msg rule itself, overflow-wrap:break-word here, replacing the deprecated word-break:break-word composite that declared two different overflow intents for one element. */
+  h1, ul.feats li, #memorynote, .libempty span, .starterbtn, .chatemptytitle{overflow-wrap:break-word}
   #arenaplayers>div>span, .plist div>span, .mestrip>div, .playerchip>div, .secbar .sectitle, .setrow>span, .kindbtn, .note.err.withretry>span{min-width:0}
   #arenaplayers>div>span:last-child, .plist div>span:last-child{flex:none; text-align:end}
   .playerchip{max-width:calc(100% - 28px - var(--sai-left) - var(--sai-right))}
@@ -980,6 +989,8 @@
   @media (forced-colors: active){
     /* Forced colors names the system accent explicitly (fresh-eyes review, this round): the brand token must not leak into the one mode where the visitor chose a system palette, and this block is also the layer that restores the language select to a native widget, so the accent it will show is stated here by name, and the WebKit audio parts take Highlight like the other bars in this block. */
     :root, input, select, textarea, audio, progress{accent-color:AccentColor}
+    /* Autofilled fields in forced colors (fresh-eyes review, this round): the platform forces box-shadow to none in this mode, so the inset cover in the base autofill rule cannot work here by construction; the state is stated explicitly instead, in system Field and FieldText like every other field surface in this block, which is the correct forced colors behaviour and is now written down rather than left silent. */
+    .row input:-webkit-autofill, .row input:autofill, .row textarea:-webkit-autofill, .row textarea:autofill{background:Field; color:FieldText; -webkit-text-fill-color:FieldText; caret-color:FieldText; box-shadow:none}
     /* Composer container in forced colors (fresh-eyes review, this round): the platform strips the halo's background and box-shadow in this mode, so the group signal is restated as an outline, which forced colors honours as written. */
     .row:has(> input):focus-within, .machine:has(#prompt):focus-within:not(:has(#prompt:focus)){outline:2px solid Highlight; outline-offset:3px; background:Canvas; box-shadow:none}
     audio::-webkit-media-controls-timeline, audio::-webkit-media-controls-volume-slider{background-color:Highlight}
@@ -1278,6 +1289,17 @@
   :lang(ar) .modecard .sub, :lang(hi) .modecard .sub, :lang(ja) .modecard .sub, :lang(ko) .modecard .sub, :lang(th) .modecard .sub, :lang(vi) .modecard .sub, :lang(zh) .modecard .sub{line-height:1.55}
   :lang(ar) #paytable, :lang(hi) #paytable, :lang(ja) #paytable, :lang(ko) #paytable, :lang(th) #paytable, :lang(vi) #paytable, :lang(zh) #paytable{line-height:1.71}
   :lang(ar) .libtile .lt, :lang(hi) .libtile .lt, :lang(ja) .libtile .lt, :lang(ko) .libtile .lt, :lang(th) .libtile .lt, :lang(vi) .libtile .lt, :lang(zh) .libtile .lt{line-height:1.45}
+  /* Korean line breaking (MDN, word-break, read this round): keep-all is the value that says word breaks should not be used inside CJK text, so a Korean line ends at a word space instead of splitting a Hangul word between syllables, which is how Korean running text is set. This file had no keep-all anywhere: chat bubbles carry word-break:break-word, whose normal half leaves Korean breaks to the default CJK rule that may break between syllables. Korean running text now keeps its words whole on every long-text surface that already carries an emergency overflow rule, and the surfaces without one gain overflow-wrap:break-word in the same rule, so a single token too long for the line on its own can still break instead of overflowing the bubble or card. Japanese and Chinese are deliberately not in this rule: breaking between characters is their normal setting, and keep-all there would push long unspaced strings out of their containers. */
+  :lang(ko) .msg, :lang(ko) p.tag, :lang(ko) .note, :lang(ko) .hint, :lang(ko) .muted, :lang(ko) .modecard .sub, :lang(ko) #paytable, :lang(ko) .libtile .lt, :lang(ko) .resumebar, :lang(ko) #memorynote, :lang(ko) .libempty span, :lang(ko) ul.feats li, :lang(ko) .starterbtn, :lang(ko) .chatemptytitle, :lang(ko) .modecard .ttl, :lang(ko) h1{word-break:keep-all; overflow-wrap:break-word; hyphens:manual; -webkit-hyphens:manual}
+  :lang(ko) p.tag, :lang(ko) #paytable, :lang(ko) .libtile .lt, :lang(ko) .resumebar{overflow-wrap:break-word}
+  /* Korean anywhere overrides and pill choice (fresh-eyes review, this round): the Library tile title, viewer title, section title and claim title carry overflow-wrap:anywhere in the base layer, which would break a Korean word character by character despite keep-all, so under Korean they step down to break-word. The short pills and labels (.modecard .enter, .soonpill, .tabbtn, .chip, .kindbtn) deliberately stay out of keep-all: in a fixed pill the first risk is overflow, not breaking, and the tab, chip and kind labels already carry overflow-wrap:break-word in the base layer; the two mode card pills gain it here so the choice is stated, not silent. */
+  :lang(ko) .libtile .lt, :lang(ko) #lbtitle, :lang(ko) .sectitle, :lang(ko) .claimcard .ct, :lang(ko) .modecard .enter, :lang(ko) .modecard .soonpill{overflow-wrap:break-word}
+  /* Japanese and Chinese (fresh-eyes review, this round): running text in these two scripts gets the opposite statement from Korean, an explicit word-break:normal with line-break:strict, so breaks follow their own rules and never land in prohibited positions (before closing punctuation, after an opening bracket), instead of inheriting whatever the global rules happen to hand them. keep-all is not applied here: breaking between characters is the normal setting for both scripts. Auto hyphenation is switched off on these surfaces for all four scripts in this family of rules: none of ja, zh, ko or th hyphenates with a dictionary in this file, so the hyphens:auto on bubbles, the memory note and the paytable only ever produced Latin style splits. */
+  :lang(ja) .msg, :lang(ja) p.tag, :lang(ja) .note, :lang(ja) .hint, :lang(ja) #memorynote, :lang(ja) #paytable, :lang(ja) .modecard .sub, :lang(ja) .libtile .lt, :lang(zh) .msg, :lang(zh) p.tag, :lang(zh) .note, :lang(zh) .hint, :lang(zh) #memorynote, :lang(zh) #paytable, :lang(zh) .modecard .sub, :lang(zh) .libtile .lt{word-break:normal; line-break:strict; overflow-wrap:break-word; hyphens:manual; -webkit-hyphens:manual}
+  /* Thai (fresh-eyes review, this round): Thai is written without spaces between words, so it gets its own statement, word-break:normal with the same emergency overflow and no auto hyphenation, and its breaks stay with the browser dictionary segmentation rather than any CJK rule. */
+  :lang(th) .msg, :lang(th) p.tag, :lang(th) .note, :lang(th) .hint, :lang(th) #memorynote, :lang(th) #paytable, :lang(th) .modecard .sub, :lang(th) .libtile .lt{word-break:normal; overflow-wrap:break-word; hyphens:manual; -webkit-hyphens:manual}
+  /* Arabic joining (fresh-eyes review, this round): overflow-wrap:anywhere on the section title, claim title, viewer title and tile title would let a break land inside an Arabic word at any character and split its joined letterforms, the same class of damage the letter-spacing ban above exists to prevent. Under Arabic those four step down to break-word with word-break:normal. anywhere stays in every language only on the true identifier surfaces (#who, a.dllink, .playerchip .pp), which carry names, links and codes, not prose. */
+  :lang(ar) .sectitle, :lang(ar) .claimcard .ct, :lang(ar) #lbtitle, :lang(ar) .libtile .lt{overflow-wrap:break-word; word-break:normal}
   :lang(ar) h2, :lang(hi) h2, :lang(ja) h2, :lang(ko) h2, :lang(th) h2, :lang(vi) h2, :lang(zh) h2,
   :lang(ar) .sectitle, :lang(hi) .sectitle, :lang(ja) .sectitle, :lang(ko) .sectitle, :lang(th) .sectitle, :lang(vi) .sectitle, :lang(zh) .sectitle,
   :lang(ar) .tabbtn, :lang(hi) .tabbtn, :lang(ja) .tabbtn, :lang(ko) .tabbtn, :lang(th) .tabbtn, :lang(vi) .tabbtn, :lang(zh) .tabbtn,
@@ -2040,7 +2062,7 @@ const LANG_NAMES = {
 // English fallback copy for the v2 keys, used only if strings.json does not carry them yet.
 const FALLBACK_EN = {
   boot_loading:"Starting Nara…", boot_script_timeout:"JavaScript did not finish loading, so Nara cannot load here. Check your connection, then reopen this Activity from Discord.", scripting_initial_note:"Scripts only ran while this page was loading, so Nara cannot keep working or answer here. Reopen this Activity from Discord so it loads again with scripts running the whole time.", hub_open_needs_js_initial:"Needs JavaScript the whole time",
-  boot_error_title:"Nara could not start", boot_retry_start:"Start again", boot_error:"This was on our side, not yours. Nothing was lost, because nothing had started yet. Tap \"Start again\". If Nara still does not start, close this Activity and open it again from Discord. If it still does not start, close Discord completely, reopen Discord, and try once more.", boot_error_auth_rejected:"Discord did not accept this start. Close this Activity and open it again from Discord. If it is still refused, close Discord completely, reopen Discord, and try once more.", boot_slow:"Still starting. Nara is taking longer than usual to open. Keep waiting a little longer. Nothing is lost, and this is not a failure yet.", boot_progress:"Step {n} of {total}: {stage}", boot_error_stage:"Step {n} of {total} did not finish: {stage}.", boot_stage_strings:"Loading your language", boot_stage_sdk:"Loading Discord", boot_stage_ready:"Waiting for Discord to be ready", boot_stage_authorize:"Asking Discord for permission", boot_stage_authenticate:"Confirming your sign-in", boot_unreachable:"Nara could not connect inside Discord, so this page is not live. Nothing was lost, because nothing had started yet. Close this Activity and open it again from Discord. If it still does not connect, close Discord completely, reopen Discord, and try once more.",
+  boot_error_title:"Nara could not start", boot_error_title_unreachable:"Nara could not connect", boot_error_title_auth:"Discord did not accept this start", boot_error_fallback:"If this happens again, close this Activity and open it again from Discord.", boot_error_fallback_second:"Still not starting? Close Discord completely, reopen it, and try once more.", boot_retry_start:"Start again", boot_error:"This was on our side, not yours. Nothing was lost, because nothing had started yet. Tap \"Start again\". If Nara still does not start, close this Activity and open it again from Discord. If it still does not start, close Discord completely, reopen Discord, and try once more.", boot_error_auth_rejected:"Discord did not accept this start. Close this Activity and open it again from Discord. If it is still refused, close Discord completely, reopen Discord, and try once more.", boot_slow:"Still starting. Nara is taking longer than usual to open. Keep waiting a little longer. Nothing is lost, and this is not a failure yet.", boot_progress:"Step {n} of {total}: {stage}", boot_error_stage:"Step {n} of {total} did not finish: {stage}.", boot_stage_strings:"Loading your language", boot_stage_sdk:"Loading Discord", boot_stage_ready:"Waiting for Discord to be ready", boot_stage_authorize:"Asking Discord for permission", boot_stage_authenticate:"Confirming your sign-in", boot_unreachable:"Nara could not connect inside Discord, so this page is not live. Nothing was lost, because nothing had started yet. Close this Activity and open it again from Discord. If it still does not connect, close Discord completely, reopen Discord, and try once more.",
   error:"That step did not finish, and nothing you entered was lost. If this was a coin action, check your coin balance before trying again, in case the first try already went through. Then tap \"Try again\".",
   feat_chat:"Chat in 19 languages",
   feat_create:"Create images, audio and 3D",
@@ -2095,7 +2117,7 @@ const FALLBACK_EN = {
   attach_image_caption:"Attach image", voice_input_caption:"Voice input", chat_placeholder_example:"Example: \"Tell me a short fun fact about the Moon\"",
   chat_thinking:"Nara is thinking...",
   chat_new_below:"Jump to latest", chat_new_below_count:"Jump to latest, {n} new messages", chat_new_below_count_one:"Jump to latest, 1 new message", chat_new_below_count_two:"Jump to latest, {n} new messages", chat_new_below_count_few:"Jump to latest, {n} new messages", chat_new_below_count_many:"Jump to latest, {n} new messages",
-  chat_error:"Nara could not reply to that message. Your message is still in the chat above. Tap Send again to resend it.",
+  chat_error_title:"Nara could not reply", chat_error:"Nara could not reply to that message. Your message is still in the chat above. Tap Send again to resend it.",
   chat_connection_error:"Nara could not be reached. Your message is still in the chat above. Check your connection, then try sending again.",
   chat_back_online:"You are back online. Nothing was sent automatically. Your message is still in the chat above, so tap \"Send this message again\" when you are ready.",
   chat_offline_hint:"You are offline, so this cannot be sent yet. What you write stays here. Reconnect, then send it.",
@@ -3986,7 +4008,13 @@ function writeChatError(key){
   el.className = key === "session_error" ? "note session" : "note err";
   el.textContent = "";
   requestAnimationFrame(() => requestAnimationFrame(() => {
-    if(chatErrorKey === key) el.textContent = tx(key);
+    if(chatErrorKey !== key) return;
+    if(key === "session_error"){ el.textContent = tx(key); return; }
+    const head = document.createElement("span");
+    head.className = "errheading";
+    head.textContent = tx("chat_error_title");
+    el.appendChild(head);
+    el.appendChild(document.createTextNode(tx(key)));
   }));
 }
 function clearChatError(){
@@ -4477,7 +4505,11 @@ function chatFailNote(payload, bubble, failures, stopped, session, network){
   writeChatError(key);
   n.className = "note withretry";
   n.textContent = "";
-  n.appendChild(makeChatRetryBtn(chatRetryState(payload, bubble, failures), bubble, "", "", "chaterror", "retry_send_in_note"));
+  /* On a repeat failure the status note stays empty: the in-bubble
+     Send again remains the one action, and a second identical
+     button in reading order before the alert text only feeds a
+     send, fail, send loop (fresh-eyes critic this round). */
+  if(failures < 2) n.appendChild(makeChatRetryBtn(chatRetryState(payload, bubble, failures), bubble, "", "", "chaterror", "retry_send_in_note"));
 }
 
 /* ---------- create ---------- */
@@ -6626,6 +6658,7 @@ function bootSettled(){
 }
 function enterApp(auth){
   bootSettled();
+  try{ localStorage.removeItem("naraBootFail"); }catch(e){ }
   const hiBtnIn = document.getElementById("hi");
   if(hiBtnIn) hiBtnIn.disabled = false;
   document.body.classList.add("app");
@@ -7081,6 +7114,14 @@ function bootStage(n, key){
   }
   setNote("note", "working", progressText);
 }
+function bootFailCount(){
+  try{
+    const raw = localStorage.getItem("naraBootFail");
+    if(raw){ const rec = JSON.parse(raw); if(rec && rec.n && rec.t && (Date.now() - rec.t) < 30*60*1000){ rec.n += 1; localStorage.setItem("naraBootFail", JSON.stringify(rec)); return rec.n; } }
+    localStorage.setItem("naraBootFail", JSON.stringify({n: 1, t: Date.now()}));
+  }catch(e){ }
+  return 1;
+}
 function showBootError(kind, err){
   bootSettled();
   const n = document.getElementById("note");
@@ -7090,35 +7131,41 @@ function showBootError(kind, err){
   n.textContent = "";
   const title = document.createElement("h2");
   title.className = "booterrtitle";
-  title.textContent = tx("boot_error_title");
-  const span = document.createElement("span");
-  const mainText = tx(kind === "auth" ? "boot_error_auth_rejected" : kind === "unreachable" ? "boot_unreachable" : "boot_error");
-  span.textContent = mainText;
+  title.textContent = tx(kind === "auth" ? "boot_error_title_auth" : kind === "unreachable" ? "boot_error_title_unreachable" : "boot_error_title");
   const stageInfo = bootStageForError(err);
   const stageSr = document.createElement("span");
   stageSr.className = "booterrstage";
   if(stageInfo) stageSr.textContent = tx("boot_error_stage", {n: stageInfo.n, total: 5, stage: tx(stageInfo.key)});
-  const btn = document.createElement("button");
-  btn.type = "button";
-  btn.className = "retrybtn";
-  btn.textContent = tx("boot_retry_start");
-  btn.addEventListener("click", () => { try{ location.reload(); }catch(e){ } });
+  const span = document.createElement("span");
+  const mainText = tx(kind === "auth" ? "boot_error_auth_rejected" : kind === "unreachable" ? "boot_unreachable" : "boot_error");
+  span.textContent = mainText;
   n.appendChild(title);
-  n.appendChild(span);
   if(stageInfo) n.appendChild(stageSr);
-  n.appendChild(btn);
+  n.appendChild(span);
+  const fails = bootFailCount();
+  const fb = document.createElement("span");
+  fb.className = "booterrfallback";
+  fb.textContent = tx(fails >= 2 ? "boot_error_fallback_second" : "boot_error_fallback");
+  n.appendChild(fb);
+  /* The action is the last element on a first failure, so no body
+     text sits after it (Carbon notification pattern, fresh-eyes
+     critic this round). On a repeat failure inside the window the
+     reload button is not offered again at all: reloading is the
+     step that just failed twice, so the promoted fallback line
+     above stays the last word instead of a button that loops. */
+  if(kind !== "auth" && fails < 2){
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "retrybtn";
+    btn.textContent = tx("boot_retry_start");
+    btn.addEventListener("click", () => { try{ location.reload(); }catch(e){ } });
+    n.appendChild(btn);
+  }
   const hiBtn = document.getElementById("hi");
   if(hiBtn) hiBtn.disabled = true;
-  /* A failed boot is not a showcase: hide the feature list and
-     the disabled primary button so the failure, its stage line,
-     and its one action are the whole panel (critic, this round). */
   const feats = document.querySelector("#panel-showcase ul.feats");
   if(feats) feats.hidden = true;
   if(hiBtn) hiBtn.style.display = "none";
-  /* The error note sits below the fold in a small Discord frame:
-     move focus to it so keyboard and screen reader visitors land
-     on the failure and its action instead of on a page that still
-     looks like a showcase with a disabled button. */
   title.setAttribute("tabindex", "-1");
   try{ title.focus(); }catch(e){ }
 }
