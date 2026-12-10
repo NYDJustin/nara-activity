@@ -30,7 +30,7 @@
   @font-face{font-family:"Jakarta Fallback"; src:local("Roboto"); size-adjust:101.45%; ascent-override:102.31%; descent-override:21.88%; line-gap-override:0%}
   [hidden]{display:none !important}
   :root{
-    color-scheme:dark; scrollbar-width:auto; scrollbar-color:rgba(227,201,138,.85) rgba(255,255,255,.10);
+    color-scheme:dark; scrollbar-width:auto; scrollbar-color:rgba(227,201,138,.85) rgba(255,255,255,.10); font-optical-sizing:auto;
     --bg:#0b0e13; --surface:#14181f; --surface-alt:#1c212b; --panel2:#10131a;
     --border:rgba(255,255,255,.09); --text:#edf0f5; --muted:#a9b5c6; --placeholder:#8595ad;
     --accent:#c9a45c; --accent-ink:#171106; --accent2:#e3c98a;
@@ -50,6 +50,9 @@
   :root[data-chinese-faces="tc"]{--font-disp:"Oswald","Oswald Fallback","Plus Jakarta Sans","Jakarta Fallback","PingFang TC","Noto Sans TC","Microsoft JhengHei","Noto Sans CJK TC",sans-serif; --font-body:"Plus Jakarta Sans","Jakarta Fallback","Segoe UI",system-ui,-apple-system,Roboto,"PingFang TC","Noto Sans TC","Microsoft JhengHei","Noto Sans CJK TC",sans-serif}
   :root:lang(ko){--font-disp:"Oswald","Oswald Fallback","Plus Jakarta Sans","Jakarta Fallback","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","Noto Sans CJK KR",sans-serif; --font-body:"Plus Jakarta Sans","Jakarta Fallback","Segoe UI",system-ui,-apple-system,Roboto,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","Noto Sans CJK KR",sans-serif}
   :root:lang(ar){--font-disp:"Segoe UI",Tahoma,"Noto Sans Arabic",sans-serif; --font-body:"Segoe UI",Tahoma,"Noto Sans Arabic","Plus Jakarta Sans","Jakarta Fallback",Arial,sans-serif}
+  /* Cyrillic stacks (fresh-eyes review, font-size-adjust round): Russian and Ukrainian had no language restatement at all, so Cyrillic glyphs fell through both stacks to whatever face the generic sans-serif happened to resolve to on each system, the one script family with no named face anywhere in this file. The two stacks below give Cyrillic the same treatment the CJK and Arabic restatements above already give their scripts: the Latin display and body faces stay first for Latin glyphs and digits, then named platform faces that carry Cyrillic (Segoe UI and Noto Sans on the display side, Segoe UI, Roboto, Noto Sans and Arial on the body side), then the generic family. */
+  :root:lang(ru){--font-disp:"Oswald","Oswald Fallback","Segoe UI","Noto Sans",sans-serif; --font-body:"Plus Jakarta Sans","Jakarta Fallback","Segoe UI",Roboto,"Noto Sans",Arial,sans-serif}
+  :root:lang(uk){--font-disp:"Oswald","Oswald Fallback","Segoe UI","Noto Sans",sans-serif; --font-body:"Plus Jakarta Sans","Jakarta Fallback","Segoe UI",Roboto,"Noto Sans",Arial,sans-serif}
   /* Fresh-eyes review in this same round widened the first pass on four points. First, body text is what a visitor actually reads (chat bubbles, tagline, notes, card sub text), and its one shared stack listed the JP face before KR before SC, so Chinese and Korean readers got Japanese glyph forms for shared Han code points: body text now reads var(--font-body), restated per language above exactly like the display stack, and the shared base stack names no CJK family at all, because any single shared order puts one of the three languages first and harms the other two. The Arabic, Devanagari and Thai faces stay in the base stack: those scripts share no Han code points. Second, Chinese is split: plain zh keeps the Simplified stack (the strings in this app are Simplified and the language logic today only ever produces zh), and a Traditional faces rule (PingFang TC, Noto Sans TC, Microsoft JhengHei) is stated now; the fungsi lane later rehooked that rule from :lang(zh-Hant) to a data-chinese-faces="tc" attribute set from the visitor locale, because the document tag must keep saying zh while the strings are Simplified, so the rule is live as typography routing and is still not Traditional translation support. Third, the orphan stacks that bypassed both variables (the two starter labels and the Library tile kind label) now read var(--font-body). Fourth, the RTL block no longer restates font families keyed to dir: its body rule is deleted and its heading rule keeps only its weight, so headings and body keep the per language variables in RTL too, and Arabic gets its faces from the :lang(ar) restatement above instead. */
   *{box-sizing:border-box}
   html.pagehidden *, html.pagehidden *::before, html.pagehidden *::after{animation-play-state:paused !important}
@@ -64,13 +67,24 @@
   :root, input, select, textarea, audio, progress, input[type="checkbox"], input[type="radio"], input[type="range"], input[type="file"], meter{accent-color:var(--accent)}
   input, select, textarea{font-size:max(16px, 1rem)}
   /* Font smoothing on macOS (css.dev font-smooth, read this round): on macOS, browsers draw text with a smoothing step that makes letters slightly heavier than their outlines, most visibly for light text on a dark background, which is this page's default night indigo scheme. The paired prefixed properties (-webkit-font-smoothing: antialiased for Chromium and Safari, -moz-osx-font-smoothing: grayscale for Firefox) turn that thickening off so text renders at its true weight. They are non standard, macOS only, and have no effect on Windows, Linux, Android or iOS, where the system decides. The unprefixed font-smooth name is deliberately not written: it comes from a dropped draft and no browser supports it. The same reference warns that thin, small or low contrast text can get too faint once the thickening is removed, so the small print families below go back to auto and keep the system thickening, following the reference's own fine print pattern. */
+  /* Font size adjust (MDN font-size-adjust, read this round): when the first choice webfont cannot be used (blocked, still loading, or a glyph the webfont does not carry falls through to a system face), the fallback face renders at the same nominal font size but with its own x-height ratio, so the same 15px label can look visibly smaller or larger depending on which face happened to draw it. font-size-adjust with from-font takes the ex-height ratio of the first available face in each element stack and rescales every other face used for that element to that same ratio, so fallback text keeps the legibility and apparent size of the first choice instead of shrinking or swelling mid page. The property is inherited, so stating it once on body carries it to every surface; browsers that do not support it ignore it and keep the current rendering exactly. */
+  /* Font optical sizing (MDN font-optical-sizing, read this round): a face that carries an optical size axis (opsz) draws small text with thicker strokes and larger details and large text more delicately, with more contrast between thick and thin strokes. auto lets the browser pick the optical master matching each element font size, none freezes one master at every size. Scope, stated plainly after the fresh-eyes review in this same round corrected the first version of this comment: the two Google webfonts as served here carry no opsz axis (their css2 request names only wght, and neither family publishes opsz), the metric-matched local fallbacks are static Arial and Roboto faces with no opsz, and "Segoe UI" and "Roboto" as named in the stacks below generally resolve to static families without opsz too. The faces that plausibly carry opsz today are the system-ui face on Apple systems and some variable Noto builds, and those draw only the glyphs the webfonts do not cover: CJK, Arabic, Devanagari and Thai scripts, plus every glyph on a system where the webfonts are blocked. So this property is a structural guard, not a visible change for the Latin text that fills the screen: it anchors the inherited auto at the root and restates it on the form controls below, and it only starts changing pixels the day a served face carries opsz. Recorded requirement for that day, from the same review: any future replacement of the display or body face must publish an opsz axis and the css2 request must ask for it explicitly (family=<Name>:opsz,wght@9..40,400..800); changing the brand faces only for opsz is deliberately NOT done in this round. Values deliberately not used anywhere in this file, recorded so a later round does not add them by mistake: font-optical-sizing:none on any selector (it freezes one master at every size and the 12.5 to 14px labels here would lose the most), a manual font-variation-settings opsz value (it overrides the per size automatic choice and freezes the small master onto the 56px wordmark too), an opsz axis added to the current Google Fonts URL (neither family publishes one, so the request buys nothing and risks an invalid URL), and any universal !important on this property (it is inherited and its initial value is already auto, so !important would only lock out a legitimate future per face opt out). */
   body{
     background:radial-gradient(900px 480px at 50% -10%, var(--gold-glow) 0%, rgba(11,14,19,0) 55%) fixed, var(--bg);
     color:var(--text);
-    font-family:var(--font-body); line-height:1.5;
+    font-family:var(--font-body); line-height:1.5; font-size-adjust:ex-height from-font; font-optical-sizing:auto;
     -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
     min-height:100vh; min-height:100svh; min-height:100dvh; display:flex; justify-content:center; overscroll-behavior:none;
   }
+  /* Underline ink skipping (MDN text-decoration-skip-ink, read this round): the default value auto only lets the browser interrupt an underline where it would cross a glyph descender or ascender, and MDN notes that with Chinese, Japanese or Korean fonts that interruption might not happen at all. The value all makes the interruption mandatory, so an underlined label never strikes through the letters it underlines. The property is inherited, so stating it once on body carries it to every underlined surface in this file: the Library download link, whose label is a visitor file name in any of the 19 languages and routinely carries descenders, the underlined primary actions in the forced colors layer, and the underlined retry action the chat script paints inline. No surface here uses an underline as a full width rule or a border substitute (tab state is painted with borders and inset shadows), so interrupting every underline around glyphs costs no structural line. Scope, corrected by the fresh-eyes review in this same round: this body value is the default guard for underlined surfaces in general, not a claim that all is right for every label; the download link, whose label is an uncontrolled visitor file name, is a deliberate documented exception at its own rule below (auto in general, none with a raised offset in Japanese, Chinese and Korean), and the non interactive hero wordmark span in the monochrome layers no longer wears an underline at all, so the one signal a visitor learns for a link is not also painted on a word that goes nowhere. */
+  body{text-decoration-skip-ink:all}
+  /* Fresh-eyes review, this round: the first pass used one Latin metric for every script and every role, and the review split it three ways. (1) Display text in this file is almost entirely uppercase (the NARA. wordmark, tabs, card titles, numbers, section titles), so the display surfaces below normalise on cap-height, the height of the letters a visitor actually sees there, not on the height of a lowercase x they never see. (2) CJK faces are anchored on ic-height, the metric MDN provides for CJK ideographs, instead of a Latin x ratio taken from a first face that does not even draw kana, Han or Hangul; Arabic, Devanagari and Thai have no meaningful ex-height and carry sensitive marks above and below the line, so those languages opt out entirely and keep the per language line-height layers already in this file. The language rules target body, because body carries its own declaration above and a root declaration would not override it for the body subtree. (3) Form controls restate the inheritance explicitly, because browser control text is the text a visitor compares most directly with the text around it. Two review points are deliberately NOT executed in this round, on the review's own sequencing advice: replacing from-font with measured fixed ratios, and choosing between this property and the measured size-adjust descriptors on the local fallback faces (MDN notes the two together neutralise size-adjust). Those two touch the measured local fallback system and must be decided as one separate change after a blocked-webfont render test, not mixed into this diff; until then the comment on the body rule above states the interaction honestly. */
+  .heroword, .tabbtn, .sectitle, #lbtitle, h2, h3, .modecard .ttl, .modecard .num, .modecard .enter, .claimcard .ct, .libtile .lk{font-size-adjust:cap-height from-font}
+  :lang(ja) body, :lang(zh) body, :lang(ko) body{font-size-adjust:ic-height from-font}
+  :lang(ar) body, :lang(hi) body, :lang(th) body{font-size-adjust:none}
+  button, input, select, textarea{font-size-adjust:inherit; font-optical-sizing:inherit}
+  /* Optical sizing on the typed fields (fresh-eyes review, this round): form controls are the surfaces most likely to fall out of the body inheritance chain, because the user agent stylesheet paints control text from its own font shorthand rather than the parent face, and the round 145 rule above already restates inheritance there for font-size-adjust on exactly that reasoning; optical sizing now gets the same restatement, widened to the row fields and their placeholders, because typed text and its placeholder are the rawest visitor text on the page and the text a visitor compares most directly with the labels around it. The longhand is written explicitly on purpose: a new font shorthand on any of these controls would reset font-optical-sizing to its initial value without violating any local declaration, which is precisely the silent freeze the root and body anchors exist to make visible. */
+  .row input, .row textarea, .row input::placeholder, .row textarea::placeholder{font-optical-sizing:inherit}
   /* Restore list, corrected by the fresh-eyes review in this same round: the first version of this list was built from back panel families and missed the muted text a first time visitor actually reads first. The list now follows the reference test itself (thin, small, or low contrast) across the whole file: the muted tagline, chips, tab and kind labels, the language row label, the starter labels, the coming soon card text, placeholder text (the lowest contrast text in the file), and disabled control text (which wears the placeholder grey) all keep the system thickening. Three families from the first list come off it: .toolcap, .plist and #chatemptycap are small but full strength body text colour, so size alone does not meet the test, the same judgement the body text itself gets. Bold note variants re-enable the crisp rendering below because the reference calls medium and bold text the safest case for it. Any new surface under 15px, under weight 600, or at or below the muted token belongs in this list in the same change that introduces it. */
   .hint, .muted, .note, #paytable, p.tag, .chip, .tabbtn, .kindbtn, .langrow label, #chatstarterslabel, #homestarterslabel, .modecard.soon .sub, .modecard.soon .soonpill, .row input::placeholder, .row textarea::placeholder{-webkit-font-smoothing:auto; -moz-osx-font-smoothing:auto}
   .chipbtn:disabled, .pickbtn:disabled, .kindbtn:disabled, .toolbtn:disabled, .backbtn:disabled, .starterbtn:disabled, .retrybtn:disabled, select.langsel:disabled, .row input:disabled{-webkit-font-smoothing:auto; -moz-osx-font-smoothing:auto}
@@ -390,8 +404,12 @@
   .createlabel{display:block; font-weight:700; font-size:15px; margin:0 0 8px; text-align:start}
   #chatinputlabel{display:flex; align-items:center; min-height:44px}
   @media (min-width:481px){ #chatinputlabel{margin-inline-start:112px} }
-  a.dllink{display:inline-flex; align-items:center; min-height:48px; margin-top:10px; color:var(--accent2); font-weight:600; font-size:15px; transition:color .15s ease, background-color .15s ease, text-decoration-color .15s ease; text-decoration:underline; text-decoration-color:rgba(227,201,138,.65); text-decoration-thickness:2px; text-underline-offset:4px}
-  a.dllink:hover{text-decoration-color:var(--accent2); text-decoration-thickness:3px}
+  a.dllink{display:inline-flex; align-items:center; min-height:48px; margin-top:10px; color:var(--accent2); font-weight:600; font-size:15px; transition:color .15s ease, background-color .15s ease, text-decoration-color .15s ease; text-decoration:underline; text-decoration-color:rgba(227,201,138,.65); text-decoration-thickness:2px; text-underline-offset:5px; text-decoration-skip-ink:auto}
+  a.dllink:hover{text-decoration-color:var(--accent2); text-decoration-thickness:2px}
+  /* Fresh-eyes review, this round, two deliberate exceptions to the body skip-ink guard above. (1) The download link is the one underlined surface whose label is uncontrolled visitor text (a file name in any of the 19 languages), so it takes auto instead of all: the browser still interrupts the line where it judges a glyph would be struck, but it does not mandate a gap at every close approach, which on descender heavy Latin names fragmented the line exactly under the letters being read, and the hover state no longer thickens the line from 2px to 3px, which used to widen those gaps at the exact moment the visitor pointed to confirm the link. (2) In Japanese, Chinese and Korean the same link takes none with the offset raised to 6px: a mandatory gap around every full width glyph left short separated dashes instead of one readable line on a long CJK file name, so the line now runs continuously below the glyph box, clear of it because of the larger offset, and the download affordance stays one learnable signal. */
+  :root:lang(ja) a.dllink, :root:lang(zh) a.dllink, :root:lang(ko) a.dllink{text-decoration-skip-ink:none; text-underline-offset:6px}
+  /* Fresh-eyes review, this round: the Library empty state Chat action is painted by script with an inline underline and no thickness, offset or skip value of its own, so it used browser defaults and inheritance alone while every other underlined surface in this file states its treatment. It is the only direct child button of the empty state without a class (the primary action carries .primary and the kind choices are grandchildren inside a row), so this structural selector reaches exactly it, and the stylesheet longhands apply because the inline style sets only the underline shorthand, which does not carry thickness, offset or skip-ink. Its treatment now matches the download link family: 2px, offset 4px, skip all from the body guard restated here so the rule stands on its own. */
+  .libempty > button:not(.primary){text-decoration-skip-ink:all; text-decoration-thickness:2px; text-underline-offset:4px}
   .mehead{display:flex; gap:14px; align-items:center}
   .mehead img{width:64px; height:64px; border-radius:50%; border:2px solid var(--accent); background:var(--surface-alt); object-fit:cover; object-position:50% 30%; flex:none; display:block}
   #mename{font-size:19px; font-weight:700}
@@ -1406,7 +1424,7 @@
     .modecard, .secbanner, .mestrip{background-image:none !important; background-color:var(--surface-alt)}
     .hero::after{background:none}
     .heroword{background:rgba(6,6,10,.85); padding:4px 10px}
-    button.hibtn, button.primary{outline:3px solid currentColor; outline-offset:-3px; text-decoration:underline; text-underline-offset:4px}
+    button.hibtn, button.primary{outline:3px solid currentColor; outline-offset:-3px; text-decoration:underline; text-decoration-skip-ink:all; text-decoration-thickness:2px; text-underline-offset:4px}
   }
   /* High dynamic range displays: every other display capability in this sheet already has a written layer (motion, transparency, contrast, data, forced colours, inverted colours, update, monochrome), but dynamic-range had none at all, so a visitor on a display that matches high (MDN: high peak brightness, high contrast ratio, and colour depth beyond 24 bit) received the SDR paint unchanged. On such a display the brightest, most saturated paint is what pushes hardest: the gold lit artwork and user pictures can glare and clip toward white in a dark Discord frame, while the interface text tokens were already authored off white and off black and need no change. Only the pure image carriers are therefore tamed, the same carrier set the inverted colours block uses, because they carry no text of their own: the hero photo layer, avatars, Library thumbnails, chat images, the attachment preview and lightbox media take a saturation and brightness step down, so the peak the display is asked to push stays lower and the glare eases. Surfaces that carry text over a photo background (mode cards, section banners, the Me strip) are not filtered, because filtering the element would filter its text layer too, the same boundary the inverted colours block draws. */
   @media (dynamic-range: high){
@@ -1780,7 +1798,7 @@
     .hero .spark{display:none}
     /* Fresh-eyes execution, low bit depth round: the grayscale hero filter lives in this boolean block now, not in the 1 to 2 bit range block below, so a future range arithmetic mistake in that block can at most freeze the hero drift; it cannot grey the artwork, because this block is closed to colour visitors by the boolean test itself. On a true monochrome output the filter is a luminance remap only, the output has no hue to lose. */
     .hero::before{filter:grayscale(1) contrast(1.15)}
-    .heroword span{color:#ffffff; text-decoration:underline; text-decoration-thickness:3px; text-underline-offset:4px}
+    .heroword span{color:#ffffff; text-decoration:none; border-bottom:3px solid #ffffff; padding-bottom:2px}
     .reel{border:2px solid rgba(255,255,255,.34)}
     .reel.win{border:3px solid #ffffff; background:#333333}
   }
@@ -1801,7 +1819,7 @@
   @media screen and (monochrome) and (min-monochrome: 1) and (max-monochrome: 2){
     .hero::before{animation:none}
     .hero .spark{display:none}
-    .heroword span{color:#ffffff; text-decoration:underline; text-decoration-thickness:3px; text-underline-offset:4px}
+    .heroword span{color:#ffffff; text-decoration:none; border-bottom:3px solid #ffffff; padding-bottom:2px}
     .modecard{border:2px solid #f2f2f2; box-shadow:none}
     .modecard .enter{background:#cccccc; color:#171106; border:1px solid #171106}
     .msg.thinking::after{animation:none; background:radial-gradient(circle at 4px 50%, rgba(242,242,242,1) 3.5px, rgba(242,242,242,0) 4.5px), radial-gradient(circle at 16px 50%, rgba(242,242,242,1) 3.5px, rgba(242,242,242,0) 4.5px), radial-gradient(circle at 28px 50%, rgba(242,242,242,1) 3.5px, rgba(242,242,242,0) 4.5px)}
@@ -2048,7 +2066,7 @@
       <div class="note err" id="attacherror" role="alert"></div>
       <div class="note err" id="chatinputerror" role="alert"></div>
       <div class="hint" id="chatexamplehint" style="text-align:start" hidden></div>
-      <input id="chatfile" type="file" accept=".png,.jpg,.jpeg,.webp,.gif,image/png,image/jpeg,image/webp,image/gif" hidden>
+      <input id="chatfile" type="file" accept=".png,.jpg,.jpeg,.jfif,.pjpeg,.pjp,.webp,.gif,.heic,.heif,.bmp,.tif,.tiff,.svg,.avif,.ico,.cur,.jxl,image/png,image/jpeg,image/webp,image/gif" hidden>
     </div>
 
     <div id="panel-create" class="panel" role="tabpanel" aria-labelledby="tabbtn-create" tabindex="-1" hidden>
@@ -2232,7 +2250,7 @@ const FALLBACK_EN = {
   create_prompt_placeholder:"Describe what to make...",
   create_image:"Image", create_3d:"3D model", create_audio:"Audio",
   create_generate:"Create", create_working:"Working on it...",
-  create_error:"That creation did not finish on this screen, and its result is not known yet. Your description is still in the box. It may still finish on its own and appear in your Library, so check there before making it again. Making it again uses another one of today's creations.",
+  create_error_title:"That creation did not finish", create_connection_error_title:"This creation's result is not known yet", create_error:"That creation did not finish on this screen, and its result is not known yet. Your description is still in the box. It may still finish on its own and appear in your Library, so check there before making it again. Making it again uses another one of today's creations.",
   retry_wait:"Keep waiting for this result", retry_wait_chat:"Keep waiting for this reply", retry_wait_create:"Keep waiting for this creation", retry_wait_claim:"Keep waiting for this claim", retry_wait_slots:"Keep waiting for this spin", retry_wait_arena:"Keep waiting for this arena entry", retry_wait_view:"Keep waiting for this creation", retry_create:"Create again",
   create_stopped:"You stopped waiting. Your description is still in the box. This creation may still finish on its own and appear in your Library, so check there before making it again. Making it again uses another one of today's creations.",
   create_connection_error:"Nara could not be reached, so this creation's result is not known yet. Your description is still in the box. Check your connection. It may still finish on its own and appear in your Library, so check there before making it again. Making it again uses another one of today's creations.",
@@ -2262,7 +2280,7 @@ const FALLBACK_EN = {
   chat_empty:"No messages yet. Say hi to Nara to start.", chat_empty_input:"Write a message first, or tap one of the suggestions above to send it right away.", retry_send:"Send this message again", retry_send_in_bubble:"Send this message again, in the failed message", retry_send_in_note:"Send this message again, in the error note", library_open_named:"Open {title}, {kind}", session_error:"Your session ended, so this message was not sent. Your coins and creations are safe. To recover: 1. Copy your message now, before you close anything. 2. Close this Activity. 3. Open it again from Discord, then paste your message and send it. If it still does not open, close Discord completely, reopen Discord, and try once more.", offline_error:"You seem to be offline. What you wrote is still here. Reconnect, then try again.",
   chat_empty_title:"What can I help you with?", chat_starters_label:"Tap to send one now:", chat_starter_send_note:"Choosing a suggestion sends that message to Nara right away. It does not fill the box for editing.", chat_starter_1_desc:"Sends right away. Nara replies with a short fun fact about the Moon.", chat_starter_1_desc_home:"Opens Chat, then sends right away. Nara replies with a short fun fact about the Moon.", chat_starter_1_name_home:"Tell me a short fun fact about the Moon, from the opening screen", chat_starter_2_name_home:"Make an image of a starry night, from the opening screen", chat_starter_3_name_home:"Start a word chain game with me, from the opening screen", chat_starter_2_desc_home:"Opens Chat, then sends right away. Nara makes an image of a starry night in the chat.", chat_starter_3_desc_home:"Opens Chat, then sends right away. Nara starts a word chain game with you.", chat_starter_2_desc:"Sends right away. Nara makes an image of a starry night in the chat.", chat_starter_3_desc:"Sends right away. Nara starts a word chain game with you.", chat_starter_1:"Tell me a short fun fact about the Moon", chat_starter_2:"Make an image of a starry night", chat_starter_3:"Start a word chain game with me", chat_not_sent:"Not sent yet. Tap Send again to resend this message.", chat_session_tag:"Session ended", chat_reopen_tag:"Close and reopen", chat_session_safe:"This message was not sent. Copy it before you close, so you do not lose it.", chat_session_short:"Your session ended and this message was not sent. Copy it first, then close and reopen this Activity from Discord.", chat_stopped_tag:"Stopped waiting", chat_stopped:"You stopped waiting. Nara may still finish this reply, but it will not appear here. Your message is still in the chat above. Send again only if you want to ask a second time.", chat_cancel:"Stop waiting", chat_failed_twice:"Nara still could not reply after another try, and the reason is not known. Your message is still in the chat above, and it has not been answered. Wait a moment, then tap \"Send this message again\" once. If this note appears again, close this Activity and open it again from Discord.",
   mic_error_blocked:"Voice input is blocked. Allow microphone access in your browser or Discord settings, then tap the microphone again, or type your message instead.", mic_error_audio:"No microphone could be used. Check that a microphone is connected and not in use by another app, or type your message instead.", mic_error_network:"Voice input needs a connection to its speech service. Reconnect, then try again, or type your message instead.", mic_error_language:"Voice input does not work in this language yet, even though the rest of this screen does, including typing in this language. Type your message instead, or switch language and try the microphone again.", mic_error_service:"Voice input is not allowed by this browser or device, even though your microphone permission is on. Typing works as usual in this language, and every other part of this screen still works. To use voice, open this Activity in a different browser or device, or type your message instead.", mic_error_aborted:"Voice input stopped before anything was written. Tap the microphone to try again, or type your message instead.", mic_no_speech_title:"Nothing was heard", mic_unsupported_title:"Voice input is not available in this browser", mic_no_speech:"Nothing was heard. Check that your microphone is not muted and is the one selected, move a little closer, and try again, or type your message instead.", mic_listening:"Listening. Speak now.", mic_unsupported:"Voice input is not available in this browser. Type your message instead.", mic_ready:"Stopped. Your words are in the box. Check them, fix anything that looks wrong, then tap Send message. Nothing was sent yet.", mic_pause_recording:"Pause recording", mic_paused:"Paused", mic_paused_note:"Paused. Your words so far are in the box and stay there. Tap Resume recording to keep speaking, or Stop recording to finish.", mic_resume_recording:"Resume recording", mic_stop_recording:"Stop recording", mic_finishing:"Finishing\u2026 Your last words are still being written into the box. Do not send or record again yet.", mic_prompt:"Your browser is asking about the microphone. Tap Allow, then speak.", mic_error:"Voice input did not start. Check your microphone permission in your browser or Discord settings, or type your message instead.", mic_error_grammar:"Voice input could not process that phrasing. Try a shorter sentence, or type your message instead.", mic_error_unknown:"Voice input did not start, and the reason is not known. Tap the microphone once more. If it still does not start, check that your microphone is not muted, then type your message instead.",
-  attach_error_title:"That image was not attached", attach_error:"The image \"{name}\" could not be read, so it was not attached. Your message and any image already attached are still here. Pick a different image, or tap \"Attach image\" to try the same one again.", attach_unsupported:"\"{name}\" could not be attached as an image in this browser. Pick a PNG, JPEG, WebP, or GIF image instead. Your message and any image already attached are still here.", attach_hint:"Images: PNG, JPEG, WebP or GIF, up to {limit}.", attach_hint_short:"One image: PNG, JPEG, WebP or GIF, up to {limit}.", mic_desc_short:"Speak, and your words go into the message box.", lang_desc_short:"Changes the language of this screen.", lang_desc_home:"On the Home screen. Changes the language of this screen.", lang_desc_settings:"In Settings. Changes the language of this screen.", lang_label_home:"Language, Home screen", lang_label_settings:"Language, Settings", say_hi_name_library:"Say hi to Nara in your DMs, from your Library", say_hi_name_home:"Say hi to Nara in your DMs, from the opening screen", claim_name_home:"Claim daily coins, from the opening screen", claim_name_library:"Claim daily coins, from your Library", say_hi_desc:"Sends a greeting to Nara in your DMs. Nara will reply there.", say_hi_desc_home:"On the opening screen. Sends a greeting to Nara in your DMs. Nara will reply there.", say_hi_desc_library:"In your Library. Sends a greeting to Nara in your DMs. Nara will reply there.", attach_will_send:"Will send: {size}, JPEG, {dims}", attach_original:"Original: {size}, {type}", attach_replaced:"\"{name}\" is now attached instead. The image that was attached before has been replaced, and your message is still here.", attach_processing:"Processing your image \"{name}\"\u2026", attach_processing_detail:"Preparing \"{name}\": shrinking it so its longest side is at most {pixels} pixels and converting it to JPEG\u2026", attach_processing_detail_safe:"Preparing \"{name}\": shrinking it so its longest side is at most {pixels} pixels and converting it to JPEG. Nothing has been sent yet, and your message is still here.", attach_processing_still:"Still preparing \"{name}\"\u2026 Nothing has been sent, and your message is still here.", attach_processing_still_bound:"Still preparing \"{name}\"\u2026 This usually finishes within about 15 seconds. Nothing has been sent, and your message is still here.", attach_processing_left_10:"Still preparing \"{name}\"\u2026 About 10 seconds left. Nothing has been sent, and your message is still here.", attach_processing_left_5:"Still preparing \"{name}\"\u2026 About 5 seconds left. Nothing has been sent, and your message is still here.", attach_processing_unknown:"Preparing \"{name}\" is taking longer than usual, and this page cannot confirm whether it finished. Nothing has been sent yet, and your message is still here. Stop preparing, then attach the image again to try once more.", attach_timeout:"Preparing \"{name}\" took too long, so it stopped and the image was not attached. Your image may be fine, it just took too long to prepare. Nothing has been sent, and your message is still here. Attach the image again, or pick a smaller image.", attach_timeout_duration:"\"{name}\" was not attached. Preparing it stopped after {seconds} seconds. Your image may be fine, it just took too long to prepare. Nothing has been sent, and your message is still here. Attach the image again, or pick a smaller image.", attach_unsupported_not_image:"\"{name}\" is not an image file, so it was not attached. Pick a PNG, JPEG, WebP or GIF image instead. Your message and any image already attached are still here.", attach_cancel:"Stop preparing this image", attach_cancelled:"\"{name}\" was not attached. Preparing stopped on this page, nothing was sent, and your message is still here. Attach the image again only if you still want to send it.", attach_ready:"\"{name}\" is attached and ready to send. Your message is still here.", attach_removed:"\"{name}\" removed. Nothing was sent. Your message is still here.", attach_sent_as:"Will be sent as a JPEG. If it is large, it will be made smaller first. If the image is animated, only its first frame will be sent.", attach_sent_as_deterministic:"Will be sent as a JPEG with its longest side at most {pixels} pixels. If the image is animated, only its first frame will be sent.", attach_hint_full:"Attach one image: PNG, JPEG, WebP or GIF. The {limit} limit applies to the original file, before it is processed. It will be sent as a JPEG with its longest side at most {pixels} pixels, and an animated image will be sent as its first frame only.", attach_file_size:"Size: {size}", attach_file_format:"Format: {type}", attach_too_large:"\"{name}\" is {size}. That is over the {limit} limit, which applies to the original file before it is resized. Pick an image of {limit} or smaller, or resize or compress this image to {limit} or smaller and attach it again. Your message and any image already attached are still here.",
+  attach_error_title:"That image was not attached", attach_error:"The image \"{name}\" could not be read, so it was not attached. Your message and any image already attached are still here. Pick a different image, or tap \"Attach image\" to try the same one again.", attach_unsupported:"\"{name}\" could not be attached as an image in this browser. Pick a PNG, JPEG, WebP, or GIF image instead. Your message and any image already attached are still here.", attach_unsupported_heic:"\"{name}\" uses a photo format this browser cannot attach. Open the photo in your photo app, save or share a copy as JPEG, then attach that copy. Your message is still here, and any image already attached is still attached.", attach_hint:"Images: PNG, JPEG, WebP or GIF, up to {limit}.", attach_hint_short:"One image: PNG, JPEG, WebP or GIF, up to {limit}.", mic_desc_short:"Speak, and your words go into the message box.", lang_desc_short:"Changes the language of this screen.", lang_desc_home:"On the Home screen. Changes the language of this screen.", lang_desc_settings:"In Settings. Changes the language of this screen.", lang_label_home:"Language, Home screen", lang_label_settings:"Language, Settings", say_hi_name_library:"Say hi to Nara in your DMs, from your Library", say_hi_name_home:"Say hi to Nara in your DMs, from the opening screen", claim_name_home:"Claim daily coins, from the opening screen", claim_name_library:"Claim daily coins, from your Library", say_hi_desc:"Sends a greeting to Nara in your DMs. Nara will reply there.", say_hi_desc_home:"On the opening screen. Sends a greeting to Nara in your DMs. Nara will reply there.", say_hi_desc_library:"In your Library. Sends a greeting to Nara in your DMs. Nara will reply there.", attach_will_send:"Will send: {size}, JPEG, {dims}", attach_original:"Original: {size}, {type}", attach_replaced:"\"{name}\" is now attached instead. The image that was attached before has been replaced, and your message is still here.", attach_processing:"Processing your image \"{name}\"\u2026", attach_processing_detail:"Preparing \"{name}\": shrinking it so its longest side is at most {pixels} pixels and converting it to JPEG\u2026", attach_processing_detail_safe:"Preparing \"{name}\": shrinking it so its longest side is at most {pixels} pixels and converting it to JPEG. Nothing has been sent yet, and your message is still here.", attach_processing_still:"Still preparing \"{name}\"\u2026 Nothing has been sent, and your message is still here.", attach_processing_still_bound:"Still preparing \"{name}\"\u2026 This usually finishes within about 15 seconds. Nothing has been sent, and your message is still here.", attach_processing_left_10:"Still preparing \"{name}\"\u2026 About 10 seconds left. Nothing has been sent, and your message is still here.", attach_processing_left_5:"Still preparing \"{name}\"\u2026 About 5 seconds left. Nothing has been sent, and your message is still here.", attach_processing_unknown:"Preparing \"{name}\" is taking longer than usual, and this page cannot confirm whether it finished. Nothing has been sent yet, and your message is still here. Stop preparing, then attach the image again to try once more.", attach_timeout:"Preparing \"{name}\" took too long, so it stopped and the image was not attached. Your image may be fine, it just took too long to prepare. Nothing has been sent, and your message is still here. Attach the image again, or pick a smaller image.", attach_timeout_duration:"\"{name}\" was not attached. Preparing it stopped after {seconds} seconds. Your image may be fine, it just took too long to prepare. Nothing has been sent, and your message is still here. Attach the image again, or pick a smaller image.", attach_unsupported_not_image:"\"{name}\" is not an image file, so it was not attached. Pick a PNG, JPEG, WebP or GIF image instead. Your message and any image already attached are still here.", attach_cancel:"Stop preparing this image", attach_cancelled:"\"{name}\" was not attached. Preparing stopped on this page, nothing was sent, and your message is still here. Attach the image again only if you still want to send it.", attach_ready:"\"{name}\" is attached and ready to send. Your message is still here.", attach_removed:"\"{name}\" removed. Nothing was sent. Your message is still here.", attach_sent_as:"Will be sent as a JPEG. If it is large, it will be made smaller first. If the image is animated, only its first frame will be sent.", attach_sent_as_deterministic:"Will be sent as a JPEG with its longest side at most {pixels} pixels. If the image is animated, only its first frame will be sent.", attach_hint_full:"Attach one image: PNG, JPEG, WebP or GIF. The {limit} limit applies to the original file, before it is processed. It will be sent as a JPEG with its longest side at most {pixels} pixels, and an animated image will be sent as its first frame only.", attach_file_size:"Size: {size}", attach_file_format:"Format: {type}", attach_too_large:"\"{name}\" is {size}. That is over the {limit} limit, which applies to the original file before it is resized. Pick an image of {limit} or smaller, or resize or compress this image to {limit} or smaller and attach it again. Your message and any image already attached are still here.",
   working_resumed_checking:"Welcome back. Nara is still working on the reply to your message above, and she is checking on it again now. The time you were away does not count toward the wait, your message is still here, and you do not need to do anything.", working_resumed_create:"Welcome back. Nara is still working on your {kind} from your description, and she is checking on it again now. You do not need to do anything. The finished result will be saved in your Library.", working_resumed_view:"Welcome back. Nara is checking on your creation again now. The time you were away does not count toward the wait, and you do not need to do anything. Your creation is still saved in your Library.", job_timeout_view:"This opening did not finish in time, so this page is no longer waiting. Nothing is lost: your creation is still saved in your Library. Tap \"Keep waiting for this creation\" to keep waiting for the same creation to open: waiting more does not use any of today's creations. Or tap \"Stop waiting\": you can open this creation again later from your Library.", view_stopped:"You stopped waiting. This page is no longer waiting to open this creation. Your creation is still saved in your Library, and opening it again does not use any of today's creations.", job_expired_note:"This wait has ended and Nara cannot reconnect to it. Nothing here was sent, spun, joined, or claimed a second time. For coins, your balance is the final record: check it in the Casino or the Me panel before trying again.", chat_background_note:"You can open another tab or minimise Discord now. Your message stays in the chat above. Come back to this tab to see the reply here: if you stop waiting, a finished reply will not appear here.", create_background_note:"You can open another tab now. This creation keeps running, and the finished result will be saved in your Library.",
   tab_home:"Home", hub_enter:"Enter", hub_open:"Open {screen}",
   hub_chat_sub:"Talk with Nara, she remembers you",
@@ -3924,30 +3942,54 @@ function clearPendingImg(){
 let attachErr = false;
 let lastAttachError = null;
 const ATTACH_TYPES = ["image/png", "image/jpeg", "image/webp", "image/gif"];
-const ATTACH_EXTS = [".png", ".jpg", ".jpeg", ".webp", ".gif"];
+const ATTACH_EXTS = [".png", ".jpg", ".jpeg", ".jfif", ".pjpeg", ".pjp", ".webp", ".gif"];
 const ATTACH_MAX_BYTES = 20 * 1024 * 1024;
 function attachLimitText(){
   try{ return new Intl.NumberFormat(lang || "en", {style: "unit", unit: "megabyte", unitDisplay: "short", maximumFractionDigits: 0}).format(ATTACH_MAX_BYTES / (1024 * 1024)); }
   catch(e){ return "20 MB"; }
 }
 function attachPixelsText(){ return fmtNum(1024); }
-const ATTACH_IMAGE_EXTS_EXTRA = [".heic", ".heif", ".bmp", ".tif", ".tiff", ".svg", ".avif", ".ico"];
+const ATTACH_HEIC_TYPES = ["image/heic", "image/heif", "image/heic-sequence", "image/heif-sequence"];
+const ATTACH_HEIC_EXTS = [".heic", ".heif"];
+const ATTACH_IMAGE_EXTS_EXTRA = [".bmp", ".tif", ".tiff", ".svg", ".avif", ".ico", ".cur", ".jxl"];
 function attachKindFor(f){
-  if(f.type && !ATTACH_TYPES.includes(f.type)){
+  /* A type of application/octet-stream (file managers and
+     messengers report it for real photos) carries no format
+     information at all, so it is treated as no type and the
+     extension decides, instead of the photo being misnamed as
+     not an image. Per the MDN image file type guide a format is
+     identified by its MIME type and its extension together. */
+  const rawType = String(f.type || "").toLowerCase();
+  const type = rawType === "application/octet-stream" ? "" : rawType;
+  if(type && !ATTACH_TYPES.includes(type)){
     /* A file that is not an image at all gets its own body
        (attach_unsupported_not_image, 19 languages): the generic
        unsupported body blames this browser, which is the wrong
        correction suggestion when the pick itself is not an image.
        Per WCAG 3.3.3 Error Suggestion, a known correction must be
-       the one that matches the actual error. An image type the
-       browser cannot decode (for example HEIC) stays on the
-       generic unsupported body. */
-    return f.type.startsWith("image/") ? "attach_unsupported" : "attach_unsupported_not_image";
+       the one that matches the actual error. HEIC and HEIF get
+       their own body (attach_unsupported_heic): the known
+       correction there is converting the same photo to a JPEG
+       copy, not picking a different image. Any other image type
+       this browser cannot decode stays on the generic body. */
+    if(ATTACH_HEIC_TYPES.includes(type)) return "attach_unsupported_heic";
+    return type.startsWith("image/") ? "attach_unsupported" : "attach_unsupported_not_image";
   }
-  if(f.size && f.size > ATTACH_MAX_BYTES) return "attach_too_large";
-  if(f.type) return "";
+  if(type){
+    if(f.size && f.size > ATTACH_MAX_BYTES) return "attach_too_large";
+    return "";
+  }
+  /* No usable type: the extension decides the format first and
+     size only decides for an accepted extension, so a format
+     correction is never swallowed by a size correction; the
+     renderer still appends the too large body after a format
+     body when both rules are broken at once. */
   const nm = (f.name || "").toLowerCase();
-  if(ATTACH_EXTS.some((x) => nm.endsWith(x))) return "";
+  if(ATTACH_HEIC_EXTS.some((x) => nm.endsWith(x))) return "attach_unsupported_heic";
+  if(ATTACH_EXTS.some((x) => nm.endsWith(x))){
+    if(f.size && f.size > ATTACH_MAX_BYTES) return "attach_too_large";
+    return "";
+  }
   return ATTACH_IMAGE_EXTS_EXTRA.some((x) => nm.endsWith(x)) ? "attach_unsupported" : "attach_unsupported_not_image";
 }
 /* The attach alert leads with its title, like the chat and profile
@@ -3995,7 +4037,7 @@ function renderAttachError(n, shown){
   n.appendChild(document.createTextNode(tx(bodyKey, {name: shown.name, limit: attachLimitText(), size: sizeTxt, type: shown.type || "", seconds: fmtNum(15)})));
   if(shown.kind === "attach_too_large" && sizeTxt){
     n.appendChild(document.createTextNode(" " + tx("attach_file_size", {size: sizeTxt})));
-  }else if((shown.kind === "attach_unsupported" || shown.kind === "attach_unsupported_not_image") && shown.type){
+  }else if((shown.kind === "attach_unsupported" || shown.kind === "attach_unsupported_not_image" || shown.kind === "attach_unsupported_heic") && shown.type){
     n.appendChild(document.createTextNode(" " + tx("attach_file_format", {type: shown.type})));
   }else if(shown.kind === "attach_error" && shown.type){
     /* The decode catch knows the picked file type too: naming it
@@ -4014,7 +4056,7 @@ function renderAttachError(n, shown){
      the second known correction until a second failed round:
      per WCAG 3.3.3 every known correction is given at once, so
      the too large body follows the format body here. */
-  if((shown.kind === "attach_unsupported" || shown.kind === "attach_unsupported_not_image") && shown.size > ATTACH_MAX_BYTES){
+  if((shown.kind === "attach_unsupported" || shown.kind === "attach_unsupported_not_image" || shown.kind === "attach_unsupported_heic") && shown.size > ATTACH_MAX_BYTES){
     n.appendChild(document.createTextNode(" " + tx("attach_too_large", {name: shown.name, limit: attachLimitText(), size: sizeTxt, type: shown.type || ""})));
   }
   /* The correction lives inside the alert itself, not only as
@@ -5242,12 +5284,21 @@ function findCreatedFile(files, rawKind, promptText){
   }
   return null;
 }
-function createFailNote(msg, kindKey, promptText, displayMsg){
+function createFailNote(msg, kindKey, promptText, displayMsg, headingKey){
   const n = document.getElementById("createstatus");
   if(!n) return;
   n.setAttribute("role", "status");
   const rawKind = kindKey === "create_audio" ? "audio" : kindKey === "create_3d" ? "model3d" : "image";
   const kindName = kindKey ? tx(kindKey) : "";
+  /* The failure leads with its own heading, like the attach and
+     profile alerts: create_error_title for a general failure and
+     create_connection_error_title when the connection is the
+     cause, both already in all 19 languages. Without a headingKey
+     the general title is used, so no caller can render this note
+     untitled by accident. Per the USWDS alert pattern an error
+     alert carries a heading separate from its body text, so the
+     situation reads from the heading before the body is read. */
+  const headingText = tx(headingKey || "create_error_title");
   /* Register this unknown outcome so every resubmission door for
      the same kind and description (the main Generate button and
      Enter in the box, not just the Create again pill in this note)
@@ -5259,16 +5310,19 @@ function createFailNote(msg, kindKey, promptText, displayMsg){
   span.tabIndex = -1;
   function render(text, buttons, focusEl, headingText){
     n.textContent = "";
+    let headingEl = null;
     if(headingText){
-      const h = document.createElement("strong");
-      h.textContent = headingText;
-      n.appendChild(h);
+      headingEl = document.createElement("span");
+      headingEl.className = "errheading";
+      headingEl.tabIndex = -1;
+      headingEl.textContent = headingText;
+      n.appendChild(headingEl);
     }
     span.textContent = text;
     n.appendChild(span);
     for(const b of buttons) n.appendChild(b);
     try{ n.scrollIntoView({block: "nearest"}); }catch(e){}
-    const target = focusEl || span;
+    const target = focusEl || headingEl || span;
     try{ target.focus({preventScroll: true}); }catch(e){ try{ target.focus(); }catch(e2){} }
   }
   function makeBtn(cls, text, fn){
@@ -5309,7 +5363,7 @@ function createFailNote(msg, kindKey, promptText, displayMsg){
        note raises its role to alert for this step (createFailNote
        resets it to status when the failure note returns). */
     n.setAttribute("role", "alert");
-    const back = makeBtn("primary", tx("confirm_back_safe"), () => { createFailNote(msg, kindKey, confirmPrompt); });
+    const back = makeBtn("primary", tx("confirm_back_safe"), () => { createFailNote(msg, kindKey, confirmPrompt, undefined, headingKey); });
     const confirm = makeBtn("retrybtn", tx("confirm_create_costly", {kind: kindName}), () => {
       const box = document.getElementById("prompt");
       const current = box ? String(box.value || "").trim() : "";
@@ -5347,7 +5401,7 @@ function createFailNote(msg, kindKey, promptText, displayMsg){
   async function runCheck(){
     const busy = makeBtn("primary", tx("create_check_library", {kind: kindName}), () => {});
     busy.disabled = true;
-    render(tx("loading_library"), [busy]);
+    render(tx("loading_library"), [busy], undefined, headingText);
     let lib = null;
     try{ libCache = null; lib = await getLibrary(); }catch(e){ lib = null; }
     if(!document.body.contains(n)) return;
@@ -5355,9 +5409,16 @@ function createFailNote(msg, kindKey, promptText, displayMsg){
       /* A failed check is inconclusive, so the costly path is not
          offered from it: only checking again, until a check has
          actually succeeded and reported found or not found. */
-      render(tx("error_note"), [
+      /* Checking the Library spends no coins, so this render
+         uses the non-coin error body: the old error_note text
+         forced the visitor to diagnose a coin branch that this
+         action can never take. The coin variant (error_coins)
+         has no caller here, because every coin action in this
+         file (spin, arena join, daily claim) already carries
+         its own unknown outcome copy. */
+      render(tx("error"), [
         makeBtn("primary", tx("create_check_again", {kind: kindName}), runCheck)
-      ]);
+      ], undefined, headingText);
       return;
     }
     const found = findCreatedFile((lib && lib.files) || [], rawKind, promptText);
@@ -5376,7 +5437,7 @@ function createFailNote(msg, kindKey, promptText, displayMsg){
   render(displayMsg || msg, [
     makeBtn("primary", tx("create_check_library", {kind: kindName}), runCheck),
     createBtn()
-  ]);
+  ], undefined, headingText);
 }
 let lastCreateDoneKey = null;
 async function onGenerate(){
@@ -5465,8 +5526,8 @@ async function onGenerate(){
       hideCreateBar();
       if(stoppedWaiting) stoppedGoNote("createstatus", tx("create_stopped"), "me", "hub_library");
       else if(isSessionErr(e)) setNote("createstatus", "err", tx("session_error"));
-      else if(msg === "job network") createFailNote(tx("create_connection_error"), kind === "audio" ? "create_audio" : kind === "model3d" ? "create_3d" : "create_image", prompt);
-      else createFailNote(tx("create_error"), kind === "audio" ? "create_audio" : kind === "model3d" ? "create_3d" : "create_image", prompt);
+      else if(msg === "job network") createFailNote(tx("create_connection_error"), kind === "audio" ? "create_audio" : kind === "model3d" ? "create_3d" : "create_image", prompt, undefined, "create_connection_error_title");
+      else createFailNote(tx("create_error"), kind === "audio" ? "create_audio" : kind === "model3d" ? "create_3d" : "create_image", prompt, undefined, "create_error_title");
       if(submittedExample && document.getElementById("prompt").value.trim() === submittedExample)
         showCreateExampleHint(submittedExample);
     }
@@ -6102,6 +6163,12 @@ async function doClaim(){
       setNote("homenote", "", tx("claim_done"));
       if(claimState) claimState.claimed = true;
     }else{
+      /* A result that is neither claimed_now nor already claimed
+         is an unknown outcome wearing the claim_error copy, so it
+         takes the same lock as a lost response below: the copy
+         says do not claim again yet, and the buttons must not
+         contradict it by re-arming in updateClaim. */
+      claimNetwork = true;
       setNote("claimnote", "err", tx("claim_error"));
       setNote("homenote", "err", tx("claim_error"));
     }
@@ -6125,6 +6192,11 @@ async function doClaim(){
       setNote("claimnote", "err", tx("session_error"));
       setNote("homenote", "err", tx("session_error"));
     }else{
+      /* Any other failure that lands on the unknown outcome copy
+         takes the same lock: a plain re-arm here would let one
+         more tap spend a second claim while the note is still
+         telling the visitor to check the balance first. */
+      claimNetwork = true;
       setNote("claimnote", "err", tx("claim_error"));
       setNote("homenote", "err", tx("claim_error"));
     }
@@ -6343,7 +6415,13 @@ async function doHi(btn, noteId){
        again would resend the same dead token. */
     btn.disabled = isSessionErr(e);
     btn.textContent = tx("say_hi");
-    setNote(noteId, "err", isSessionErr(e) ? tx("session_error") : tx("error_note"));
+    /* Saying hi spends no coins, so a plain failure uses the
+       non-coin error body, not error_note: that text made the
+       visitor work out a coin branch this action never takes.
+       Per the Stripe idempotency pattern, a retry warning about
+       a possibly completed spend only belongs on an action that
+       can actually spend. */
+    setNote(noteId, "err", isSessionErr(e) ? tx("session_error") : tx("error"));
   }
   btn.removeAttribute("aria-busy");
 }
@@ -7012,11 +7090,28 @@ async function doSpin(){
         btn.disabled = false;
         for(const el of document.querySelectorAll("#slotbets .chipbtn")) el.disabled = false;
       });
-    }else{
+    }else if(e && e.message === "funds"){
       sfx("err");
-      spinSession = isSessionErr(e);
-      setNote("slotsnote", "", spinSession ? tx("session_error") :
-        ((e && e.message === "funds") ? tx("casino_funds") : tx("casino_spin_error_unknown")));
+      setNote("slotsnote", "", tx("casino_funds"));
+    }else if(isSessionErr(e)){
+      sfx("err");
+      spinSession = true;
+      setNote("slotsnote", "", tx("session_error"));
+    }else{
+      /* Any other failure here still lands on the unknown outcome
+         copy, so it takes the same balance check gate as a lost
+         response: the copy says do not spin again yet, and Spin
+         must not sit enabled beside it (fresh-eyes critic, this
+         round, Stripe idempotency comparison). Funds and session
+         failures above are known outcomes and keep their plain
+         notes. */
+      sfx("err");
+      spinCheckPending = true;
+      stoppedCheckNote("slotsnote", tx("casino_spin_error_unknown"), "slots_check_balance", checkCasinoBalanceInPlace, () => {
+        spinCheckPending = false;
+        btn.disabled = false;
+        for(const el of document.querySelectorAll("#slotbets .chipbtn")) el.disabled = false;
+      });
     }
   }
   document.getElementById("slotmachine").removeAttribute("aria-busy");
@@ -7089,11 +7184,23 @@ async function doJoin(){
         btn.disabled = false;
         for(const el of document.querySelectorAll("#pickrow .pickbtn, #arenastakes .chipbtn")) el.disabled = false;
       });
+    }else if(e && e.message === "funds"){
+      setNote("arenanote", "", tx("casino_funds"));
+      btn.disabled = false;
+    }else if(isSessionErr(e)){
+      setNote("arenanote", "", tx("session_error"));
+      btn.disabled = true;
     }else{
-      setNote("arenanote", "", isSessionErr(e) ? tx("session_error") :
-        ((e && e.message === "funds") ? tx("casino_funds") : tx("arena_join_error_unknown")));
-      btn.disabled = isSessionErr(e);
-      if(!isSessionErr(e) && e.message !== "funds") refreshArena();
+      /* Same gate as Spin: a failure that lands on the unknown
+         outcome copy locks Join and the pick and stake controls
+         behind the in-place arena check, instead of re-arming
+         Join under text that says do not join again yet. */
+      btn.disabled = true;
+      for(const el of document.querySelectorAll("#pickrow .pickbtn, #arenastakes .chipbtn")) el.disabled = true;
+      stoppedCheckNote("arenanote", tx("arena_join_error_unknown"), "arena_check_result", checkArenaResultInPlace, () => {
+        btn.disabled = false;
+        for(const el of document.querySelectorAll("#pickrow .pickbtn, #arenastakes .chipbtn")) el.disabled = false;
+      });
     }
   }
   btn.removeAttribute("aria-busy");
