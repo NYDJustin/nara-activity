@@ -95,12 +95,13 @@
   /* Fresh-eyes review, this round: a stretched card whose contents keep their natural height just moves the dead frame space inside the card as a blank tail under the last line. The showcase now carries the stretch in its own content: it is a column that grows with the card, and the feature grid, whose rows are already equal fractions, absorbs the extra height into the tiles themselves, so a tall frame reads as larger tiles rather than an unfinished card. The script hides the showcase through the hidden attribute, so the none state is restated explicitly beside the flex display. */
   #panel-showcase{display:flex; flex-direction:column; flex:1 0 auto}
   #panel-showcase[hidden]{display:none}
-  #panel-showcase ul.feats{flex:1 0 auto}
+  /* Round 128: the feature grid no longer absorbs tall-frame height into its tiles. M3 spacing keeps similar elements at the same sizing and lets negative space frame the focal content, so the grid still grows as a container but its rows are locked at 96px and centred in the extra space, the number column is a fixed 28px so tile text starts on one line, and the compact height bands and grid layout mode restore auto rows at their own smaller floors. */
+  #panel-showcase ul.feats{flex:1 0 auto; align-content:center}
   h1{font-size:27px; font-weight:800; margin:0 0 8px; letter-spacing:.2px; line-height:1.2}
   .who{color:var(--accent); font-weight:700}
   p.tag{color:var(--muted); font-size:16px; line-height:1.55; margin:0}
   h2{font-size:15px; font-weight:700; text-transform:uppercase; letter-spacing:1.2px; line-height:1.3; color:var(--accent2); margin:24px 0 10px}
-  ul.feats{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:1fr 1fr; grid-auto-rows:1fr; gap:8px; counter-reset:feat}
+  ul.feats{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:1fr 1fr; grid-auto-rows:minmax(96px,auto); gap:12px; counter-reset:feat}
   ul.feats li{
     background:rgba(255,255,255,.03); border:1px solid var(--border);
     border-radius:12px; padding:11px 12px; margin:0; font-size:15.5px; line-height:1.4;
@@ -109,7 +110,7 @@
   ul.feats li::before{
     counter-increment:feat; content:counter(feat, decimal-leading-zero);
     font-family:var(--font-disp); font-weight:700; font-size:14px;
-    letter-spacing:.18em; color:var(--accent); flex:none;
+    letter-spacing:.18em; color:var(--accent); flex:0 0 28px;
   }
   button.hibtn{
     width:100%; margin-top:16px; padding:15px 18px; font-size:17px; font-weight:700;
@@ -769,6 +770,7 @@
     .card{padding:16px 20px; margin-top:12px}
     h1{font-size:24px; margin-bottom:4px}
     h2{margin-top:14px}
+    ul.feats{grid-auto-rows:auto}
     ul.feats li{min-height:58px; padding:9px 12px}
     .modecard{min-height:112px}
     #card-chat{min-height:140px}
@@ -793,7 +795,7 @@
   /* Compact height plus real width (landscape phones, split screen): width and height classes combine, so the column widens and the feature grid uses the horizontal space instead of leaving black gutters beside a portrait column. */
   @media (max-height:479px) and (min-width:600px){
     main{max-width:1080px}
-    ul.feats{grid-template-columns:repeat(4,1fr)}
+    ul.feats{grid-template-columns:repeat(4,1fr); grid-auto-rows:auto}
     ul.feats li{min-height:52px; font-size:14.5px}
     .tabs{margin-top:10px}
   }
@@ -903,7 +905,7 @@
   html[data-layout="pip"] .tabs, html[data-layout="grid"] .tabs{margin-top:10px}
   html[data-layout="pip"] .tabbtn, html[data-layout="grid"] .tabbtn{padding-left:10px; padding-right:10px; letter-spacing:.04em}
   html[data-layout="pip"] #panel-showcase h2, html[data-layout="pip"] #panel-showcase ul.feats, html[data-layout="grid"] #panel-showcase h2{display:none}
-  html[data-layout="grid"] #panel-showcase ul.feats{grid-template-columns:1fr 1fr; gap:6px}
+  html[data-layout="grid"] #panel-showcase ul.feats{grid-template-columns:1fr 1fr; gap:6px; grid-auto-rows:auto}
   html[data-layout="grid"] #panel-showcase ul.feats li{min-height:44px; padding:6px 10px; font-size:14px}
   html[data-layout="pip"] .modecard{min-height:88px}
   html[data-layout="grid"] .modecard{min-height:72px}
@@ -1992,7 +1994,7 @@ const LANG_NAMES = {
 // English fallback copy for the v2 keys, used only if strings.json does not carry them yet.
 const FALLBACK_EN = {
   boot_loading:"Starting Nara…",
-  boot_error:"Nara could not finish starting. Nothing was lost, because nothing had started yet. Close this Activity and open it again from Discord. If it still does not start, close Discord completely, reopen Discord, and try once more.", boot_error_auth_rejected:"Discord did not accept this start. Close this Activity and open it again from Discord. If it is still refused, close Discord completely, reopen Discord, and try once more.", boot_slow:"Still starting. Nara is taking longer than usual to open. Keep waiting a little longer. Nothing is lost, and this is not a failure yet.", boot_progress:"Step {n} of {total}: {stage}", boot_stage_strings:"Loading your language", boot_stage_sdk:"Loading the Discord SDK", boot_stage_ready:"Waiting for Discord to be ready", boot_stage_authorize:"Asking Discord for permission", boot_stage_authenticate:"Confirming your sign-in", boot_unreachable:"Nara could not connect inside Discord, so this page is not live. Nothing was lost, because nothing had started yet. Close this Activity and open it again from Discord. If it still does not connect, close Discord completely, reopen Discord, and try once more.",
+  boot_error:"Nara could not finish starting. Nothing was lost, because nothing had started yet. Close this Activity and open it again from Discord. If it still does not start, close Discord completely, reopen Discord, and try once more.", boot_error_auth_rejected:"Discord did not accept this start. Close this Activity and open it again from Discord. If it is still refused, close Discord completely, reopen Discord, and try once more.", boot_slow:"Still starting. Nara is taking longer than usual to open. Keep waiting a little longer. Nothing is lost, and this is not a failure yet.", boot_progress:"Step {n} of {total}: {stage}", boot_error_stage:"Step {n} of {total} did not finish: {stage}.", boot_stage_strings:"Loading your language", boot_stage_sdk:"Loading Discord", boot_stage_ready:"Waiting for Discord to be ready", boot_stage_authorize:"Asking Discord for permission", boot_stage_authenticate:"Confirming your sign-in", boot_unreachable:"Nara could not connect inside Discord, so this page is not live. Nothing was lost, because nothing had started yet. Close this Activity and open it again from Discord. If it still does not connect, close Discord completely, reopen Discord, and try once more.",
   error:"That step did not finish, and nothing you entered was lost. If this was a coin action, check your coin balance before trying again, in case the first try already went through. Then tap \"Try again\".",
   feat_chat:"Chat in 19 languages",
   feat_create:"Create images, audio and 3D",
@@ -6972,10 +6974,27 @@ function withBootTimeout(promise, ms, stage){
 }
 function bootKindFor(e){
   const m = String((e && e.message) || "");
-  return (e && e.stage) || m.startsWith("boot-timeout") ? "unreachable" : "error";
+  if(e && e.stage){
+    /* Only the connection stages (SDK load, ready) are unreachable
+       failures. A timeout at authorize or authenticate is not a
+       connection failure, so it takes the general boot error text
+       and the stage sentence above it names what actually stopped. */
+    const n = BOOT_TIMEOUT_STAGES[e.stage];
+    return n && n <= 3 ? "unreachable" : "error";
+  }
+  return m.startsWith("boot-timeout") ? "unreachable" : "error";
 }
 let bootStageLast = 0;
 let bootStageLang = "";
+let bootStageKey = "";
+const BOOT_STAGE_KEYS = ["boot_stage_strings", "boot_stage_sdk", "boot_stage_ready", "boot_stage_authorize", "boot_stage_authenticate"];
+const BOOT_TIMEOUT_STAGES = {"sdk-load": 2, "ready": 3, "authorize": 4, "authenticate": 5};
+function bootStageForError(e){
+  const mapped = e && BOOT_TIMEOUT_STAGES[e.stage];
+  if(mapped) return {n: mapped, key: BOOT_STAGE_KEYS[mapped - 1]};
+  if(bootStageLast >= 1 && bootStageKey) return {n: bootStageLast, key: bootStageKey};
+  return null;
+}
 /* Boot is a fixed five stage sequence (language, SDK, ready,
    authorize, authenticate) and the visitor now hears where it
    stands: Carbon progress indicators show the current step, the
@@ -6996,6 +7015,7 @@ function bootStage(n, key){
   if(n === bootStageLast && bootStageLang === lang) return;
   bootStageLast = n;
   bootStageLang = lang;
+  bootStageKey = key;
   const bn = document.getElementById("note");
   if(!bn || bn.classList.contains("err")) return;
   const progressText = tx("boot_progress", {n: n, total: 5, stage: tx(key)});
@@ -7013,7 +7033,7 @@ function bootStage(n, key){
   }
   setNote("note", "working", progressText);
 }
-function showBootError(kind){
+function showBootError(kind, err){
   bootSettled();
   const n = document.getElementById("note");
   if(!n) return;
@@ -7021,7 +7041,9 @@ function showBootError(kind){
   n.setAttribute("role", "alert");
   n.textContent = "";
   const span = document.createElement("span");
-  span.textContent = tx(kind === "auth" ? "boot_error_auth_rejected" : kind === "unreachable" ? "boot_unreachable" : "boot_error");
+  const mainText = tx(kind === "auth" ? "boot_error_auth_rejected" : kind === "unreachable" ? "boot_unreachable" : "boot_error");
+  const stageInfo = bootStageForError(err);
+  span.textContent = stageInfo ? tx("boot_error_stage", {n: stageInfo.n, total: 5, stage: tx(stageInfo.key)}) + " " + mainText : mainText;
   const btn = document.createElement("button");
   btn.type = "button";
   btn.className = "retrybtn";
@@ -7032,6 +7054,12 @@ function showBootError(kind){
   n.appendChild(btn);
   const hiBtn = document.getElementById("hi");
   if(hiBtn) hiBtn.disabled = true;
+  /* The error note sits below the fold in a small Discord frame:
+     move focus to it so keyboard and screen reader visitors land
+     on the failure and its action instead of on a page that still
+     looks like a showcase with a disabled button. */
+  n.setAttribute("tabindex", "-1");
+  try{ n.focus(); }catch(e){ }
 }
 async function init(){
   window.__naraInitStarted = true;
@@ -7325,13 +7353,13 @@ async function init(){
   bootStage(2, "boot_stage_sdk");
   try{
     ({DiscordSDK} = await withBootTimeout(import("https://cdn.jsdelivr.net/npm/@discord/embedded-app-sdk/+esm"), 10000, "sdk-load"));
-  }catch(e){ if(likelyInDiscordFrame()){ showBootError(bootKindFor(e)); } else { bootSettled(); const hb = document.getElementById("hi"); if(hb) hb.disabled = false; setNote("note", "", tx("preview_note")); } return; }
+  }catch(e){ if(likelyInDiscordFrame()){ showBootError(bootKindFor(e), e); } else { bootSettled(); const hb = document.getElementById("hi"); if(hb) hb.disabled = false; setNote("note", "", tx("preview_note")); } return; }
   let sdk;
   try{
     sdk = new DiscordSDK(CLIENT_ID);
     bootStage(3, "boot_stage_ready");
     await withBootTimeout(sdk.ready(), 6000, "ready");
-  }catch(e){ if(likelyInDiscordFrame()){ showBootError(bootKindFor(e)); } else { bootSettled(); const hb = document.getElementById("hi"); if(hb) hb.disabled = false; setNote("note", "", tx("preview_note")); } return; }
+  }catch(e){ if(likelyInDiscordFrame()){ showBootError(bootKindFor(e), e); } else { bootSettled(); const hb = document.getElementById("hi"); if(hb) hb.disabled = false; setNote("note", "", tx("preview_note")); } return; }
   inDiscord = true;
   watchLayoutMode(sdk);
   try{
@@ -7365,7 +7393,7 @@ async function init(){
          accept this start, so name that case with its own text
          instead of the session error for a message that was
          never sent. */
-      showBootError("auth");
+      showBootError("auth", e);
       return;
     }
     /* ready() already succeeded, so this page is inside Discord:
@@ -7373,7 +7401,7 @@ async function init(){
        failure, or an authenticate failure is a failed boot stage,
        not a preview. Name it as an error with a way back instead
        of downgrading the session to preview mode. */
-    showBootError(bootKindFor(e));
+    showBootError(bootKindFor(e), e);
   }
 }
 
