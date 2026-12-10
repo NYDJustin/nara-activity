@@ -67,8 +67,10 @@
     background-position:center 30%; background-size:cover; background-repeat:no-repeat;
     min-height:112px;
   }
-  .hero::after{content:""; position:absolute; left:0; right:0; bottom:0; height:170px; background:linear-gradient(180deg, rgba(6,6,10,0) 0, rgba(6,6,10,.88) 34%, rgba(6,6,10,.96) 72%, var(--bg) 100%); pointer-events:none; z-index:1}
-  .hero::before{content:""; position:absolute; inset:0; background:url('hero-nara.jpg') 72% 30%/cover no-repeat; animation:heroDrift 26s ease-in-out infinite alternate; z-index:0}
+  /* The scrim was a fixed 170px band, but the hero itself is shorter than that in most bands (112px base, 132px under 480px, 128px and 96px in the short frame bands): the band overflowed the top of the hero and was clipped, so its transparent start sat above the visible area and the artwork entered the frame already under the .88 stop, which is why the owl focal point read as a black void on narrow frames. Hero image guidance names exactly this failure (the subject disappears on phones when the crop and overlay are not checked with the headline overlaid) and prescribes a scrim strongest behind the copy. The band now caps at the hero box itself, min(170px, 100%): tall heroes keep the exact 170px band, short heroes compress the same stops into their own height, so the ramp starts transparent at the real top edge, the artwork gets a clear zone again, and the wordmark zone at the bottom still sits on the .88 to .96 stops. Every variant rule below only repaints the background, so all of them inherit this geometry. */
+  .hero::after{content:""; position:absolute; left:0; right:0; bottom:0; height:min(170px, 100%); background:linear-gradient(180deg, rgba(6,6,10,0) 0, rgba(6,6,10,.88) 34%, rgba(6,6,10,.96) 72%, var(--bg) 100%); pointer-events:none; z-index:1; -webkit-mask-image:linear-gradient(90deg, #000 52%, rgba(0,0,0,.62) 88%); mask-image:linear-gradient(90deg, #000 52%, rgba(0,0,0,.62) 88%)}
+  /* The drift scaled from the centre, so the owl at the right of the frame travelled toward the edge it already sits nearest; the origin now sits on the owl focal point (about 68 percent across, 40 percent down the source), so the subject stays put while the room around it drifts. */
+  .hero::before{content:""; position:absolute; inset:0; background:url('hero-nara.jpg') 72% 30%/cover no-repeat; animation:heroDrift 26s ease-in-out infinite alternate; z-index:0; transform-origin:68% 40%}
   @keyframes heroDrift{from{transform:scale(1) translateY(0)}to{transform:scale(1.09) translateY(-8px)}}
   .hero .spark{position:absolute; width:5px; height:5px; border-radius:50%; background:#ffe9a8; box-shadow:0 0 8px 2px rgba(255,220,140,.75); opacity:0; animation:twinkle var(--d,3s) ease-in-out var(--dl,0s) infinite; z-index:1; pointer-events:none}
   @keyframes twinkle{0%,100%{opacity:0; transform:translateY(0) scale(.7)}50%{opacity:.95; transform:translateY(-10px) scale(1.1)}}
@@ -750,7 +752,8 @@
   .row input:focus-visible,select.langsel:focus-visible{outline:2px solid var(--accent2); outline-offset:1px; border-color:var(--accent2)}
   /* The select is clipped to a diagonal polygon, so the rectangular outline above would disagree with its cut corners; it takes the same inset ring as the other clipped controls instead. */
   select.langsel:focus-visible{outline:none; box-shadow:inset 0 0 0 2px var(--accent2), inset 0 0 0 4px rgba(11,14,19,.85)}
-  [dir="rtl"] .hero::after{background:linear-gradient(180deg, rgba(6,6,10,0) 0, rgba(6,6,10,.88) 34%, rgba(6,6,10,.96) 72%, var(--bg) 100%)}
+  /* In RTL the wordmark moves to the right, so the scrim mask mirrors with it: full strength stays behind the copy, now on the right. */
+  [dir="rtl"] .hero::after{background:linear-gradient(180deg, rgba(6,6,10,0) 0, rgba(6,6,10,.88) 34%, rgba(6,6,10,.96) 72%, var(--bg) 100%); -webkit-mask-image:linear-gradient(270deg, #000 52%, rgba(0,0,0,.62) 88%); mask-image:linear-gradient(270deg, #000 52%, rgba(0,0,0,.62) 88%)}
   [dir="rtl"] .modecard,[dir="rtl"] .libtile{text-align:right}
   [dir="rtl"] .libtile::after{right:auto; left:11px}
   [dir="rtl"] .msg.nara{margin-left:0; margin-right:40px}
@@ -1333,6 +1336,7 @@
     .modecard{border-color:#333333}
     .modecard .enter{background:#333333; color:#ffffff; border-color:#333333}
   }
+@media (max-width:480px){.tabbtn{padding-left:10px; padding-right:10px; font-size:13px; letter-spacing:.04em}}
 </style>
 </head>
 <body>
@@ -1455,9 +1459,9 @@
       <div class="note err" id="chaterror" role="alert"></div>
       <span class="sr-only" id="chatsessiondesc">Your session ended and this message was not sent. Copy it first, then close and reopen this Activity from Discord.</span>
       <div class="note err" id="micerror" role="alert"></div>
-      <div id="attachprev" role="group" aria-labelledby="attachname" aria-describedby="attachsentas" hidden><img id="attachimg" alt="" width="94" height="94" loading="lazy" decoding="async"><button id="attachx" type="button" aria-label="Remove attached image">&#215;</button><div id="attachname" style="margin-top:8px; font-size:16px; line-height:1.5; color:var(--muted); max-width:320px; overflow-wrap:anywhere"></div><div id="attachwillsend" style="margin-top:4px; font-size:16px; line-height:1.5; color:var(--text); max-width:320px"></div><div id="attachoriginal" style="margin-top:4px; font-size:16px; line-height:1.5; color:var(--muted); max-width:320px"></div><div id="attachsentas" style="margin-top:8px; font-size:16px; line-height:1.5; font-weight:600; color:var(--muted); max-width:320px">Will be sent as a JPEG with its longest side at most 1024 pixels. If the image is animated, only its first frame will be sent.</div><div class="toolcap" id="attachxcap" style="text-align:start; margin-top:6px; font-size:16px; line-height:1.5">Remove attached image</div></div>
+      <div id="attachprev" role="group" aria-labelledby="attachname" aria-describedby="attachsentas" hidden><img id="attachimg" alt="" width="94" height="94" loading="lazy" decoding="async"><button id="attachx" type="button" aria-label="Remove attached image">&#215;</button><div id="attachname" style="margin-top:8px; font-size:16px; line-height:1.5; color:var(--muted); max-width:320px; overflow-wrap:anywhere"></div><div id="attachwillsend" style="margin-top:4px; font-size:16px; line-height:1.5; color:var(--text); max-width:320px"></div><div id="attachoriginal" style="margin-top:4px; font-size:16px; line-height:1.5; color:var(--muted); max-width:320px"></div><div id="attachsentas" style="margin-top:8px; font-size:16px; line-height:1.5; font-weight:600; color:var(--muted); max-width:320px">Will be sent as a JPEG with its longest side at most 1,024 pixels. If the image is animated, only its first frame will be sent.</div><div class="toolcap" id="attachxcap" style="text-align:start; margin-top:6px; font-size:16px; line-height:1.5">Remove attached image</div></div>
       <label class="createlabel" id="chatinputlabel" for="chatinput">Your message to Nara</label>
-      <span class="sr-only" id="attachdesc">One image: PNG, JPEG, WebP or GIF, up to 20 MB.</span><div class="hint" id="attachhint" style="text-align:start">Attach one image: PNG, JPEG, WebP or GIF. The 20 MB limit applies to the original file, before it is processed. It will be sent as a JPEG with its longest side at most 1024 pixels, and an animated image will be sent as its first frame only.</div>
+      <span class="sr-only" id="attachdesc">One image: PNG, JPEG, WebP or GIF, up to 20 MB.</span><div class="hint" id="attachhint" style="text-align:start">Attach one image: PNG, JPEG, WebP or GIF. The 20 MB limit applies to the original file, before it is processed. It will be sent as a JPEG with its longest side at most 1,024 pixels, and an animated image will be sent as its first frame only.</div>
       <div class="row" style="margin-top:0">
         <!-- Attach is image only here, unlike the Discord composer plus that attaches any file, so its glyph is a picture (frame, sun, ridge) in the same inline 24 grid stroke 2 as the microphone beside it, matching its Attach image caption, not a plus that reads as add or create. -->
         <span class="toolwrap"><button class="toolbtn" id="attachbtn" type="button" aria-label="Attach image" aria-describedby="attachdesc"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M20 15l-3.2-3.2L9 19"/><path d="M18.5 15.5v5M16 18h5"/></svg></button><span class="toolcap" id="attachcap">Attach image</span></span>
@@ -1577,6 +1581,49 @@ const LANG_NAMES = {
 };
 // English fallback copy for the v2 keys, used only if strings.json does not carry them yet.
 const FALLBACK_EN = {
+  boot_loading:"Starting Nara…",
+  error:"That step did not finish, and nothing you entered was lost. If this was a coin action, check your coin balance before trying again, in case the first try already went through. Then tap \"Try again\".",
+  feat_chat:"Chat in 19 languages",
+  feat_create:"Create images, audio and 3D",
+  feat_memory:"Private memory in your DMs",
+  feat_play:"Play games and casino",
+  greeting:"Hi, I'm Nara",
+  preview_note:"Preview mode: open this page inside Discord to say hi for real.",
+  say_hi:"Say hi to Nara in your DMs",
+  sending:"Sending…",
+  sent:"Done, check your DMs. Just talk to me there.",
+  showcase_title:"What I can do",
+  tagline:"Your AI companion for Discord. Chat with me in 19 languages, ask me to create images, audio and 3D models, play games, and I will remember what matters to you, privately in your DMs.",
+  casino_spinning:"Spinning the slots…",
+  tab_settings:"Settings",
+  chat_ask_again:"Send this message again",
+  create_example_filled:"This is an example to get you started. Edit any part of it, or tap \"Create from my description\" to use it as it is.",
+  create_example_clear:"Clear example",
+  create_example_keep:"Keep example",
+  create_empty_with_example:"Write what you want to make first, or tap \"Use this example\".",
+  chat_empty_input_short:"Write a message first.",
+  mic_alert_blocked:"Voice input is blocked.",
+  mic_alert_audio:"No microphone could be used.",
+  mic_alert_network:"Voice input needs a connection to its speech service.",
+  mic_alert_service:"This browser or device blocks voice input, even with microphone permission on.",
+  mic_alert_unknown:"Voice input did not start for an unknown reason.",
+  chat_wait_note:"Nara is writing your reply. Most replies arrive within about a minute, but there is no exact time.",
+  create_wait_note_image:"Nara is creating your image from your description. Most images are ready within about a minute, but there is no exact time.",
+  create_wait_note_audio:"Nara is creating your audio from your description. Most audio is ready within about a minute, but there is no exact time.",
+  create_wait_note_model3d:"Nara is creating your 3D model from your description. Most models are ready within about a minute, but there is no exact time.",
+  working_elapsed_note:"Still working. This usually takes about a minute. You will see the result here as soon as it is ready.",
+  resume_view_wait:"Go to the {task} that is still waiting",
+  resumebar_short_chat:"Your chat reply is still on its way.",
+  resumebar_short_create:"Your {kind} is still being made.",
+  home_pending_note:"Welcome back. Still waiting from your last visit ({n}): {tasks}. Nothing was sent, spun, joined, or claimed again while you were away. Open it to see its current state.",
+  arena_resumed_finished:"While you were away, round {n} ended: rolled {d}. Winners: {list}. Your entry is finished, and your coin balance in the Casino is final.",
+  arena_joining:"Joining the arena round…",
+  chat_resume_wait:"Resume waiting for this reply",
+  create_confirm_balance:"Creations left today after this one: {n}",
+  attach_processing_elapsed_5:"Still preparing \"{name}\"… 5 seconds so far, up to about 15 seconds in total. Nothing has been sent, and your message is still here.",
+  attach_processing_elapsed_10:"Still preparing \"{name}\"… 10 seconds so far, up to about 15 seconds in total. Nothing has been sent, and your message is still here.",
+  attach_retry_prepare:"Prepare this image again",
+  attach_pick_different:"Pick a different image",
   tab_chat:"Chat", tab_create:"Create", tab_me:"Me",
   chat_placeholder:"Talk to Nara...", chat_input_label:"Your message to Nara", chat_send:"Send message", chat_send_with_image:"Send message with image", sent_image_caption:"Image you sent",
   attach_image_caption:"Attach image", voice_input_caption:"Voice input", chat_placeholder_example:"Example: \"Tell me a short fun fact about the Moon\"",
@@ -1624,7 +1671,7 @@ const FALLBACK_EN = {
   chat_empty:"No messages yet. Say hi to Nara to start.", chat_empty_input:"Write a message first, or tap one of the suggestions above to send it right away.", retry_send:"Send this message again", session_error:"Your session ended, so this message was not sent. Your coins and creations are safe. To recover: 1. Copy your message now, before you close anything. 2. Close this Activity. 3. Open it again from Discord, then paste your message and send it. If it still does not open, close Discord completely, reopen Discord, and try once more.", offline_error:"You seem to be offline. What you wrote is still here. Reconnect, then try again.",
   chat_empty_title:"What can I help you with?", chat_starters_label:"Tap to send one now:", chat_starter_send_note:"Choosing a suggestion sends that message to Nara right away. It does not fill the box for editing.", chat_starter_1_desc:"Sends right away. Nara replies with a short fun fact about the Moon.", chat_starter_1_desc_home:"Sends right away. Nara replies with a short fun fact about the Moon.", chat_starter_2_desc:"Sends right away. Nara makes an image of a starry night in the chat.", chat_starter_3_desc:"Sends right away. Nara starts a word chain game with you.", chat_starter_1:"Tell me a short fun fact about the Moon", chat_starter_2:"Make an image of a starry night", chat_starter_3:"Start a word chain game with me", chat_not_sent:"Not sent yet. Tap Send again to resend this message.", chat_session_tag:"Session ended", chat_reopen_tag:"Close and reopen", chat_session_safe:"This message was not sent. Copy it before you close, so you do not lose it.", chat_session_short:"Your session ended and this message was not sent. Copy it first, then close and reopen this Activity from Discord.", chat_stopped_tag:"Stopped waiting", chat_stopped:"You stopped waiting. Nara may still finish this reply, but it will not appear here. Your message is still in the chat above. Send again only if you want to ask a second time.", chat_cancel:"Stop waiting", chat_failed_twice:"Nara still could not reply after another try, and the reason is not known. Your message is still in the chat above, and it has not been answered. Wait a moment, then tap \"Send this message again\" once. If this note appears again, close this Activity and open it again from Discord.",
   mic_error_blocked:"Voice input is blocked. Allow microphone access in your browser or Discord settings, then tap the microphone again, or type your message instead.", mic_error_audio:"No microphone could be used. Check that a microphone is connected and not in use by another app, or type your message instead.", mic_error_network:"Voice input needs a connection to its speech service. Reconnect, then try again, or type your message instead.", mic_error_language:"Voice input does not work in this language yet, even though the rest of this screen does. Type your message instead, or switch language and try the microphone again.", mic_error_service:"Voice input is not allowed by this browser or device, even though your microphone permission is on. Type your message instead.", mic_error_aborted:"Voice input stopped before anything was written. Tap the microphone to try again, or type your message instead.", mic_no_speech:"Nothing was heard. Check that your microphone is not muted and is the one selected, move a little closer, and try again, or type your message instead.", mic_listening:"Listening. Speak now.", mic_unsupported:"Voice input is not available in this browser. Type your message instead.", mic_ready:"Stopped. Your words are in the box. Check them, fix anything that looks wrong, then tap Send message. Nothing was sent yet.", mic_pause_recording:"Pause recording", mic_paused:"Paused", mic_paused_note:"Paused. Your words so far are in the box and stay there. Tap Resume recording to keep speaking, or Stop recording to finish.", mic_resume_recording:"Resume recording", mic_stop_recording:"Stop recording", mic_finishing:"Finishing\u2026 Your last words are still being written into the box. Do not send or record again yet.", mic_prompt:"Your browser is asking about the microphone. Tap Allow, then speak.", mic_error:"Voice input did not start. Check your microphone permission in your browser or Discord settings, or type your message instead.", mic_error_grammar:"Voice input could not process that phrasing. Try a shorter sentence, or type your message instead.", mic_error_unknown:"Voice input did not start. Tap the microphone to try again, or type your message instead.",
-  attach_error:"The image \"{name}\" could not be read, so it was not attached. Your message and any image already attached are still here. Pick a different image, or tap \"Attach image\" to try the same one again.", attach_unsupported:"\"{name}\" could not be attached as an image in this browser. Pick a PNG, JPEG, WebP, or GIF image instead. Your message and any image already attached are still here.", attach_hint:"Images: PNG, JPEG, WebP or GIF, up to {limit}.", attach_hint_short:"One image: PNG, JPEG, WebP or GIF, up to {limit}.", mic_desc_short:"Speak, and your words go into the message box.", lang_desc_short:"Changes the language of this screen.", lang_desc_home:"On the Home screen. Changes the language of this screen.", lang_desc_settings:"In Settings. Changes the language of this screen.", say_hi_desc:"Sends a greeting to Nara in your DMs. Nara will reply there.", say_hi_desc_home:"On the opening screen. Sends a greeting to Nara in your DMs. Nara will reply there.", say_hi_desc_library:"In your Library. Sends a greeting to Nara in your DMs. Nara will reply there.", attach_will_send:"Will send: {size}, JPEG, {dims}", attach_original:"Original: {size}, {type}", attach_replaced:"\"{name}\" is now attached instead. The image that was attached before has been replaced, and your message is still here.", attach_processing:"Processing your image \"{name}\"\u2026", attach_processing_detail:"Preparing \"{name}\": shrinking it so its longest side is at most 1024 pixels and converting it to JPEG\u2026", attach_processing_detail_safe:"Preparing \"{name}\": shrinking it so its longest side is at most 1024 pixels and converting it to JPEG. Nothing has been sent yet, and your message is still here.", attach_processing_still:"Still preparing \"{name}\"\u2026 Nothing has been sent, and your message is still here.", attach_processing_still_bound:"Still preparing \"{name}\"\u2026 This usually finishes within about 15 seconds. Nothing has been sent, and your message is still here.", attach_processing_left_10:"Still preparing \"{name}\"\u2026 About 10 seconds left. Nothing has been sent, and your message is still here.", attach_processing_left_5:"Still preparing \"{name}\"\u2026 About 5 seconds left. Nothing has been sent, and your message is still here.", attach_processing_unknown:"Preparing \"{name}\" is taking longer than usual, and this page cannot confirm whether it finished. Nothing has been sent yet, and your message is still here. Stop preparing, then attach the image again to try once more.", attach_timeout:"Preparing \"{name}\" took too long, so it stopped and the image was not attached. Your image may be fine, it just took too long to prepare. Nothing has been sent, and your message is still here. Attach the image again, or pick a smaller image.", attach_cancel:"Stop preparing this image", attach_cancelled:"\"{name}\" was not attached. Preparing stopped on this page, nothing was sent, and your message is still here. Attach the image again only if you still want to send it.", attach_ready:"\"{name}\" is attached and ready to send. Your message is still here.", attach_removed:"\"{name}\" removed. Nothing was sent. Your message is still here.", attach_sent_as:"Will be sent as a JPEG. If it is large, it will be made smaller first. If the image is animated, only its first frame will be sent.", attach_sent_as_deterministic:"Will be sent as a JPEG with its longest side at most 1024 pixels. If the image is animated, only its first frame will be sent.", attach_hint_full:"Attach one image: PNG, JPEG, WebP or GIF. The {limit} limit applies to the original file, before it is processed. It will be sent as a JPEG with its longest side at most 1024 pixels, and an animated image will be sent as its first frame only.", attach_file_size:"Size: {size}", attach_file_format:"Format: {type}", attach_too_large:"\"{name}\" is too large to attach. Images up to {limit} can be attached. Pick a smaller image. Your message and any image already attached are still here.",
+  attach_error:"The image \"{name}\" could not be read, so it was not attached. Your message and any image already attached are still here. Pick a different image, or tap \"Attach image\" to try the same one again.", attach_unsupported:"\"{name}\" could not be attached as an image in this browser. Pick a PNG, JPEG, WebP, or GIF image instead. Your message and any image already attached are still here.", attach_hint:"Images: PNG, JPEG, WebP or GIF, up to {limit}.", attach_hint_short:"One image: PNG, JPEG, WebP or GIF, up to {limit}.", mic_desc_short:"Speak, and your words go into the message box.", lang_desc_short:"Changes the language of this screen.", lang_desc_home:"On the Home screen. Changes the language of this screen.", lang_desc_settings:"In Settings. Changes the language of this screen.", say_hi_desc:"Sends a greeting to Nara in your DMs. Nara will reply there.", say_hi_desc_home:"On the opening screen. Sends a greeting to Nara in your DMs. Nara will reply there.", say_hi_desc_library:"In your Library. Sends a greeting to Nara in your DMs. Nara will reply there.", attach_will_send:"Will send: {size}, JPEG, {dims}", attach_original:"Original: {size}, {type}", attach_replaced:"\"{name}\" is now attached instead. The image that was attached before has been replaced, and your message is still here.", attach_processing:"Processing your image \"{name}\"\u2026", attach_processing_detail:"Preparing \"{name}\": shrinking it so its longest side is at most {pixels} pixels and converting it to JPEG\u2026", attach_processing_detail_safe:"Preparing \"{name}\": shrinking it so its longest side is at most {pixels} pixels and converting it to JPEG. Nothing has been sent yet, and your message is still here.", attach_processing_still:"Still preparing \"{name}\"\u2026 Nothing has been sent, and your message is still here.", attach_processing_still_bound:"Still preparing \"{name}\"\u2026 This usually finishes within about 15 seconds. Nothing has been sent, and your message is still here.", attach_processing_left_10:"Still preparing \"{name}\"\u2026 About 10 seconds left. Nothing has been sent, and your message is still here.", attach_processing_left_5:"Still preparing \"{name}\"\u2026 About 5 seconds left. Nothing has been sent, and your message is still here.", attach_processing_unknown:"Preparing \"{name}\" is taking longer than usual, and this page cannot confirm whether it finished. Nothing has been sent yet, and your message is still here. Stop preparing, then attach the image again to try once more.", attach_timeout:"Preparing \"{name}\" took too long, so it stopped and the image was not attached. Your image may be fine, it just took too long to prepare. Nothing has been sent, and your message is still here. Attach the image again, or pick a smaller image.", attach_cancel:"Stop preparing this image", attach_cancelled:"\"{name}\" was not attached. Preparing stopped on this page, nothing was sent, and your message is still here. Attach the image again only if you still want to send it.", attach_ready:"\"{name}\" is attached and ready to send. Your message is still here.", attach_removed:"\"{name}\" removed. Nothing was sent. Your message is still here.", attach_sent_as:"Will be sent as a JPEG. If it is large, it will be made smaller first. If the image is animated, only its first frame will be sent.", attach_sent_as_deterministic:"Will be sent as a JPEG with its longest side at most {pixels} pixels. If the image is animated, only its first frame will be sent.", attach_hint_full:"Attach one image: PNG, JPEG, WebP or GIF. The {limit} limit applies to the original file, before it is processed. It will be sent as a JPEG with its longest side at most {pixels} pixels, and an animated image will be sent as its first frame only.", attach_file_size:"Size: {size}", attach_file_format:"Format: {type}", attach_too_large:"\"{name}\" is too large to attach. Images up to {limit} can be attached. Pick a smaller image. Your message and any image already attached are still here.",
   working_resumed_checking:"Welcome back. Nara is still working on the reply to your message above, and she is checking on it again now. The time you were away does not count toward the wait, your message is still here, and you do not need to do anything.", working_resumed_create:"Welcome back. Nara is still working on your {kind} from your description, and she is checking on it again now. You do not need to do anything. The finished result will be saved in your Library.", working_resumed_view:"Welcome back. Nara is checking on your creation again now. The time you were away does not count toward the wait, and you do not need to do anything. Your creation is still saved in your Library.", job_timeout_view:"This opening did not finish in time, so this page is no longer waiting. Nothing is lost: your creation is still saved in your Library. Tap \"Keep waiting for this creation\" to keep waiting for the same creation to open: waiting more does not use any of today's creations. Or tap \"Stop waiting\": you can open this creation again later from your Library.", view_stopped:"You stopped waiting. This page is no longer waiting to open this creation. Your creation is still saved in your Library, and opening it again does not use any of today's creations.", job_expired_note:"This wait has ended and Nara cannot reconnect to it. Nothing here was sent, spun, joined, or claimed a second time. For coins, your balance is the final record: check it in the Casino or the Me panel before trying again.", chat_background_note:"You can open another tab or minimise Discord now. Your message stays in the chat above. Come back to this tab to see the reply here: if you stop waiting, a finished reply will not appear here.", create_background_note:"You can open another tab now. This creation keeps running, and the finished result will be saved in your Library.",
   tab_home:"Home", hub_enter:"Enter", hub_open:"Open {screen}",
   hub_chat_sub:"Talk with Nara, she remembers you",
@@ -1650,6 +1697,7 @@ function tx(k, vars){
   }
   if(out === null) out = FALLBACK_EN[k] || k;
   if(vars) for(const name of Object.keys(vars)) out = out.split("{" + name + "}").join(String(vars[name]));
+  if(/\{[a-z0-9_]+\}/.test(out)) console.warn("tx leftover placeholder", k, out);
   return out;
 }
 function setCardPill(id, titleKey){
@@ -1735,8 +1783,8 @@ function applyStrings(){
   updateBackLabels();
   document.getElementById("attachx").setAttribute("aria-label", tx("a11y_remove_attachment"));
   document.getElementById("attachxcap").textContent = tx("a11y_remove_attachment");
-  document.getElementById("attachsentas").textContent = tx("attach_sent_as_deterministic");
-  document.getElementById("attachhint").textContent = tx("attach_hint_full", {limit: attachLimitText()});
+  document.getElementById("attachsentas").textContent = tx("attach_sent_as_deterministic", {pixels: attachPixelsText()});
+  document.getElementById("attachhint").textContent = tx("attach_hint_full", {limit: attachLimitText(), pixels: attachPixelsText()});
   document.getElementById("attachdesc").textContent = tx("attach_hint_short", {limit: attachLimitText()});
   document.getElementById("micdesc").textContent = tx("mic_desc_short");
   document.getElementById("langdesc").textContent = tx("lang_desc_home");
@@ -1845,9 +1893,12 @@ function applyStrings(){
   renderLangNotes();
 }
 async function loadStrings(){
-  const r = await fetch("strings.json", {cache:"no-cache"});
-  S = await r.json();
   lang = pickLang(navigator.language); numLocale = navigator.language || null;
+  try{
+    const r = await fetch("strings.json", {cache:"no-cache"});
+    if(!r.ok) throw new Error("strings " + r.status);
+    S = await r.json();
+  }catch(e){ S = null; }
   applyStrings();
 }
 function setNote(id, kind, text){
@@ -2279,7 +2330,7 @@ function recoveryWait(rec){
   if(kind === "chat") return {tab: "chat", noteId: "chatstatus", working: tx("chat_thinking") + " " + tx("chat_wait_note"), stuck: tx("job_timeout"), stopped: tx("chat_stopped"), retryLabel: tx("retry_wait_chat")};
   if(kind === "image" || kind === "audio" || kind === "model3d") return {tab: "create", noteId: "createstatus", working: tx("create_working_" + kind) + " " + tx("create_wait_note_" + kind), stuck: tx("job_timeout_create"), stopped: tx("create_stopped"), retryLabel: tx("retry_wait_create"), resumed: tx("working_resumed_create", {kind: tx(createKindLabelKey(kind))})};
   if(kind === "slots") return {tab: "casino", noteId: "slotsnote", working: tx("casino_spinning") + (ctx.bet !== undefined ? " " + tx("casino_bet_option", {n: fmtNum(ctx.bet)}) : ""), stuck: tx("job_timeout_slots"), stopped: tx("slots_stopped"), retryLabel: tx("retry_wait_slots"), waitKey: "slots_wait_note", resumed: ctx.bet !== undefined ? tx("working_resumed_slots", {stake: fmtNum(ctx.bet)}) : ""};
-  if(kind === "arena_join") return {tab: "casino", noteId: "arenanote", working: (ctx.pick !== undefined && ctx.stake !== undefined) ? tx("arena_joined", {pick: ctx.pick, stake: fmtNum(ctx.stake)}) : tx("loading_casino"), stuck: tx("job_timeout_arena"), stopped: tx("arena_stopped"), retryLabel: tx("retry_wait_arena"), waitKey: "arena_wait_note"};
+  if(kind === "arena_join") return {tab: "casino", noteId: "arenanote", working: (ctx.pick !== undefined && ctx.stake !== undefined) ? tx("arena_joined", {pick: fmtNum(ctx.pick), stake: fmtNum(ctx.stake)}) : tx("loading_casino"), stuck: tx("job_timeout_arena"), stopped: tx("arena_stopped"), retryLabel: tx("retry_wait_arena"), waitKey: "arena_wait_note"};
   if(kind === "claim") return {tab: "", noteId: "homenote", working: tx("claim_working"), stuck: tx("job_timeout_claim"), stopped: tx("claim_stopped"), retryLabel: tx("retry_wait_claim"), waitKey: "claim_wait_note"};
   if(kind === "view") return {tab: "", noteId: "homenote", working: tx("loading_file"), stuck: tx("job_timeout_view"), stopped: tx("view_stopped"), retryLabel: tx("retry_wait_view"), resumed: tx("working_resumed_view")};
   return null;
@@ -2832,6 +2883,7 @@ function attachLimitText(){
   try{ return new Intl.NumberFormat(lang || "en", {style: "unit", unit: "megabyte", unitDisplay: "short", maximumFractionDigits: 0}).format(ATTACH_MAX_BYTES / (1024 * 1024)); }
   catch(e){ return "20 MB"; }
 }
+function attachPixelsText(){ return fmtNum(1024); }
 function attachKindFor(f){
   if(f.type && !ATTACH_TYPES.includes(f.type)) return "attach_unsupported";
   if(f.size && f.size > ATTACH_MAX_BYTES) return "attach_too_large";
@@ -2902,7 +2954,7 @@ function renderAttachMeta(){
   if(!pendingAttachMeta){ ws.textContent = ""; og.textContent = ""; }
   else{
     og.textContent = (pendingAttachMeta.size > 0 && pendingAttachMeta.type) ? tx("attach_original", {size: fmtFileSize(pendingAttachMeta.size), type: pendingAttachMeta.type}) : "";
-    ws.textContent = pendingSendMeta ? tx("attach_will_send", {size: fmtFileSize(pendingSendMeta.bytes), dims: pendingSendMeta.w + "\u00d7" + pendingSendMeta.h}) : "";
+    ws.textContent = pendingSendMeta ? tx("attach_will_send", {size: fmtFileSize(pendingSendMeta.bytes), dims: fmtNum(pendingSendMeta.w) + "\u00d7" + fmtNum(pendingSendMeta.h)}) : "";
   }
   /* The preview group lists only the parts that currently carry
      text, plus attachsentas, which is always filled: listing the
@@ -4040,12 +4092,12 @@ function createFailNote(msg, kindKey, promptText, displayMsg){
     }
     const found = findCreatedFile((lib && lib.files) || [], rawKind, promptText);
     if(found){
-      render(tx("create_check_found", {title: found.title || tx("viewer_untitled")}), [
+      render(tx("create_check_found", {kind: kindName, title: found.title || tx("viewer_untitled")}), [
         makeBtn("primary", tx("create_check_view_found", {kind: kindName, title: found.title || tx("viewer_untitled")}), () => { openView(found); }),
         createBtn()
       ]);
     }else{
-      render(tx("create_check_not_found"), [
+      render(tx("create_check_not_found", {kind: kindName}), [
         makeBtn("primary", tx("create_check_again", {kind: kindName}), runCheck),
         createBtn()
       ]);
@@ -4935,7 +4987,7 @@ function buildPickRow(){
     b.setAttribute("aria-pressed", n === arenaPick ? "true" : "false");
     b.setAttribute("aria-label", tx("arena_guess").replace("{n}", fmtNum(n)));
     b.dataset.n = String(n);
-    b.textContent = n;
+    b.textContent = fmtNum(n);
     b.addEventListener("click", () => {
       arenaPick = n;
       updateMoneyButtonLabels();
@@ -5204,7 +5256,7 @@ async function doJoin(){
   btn.setAttribute("aria-busy", "true");
   joinInFlight = true;
   for(const el of document.querySelectorAll("#pickrow .pickbtn, #arenastakes .chipbtn")) el.disabled = true;
-  const joinWorking = tx("arena_joined", {pick: arenaPick, stake: fmtNum(arenaStake)});
+  const joinWorking = tx("arena_joined", {pick: fmtNum(arenaPick), stake: fmtNum(arenaStake)});
   let joinStoppedWaiting = false;
   const joinOpts = {waitKey: "arena_wait_note", resumed: arenaRoundId !== null && arenaRoundId !== undefined ? tx("working_resumed_arena", {n: fmtNum(arenaRoundId), pick: fmtNum(arenaPick), stake: fmtNum(arenaStake)}) : ""};
   let joinStop = armWaitStop("arenanote", joinWorking, joinOpts);
@@ -5357,7 +5409,7 @@ async function init(){
        detail note and Stop button appear at once; small files keep
        the 1 second anti-flash delay. */
     const procDelay = (f.size || 0) > 2097152 ? 0 : 1000;
-    attachProcTimer = setTimeout(() => { attachProcTimer = null; attachProcShownAt = Date.now(); setNote("chatstatus", "working", tx("attach_processing_detail_safe", {name: f.name || ""})); showCancelBtn(); }, procDelay);
+    attachProcTimer = setTimeout(() => { attachProcTimer = null; attachProcShownAt = Date.now(); setNote("chatstatus", "working", tx("attach_processing_detail_safe", {name: f.name || "", pixels: attachPixelsText()})); showCancelBtn(); }, procDelay);
     /* Still running at 5 seconds: the wait is now determinate,
        because the decode ceiling is a known 15 seconds, so the note
        names the time left (about 10 seconds) and reassures that
