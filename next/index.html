@@ -59,9 +59,10 @@
     background:radial-gradient(900px 480px at 50% -10%, var(--gold-glow) 0%, rgba(11,14,19,0) 55%) fixed, var(--bg);
     color:var(--text);
     font-family:"Plus Jakarta Sans","Jakarta Fallback","Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, "Noto Sans Arabic", "Noto Sans Devanagari", "Noto Sans Thai", "Noto Sans JP", "Noto Sans KR", "Noto Sans SC", sans-serif; line-height:1.5;
-    min-height:100vh; min-height:100svh; display:flex; justify-content:center; overscroll-behavior:none;
+    min-height:100vh; min-height:100svh; min-height:100dvh; display:flex; justify-content:center; overscroll-behavior:none;
   }
-  main{width:100%; max-width:560px; padding:0 max(18px, var(--sai-right)) calc(40px + var(--sai-bottom)) max(18px, var(--sai-left))}
+  /* App shell fills its frame (Protocore AppShell: an application frame is full viewport height by default, bounded by a minimum height rather than a fixed height so taller content still grows the page and nothing is ever clipped). This page is the root of an app inside the Discord frame, but the shell only grew as tall as its content: on any frame taller than the showcase, the card surface ended mid-frame and the rest of the frame was flat page background, so the app read as a leaflet floating in an empty frame. main is now a column at least one frame tall and the card grows to meet the bottom padding, so the surface the visitor is reading fills the frame at every height, while content taller than the frame pushes the page taller exactly as before. In the connected app state the card is transparent, so the growth is invisible there and only the boot and preview surface gains the fill. */
+  main{width:100%; max-width:560px; min-height:100vh; min-height:100svh; min-height:100dvh; display:flex; flex-direction:column; padding:0 max(18px, var(--sai-right)) calc(40px + var(--sai-bottom)) max(18px, var(--sai-left))}
   .hero{
     position:relative; overflow:hidden;
     margin:0 calc(-1 * max(18px, var(--sai-right))) 0 calc(-1 * max(18px, var(--sai-left))); border-bottom:1px solid rgba(201,164,92,.35);
@@ -89,8 +90,12 @@
   .card{
     background:var(--surface);
     border:1px solid var(--border); border-radius:14px; padding:22px 20px; margin-top:16px;
-    box-shadow:0 10px 30px rgba(0,0,0,.35);
+    box-shadow:0 10px 30px rgba(0,0,0,.35); flex:1 0 auto; display:flex; flex-direction:column;
   }
+  /* Fresh-eyes review, this round: a stretched card whose contents keep their natural height just moves the dead frame space inside the card as a blank tail under the last line. The showcase now carries the stretch in its own content: it is a column that grows with the card, and the feature grid, whose rows are already equal fractions, absorbs the extra height into the tiles themselves, so a tall frame reads as larger tiles rather than an unfinished card. The script hides the showcase through the hidden attribute, so the none state is restated explicitly beside the flex display. */
+  #panel-showcase{display:flex; flex-direction:column; flex:1 0 auto}
+  #panel-showcase[hidden]{display:none}
+  #panel-showcase ul.feats{flex:1 0 auto}
   h1{font-size:27px; font-weight:800; margin:0 0 8px; letter-spacing:.2px; line-height:1.2}
   .who{color:var(--accent); font-weight:700}
   p.tag{color:var(--muted); font-size:16px; line-height:1.55; margin:0}
@@ -176,7 +181,7 @@
   .backbtn:disabled::before{background:#8595ad}
   .starterbtn:disabled::after{filter:saturate(.45) brightness(.92)}
   .panel{margin-top:16px; scroll-margin-top:calc(-1 * (var(--sec-strip) + 16px + var(--sai-top)))}
-  #chatlist{display:flex; flex-direction:column; gap:8px; max-height:62vh; max-height:62svh; overflow-y:auto; padding:4px 2px}
+  #chatlist{display:flex; flex-direction:column; gap:8px; max-height:62vh; max-height:62svh; max-height:62dvh; overflow-y:auto; padding:4px 2px}
   .msg{
     max-width:min(85%, 66ch); padding:10px 13px; border-radius:14px; font-size:15.5px;
     line-height:1.45; white-space:pre-wrap; word-break:break-word;
@@ -1375,7 +1380,9 @@
     :root{color-scheme:light; --bg:#ffffff; --surface:#ffffff; --surface-alt:#f2f2f2; --panel2:#ffffff; --border:rgba(0,0,0,.45); --text:#14181f; --muted:#3f4a5a; --placeholder:#5a6577; --accent:#7a5c14; --accent2:#7a5c14; --accent-ink:#ffffff; --ok:#146c2e; --err:#a52a1a; scrollbar-color:auto}
     html, body{background:#ffffff; color:var(--text)}
     body{background-image:none}
-    main{max-width:none}
+    main{max-width:none; display:block; min-height:0}
+    .card{flex:none}
+    #panel-showcase{display:block}
     .hero{min-height:0; background:#ffffff; border-bottom:2px solid #7a5c14; overflow:visible}
     .hero::before, .hero::after, .hero .spark{display:none}
     .heroword{position:static; color:#14181f; text-shadow:none; font-size:40px; padding:12px 0 10px}
@@ -1558,7 +1565,9 @@
     :root{color-scheme:light; --bg:#ffffff; --surface:#ffffff; --surface-alt:#f2f2f2; --panel2:#ffffff; --border:rgba(0,0,0,.45); --text:#14181f; --muted:#3f4a5a; --placeholder:#5a6577; --accent:#7a5c14; --accent2:#7a5c14; --accent-ink:#ffffff; --ok:#146c2e; --err:#a52a1a; scrollbar-color:auto}
     html, body{background:#ffffff; color:var(--text)}
     body{background-image:none}
-    main{max-width:none}
+    main{max-width:none; display:block; min-height:0}
+    .card{flex:none}
+    #panel-showcase{display:block}
     .hero{min-height:0; background:#ffffff; border-bottom:2px solid #7a5c14; overflow:visible}
     .hero::before, .hero::after, .hero .spark{display:none}
     .heroword{position:static; color:#14181f; text-shadow:none; font-size:40px; padding:12px 0 10px}
@@ -1776,7 +1785,7 @@
         <span class="chip" id="chipusage"></span>
       </div>
       <div class="claimcard" id="claimcard" hidden>
-        <div class="ct" id="claimtitle"></div>
+        <div class="ct" id="claimtitle">Claim daily coins</div>
         <button class="primary wide" id="homeclaim" type="button" style="margin-top:10px" aria-label="Claim daily coins, from the opening screen">Claim daily coins</button>
         <div class="note" id="homenote" role="status" aria-live="polite" aria-atomic="true"></div>
       </div>
@@ -1807,7 +1816,7 @@
           <span class="shade"></span><span class="mc">
             <span class="num">04</span>
             <span class="ttl" id="cardlib-t">Library</span>
-            <span class="sub" id="cardlib-s"></span>
+            <span class="sub" id="cardlib-s">Creations saved</span>
           </span><span class="enter" id="cardlib-e">Open Library</span>
         </button>
         <div class="modecard soon wide" style="background-image:url('card-adventure.jpg')">
@@ -1821,13 +1830,13 @@
           <span class="shade"></span><span class="mc">
             <span class="num">06</span>
             <span class="ttl" id="cardset-t">Settings</span>
-            <span class="sub" id="cardset-s"></span>
+            <span class="sub" id="cardset-s">Language, Sound effects, Animations</span>
           </span><span class="enter" id="cardset-e">Open Settings</span>
         </button>
       </div>
       <div class="langrow">
         <label for="langsel" id="langlabel">Language</label>
-        <span class="sr-only" id="langdesc">On the Home screen. Changes the language of this screen.</span><select class="langsel" id="langsel" aria-label="Language, Home screen" aria-describedby="langdesc"></select>
+        <span class="sr-only" id="langdesc">On the Home screen. Changes the language of this screen.</span><select class="langsel" id="langsel" aria-label="Language, Home screen" aria-describedby="langdesc"><option value="auto" selected>Auto</option><option value="en">English</option></select>
       </div>
       <div class="note" id="langnote" role="status" aria-live="polite" aria-atomic="true"></div>
     </div>
@@ -1954,7 +1963,7 @@
     </div>
     <div id="panel-settings" class="panel" role="region" aria-labelledby="sectitle-set" tabindex="-1" hidden>
       <div class="secbanner sb-set"><div class="secbar"><button class="backbtn" type="button" data-back aria-label="Back to Home, from Settings">&#8249;</button><span class="sectitle" id="sectitle-set">Settings</span></div></div>
-      <div class="setrow"><label for="langsel2" id="setlanglabel">Language</label><span class="sr-only" id="langdesc2">In Settings. Changes the language of this screen.</span><select class="langsel" id="langsel2" aria-label="Language, Settings" aria-describedby="langdesc2"></select></div>
+      <div class="setrow"><label for="langsel2" id="setlanglabel">Language</label><span class="sr-only" id="langdesc2">In Settings. Changes the language of this screen.</span><select class="langsel" id="langsel2" aria-label="Language, Settings" aria-describedby="langdesc2"><option value="auto" selected>Auto</option><option value="en">English</option></select></div>
       <div class="note" id="langnote2" role="status" aria-live="polite" aria-atomic="true"></div>
       <div class="setrow"><span id="setsoundlabel">Sound effects</span><button class="switch" id="sw-sound" type="button" role="switch" aria-checked="true" aria-labelledby="setsoundlabel"><i></i></button></div>
       <div class="setrow"><span id="setmotionlabel">Animations</span><button class="switch" id="sw-motion" type="button" role="switch" aria-checked="true" aria-labelledby="setmotionlabel"><i></i></button></div>
@@ -2087,8 +2096,8 @@ const FALLBACK_EN = {
   working_resumed_checking:"Welcome back. Nara is still working on the reply to your message above, and she is checking on it again now. The time you were away does not count toward the wait, your message is still here, and you do not need to do anything.", working_resumed_create:"Welcome back. Nara is still working on your {kind} from your description, and she is checking on it again now. You do not need to do anything. The finished result will be saved in your Library.", working_resumed_view:"Welcome back. Nara is checking on your creation again now. The time you were away does not count toward the wait, and you do not need to do anything. Your creation is still saved in your Library.", job_timeout_view:"This opening did not finish in time, so this page is no longer waiting. Nothing is lost: your creation is still saved in your Library. Tap \"Keep waiting for this creation\" to keep waiting for the same creation to open: waiting more does not use any of today's creations. Or tap \"Stop waiting\": you can open this creation again later from your Library.", view_stopped:"You stopped waiting. This page is no longer waiting to open this creation. Your creation is still saved in your Library, and opening it again does not use any of today's creations.", job_expired_note:"This wait has ended and Nara cannot reconnect to it. Nothing here was sent, spun, joined, or claimed a second time. For coins, your balance is the final record: check it in the Casino or the Me panel before trying again.", chat_background_note:"You can open another tab or minimise Discord now. Your message stays in the chat above. Come back to this tab to see the reply here: if you stop waiting, a finished reply will not appear here.", create_background_note:"You can open another tab now. This creation keeps running, and the finished result will be saved in your Library.",
   tab_home:"Home", hub_enter:"Enter", hub_open:"Open {screen}",
   hub_chat_sub:"Talk with Nara, she remembers you",
-  hub_create_sub:"Images, 3D models and voice",
-  hub_library:"Library", hub_library_sub:"{n} creations saved", hub_settings:"Settings", set_sound:"Sound effects", set_motion:"Animations",
+  hub_create_sub:"Images, 3D models and audio",
+  hub_library:"Library", hub_library_sub:"{n} creations saved", hub_library_static_sub:"Creations saved", hub_settings_static_sub:"Language, Sound effects, Animations", hub_settings:"Settings", set_sound:"Sound effects", set_motion:"Animations",
   hub_adventure:"Dream Adventures",
   hub_adventure_sub:"Story journeys Nara tells just for you",
   hub_soon:"Coming soon", lang_auto:"Auto", lang_working:"Changing language...", lang_error:"Language did not change. Try again in a moment.", lang_changed:"Language changed. Everything on this screen is now in the new language.", lang_auto_changed:"Auto is on. This screen uses the language you write in. Current language: {name}", lang_retry:"Try changing language again", tab_casino:"Casino", hub_casino:"Casino", hub_casino_sub:"Slots and the shared dice arena", casino_slots:"Slots", casino_spin:"Spin", casino_bet:"Bet", casino_bet_label:"Slot bet in coins", arena_stake_label:"Arena stake in coins", casino_bet_option:"Slot bet, {n} coins", arena_stake_option:"Arena stake, {n} coins", arena_pick_label:"Your dice guess", arena_guess:"Guess {n}", casino_payout:"Payout", casino_win:"You won {n} coins!", casino_loss:"No win this time.", casino_push:"Your stake is back.", casino_jackpot:"JACKPOT! Three gems!", casino_paytable:"Three of a kind: 🍒 4x · 🍋 6x · 🔔 12x · ⭐ 30x · 💎 150x. Two cherries or two lemons return your stake.", casino_funds:"Not enough coins for that bet.", casino_stats:"Wins {w} · Losses {l} · Biggest win {b}", arena_title:"Dice Arena", arena_sub:"Everyone guesses the same die. Guess right and split the pot.", arena_pot:"Pot", arena_round:"Round {n} ends in {s}s", arena_join:"Join round", arena_joined:"You are in: {pick} with {stake} coins.", arena_last:"Last round: rolled {d}", arena_refunded:"Last round: not enough players or no winner, all stakes returned.", arena_winners:"Winners: {list}", arena_players:"Players", arena_pot_players:"Pot: {pot} · Players: {players}", arena_last_with_winners:"Last round: rolled {d} · Winners: {list}", arena_winner_entry:"{name} +{share} coins", arena_player_entry:"🎲 {pick} · {stake} coins", casino_jackpot_win:"JACKPOT! Three gems! You won {n} coins!"
@@ -2117,7 +2126,7 @@ function setCardPill(id, titleKey){
   el.textContent = tx("hub_open", {screen: tx(titleKey)});
   el.classList.toggle("long", el.textContent.length > 16);
 }
-function settingsSubText(){ return [tx("me_language"), tx("set_sound"), tx("set_motion")].join(", "); }
+function settingsSubText(){ return tx("hub_settings_static_sub"); }
 /* The Chat composer has two mutually exclusive states and its
    placeholder must say which one it is in.
    Material Design text fields: a field should indicate its state,
@@ -2187,7 +2196,7 @@ function applyStrings(){
   document.getElementById("langlabel").textContent = tx("me_language");
   document.getElementById("claimtitle").textContent = tx("claim");
   document.getElementById("tabs").setAttribute("aria-label", tx("tablist_label"));
-  const cardSubs = {"card-chat": tx("hub_chat_sub"), "card-create": tx("hub_create_sub"), "card-casino": tx("hub_casino_sub"), "card-lib": (libCount === null ? "" : tx("hub_library_sub", {n: fmtNum(libCount)})), "card-settings": settingsSubText()};
+  const cardSubs = {"card-chat": tx("hub_chat_sub"), "card-create": tx("hub_create_sub"), "card-casino": tx("hub_casino_sub"), "card-lib": (libCount === null ? tx("hub_library_static_sub") : tx("hub_library_sub", {n: fmtNum(libCount)})), "card-settings": settingsSubText()};
   for(const [cardId, titleKey] of [["card-chat", "tab_chat"], ["card-create", "tab_create"], ["card-casino", "hub_casino"], ["card-lib", "hub_library"], ["card-settings", "hub_settings"]]){
     const open = tx("hub_open", {screen: tx(titleKey)}); const sub = cardSubs[cardId];
     document.getElementById(cardId).setAttribute("aria-label", open);
@@ -5377,7 +5386,7 @@ async function getLibrary(){
 }
 function renderLibCount(){
   const el = document.getElementById("cardlib-s");
-  if(el) el.textContent = (libCount === null) ? "" : tx("hub_library_sub").replace("{n}", fmtNum(libCount));
+  if(el) el.textContent = (libCount === null) ? tx("hub_library_static_sub") : tx("hub_library_sub").replace("{n}", fmtNum(libCount));
 }
 function syncLangFromProfile(p){
   if(!p || !p.lang) return;
@@ -5478,7 +5487,7 @@ async function loadHome(){
     homeErr = e;
   }
   if(!okProfile && !homeErr) homeErr = new Error("profile empty");
-  try{ await getLibrary(); renderLibCount(); }catch(e){ /* count stays blank */ }
+  try{ await getLibrary(); renderLibCount(); }catch(e){ /* count unknown: sub stays on the static text */ }
   if(!okProfile) showHomeProfileError(homeErr);
   else if(homeProfileErr){
     homeProfileErr = false;
