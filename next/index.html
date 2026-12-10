@@ -112,6 +112,7 @@
   /* Disabled gold actions keep a readable label on a darkened gold fill instead of fading the whole button to .55: the fill is the dark derivative of the brand gold, the label its pale derivative, so the button stays in the primary family without competing with an enabled primary. */
   button.hibtn:disabled{opacity:1; background:#3a362a; color:#b8ad8d; box-shadow:none; cursor:default}
   .note{margin-top:14px; font-size:14px; line-height:1.5; color:#c3cedd; min-height:20px; text-align:center}
+  .note.scriptless-note{font-size:12.5px; color:var(--muted); margin-top:18px}
   /* The mic alert container stays rendered from page load so its
      live region is registered before any error arrives; while it
      is empty it must not reserve note space in the panel. */
@@ -614,11 +615,13 @@
   #chatlist{background:rgba(255,255,255,.02); box-shadow:inset 0 0 0 1px var(--border); padding:12px 10px; min-height:180px}
   #chatlist, .lbcard{background-image:linear-gradient(var(--surface) 30%, rgba(20,24,31,0)), linear-gradient(rgba(20,24,31,0), var(--surface) 70%), radial-gradient(farthest-side at 50% 0, rgba(227,201,138,.38), rgba(227,201,138,0)), radial-gradient(farthest-side at 50% 100%, rgba(227,201,138,.38), rgba(227,201,138,0)); background-repeat:no-repeat; background-position:50% 0, 50% 100%, 50% 0, 50% 100%; background-size:100% 40px, 100% 40px, 100% 16px, 100% 16px; background-attachment:local, local, scroll, scroll; overscroll-behavior:contain; scrollbar-gutter:stable; scrollbar-width:auto; scrollbar-color:rgba(227,201,138,.85) rgba(255,255,255,.10)}
   /* Scroll shadows must only appear on an edge that still has content behind it (CSS-Tricks, Scroll Shadows: the local covers hide each shadow at its end, and a shadow shows only while that direction can still scroll). The gold bottom glow here was an inset box-shadow, which no cover can ever hide: it painted at full strength at the end of the list and even when the list did not overflow at all, claiming more messages below where there were none. It is removed; the black scroll shadows in the shared background above, which do follow the cover technique, carry the cue honestly in both directions, and the list gains matching bottom scroll padding so the last bubble clears the shadow zone at the end exactly as the first clears it at the top. */
-  #chatlist{box-shadow:inset 0 0 0 1px var(--border); scroll-padding-top:12px; scroll-padding-bottom:12px}
+  /* Fresh-eyes follow-through, same round: the reference pairing rule is one number in both places, the depth of the edge zone and the scroll padding of the same container. The cover gradients above run 40px deep, but this list only inset its scroll targets by 12px, so a bubble reached by focus or scrollIntoView stopped 28px inside the shaded zone. The list now insets by the full 40px; wheel and touch scrolling are unaffected, and the manual JS jump offset is recorded as a handover to the function lane, not edited here. */
+  #chatlist{box-shadow:inset 0 0 0 1px var(--border); scroll-padding-top:40px; scroll-padding-bottom:40px}
   /* Fresh-eyes follow-through in this same round: the shared cover stack above is painted in var(--surface), which is the lightbox card own colour but not the chat list colour: the list fill is white at .02 over the surface card, a composite of #171b23, so its covers were visibly off-tone bands and the black shadows under them were near invisible on a near-black box. The list therefore takes its own stack: its fill is painted explicitly as that composite, its covers use the same colour so they are truly invisible, and its shadows are the gold radials of the shared stack, visible on dark while still sitting under the local covers, so they still vanish at each end and when nothing overflows. The lightbox keeps the shared stack, whose covers do match its surface. */
   #chatlist{background-color:#171b23; background-image:linear-gradient(#171b23 30%, rgba(23,27,35,0)), linear-gradient(rgba(23,27,35,0), #171b23 70%), radial-gradient(farthest-side at 50% 0, rgba(227,201,138,.38), rgba(227,201,138,0)), radial-gradient(farthest-side at 50% 100%, rgba(227,201,138,.38), rgba(227,201,138,0))}
   /* The dialog card shares its surface colour with the ordinary cards behind it, so its only depth cues were the scrim and the inset gold ring: fresh-eyes review found the card edge easy to lose against the page cards, above all at the top where the bright hero sits behind it. It now also carries a real drop shadow (0 24px 60px at .65 black) and the inset ring rises .4 to .55, so the card reads as a raised window even where the scrim blur is not rendered. The card background itself stays var(--surface) on purpose: the scroll fade gradients painted on this same card are keyed to that token, and lifting the background alone would leave the fades visibly mismatched. */
-  .lbcard{box-shadow:0 24px 60px rgba(0,0,0,.65), inset 0 0 0 1px rgba(201,164,92,.55); scroll-padding-top:12px; scroll-padding-bottom:72px}
+  /* The same pairing rule for this card: its top inset is the full 40px cover depth, and its 72px bottom is declared as 40px of cover depth plus clearance for the sticky close row that sits over the bottom edge, not as a fade number of its own. In the short frame bands below the close row turns static, so those bands only owe the 40px cover depth. */
+  .lbcard{box-shadow:0 24px 60px rgba(0,0,0,.65), inset 0 0 0 1px rgba(201,164,92,.55); scroll-padding-top:40px; scroll-padding-bottom:72px}
   #chatlist::-webkit-scrollbar, .lbcard::-webkit-scrollbar{width:14px; height:14px}
   #chatlist::-webkit-scrollbar-track, .lbcard::-webkit-scrollbar-track{background:rgba(255,255,255,.09); border-radius:99px}
   #chatlist::-webkit-scrollbar-thumb, .lbcard::-webkit-scrollbar-thumb{background:rgba(227,201,138,.80); border-radius:99px; border:1px solid rgba(11,14,19,.9); background-clip:padding-box}
@@ -652,7 +655,8 @@
     .modecard{min-height:200px}
     .modecard .ttl{font-size:30px}
     #card-chat .ttl{font-size:38px}
-    ul.feats li{min-height:60px}
+    ul.feats li{min-height:60px; align-items:center}
+    ul.feats li::before{align-self:center}
     ul.feats{grid-template-columns:repeat(4,1fr)}
     p.tag{max-width:88ch}
     .machine{max-width:640px; margin-inline:auto}
@@ -675,7 +679,7 @@
     .viewer{height:200px}
     #result .rs-box.rs-model3d{height:200px}
     #lbclose{position:static; box-shadow:none}
-    .lbcard{scroll-padding-bottom:18px}
+    .lbcard{scroll-padding-bottom:40px}
     .libempty{min-height:200px}
     .libempty::before{height:44px; line-height:44px}
     .reel{width:60px; height:60px; font-size:32px}
@@ -700,13 +704,13 @@
   @media (max-height:479px){
     .secbanner{position:static}
     #lbclose{position:static; box-shadow:none}
-    .lbcard{scroll-padding-bottom:18px}
+    .lbcard{scroll-padding-bottom:40px}
   }
   /* The same release for short landscape frames up to 600px tall (docked or split Discord embeds, a 720p frame at 125 percent zoom): the strip is over a tenth of the height there, while full 720px and taller frames keep the sticky strip. The lightbox close footer releases with it. */
   @media (orientation:landscape) and (max-height:600px){
     .secbanner{position:static}
     #lbclose{position:static; box-shadow:none}
-    .lbcard{scroll-padding-bottom:18px}
+    .lbcard{scroll-padding-bottom:40px}
   }
   /* Compact height plus real width (landscape phones, split screen): width and height classes combine, so the column widens and the feature grid uses the horizontal space instead of leaving black gutters beside a portrait column. */
   @media (max-height:479px) and (min-width:600px){
@@ -717,7 +721,8 @@
   }
   @media (max-width:480px){
     /* Narrow frames used to shrink the tab labels to 13px so all five would fit, which is exactly the density the tab guidance warns against: labels get smaller precisely where frames are smallest and labels in several languages are longest. The band under 360px already solves the same problem the scrollable way. This band now does the same: labels keep their full 14.5px size and base padding, each tab takes the width its text needs, and the row scrolls sideways with snap instead of compressing. */
-    .tabs{overflow-x:auto; scroll-snap-type:x proximity; -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent); mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+    .tabs{overflow-x:auto; scroll-snap-type:x proximity; scroll-padding-inline:28px; -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent); mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+    /* The scroll padding above insets the area the browser scrolls a tab into by exactly the fade depth below, so a tab reached by keyboard focus, snap, or programmatic scrolling stops clear of the dissolved edge instead of landing half transparent inside it. It is a logical property, so in RTL it insets the right and left in reading order with no mirrored twin needed, and wheel and touch scrolling are unaffected. */
     /* The fade above is painted with a physical 90deg gradient, so it always dissolves the right edge. In RTL the tab row starts at the right and overflows to the left, so that same paint fades the crisp start edge and leaves the overflowing end edge cut hard, the exact opposite of the scroll edge fade pattern: the start stays sharp at rest and only the end, where more tabs sit behind the edge, dissolves. Mirror the gradient in RTL so the fade follows the logical end in both directions. The depth is a fixed 28px, inside the reference range of 20 to 30px, not the old 12 percent of the row (about 38px at this width), which was deep enough to erase a short label sitting at the edge and destroy the cue the fade exists to give. */
     [dir="rtl"] .tabs{-webkit-mask-image:linear-gradient(270deg,#000 calc(100% - 28px),transparent); mask-image:linear-gradient(270deg,#000 calc(100% - 28px),transparent)}
     /* Where scroll driven animations exist, the static fade above becomes stateful, again following the reference: a fade may only sit on an edge that currently has content behind it. The row own inline scroll timeline drives two registered lengths: at rest only the end length is 28px, by 10 percent scroll both are, and at the end only the start length remains, so the last tab arrives sharp instead of still dissolving into a claim of more tabs. Engines without the timeline keep the static at rest fade above, which is the honest state for the position a visitor first lands in. The RTL mask mirrors the same lengths, and the inline timeline follows the reading direction, so the same keyframes serve both directions. */
@@ -746,7 +751,7 @@
     .reels{gap:8px}
     .reel{width:72px; height:72px; font-size:42px}
     .machine{padding:16px 12px}
-    .tabs{overflow-x:auto; min-height:57px; scroll-snap-type:x proximity}
+    .tabs{overflow-x:auto; min-height:57px; scroll-snap-type:x proximity; scroll-padding-inline:28px}
     .tabbtn{flex:0 0 auto; scroll-snap-align:start}
     .libgrid{gap:8px}
   }
@@ -1488,7 +1493,7 @@
     </div>
 
     <div id="panel-chat" class="panel" role="tabpanel" aria-labelledby="tabbtn-chat" tabindex="-1" hidden>
-      <div class="secbanner sb-chat"><div class="secbar"><button class="backbtn" type="button" data-back aria-label="Back to previous screen" aria-describedby="sectitle-chat">&#8249;</button><span class="sectitle" id="sectitle-chat"></span></div></div>
+      <div class="secbanner sb-chat"><div class="secbar"><button class="backbtn" type="button" data-back aria-label="Back to Home, from Chat">&#8249;</button><span class="sectitle" id="sectitle-chat"></span></div></div>
       <div class="note" id="memorynote" style="text-align:start; margin-top:10px">Nara saves facts you share in your chats with her, such as your name and your preferences, and that memory stays private to your conversations with her. She only uses it to continue your conversations. There is no memory off switch in this Activity yet.</div>
       <div id="chatempty" class="note chatempty"><h2 id="chatemptytitle" class="chatemptytitle">What can I help you with?</h2><div id="chatemptytext">No messages yet. Say hi to Nara to start.</div><div id="chatstarters" role="group" aria-labelledby="chatstarterslabel" aria-describedby="chatstartersendnote"><h3 id="chatstarterslabel">Tap to send one now:</h3><button type="button" class="chipbtn starterbtn" data-starter="chat_starter_1" aria-describedby="chatstarterdesc1">Tell me a short fun fact about the Moon</button><span class="sr-only" id="chatstarterdesc1" data-desc="chat_starter_1_desc">Sends right away. Nara replies with a short fun fact about the Moon.</span><button type="button" class="chipbtn starterbtn" data-starter="chat_starter_2" aria-describedby="chatstarterdesc2">Make an image of a starry night</button><span class="sr-only" id="chatstarterdesc2" data-desc="chat_starter_2_desc">Sends right away. Nara makes an image of a starry night in the chat.</span><button type="button" class="chipbtn starterbtn" data-starter="chat_starter_3" aria-describedby="chatstarterdesc3">Start a word chain game with me</button><span class="sr-only" id="chatstarterdesc3" data-desc="chat_starter_3_desc">Sends right away. Nara starts a word chain game with you.</span><div id="chatstartersendnote" class="hint">Choosing a suggestion sends that message to Nara right away. It does not fill the box for editing.</div></div><div id="chatemptycap">Your AI companion for Discord. Chat with me in 19 languages, ask me to create images, audio and 3D models, play games, and I will remember what matters to you, privately in your DMs.</div></div>
       <div id="chatlist" role="log" aria-live="polite" hidden></div>
@@ -1515,7 +1520,7 @@
     </div>
 
     <div id="panel-create" class="panel" role="tabpanel" aria-labelledby="tabbtn-create" tabindex="-1" hidden>
-      <div class="secbanner sb-create"><div class="secbar"><button class="backbtn" type="button" data-back aria-label="Back to previous screen" aria-describedby="sectitle-create">&#8249;</button><span class="sectitle" id="sectitle-create"></span></div></div>
+      <div class="secbanner sb-create"><div class="secbar"><button class="backbtn" type="button" data-back aria-label="Back to Home, from Create">&#8249;</button><span class="sectitle" id="sectitle-create"></span></div></div>
       <div class="machine" style="margin-top:0">
       <label class="createlabel" id="createpromptlabel" for="prompt">What to create</label>
       <div class="hint" id="createkindhint" style="text-align:start; margin:0 0 8px">Describe the scene, the style, and the mood. Add lighting, colors, or a point of view for a closer match.</div>
@@ -1539,7 +1544,7 @@
     </div>
 
     <div id="panel-casino" class="panel" role="tabpanel" aria-labelledby="tabbtn-casino" tabindex="-1" hidden>
-      <div class="secbanner sb-casino"><div class="secbar"><button class="backbtn" type="button" data-back aria-label="Back to previous screen" aria-describedby="sectitle-casino">&#8249;</button><span class="sectitle" id="sectitle-casino"></span></div></div>
+      <div class="secbanner sb-casino"><div class="secbar"><button class="backbtn" type="button" data-back aria-label="Back to Home, from Casino">&#8249;</button><span class="sectitle" id="sectitle-casino"></span></div></div>
       <div class="bigcoins" id="cacoins">...</div>
       <p class="note" id="castats" role="status" aria-live="polite"></p>
       <div class="machine" id="slotmachine">
@@ -1565,7 +1570,7 @@
       </div>
     </div>
     <div id="panel-me" class="panel" role="tabpanel" aria-labelledby="tabbtn-me" tabindex="-1" hidden>
-      <div class="secbanner sb-lib"><div class="secbar"><button class="backbtn" type="button" data-back aria-label="Back to previous screen" aria-describedby="sectitle-lib">&#8249;</button><span class="sectitle" id="sectitle-lib"></span></div></div>
+      <div class="secbanner sb-lib"><div class="secbar"><button class="backbtn" type="button" data-back aria-label="Back to Home, from Library">&#8249;</button><span class="sectitle" id="sectitle-lib"></span></div></div>
       <div class="mestrip" id="mestrip">
         <img id="avatar" alt="" width="56" height="56" loading="lazy" decoding="async">
         <div>
@@ -1590,7 +1595,7 @@
       <div class="note" id="note2" role="status" aria-live="polite"></div>
     </div>
     <div id="panel-settings" class="panel" role="region" aria-labelledby="sectitle-set" tabindex="-1" hidden>
-      <div class="secbanner sb-set"><div class="secbar"><button class="backbtn" type="button" data-back aria-label="Back to previous screen" aria-describedby="sectitle-set">&#8249;</button><span class="sectitle" id="sectitle-set">Settings</span></div></div>
+      <div class="secbanner sb-set"><div class="secbar"><button class="backbtn" type="button" data-back aria-label="Back to Home, from Settings">&#8249;</button><span class="sectitle" id="sectitle-set">Settings</span></div></div>
       <div class="setrow"><label for="langsel2" id="setlanglabel">Language</label><span class="sr-only" id="langdesc2">In Settings. Changes the language of this screen.</span><select class="langsel" id="langsel2" aria-label="Language, Settings" aria-describedby="langdesc2"></select></div>
       <div class="note" id="langnote2" role="status" aria-live="polite"></div>
       <div class="setrow"><span id="setsoundlabel"></span><button class="switch" id="sw-sound" type="button" role="switch" aria-checked="true" aria-labelledby="setsoundlabel"><i></i></button></div>
@@ -1701,7 +1706,7 @@ const FALLBACK_EN = {
   library_error_detail:"Your creations are safe. Try loading your library again.",
   profile_error:"Your profile could not be loaded. Try again in a moment.",
   viewer_untitled:"Untitled creation",
-  a11y_back:"Back", back_to:"Back to {screen}", go_to_place:"Go to {place}", chat_ask_again_new:"Send new message", slots_check_balance:"Check coin balance", arena_check_result:"Check arena result", a11y_remove_attachment:"Remove attached image", a11y_attach_image:"Attach image",
+  a11y_back:"Back", back_to:"Back to {screen}", back_from_to:"Back to {screen}, from {current}", go_to_place:"Go to {place}", chat_ask_again_new:"Send new message", slots_check_balance:"Check coin balance", arena_check_result:"Check arena result", a11y_remove_attachment:"Remove attached image", a11y_attach_image:"Attach image",
   a11y_voice_start:"Start voice input", a11y_voice_stop:"Stop voice input", tablist_label:"Main navigation",
   retry_load_library:"Load library again", library_create_first:"Create your first work", library_new_badge:"New", library_new_count:"New creations: {n}",
   create_first_image:"Create an image", create_first_audio:"Create audio", create_first_model3d:"Create a 3D model",
@@ -2157,9 +2162,25 @@ const BACK_TITLES = {home: "tab_home", chat: "tab_chat", create: "tab_create",
   casino: "tab_casino", me: "hub_library", settings: "hub_settings"};
 function updateBackLabels(){
   const target = navStack.length ? navStack[navStack.length - 1] : "home";
-  const label = tx("back_to", {screen: tx(BACK_TITLES[target] || "tab_home")});
-  for(const bb of document.querySelectorAll("[data-back]"))
+  const targetName = tx(BACK_TITLES[target] || "tab_home");
+  for(const bb of document.querySelectorAll("[data-back]")){
+    const panel = bb.closest ? bb.closest("[id^='panel-']") : null;
+    const current = panel ? panel.id.slice(6) : currentTab;
+    /* Only the visible panel's button carries a computed name. The
+       other panels are hidden and out of the accessibility tree; a
+       name computed for them from the shared stack top would be a
+       stale snapshot, so theirs is removed until showTab makes their
+       panel visible and this runs again. */
+    if(current !== currentTab){ bb.removeAttribute("aria-label"); continue; }
+    /* The name alone must identify this button in a flat control list:
+       destination plus the screen it lives on. When the stack target is
+       the button's own screen (no real origin to name), fall back to the
+       plain destination label rather than "Back to X, from X". */
+    const label = (current && current !== target && BACK_TITLES[current])
+      ? tx("back_from_to", {screen: targetName, current: tx(BACK_TITLES[current])})
+      : tx("back_to", {screen: targetName});
     bb.setAttribute("aria-label", label);
+  }
 }
 function showTab(name, isBack){
   const prev = currentTab;
