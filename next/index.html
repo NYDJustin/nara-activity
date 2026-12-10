@@ -1339,6 +1339,10 @@
     /* Specificity repair (verified by computed style this round): :lang(ja) matches every descendant of a Japanese container, not just its root, so the root rule above reaches h2, h3 and the fields directly at class level specificity and the bare element selectors in the opt-out list lose to it. Restated here under the same language keys, the element opt-outs win again; the class and id opt-outs above already outrank or tie and follow the root rule, so they need no restatement. */
     :lang(ja) :is(h2, h3, input, textarea, select), :lang(zh) :is(h2, h3, input, textarea, select), :lang(ko) :is(h2, h3, input, textarea, select){text-autospace:no-autospace}
   }
+  /* Display text rendering (MDN, text-rendering, read this round): the initial value auto lets the browser trade legibility for speed, and it may skip kerning and ligatures exactly where this app shows its shortest, largest text. optimizeLegibility is the value MDN names for texts that are large in size but short in content, such as headers or banners: it enables kerning and optional ligatures, and MDN warns against it for typical article text because of its performance cost, so body copy, chat bubbles and notes deliberately stay on auto. The display surfaces below are the Oswald wordmark, the page and card titles, the section title, the claim title and the big coin count: all short, all set in the display stack, and none of them a reading paragraph. Kerning is stated explicitly alongside it (font-kerning:normal) so the pair spacing the value promises does not depend on a font stack entry silently opting out. */
+  .heroword, h1, h2, h3, .sectitle, .tabbtn, .modecard .ttl, .modecard .num, .modecard .enter, .modecard .soonpill, button.primary, .claimcard .ct, .bigcoins, .libtile .lk{text-rendering:optimizeLegibility; font-kerning:normal; font-feature-settings:"kern" 1, "liga" 1, "calt" 1}
+  /* Fresh-eyes execution, same round, on the same reference. First, the first pass whitelist had drifted by selector name, not by size or job: it covered a 16px claim label while h2, h3, the tab labels, the mode card numbers and pills, the Library tile kind label and the primary action button (the single most banner like text on the first screen) all stayed on auto, so every one of those short display surfaces joins the rule above, and font-feature-settings now states kern, liga and calt directly in standard CSS, because text-rendering is a non standard SVG property that engines treat differently and the feature settings are the second line of defence in the Chromium and WebKit clients this app runs in. Second, the body boundary is now stated, not accidental: the property is inherited, so reading text carries an explicit auto below, with kerning and ligatures still stated for it through the standard feature settings, which is the cheap half of the reference treatment without the rendering cost MDN warns about. Third, #lbtitle leaves the legibility list entirely: a viewer title is a visitor file name, an identifier that can run long and wrap, not a banner, and splitting it by length would need a markup class from the function lane, so the honest visual choice is auto for the whole surface. The tracking cuts the review proposed for the wordmark and card titles are NOT taken: letter-spacing is added after kerning, so pair kerning still applies on top of the tracking, and the wordmark tracking is the deliberate logotype spacing of the brand, not an accident burying the kerning. */
+  body, p.tag, .msg, .modecard .sub, .note, .hint, .plist, #paytable, .libempty span{text-rendering:auto; font-feature-settings:"kern" 1, "liga" 1}
   /* Thai (fresh-eyes review, this round): Thai is written without spaces between words, so it gets its own statement, word-break:normal with the same emergency overflow and no auto hyphenation, and its breaks stay with the browser dictionary segmentation rather than any CJK rule. */
   :lang(th) .msg, :lang(th) p.tag, :lang(th) .note, :lang(th) .hint, :lang(th) #memorynote, :lang(th) #paytable, :lang(th) .modecard .sub, :lang(th) .libtile .lt{word-break:normal; overflow-wrap:break-word; hyphens:manual; -webkit-hyphens:manual}
   /* Arabic joining (fresh-eyes review, this round): overflow-wrap:anywhere on the section title, claim title, viewer title and tile title would let a break land inside an Arabic word at any character and split its joined letterforms, the same class of damage the letter-spacing ban above exists to prevent. Under Arabic those four step down to break-word with word-break:normal. anywhere stays in every language only on the true identifier surfaces (#who, a.dllink, .playerchip .pp), which carry names, links and codes, not prose. */
@@ -1747,12 +1751,14 @@
     audio::-webkit-media-controls-volume-slider{background-color:color-mix(in srgb, var(--accent2) 85%, transparent)}
     .msg.thinking::after{background:radial-gradient(circle at 4px 50%, rgba(242,242,242,1) 3.5px, rgba(242,242,242,0) 4.5px), radial-gradient(circle at 16px 50%, rgba(242,242,242,.35) 3.5px, rgba(242,242,242,0) 4.5px), radial-gradient(circle at 28px 50%, rgba(242,242,242,.35) 3.5px, rgba(242,242,242,0) 4.5px)}
     .hero .spark{display:none}
+    /* Fresh-eyes execution, low bit depth round: the grayscale hero filter lives in this boolean block now, not in the 1 to 2 bit range block below, so a future range arithmetic mistake in that block can at most freeze the hero drift; it cannot grey the artwork, because this block is closed to colour visitors by the boolean test itself. On a true monochrome output the filter is a luminance remap only, the output has no hue to lose. */
+    .hero::before{filter:grayscale(1) contrast(1.15)}
     .heroword span{color:#ffffff; text-decoration:underline; text-decoration-thickness:3px; text-underline-offset:4px}
     .reel{border:2px solid rgba(255,255,255,.34)}
     .reel.win{border:3px solid #ffffff; background:#333333}
   }
   /* Monochrome with a light scheme: the dark ladder above on the light surfaces measured 1.05 to 1.94 to 1, a blank page, so the combination gets its own inverted ladder on white (text #111111 at 18.89 to 1, muted #4d4d4d at 8.59 to 1, placeholder #5c5c5c at 6.69 to 1, accent #333333 at 12.63 to 1, error #595959 at 7.00 to 1). The error discs return to the white glyph here, because on the dark error grey of this ladder the dark glyph of the dark block falls to about 1.9 to 1. Print is not touched by either block: the screen scoping above keeps the print tokens (#7a5c14 at 6.23 to 1 on white) as the only monochrome print answer. */
-  @media (monochrome) and (prefers-color-scheme: light){
+  @media screen and (monochrome) and (prefers-color-scheme: light){
     :root{color-scheme:light; --bg:#ffffff; --surface:#ffffff; --surface-alt:#e6e6e6; --panel2:#f2f2f2; --border:rgba(0,0,0,.40); --text:#111111; --muted:#4d4d4d; --placeholder:#5c5c5c; --accent:#333333; --accent2:#1a1a1a; --accent-ink:#ffffff; --ok:#262626; --err:#595959; scrollbar-color:#333333 rgba(0,0,0,.12)}
     html{background:#ffffff}
     body{background:#ffffff}
@@ -1764,9 +1770,9 @@
     .note.err:not(:empty)::before{background-color:var(--err); background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20d%3D%27M12%205.5V13%27%20fill%3D%27none%27%20stroke%3D%27%23fff%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%2F%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2717%27%20r%3D%271.7%27%20fill%3D%27%23fff%27%2F%3E%3C%2Fsvg%3E")}
     .msg.me.failed .notsent::before{background-color:var(--err); background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20d%3D%27M12%205.5V13%27%20fill%3D%27none%27%20stroke%3D%27%23fff%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%2F%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2717%27%20r%3D%271.7%27%20fill%3D%27%23fff%27%2F%3E%3C%2Fsvg%3E")}
   }
-  /* Low bit depth monochrome (1 to 2 bits per pixel, MDN range form): every gradient, glow and photo in the file must dither or threshold to black or white at this depth, so the surfaces that carry the first screen get flat answers instead: the hero drift stops, the sparkles are already hidden by the block above, the mode cards take a flat 2px light border with no shadow, and the working indicators take the static full-strength form this file already uses for its other still modes (all three thinking dots lit, the Create segment at its base 40 percent width anchored, not slid). */
-  @media screen and (max-monochrome: 2){
-    .hero::before{animation:none; filter:grayscale(1) contrast(1.15)}
+  /* Low bit depth monochrome (1 to 2 bits per pixel, MDN range form): every gradient, glow and photo in the file must dither or threshold to black or white at this depth, so the surfaces that carry the first screen get flat answers instead: the hero drift stops, the sparkles are already hidden by the block above, the mode cards take a flat 2px light border with no shadow, and the working indicators take the static full-strength form this file already uses for its other still modes (all three thinking dots lit, the Create segment at its base 40 percent width anchored, not slid). The query carries a min-monochrome: 1 floor on purpose: MDN states the monochrome value is zero on any device that is not monochrome, and max-monochrome is a range test, so a bare max-monochrome: 2 also matches every colour display (zero is under the cap), which silently grayscaled the hero, stopped its drift, hid the sparkles and flattened the mode cards for every visitor. Verified in Chromium this round: (max-monochrome: 2) reported true while (monochrome) reported false and (color) reported true. The floor keeps this block for genuine 1 to 2 bit monochrome outputs only. Fresh-eyes execution in the same round added the boolean (monochrome) test beside the floor as a second, independent guard, so a single later edit cannot reopen the capture, and moved the grayscale hero filter up into the boolean monochrome block, so this range block now only stills motion and flattens paint; it holds no colour destroying declaration at all. */
+  @media screen and (monochrome) and (min-monochrome: 1) and (max-monochrome: 2){
+    .hero::before{animation:none}
     .hero .spark{display:none}
     .heroword span{color:#ffffff; text-decoration:underline; text-decoration-thickness:3px; text-underline-offset:4px}
     .modecard{border:2px solid #f2f2f2; box-shadow:none}
@@ -1776,7 +1782,7 @@
     #createbar i{animation:none; transform:none; width:40%}
   }
   /* Low bit depth with a light scheme: the flat light border and pill of the block above sit on a white page there, so the combination inverts them to the dark ladder of the light block. */
-  @media screen and (max-monochrome: 2) and (prefers-color-scheme: light){
+  @media screen and (monochrome) and (min-monochrome: 1) and (max-monochrome: 2) and (prefers-color-scheme: light){
     .modecard{border-color:#333333}
     .modecard .enter{background:#333333; color:#ffffff; border-color:#333333}
   }
@@ -2189,7 +2195,7 @@ const FALLBACK_EN = {
   chat_offline_hint:"You are offline, so this cannot be sent yet. What you write stays here. Reconnect, then send it.",
   chat_fallback_reply:"No reply from Nara arrived, so this note is standing in for one. Your message is still in the chat above. Tap Send again to resend it.",
   chat_low_confidence:"Nara does not have a clear answer to that question yet. Your message is still in the chat above. Add one detail, such as a name, a date, or what you want the answer for, then send it again. Or tap one of the suggestions above to see the kind of question Nara can answer.",
-  mic_error_title:"Voice input did not start", mic_error:"Voice input did not start. Check your microphone permission in your browser or Discord settings, or type your message instead.",
+  mic_error_title:"Voice input did not start", mic_error_blocked_title:"Voice input is blocked", mic_error_audio_title:"No microphone could be used", mic_error_network_title:"Voice input needs a connection to its speech service", mic_error_service_title:"Voice input is not allowed by this browser or device", mic_error_unknown_title:"Voice input did not start, and the reason is not known", mic_error_aborted_title:"Voice input stopped before anything was written", mic_error_language_title:"Voice input does not work in this language yet", mic_error_grammar_title:"Voice input could not process that phrasing", mic_error:"Voice input did not start. Check your microphone permission in your browser or Discord settings, or type your message instead.",
   memory_privacy_note:"Nara saves facts you share in your chats with her, such as your name and your preferences, and that memory stays private to your conversations with her. She only uses it to continue your conversations. There is no memory off switch in this Activity yet.",
   retry:"Try again", retry_profile:"Load profile again", retry_view:"Open this file again", close_viewer:"Close viewer",
   error_note:"That step did not finish, and nothing you entered was lost. If this was a coin action, check your coin balance before trying again, in case the first try already went through. Then tap \"Try again\". If it fails again, close this Activity and open it again from Discord.",
@@ -2452,6 +2458,13 @@ function applyStrings(){
      language while everything around it switches. */
   if(typeof micErrorKind !== "undefined" && micErrorKind && typeof writeMicError !== "undefined"){
     writeMicError(tx(micErrorKind));
+  }
+  /* A visible soft mic failure is re-rendered too, heading and
+     body, or it stays in the previous language on the one note
+     the visitor is still reading. */
+  if(typeof micSoftKey !== "undefined" && micSoftKey && typeof writeMicSoftNote !== "undefined"){
+    const softTitles2 = {mic_error_aborted: "mic_error_aborted_title", mic_error_language: "mic_error_language_title", mic_error_grammar: "mic_error_grammar_title"};
+    if(softTitles2[micSoftKey]) writeMicSoftNote(micSoftKey, softTitles2[micSoftKey]);
   }
   /* A fallback bubble is conversation history, not a transient
      note: a language change re-renders it too, or the one Nara-side
@@ -3912,11 +3925,40 @@ function renderAttachError(n, shown){
   head.className = "errheading";
   head.textContent = tx("attach_error_title");
   n.appendChild(head);
-  n.appendChild(document.createTextNode(tx(shown.kind, {name: shown.name, limit: attachLimitText()})));
+  /* Per the NN/g error message guidelines, an error must concisely
+     and precisely describe the exact problem: a too large error
+     that hides the file size, and an unsupported error that hides
+     the detected format, force the visitor to guess which value
+     broke the rule and to retry the same file. The body now also
+     receives the measured size and type as tx parameters (so a
+     future strings pass can name them inline), and the alert
+     appends the offending value at once through the two factual
+     keys that already exist in all 19 languages: attach_file_size
+     for the size that broke the limit, attach_file_format for the
+     format that was detected. Other kinds carry no measured
+     offender, so they append nothing. */
+  const sizeTxt = (shown.size > 0) ? fmtFileSize(shown.size) : "";
+  n.appendChild(document.createTextNode(tx(shown.kind, {name: shown.name, limit: attachLimitText(), size: sizeTxt, type: shown.type || ""})));
+  if(shown.kind === "attach_too_large" && sizeTxt){
+    n.appendChild(document.createTextNode(" " + tx("attach_file_size", {size: sizeTxt})));
+  }else if(shown.kind === "attach_unsupported" && shown.type){
+    n.appendChild(document.createTextNode(" " + tx("attach_file_format", {type: shown.type})));
+  }else if(shown.kind === "attach_error" && shown.type){
+    /* The decode catch knows the picked file type too: naming it
+       separates a corrupt image from a renamed non-image, which
+       need different next picks. */
+    n.appendChild(document.createTextNode(" " + tx("attach_file_format", {type: shown.type})));
+  }else if(shown.kind === "attach_timeout" && sizeTxt){
+    /* A timeout names no duration yet (that needs a new strings
+       key, logged for the language lane), but the file size is
+       the one actionable value: it tells the visitor whether a
+       smaller pick is the realistic remedy. */
+    n.appendChild(document.createTextNode(" " + tx("attach_file_size", {size: sizeTxt})));
+  }
 }
-function showAttachError(kind, name){
+function showAttachError(kind, name, detail){
   attachErr = true;
-  lastAttachError = {kind: kind || "attach_error", name: name || ""};
+  lastAttachError = {kind: kind || "attach_error", name: name || "", size: (detail && detail.size) || 0, type: (detail && detail.type) || ""};
   const n = document.getElementById("attacherror");
   if(n){ const shown = lastAttachError; n.textContent = ""; requestAnimationFrame(() => requestAnimationFrame(() => { if(lastAttachError === shown) renderAttachError(n, shown); })); }
   const btn = document.getElementById("attachbtn");
@@ -4097,9 +4139,19 @@ function showMicError(kind){
   const soft = !!MIC_SOFT_KINDS[kind];
   if(soft){
     /* Soft kinds (no speech heard, aborted) are ordinary status
-       information, so they stay on the polite status note. */
+       information, so they stay on the polite status note. Three
+       of them now lead with their per cause title there (the
+       language lane shipped aborted, language and grammar
+       titles in all 19 languages), rendered as an errheading
+       over the body, so a failure no longer looks identical to
+       the Listening note it replaces: same polite role, visibly
+       a failure. no-speech has no title key yet, so it keeps
+       the plain note until the language lane ships one
+       (mic_no_speech_title, recorded in the wheel log). */
     micNoteState = "info";
-    setNote("chatstatus", "", tx(key));
+    const softTitles = {mic_error_aborted: "mic_error_aborted_title", mic_error_language: "mic_error_language_title", mic_error_grammar: "mic_error_grammar_title"};
+    if(softTitles[key]) writeMicSoftNote(key, softTitles[key]);
+    else setNote("chatstatus", "", tx(key));
     return;
   }
   /* Hard mic errors need immediate attention, so they live in the
@@ -4164,6 +4216,34 @@ function clearChatError(){
   const el = document.getElementById("chaterror");
   if(el) el.textContent = "";
 }
+/* A soft mic failure with a per cause title is written into the
+   shared status note as a heading plus body, following the
+   stoppedGoNote precedent of structured note content, with the
+   same clear then inject two frames later discipline as the
+   hard alert, so a repeat of the same failure is announced
+   again and a newer note cancels a pending render. The session
+   guard mirrors setNote: once the session is dead the status
+   note carries only the recovery instruction. */
+let micSoftKey = "";
+let micSoftToken = 0;
+function writeMicSoftNote(key, titleKey){
+  const n = document.getElementById("chatstatus");
+  if(!n) return;
+  if(typeof sessionDead !== "undefined" && sessionDead) return;
+  micSoftKey = key;
+  const token = ++micSoftToken;
+  n.className = "note";
+  n.textContent = "";
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    if(micSoftKey !== key || micSoftToken !== token) return;
+    if(n.textContent !== "" || n.childElementCount !== 0) return;
+    const head = document.createElement("span");
+    head.className = "errheading";
+    head.textContent = tx(titleKey);
+    n.appendChild(head);
+    n.appendChild(document.createTextNode(tx(key)));
+  }));
+}
 /* Every hard mic error is written the same way: clear the primed
    container first, then inject the message two frames later. A
    message injected in the same task that established or emptied
@@ -4177,16 +4257,22 @@ function writeMicError(msg){
   el.textContent = "";
   requestAnimationFrame(() => requestAnimationFrame(() => {
     if(!key || micErrorKind !== key) return;
-    /* The mic alert now leads with mic_error_title, the same
-       errheading shape as the attach and chat alerts, so every
-       hard composer error opens by naming the item in error
-       (WCAG 3.3.1). The title key already exists in all 19
-       languages; the hard mic bodies in strings open with their
-       cause, not with the title sentence, so nothing repeats on
-       the strings path. */
+    /* The mic alert leads with the title for its own cause, the
+       same errheading shape as the attach and chat alerts: the
+       SpeechRecognitionErrorEvent code names a distinct cause
+       (MDN), and the per cause titles from the language lane
+       (mic_error_blocked_title and its siblings, all 19
+       languages) name that cause, so a blocked permission no
+       longer announces under the generic did-not-start heading
+       that an unknown failure uses. Only a body key with no
+       per cause title keeps the generic mic_error_title. The
+       language lane derived each title from the first clause
+       of its body, so the heading reads as the summary line of
+       the body that follows it. */
+    const titles = {mic_error_blocked: "mic_error_blocked_title", mic_error_service: "mic_error_service_title", mic_error_audio: "mic_error_audio_title", mic_error_network: "mic_error_network_title", mic_error_unknown: "mic_error_unknown_title"};
     const head = document.createElement("span");
     head.className = "errheading";
-    head.textContent = tx("mic_error_title");
+    head.textContent = tx(titles[key] || "mic_error_title");
     el.appendChild(head);
     el.appendChild(document.createTextNode(msg));
   }));
@@ -4206,6 +4292,8 @@ function clearMicError(){
      status note currently shows belongs to another flow. */
   if(micNoteState === "info"){
     micNoteState = "";
+    micSoftKey = "";
+    micSoftToken++;
     setNote("chatstatus", "", "");
   }else if(micNoteState === "error"){
     micNoteState = "";
@@ -7530,7 +7618,7 @@ async function init(){
     e.target.value = "";
     if(!f) return;
     const kind = attachKindFor(f);
-    if(kind){ showAttachError(kind, f.name); return; }
+    if(kind){ showAttachError(kind, f.name, {size: f.size || 0, type: attachTypeLabel(f)}); return; }
     const abtn = document.getElementById("attachbtn");
     abtn.disabled = true;
     abtn.setAttribute("aria-busy", "true");
@@ -7601,7 +7689,7 @@ async function init(){
       if(nm) nm.textContent = f.name || "";
       document.getElementById("attachprev").hidden = false;
       updateSendLabel();
-    }catch(err){ await settleProc(); if(mySeq !== attachSeq) return; setNote("chatstatus", "", ""); showAttachError(err && err.message === "image decode timed out" ? "attach_timeout" : "attach_error", f.name); }
+    }catch(err){ await settleProc(); if(mySeq !== attachSeq) return; setNote("chatstatus", "", ""); showAttachError(err && err.message === "image decode timed out" ? "attach_timeout" : "attach_error", f.name, {size: f.size || 0, type: attachTypeLabel(f)}); }
     finally{
       if(attachProcTimer){ clearTimeout(attachProcTimer); attachProcTimer = null; }
       if(attachStillTimer){ clearTimeout(attachStillTimer); attachStillTimer = null; }
@@ -7646,6 +7734,13 @@ async function init(){
   document.getElementById("chatinput").addEventListener("input", (e) => {
     if(e.isComposing) return;
     if(e.target.value.trim()) clearChatEmptyError();
+    /* Typing is the alternative every hard mic error offers, so
+       the first real keystrokes retire the alert: leaving it up
+       after the visitor took the remedy reads as if the typed
+       message had failed too (fresh-eyes critic, this round).
+       Only a hard error clears this way; listening and paused
+       notes belong to a live session and stay untouched. */
+    if(e.target.value.trim() && typeof micErrorKind !== "undefined" && micErrorKind && typeof clearMicError !== "undefined") clearMicError();
   });
   for(const kb of document.querySelectorAll(".kindbtn"))
     kb.addEventListener("click", () => {
