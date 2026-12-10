@@ -34,6 +34,7 @@
     --bg:#0b0e13; --surface:#14181f; --surface-alt:#1c212b; --panel2:#10131a;
     --border:rgba(255,255,255,.09); --text:#edf0f5; --muted:#a9b5c6; --placeholder:#8595ad;
     --accent:#c9a45c; --accent-ink:#171106; --accent2:#e3c98a;
+    --gold-soft:rgba(201,164,92,.16); --gold-line:rgba(201,164,92,.40); --gold-glow:rgba(201,164,92,.07); --gold-ring:rgba(201,164,92,.75);
     --ok:#7be3a8; --err:#e06c5b; --status-disc:18px; --status-glyph:12px;
     --font-disp:"Oswald","Oswald Fallback","Plus Jakarta Sans","Jakarta Fallback","Segoe UI",sans-serif;
     --sai-top:var(--discord-safe-area-inset-top, env(safe-area-inset-top, 0px));
@@ -53,7 +54,7 @@
   select, input, textarea, audio{color-scheme:dark}
   input, select, textarea{font-size:max(16px, 1rem)}
   body{
-    background:radial-gradient(900px 480px at 50% -10%, rgba(201,164,92,.07) 0%, rgba(11,14,19,0) 55%) fixed, var(--bg);
+    background:radial-gradient(900px 480px at 50% -10%, var(--gold-glow) 0%, rgba(11,14,19,0) 55%) fixed, var(--bg);
     color:var(--text);
     font-family:"Plus Jakarta Sans","Jakarta Fallback","Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, "Noto Sans Arabic", "Noto Sans Devanagari", "Noto Sans Thai", "Noto Sans JP", "Noto Sans KR", "Noto Sans SC", sans-serif; line-height:1.5;
     min-height:100vh; min-height:100svh; display:flex; justify-content:center; overscroll-behavior:none;
@@ -208,7 +209,7 @@
   .sr-only{position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(1px,1px,1px,1px); clip-path:inset(50%); white-space:nowrap; border:0}
   /* Reading measure: long-form text caps at the same 66ch as chat bubbles, so a wider frame never stretches a line past a comfortable read. */
   p.tag, #memorynote, .note, #chatemptycap, .modecard .sub{max-width:66ch}
-  .msg.me{align-self:flex-end; background:rgba(201,164,92,.16); border:1px solid rgba(201,164,92,.35); color:var(--text)}
+  .msg.me{align-self:flex-end; background:var(--gold-soft); border:1px solid rgba(201,164,92,.35); color:var(--text)}
   .msg.nara{align-self:flex-start; background:var(--surface-alt); border:1px solid var(--border)}
   /* Sender corner: speaker direction was carried by alignment and fill alone, both bubbles the same symmetric 14px shape, so a short one-line bubble read as a generic card until its side was checked. Following the modern tail replacement, one corner on the sender side tightens to 4px. The corner is the TOP one on each side: Nara's avatar marker sits at the top of her bubble (top:2px), so the tightened start-start corner points at the sender herself, the same top-tail convention as WhatsApp; own messages mirror it at start-end. Logical properties mirror both by themselves in RTL. The other three corners keep 14px. */
   .msg.me{border-start-end-radius:4px}
@@ -351,7 +352,7 @@
   .chip{line-height:1.4; background:rgba(16,18,26,.72); border:1px solid rgba(201,164,92,.35); border-radius:99px; padding:8px 14px; font-size:14px; color:var(--muted); backdrop-filter:blur(6px); max-width:100%; box-sizing:border-box}
   .chip b{color:var(--accent2); font-weight:700}
   .modecards{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:6px}
-  .modecard{position:relative; overflow:hidden; min-height:158px; display:block; text-align:start; width:100%; padding:0; background-color:var(--surface-alt); background-size:cover; background-position:center; cursor:pointer; font:inherit; color:var(--text); border:none; clip-path:polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px); box-shadow:inset 0 0 0 1px rgba(201,164,92,.40)}
+  .modecard{position:relative; overflow:hidden; min-height:158px; display:block; text-align:start; width:100%; padding:0; background-color:var(--surface-alt); background-size:cover; background-position:center; cursor:pointer; font:inherit; color:var(--text); border:none; clip-path:polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px); box-shadow:inset 0 0 0 1px var(--gold-line)}
   .modecard.wide{grid-column:1/-1}
   #card-chat{min-height:224px}
   #card-create{min-height:176px}
@@ -394,7 +395,7 @@
   @keyframes panelIn{from{opacity:0; transform:translateY(6px)}to{opacity:1; transform:none}}
   .modecard{transition:transform .15s ease, box-shadow .15s ease}
   @media (hover:hover) and (pointer:fine){
-    .modecard:not(:disabled):hover{transform:translateY(-2px); box-shadow:inset 0 0 0 1px rgba(201,164,92,.75), inset 0 0 0 999px rgba(227,201,138,.07), 0 10px 26px rgba(0,0,0,.4)}
+    .modecard:not(:disabled):hover{transform:translateY(-2px); box-shadow:inset 0 0 0 1px var(--gold-ring), inset 0 0 0 999px rgba(227,201,138,.07), 0 10px 26px rgba(0,0,0,.4)}
     .modecard.soon:hover{transform:none; box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
     button.hibtn:not(:disabled):hover, button.primary:not(:disabled):hover{filter:brightness(1.09)}
     .kindbtn:not(:disabled):hover, .chipbtn:not(:disabled):hover, .pickbtn:not(:disabled):hover, .toolbtn:not(:disabled):hover, .backbtn:not(:disabled):hover{background:rgba(201,164,92,.12); border-color:rgba(201,164,92,.75); color:var(--accent2)}
@@ -653,7 +654,7 @@
     #card-chat .ttl{font-size:38px}
     ul.feats li{min-height:60px}
     ul.feats{grid-template-columns:repeat(4,1fr)}
-    p.tag{max-width:62ch}
+    p.tag{max-width:88ch}
     .machine{max-width:640px; margin-inline:auto}
   }
   @media (max-height:760px){
@@ -1119,6 +1120,14 @@
     .hero::before{filter:invert(1) saturate(.88) brightness(.93)}
     .playerchip img, .mehead img, .mestrip img, .libtile img.thumb, .msg img.chatimg, #attachimg, #lbbody img, #lbbody video, #lbbody canvas{filter:invert(1) saturate(.90) brightness(.95)}
   }
+  /* Wide gamut displays: the Nara night indigo and gold tokens are authored in sRGB, so a visitor whose display supports the larger Display P3 gamut (MDN color-gamut: p3 matches a device that can show approximately the P3 gamut or more, which includes and extends sRGB) still receives only the sRGB slice of their screen. In this layer the two brand tokens and the night background are restated in display-p3, slightly deeper indigo and a richer gold than sRGB can hold, while every other surface keeps the sRGB paint as its fallback because this block only applies where the wider gamut is actually available. */
+  @media (color-gamut: p3){
+    :root{--bg:color(display-p3 .030 .042 .085); --accent:color(display-p3 .830 .640 .290); --accent2:color(display-p3 .930 .790 .480); --gold-soft:color(display-p3 .830 .640 .290 / .16); --gold-line:color(display-p3 .830 .640 .290 / .40); --gold-glow:color(display-p3 .830 .640 .290 / .07); --gold-ring:color(display-p3 .830 .640 .290 / .75)}
+  }
+  /* Wider than P3: the reference states p3 also matches devices with a larger gamut, so without this tier a rec2020 display and a P3 display are indistinguishable to the sheet. The tier restates the same display-p3 brand colours, which sit inside the wider rec2020 gamut, so the widest screens keep the exact P3 rendering instead of falling back through the p3 block alone. The six jpg photographs are deliberately not touched by either gamut tier: CSS cannot add colour that is not in the source file, and a wide gamut photo variant is a separate asset decision, not a CSS claim. Fresh-eyes review in this same round also routed the four most visible flat gold surfaces (the body glow, the mode card ring and its hover ring, and the own message fill) through new gold tokens, so the gamut tiers now widen the gold family that frames the first screen, not only the two accent tokens; the remaining hard-coded gold rgba values elsewhere are state and preference layer paint that follow in a later round rather than a token sweep in this one. */
+  @media (color-gamut: rec2020){
+    :root{--bg:color(display-p3 .030 .042 .085); --accent:color(display-p3 .830 .640 .290); --accent2:color(display-p3 .930 .790 .480); --gold-soft:color(display-p3 .830 .640 .290 / .16); --gold-line:color(display-p3 .830 .640 .290 / .40); --gold-glow:color(display-p3 .830 .640 .290 / .07); --gold-ring:color(display-p3 .830 .640 .290 / .75)}
+  }
   /* Slow update displays: every other display capability in this sheet already has a written layer (motion, transparency, contrast, data, forced colours, inverted colours), but the update feature had none at all, so a visitor on a device that cannot render changes quickly enough to be perceived as smooth animation (MDN update: e-book readers or severely underpowered devices) still received every continuous animation in the file. On such a display the infinite loops do not read as motion at all: they ghost, tear, and repaint the whole frame for decoration, while the essential working indicators smear between states. The decorative loops therefore stop in this mode (the hero drift, the claim pulse, the recording dot pulse, the spinning reel shake and blur, and the skeleton shimmer sweep), the hero sparkles are hidden like in the reduced-data and reduced-transparency blocks, and each essential indicator takes the static state its reduced-motion rule already defines for it in this file, value for value: the thinking dots hold all three lit, the working segment holds at 88px (half its 176px track) centred, the Create segment holds at its base 40 percent anchored at the inline start edge, and the recording dot holds at full opacity. Fresh-eyes review in this same round closed four more points on the same reference: a centred floating Create segment would have read as a percentage the job never claimed, so the bars now match the reduced-motion shapes exactly instead of inventing a third shape; the skeleton sweep is removed outright and an inset gold edge marks the loading box, the same treatment the reduced-transparency block uses; transitions and the one-shot entry animations collapse to .01ms, because the entry keyframes start from opacity 0 with per card delays, which on a slow repaint is missing content followed by a ghosted half faded card, and the 1s linear arena width transition would smear for a second plus repaint lag; and the spin state dimming every other still mode in this file restores (paytable, spin button, losing reels) is restored here too, because in a still mode state must not be carried by dimming. */
   @media (update: slow){
     *, *::before, *::after{transition-duration:.01ms !important}
@@ -1250,6 +1259,10 @@
     html{background:#eef0f3}
     .note, #paytable{color:#46536a}
     .card{box-shadow:0 8px 24px rgba(20,24,31,.10)}
+  }
+  /* Light scheme on a wide gamut display: the color-gamut p3 block sits earlier in this file than the light scheme block, so at the same specificity the later light block silently cancels the gamut tier on exactly the tokens both blocks write, and a light mode visitor on a P3 display got plain sRGB gold. This combined block re-expresses the light tokens in display-p3 at the same lightness as their sRGB light values, following the file pattern for the light plus contrast pairs above. */
+  @media (prefers-color-scheme: light) and (color-gamut: p3){
+    :root{--bg:color(display-p3 .925 .940 .960); --accent:color(display-p3 .540 .415 .120); --accent2:color(display-p3 .480 .360 .080); --gold-soft:color(display-p3 .540 .415 .120 / .16); --gold-line:color(display-p3 .540 .415 .120 / .40); --gold-glow:color(display-p3 .540 .415 .120 / .07); --gold-ring:color(display-p3 .540 .415 .120 / .75)}
   }
   /* Print (Piccalilli, Printing the web): paged output had no layer at all, and print is the one medium where the night theme defeats itself. Browsers drop background graphics by default when printing, so every surface that carries its meaning in a dark background or a photo loses it on paper: the hero scrim and photo vanish under a white wordmark, the mode card subtitles are hard-coded near-white over their photos, and the chat list is a 62vh scroll box whose overflow never reaches the page. This block flips the tokens to paper values, takes the hero back to a plain ruled heading, hides the navigation and the action button (paper cannot be tapped), opens the scroll containers, and keeps cards and messages whole across page breaks. Fresh-eyes review in this same round widened it: the hide list now covers every control family, not just the showcase four (a print made with the Chat, Create, Casino, or Me panel open would otherwise spend ink on dead controls), the showcase status note stays off paper, the outer .card left the break-inside list because it wraps whole panels including the opened chat list and would force giant blank pages or clipped content, mode cards lose their clip-path and take a solid 1.5pt frame as plain list entries now that their photos are gone, and section headings may not be orphaned at a page foot. The one review suggestion not taken: a print-only line with a retypeable address, because no verified short address for opening Nara exists and a new text element would need the 19 language strings of the language lane. */
   @page{margin:14mm}
@@ -2946,8 +2959,38 @@ function addMsg(cls, text, imgUrl){
     im.className = "chatimg"; im.src = imgUrl; im.alt = cls === "me" && imgUrl ? tx("sent_image_caption") : "";
     d.appendChild(im);
   }
+  /* Follow new messages only while the reader is at the bottom.
+     MUI X Chat scrolling pattern: a message the visitor sends
+     always scrolls into view, but an incoming reply only follows
+     when the reader is inside a buffer zone at the bottom (150px
+     there); a reader who scrolled up to re-read earlier messages
+     keeps their exact place instead of being yanked to the newest
+     bubble. The decision is read before the append, with a clamped
+     scrollTop so iOS rubber band overscroll cannot fake distance,
+     and a list that does not overflow yet always follows. */
+  const follow = cls === "me" || !(list.scrollHeight > list.clientHeight) ||
+    (list.scrollHeight - list.clientHeight - Math.max(0, list.scrollTop)) <= 150;
   list.appendChild(d);
-  list.scrollTop = list.scrollHeight;
+  if(follow){
+    /* A followed bubble taller than the list itself would land
+       with its first lines above the viewport if the jump went to
+       the very bottom, so a tall bubble aligns its top instead and
+       the reader reads it from its first line. */
+    if(d.offsetHeight > list.clientHeight && d.offsetTop !== undefined)
+      list.scrollTop = Math.max(0, d.offsetTop - 12);
+    else list.scrollTop = list.scrollHeight;
+    /* An image bubble grows after its image loads, after the jump
+       above already happened, so a following reader is re-pinned
+       on load; a reader who was not following is never moved. */
+    if(imgUrl){
+      const im2 = d.querySelector("img");
+      if(im2) im2.addEventListener("load", () => {
+        if(d.offsetHeight > list.clientHeight && d.offsetTop !== undefined)
+          list.scrollTop = Math.max(0, d.offsetTop - 12);
+        else list.scrollTop = list.scrollHeight;
+      });
+    }
+  }
   return d;
 }
 let pendingImg = null;
@@ -3668,7 +3711,17 @@ function chatFailNote(payload, bubble, failures, stopped, session, network){
     } else if(!stopped && !session){
       chatRetryState(payload, bubble, failures);
     }
-    if(bubble.scrollIntoView) bubble.scrollIntoView({block: "nearest"});
+    /* The failure note used to scrollIntoView the failed bubble
+       unconditionally, a second ungated scroll owner that also
+       moved ancestor scrollers and yanked a reader who had
+       scrolled up while waiting. It now honours the same 150px
+       buffer as addMsg: only a reader already near the bottom is
+       brought to the failed bubble, everyone else keeps their
+       place and finds the retry inside the bubble itself. */
+    const failList = document.getElementById("chatlist");
+    const failNear = !failList || !(failList.scrollHeight > failList.clientHeight) ||
+      (failList.scrollHeight - failList.clientHeight - Math.max(0, failList.scrollTop)) <= 150;
+    if(failNear && bubble.scrollIntoView) bubble.scrollIntoView({block: "nearest"});
     if(!stopped && !session) ensureChatFallback(bubble);
     else removeChatFallback(bubble);
   }
