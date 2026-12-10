@@ -64,6 +64,7 @@
   /* Programmatic scrolling, split by intent (MDN, scroll-behavior, read this round): this property was never stated anywhere in this file, so every programmatic scroll took the initial value auto and landed instantly. auto means the scrolling box scrolls instantly; smooth scrolls in a smooth fashion using a user agent defined easing over a user agent defined period, so the page cannot bound how long a smooth scroll takes. Stated on the root element the property applies to the viewport instead (a declaration on body would not propagate to the viewport, so none is written there), the property is not inherited, and scrolls performed by the visitor (wheel, touch, keyboard) are not affected by it at all. The first pass of this round put smooth on the viewport and on all three inner scrollers, and the fresh-eyes review in this same round showed that split was backwards, so the final split is by intent. The viewport stays auto, stated explicitly here as a guard: the three window.scrollTo calls in the script pass no behavior argument, so this declaration IS their behavior, and all three are landings that must arrive, not travel (tab switching to the top or to a saved per panel position, the lightbox close restoring the position saved when it opened, and the snapshot restore after a layout mode change, whose inner scrollers are restored by direct scrollTop assignment in the same function and land instantly). Smooth survives on exactly one box, the chat list: it is the one scroller whose programmatic moves are content arrivals a visitor follows with their eyes (a failed bubble, a note or the reconnect control brought into view inside the list), and a scrollIntoView inside it now glides the list while the viewport landing behind it stays instant, instead of two nested glides with two unknown durations compounding. The lightbox card takes no smooth: no programmatic scroll targets it, so the setting would only have turned focus and find jumps inside a small overlay into glides. The tab strip takes no smooth either: in the narrow band where it scrolls it also carries scroll-snap-type, and a smooth reveal would glide and then snap. Every stillness layer in this file restates auto for the chat list (the reduced motion block, the in-app no-motion rule, and the update slow and update none blocks), so a visitor who has asked for stillness gets instant landings in the one box that ever glides, matching the chat jump handler in the script, which already checks prefers-reduced-motion before asking for a smooth scroll itself. Two script side items from the same review are recorded as a handover to the function lane, not executed here, because they are call site logic, not paint: pinning the three window.scrollTo calls and the scrollIntoView calls to an explicit behavior argument so no future CSS restatement can change their meaning again, and routing the chat jump handler through the stillMode gate that already aggregates the in-app toggle and the slow update signal. */
   html{background:#0b0e13; -webkit-text-size-adjust:100%; text-size-adjust:100%; -webkit-tap-highlight-color:transparent; touch-action:manipulation; scroll-padding-top:calc(var(--sec-strip) + 16px + var(--sai-top)); overscroll-behavior:none; scrollbar-gutter:stable both-edges; scroll-behavior:auto}
   #chatlist{scroll-behavior:smooth}
+  html[data-layout="pip"] #chatlist, html[data-layout="grid"] #chatlist{scroll-behavior:auto}
   select, input, textarea, audio{color-scheme:dark}
   /* Native widget accent (MDN accent-color, this round, scope corrected by the fresh-eyes review in the same round): accent-color is the colour browsers apply to the native widgets on the MDN list (checkbox, radio, range, progress), and unless a page sets it those widgets fall back to the platform accent, a blue that appears nowhere else in this brand. This page today has no native checkbox, radio, range or progress element (its toggles, select and buttons are hand painted), so this rule is a guard, not a visible change: it names the brand token explicitly on the root and on each widget family, instead of relying on inheritance alone, so a native range or progress added later, or one sitting inside a container that resets inheritance, still lands on the brand. The token is the same one every preference layer already repaints, so the dark gold, the darkened light scheme gold, the softened less contrast gold and the monochrome grey ladder all carry in without a separate rule per layer; forced colors is the one deliberate exception and names the system AccentColor in its own block below. Audio is NOT on the MDN list: its WebKit parts are hand painted from the same tokens below, and its non-WebKit control face stays user agent painted, which no accent-color rule can reach. */
   :root, input, select, textarea, audio, progress, input[type="checkbox"], input[type="radio"], input[type="range"], input[type="file"], meter{accent-color:var(--accent)}
@@ -230,6 +231,8 @@
   .msg{
     max-width:min(85%, 66ch); padding:10px 13px; border-radius:14px; font-size:15.5px;
     line-height:1.45; white-space:pre-wrap; word-break:normal;
+    /* Tab width (MDN, tab-size): this bubble is the one surface in the file that preserves whitespace (pre-wrap above), so a pasted or quoted message carrying tab characters renders them here, and the property initial value is 8, eight space widths per tab stop. In a bubble capped at 85 percent of a 390px frame that is about a third of the line per tab, so one indented line shoves its text far right and wraps early while its neighbours sit at the margin, and the same message reads as ragged code instead of a message. Four is the value the reference itself uses for preserved text (its own pre example), it keeps an indent legible as an indent, and because the property is inherited and applies to block containers it is stated once on the bubble and reaches every text run inside it. Surfaces that collapse whitespace (every other label, note and title in this file) gain nothing from the property, so it is deliberately not stated on them. */
+    tab-size:4;
     /* Bidirectional text (MDN, unicode-bidi): a chat bubble is visitor and Nara wording in any of the 19 languages, so its direction belongs to its own first strong character, not to the document direction the interface happens to be in. An Arabic reply inside a left to right interface, or an English reply inside an Arabic interface, otherwise inherits the parent direction and its opening and closing punctuation can land on the wrong end of the line. plaintext lets each bubble calculate its own directionality from its content (Unicode rules P2 and P3) without considering the parent state or the direction property. This declaration paints no alignment by itself: bubble side stays with the sender classes, only the ordering inside the bubble follows its own text. */
     unicode-bidi:plaintext;
   }
@@ -239,6 +242,8 @@
   .playerchip .pn, .playerchip .pp, #who, .plist div > span, #arenaplayers > div > span, .setrow > span, a.dllink, .msg .notsent, .msg .stoppedtag, .msg .reopentag, .msg .chatretry{unicode-bidi:isolate}
   /* Bidirectional text, entry fields (fresh-eyes review, this round): a typed or pasted prompt is visitor text at its rawest, so the chat and create fields calculate their own direction from what is typed, and the two fields also carry dir="auto" in the markup so the same first strong rule applies before this stylesheet is read. Values deliberately not used anywhere in this file, recorded so a later round does not add them by mistake: bidi-override and isolate-override, which would force ordering strictly by the direction property and break natural mixed text; and plaintext on pure interface labels (.tabbtn, .sectitle, .libtile .lk, .modecard .ttl, .modecard .num, .modecard .enter) or on multi field containers (.tabs, .libtile as a whole, .playerchip, .plist div, #arenaplayers > div, .setrow), whose direction must follow the document and the layout around them. */
   .row input, .row textarea{unicode-bidi:plaintext}
+  /* Tab width, the compose side (fresh-eyes review, this round): the bubble above reads tabbed text at 4, but the entry field family kept the initial 8, so a pasted list or snippet indented with tabs would sit at one set of stops while being written and jump to another the moment it is sent and rendered as a bubble, halving every indent and unaligning every column in the visitor own message. The multiline field takes the same 4 as the bubble, so compose and read agree. The single line inputs take nothing: a tab cannot be typed or pasted into them as visible text, so the property could never act there. This stylesheet already carries the textarea in its field family (autofill, optical sizing, ligatures above), so the declaration belongs with that family even though the current markup builds single line inputs. The narrow frame variant the review proposed (2 under 480px) is deliberately NOT taken: it would make the same message indent differently on a phone and on a desktop, which is the same compose versus read disagreement one device wider. */
+  .row textarea{tab-size:4}
   /* Failed own message: Discord's own failed-send treatment keeps the message visible to its sender at full strength and marks the bubble itself red, with the failure wording attached, because the sender still has to read what did not go through and decide whether to send it again. Fading the whole bubble to .55 borrowed this file's disabled opacity, so a failed message read as an inert, disabled thing, and the fade also halved its attached not-sent label (var(--err) at 13px bold), the one line that explains the state, exactly when it had to be read. The bubble now stays at full opacity, its fill shifts from the own-message gold tint to a stronger error tint (.22, so the failed fill is visibly distant from the successful gold fill in a scan down the list), its border doubles to 2px in full var(--err) with the padding stepped down 1px on each side so the bubble does not grow, and a soft error halo pulls the eye to this exact bubble. Failure is carried by the bubble's own red treatment plus its text label, never by dimming alone. Alignment on the sender side and the tightened sender corner keep it reading as an own message. */
   .msg.me.failed{border:2px solid var(--err); background:rgba(224,108,91,.22); padding:9px 12px; box-shadow:0 0 0 3px rgba(224,108,91,.25)}
   /* The not-sent label inside a failed bubble gets the same second signal the error notes already use (the .note.err warning disc: a white mark on an 18px error disc), because at the stronger failed fill the plain var(--err) label colour falls below the 4.5 to 1 floor for its 13px bold text. Inside the failed bubble only, the label lifts to #f2a090 (about 6.4 to 1 on the composited failed fill), becomes a flex row, and carries the disc, so the state reads by shape and wording, not by red alone. */
@@ -2894,7 +2899,7 @@ function showTab(name, isBack){
     const nxt = findNextResumeWait();
     if(nxt) showResumeBar(nxt[0], nxt[1]);
   }
-  if(prev !== name) window.scrollTo(0, isBack ? (panelScroll[name] || 0) : 0);
+  if(prev !== name) window.scrollTo({top: isBack ? (panelScroll[name] || 0) : 0, left: 0, behavior: "instant"});
   updateBackLabels();
   if(name === "chat") scrollShadowUpdate(document.getElementById("chatlist"));
   if(name === "me") loadMe();
@@ -3384,7 +3389,7 @@ window.addEventListener("online", () => {
     n.insertBefore(span, n.firstChild);
     n.insertBefore(document.createTextNode(" "), span.nextSibling);
   }
-  if(btn && btn.scrollIntoView) btn.scrollIntoView({block: "nearest"});
+  if(btn && btn.scrollIntoView) btn.scrollIntoView({block: "nearest", behavior: "instant"});
 });
 
 /* Poll one job in honest 60 second windows. When a window lapses
@@ -3887,13 +3892,26 @@ document.getElementById("chatlist").addEventListener("scroll", () => updateChatJ
 document.getElementById("chatjump").addEventListener("click", () => {
   const list = document.getElementById("chatlist");
   const b = document.getElementById("chatjump");
-  const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* stillMode is the single gate: the in-app motion toggle, the OS
+     reduce setting, a slow update display, and the small layout modes
+     all mean this jump lands instantly instead of gliding. Checking
+     only prefers-reduced-motion here (the old code) let the jump glide
+     for exactly the visitors who had turned motion off in the app. */
+  const still = stillMode();
   chatUnseen = 0;
   const last = list.lastElementChild;
-  if(reduce || (last && last.offsetHeight > list.clientHeight)) landChatBubble(list, last);
-  else list.scrollTo({top: list.scrollHeight, behavior: "smooth"});
+  const dist = list.scrollHeight - list.clientHeight - Math.max(0, list.scrollTop);
+  /* A glide is only followable within about one viewport of travel;
+     several viewports is a landing, and landings in this page are
+     instant. The image load re-pin below only fires when the reader
+     has actually arrived near the bottom, so a glide is never ended
+     by an instant snap halfway. */
+  const glided = !still && !(last && last.offsetHeight > list.clientHeight) && dist <= list.clientHeight;
+  if(!glided && (still || dist > list.clientHeight || (last && last.offsetHeight > list.clientHeight))) landChatBubble(list, last);
+  else if(glided) list.scrollTo({top: list.scrollHeight, behavior: "smooth"});
+  else landChatBubble(list, last);
   const lim = last && last.querySelector ? last.querySelector("img") : null;
-  if(lim && !lim.complete) lim.addEventListener("load", () => landChatBubble(list, last), {once: true});
+  if(lim && !lim.complete) lim.addEventListener("load", () => { if(!chatReaderAway(list)) landChatBubble(list, last); }, {once: true});
   if(b) b.hidden = true;
   list.focus({preventScroll: true});
 });
@@ -4837,7 +4855,7 @@ function chatFailNote(payload, bubble, failures, stopped, session, network){
     const failList = document.getElementById("chatlist");
     const failNear = !failList || !(failList.scrollHeight > failList.clientHeight) ||
       (failList.scrollHeight - failList.clientHeight - Math.max(0, failList.scrollTop)) <= 150;
-    if(failNear && bubble.scrollIntoView) bubble.scrollIntoView({block: "nearest"});
+    if(failNear && bubble.scrollIntoView) bubble.scrollIntoView({block: "nearest", behavior: stillMode() ? "instant" : "smooth"});
     if(!stopped && !session) ensureChatFallback(bubble);
     else removeChatFallback(bubble);
   }
@@ -4972,7 +4990,7 @@ function showResultSkeleton(kind){
     wrap.appendChild(r);
   }
   box.appendChild(wrap);
-  try{ box.scrollIntoView({block: "nearest"}); }catch(e){}
+  try{ box.scrollIntoView({block: "nearest", behavior: "instant"}); }catch(e){}
 }
 function creationFilename(kind, ext){
   const el = document.getElementById("prompt");
@@ -5190,7 +5208,7 @@ function renderCreateResult(kind, result){
   addLibraryButton(kindKey);
   addCreateAnotherButton(kindKey);
   try{ title.focus({preventScroll:true}); }catch(e){ try{ title.focus(); }catch(e2){} }
-  try{ box.scrollIntoView({block:"nearest"}); }catch(e){}
+  try{ box.scrollIntoView({block:"nearest", behavior: "instant"}); }catch(e){}
 }
 let exampleHintText = "";
 function createHintKey(){
@@ -5337,7 +5355,7 @@ function createFailNote(msg, kindKey, promptText, displayMsg, headingKey){
     n.appendChild(span);
     for(const b of buttons) n.appendChild(b);
     if(noFocus) return;
-    try{ n.scrollIntoView({block: "nearest"}); }catch(e){}
+    try{ n.scrollIntoView({block: "nearest", behavior: "instant"}); }catch(e){}
     const target = focusEl || headingEl || span;
     try{ target.focus({preventScroll: true}); }catch(e){ try{ target.focus(); }catch(e2){} }
   }
@@ -6337,7 +6355,7 @@ function unlockLbScroll(){
   const de = document.documentElement, bd = document.body;
   if(de) de.style.overflow = saved.html;
   if(bd) bd.style.overflow = saved.body;
-  if((window.scrollY || 0) !== saved.y) window.scrollTo(0, saved.y);
+  if((window.scrollY || 0) !== saved.y) window.scrollTo({top: saved.y, left: 0, behavior: "instant"});
 }
 async function openView(f){
   const lb = document.getElementById("lightbox");
@@ -7004,8 +7022,8 @@ document.getElementById("resumebarbtn").addEventListener("click", () => {
     showTab(panel);
     if(n){
       n.setAttribute("tabindex", "-1");
-      n.focus();
-      if(n.scrollIntoView) n.scrollIntoView({block: "center"});
+      n.focus({preventScroll: true});
+      if(n.scrollIntoView) n.scrollIntoView({block: "nearest", behavior: "instant"});
     }
   }
 });
@@ -7444,7 +7462,7 @@ function restoreLayoutState(snap){
         s.el.scrollTop = s.el.children[snap.chatAnchor.index].offsetTop + snap.chatAnchor.within;
       else{ s.el.scrollTop = s.top; s.el.scrollLeft = s.left; }
     }
-    if(Math.abs((window.scrollY || 0) - snap.winY) > 1) window.scrollTo(0, snap.winY);
+    if(Math.abs((window.scrollY || 0) - snap.winY) > 1) window.scrollTo({top: snap.winY, left: 0, behavior: "instant"});
     if(snap.activeId){
       const cur = document.activeElement;
       /* Restore the caret unless the visitor deliberately focused a
