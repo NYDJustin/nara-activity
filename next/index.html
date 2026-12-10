@@ -15,6 +15,7 @@
 }
 </script>
 <link rel="preload" as="image" href="hero-nara.jpg" fetchpriority="high" media="(prefers-reduced-data: no-preference)">
+<link rel="preload" as="fetch" href="strings.json" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com" media="(prefers-reduced-data: no-preference)">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin media="(prefers-reduced-data: no-preference)">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin media="(prefers-reduced-data: no-preference)">
@@ -1006,6 +1007,49 @@
     .heroword{background:rgba(6,6,10,.85); padding:4px 10px}
     button.hibtn, button.primary{outline:3px solid currentColor; outline-offset:-3px; text-decoration:underline; text-underline-offset:4px}
   }
+  /* Slow update displays: every other display capability in this sheet already has a written layer (motion, transparency, contrast, data, forced colours, inverted colours), but the update feature had none at all, so a visitor on a device that cannot render changes quickly enough to be perceived as smooth animation (MDN update: e-book readers or severely underpowered devices) still received every continuous animation in the file. On such a display the infinite loops do not read as motion at all: they ghost, tear, and repaint the whole frame for decoration, while the essential working indicators smear between states. The decorative loops therefore stop in this mode (the hero drift, the claim pulse, the recording dot pulse, the spinning reel shake and blur, and the skeleton shimmer sweep), the hero sparkles are hidden like in the reduced-data and reduced-transparency blocks, and each essential indicator takes the static state its reduced-motion rule already defines for it in this file, value for value: the thinking dots hold all three lit, the working segment holds at 88px (half its 176px track) centred, the Create segment holds at its base 40 percent anchored at the inline start edge, and the recording dot holds at full opacity. Fresh-eyes review in this same round closed four more points on the same reference: a centred floating Create segment would have read as a percentage the job never claimed, so the bars now match the reduced-motion shapes exactly instead of inventing a third shape; the skeleton sweep is removed outright and an inset gold edge marks the loading box, the same treatment the reduced-transparency block uses; transitions and the one-shot entry animations collapse to .01ms, because the entry keyframes start from opacity 0 with per card delays, which on a slow repaint is missing content followed by a ghosted half faded card, and the 1s linear arena width transition would smear for a second plus repaint lag; and the spin state dimming every other still mode in this file restores (paytable, spin button, losing reels) is restored here too, because in a still mode state must not be carried by dimming. */
+  @media (update: slow){
+    *, *::before, *::after{transition-duration:.01ms !important}
+    .panel, .modecard, .msg, .heroword, .reel.win{animation-duration:.01ms !important; animation-delay:0s !important}
+    .hero::before{animation:none}
+    .hero .spark{display:none}
+    #homeclaim:not(:disabled), #claimbtn:not(:disabled){animation:none}
+    .toolbtn.rec::before{animation:none; opacity:1}
+    .reel.spinning{animation:none; filter:none}
+    .machine:has(.reel.spinning) #paytable{opacity:1}
+    .machine:has(.reel.spinning) #spinbtn{filter:none}
+    .reels:has(.reel.win) .reel:not(.win){opacity:1; filter:none}
+    .skel::after, [dir="rtl"] .skel::after{display:none}
+    .skel{box-shadow:inset 0 0 0 1px rgba(227,201,138,.35)}
+    .msg.thinking::after{animation:none; background:radial-gradient(circle at 4px 50%, rgba(227,201,138,1) 3.5px, rgba(227,201,138,0) 4.5px), radial-gradient(circle at 16px 50%, rgba(227,201,138,1) 3.5px, rgba(227,201,138,0) 4.5px), radial-gradient(circle at 28px 50%, rgba(227,201,138,1) 3.5px, rgba(227,201,138,0) 4.5px)}
+    .note.working::after{animation:none; left:50%; transform:translateX(-50%); width:88px}
+    #createbar i{animation:none; transform:none; width:40%}
+    /* The RTL rules earlier in this sheet rename three of these animations (workingBarRtl, barSlideRtl, shimmerRtl) at higher specificity than the plain rules above, so without these twins the renamed animations would keep running in RTL in this mode. */
+    [dir="rtl"] .note.working::after{animation:none; transform:translateX(-50%); width:88px}
+    [dir="rtl"] #createbar i{animation:none; transform:none}
+    [dir="rtl"] .skel::after{display:none}
+  }
+  /* Frozen output (update: none, the third value of the same MDN feature: printed paper and any output that can no longer be updated once rendered) had no layer either, and a frame frozen at first paint would have caught the animations mid keyframe: the Create segment at translateX(-110 percent), completely off its track and invisible, the thinking dots with one lit and two at .35, and the shimmer at translateX(-100 percent), off its box. This block pins the same static states the slow block defines, so a frozen frame shows an anchored 40 percent Create segment, a half track working segment, and three fully lit thinking dots. */
+  @media (update: none){
+    *, *::before, *::after{transition-duration:.01ms !important}
+    .panel, .modecard, .msg, .heroword, .reel.win{animation-duration:.01ms !important; animation-delay:0s !important}
+    .hero::before{animation:none}
+    .hero .spark{display:none}
+    #homeclaim:not(:disabled), #claimbtn:not(:disabled){animation:none}
+    .toolbtn.rec::before{animation:none; opacity:1}
+    .reel.spinning{animation:none; filter:none}
+    .machine:has(.reel.spinning) #paytable{opacity:1}
+    .machine:has(.reel.spinning) #spinbtn{filter:none}
+    .reels:has(.reel.win) .reel:not(.win){opacity:1; filter:none}
+    .skel::after, [dir="rtl"] .skel::after{display:none}
+    .skel{box-shadow:inset 0 0 0 1px rgba(227,201,138,.35)}
+    .msg.thinking::after{animation:none; background:radial-gradient(circle at 4px 50%, rgba(227,201,138,1) 3.5px, rgba(227,201,138,0) 4.5px), radial-gradient(circle at 16px 50%, rgba(227,201,138,1) 3.5px, rgba(227,201,138,0) 4.5px), radial-gradient(circle at 28px 50%, rgba(227,201,138,1) 3.5px, rgba(227,201,138,0) 4.5px)}
+    .note.working::after{animation:none; left:50%; transform:translateX(-50%); width:88px}
+    #createbar i{animation:none; transform:none; width:40%}
+    [dir="rtl"] .note.working::after{animation:none; transform:translateX(-50%); width:88px}
+    [dir="rtl"] #createbar i{animation:none; transform:none}
+    [dir="rtl"] .skel::after{display:none}
+  }
 </style>
 </head>
 <body>
@@ -1124,6 +1168,7 @@
       <div id="chatlist" role="log" aria-live="polite" hidden></div>
       <div class="note" id="chatstatus" role="status" aria-live="polite" aria-atomic="true"></div>
       <div class="note err" id="chaterror" role="alert"></div>
+      <span class="sr-only" id="chatsessiondesc">Your session ended and this message was not sent. Copy it first, then close and reopen this Activity from Discord.</span>
       <div class="note err" id="micerror" role="alert"></div>
       <div id="attachprev" role="group" aria-labelledby="attachname" aria-describedby="attachwillsend attachoriginal attachsentas" hidden><img id="attachimg" alt="" width="94" height="94" loading="lazy" decoding="async"><button id="attachx" type="button" aria-label="Remove attached image">&#215;</button><div id="attachname" style="margin-top:8px; font-size:16px; line-height:1.5; color:var(--muted); max-width:320px; overflow-wrap:anywhere"></div><div id="attachwillsend" style="margin-top:4px; font-size:16px; line-height:1.5; color:var(--text); max-width:320px"></div><div id="attachoriginal" style="margin-top:4px; font-size:16px; line-height:1.5; color:var(--muted); max-width:320px"></div><div id="attachsentas" style="margin-top:8px; font-size:16px; line-height:1.5; font-weight:600; color:var(--muted); max-width:320px">Will be sent as a JPEG with its longest side at most 1024 pixels. If the image is animated, only its first frame will be sent.</div><div class="toolcap" id="attachxcap" style="text-align:start; margin-top:6px; font-size:16px; line-height:1.5">Remove attached image</div></div>
       <label class="createlabel" id="chatinputlabel" for="chatinput">Your message to Nara</label>
@@ -1133,7 +1178,7 @@
         <span class="toolwrap"><button class="toolbtn" id="attachbtn" type="button" aria-label="Attach image" aria-describedby="attachhint"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M20 15l-3.2-3.2L9 19"/><path d="M18.5 15.5v5M16 18h5"/></svg></button><span class="toolcap" id="attachcap">Attach image</span></span>
         <span class="toolwrap"><button class="toolbtn" id="micbtn" type="button" aria-label="Start voice input" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><span class="toolcap" id="miccap">Voice input</span></span>
         <span class="toolwrap" id="micpausewrap" hidden><button class="toolbtn" id="micpausebtn" type="button" aria-label="Pause recording" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path id="micpausebars" d="M9 5v14M15 5v14"/><path id="micplaytri" d="M8 5l11 7-11 7z" hidden/></svg></button><span class="toolcap" id="micpausecap">Pause recording</span></span>
-        <input id="chatinput" type="text" autocomplete="off" aria-required="true" aria-describedby="chatexamplehint memorynote" placeholder="Talk to Nara...">
+        <input id="chatinput" type="text" autocomplete="off" aria-required="true" aria-describedby="chatexamplehint" aria-details="memorynote" placeholder="Talk to Nara...">
         <button class="primary" id="chatsend" type="button">Send message</button>
       </div>
       <div class="note err" id="attacherror" role="alert"></div>
@@ -1146,7 +1191,7 @@
       <div class="secbanner sb-create"><div class="secbar"><button class="backbtn" type="button" data-back aria-label="Back to previous screen">&#8249;</button><span class="sectitle" id="sectitle-create"></span></div></div>
       <div class="machine" style="margin-top:0">
       <label class="createlabel" id="createpromptlabel" for="prompt">What to create</label>
-      <div class="hint" id="createkindhint" aria-live="polite" style="text-align:start; margin:0 0 8px">Describe the scene, the style, and the mood. Add lighting, colors, or a point of view for a closer match.</div>
+      <div class="hint" id="createkindhint" style="text-align:start; margin:0 0 8px">Describe the scene, the style, and the mood. Add lighting, colors, or a point of view for a closer match.</div>
       <div class="row" style="margin-top:0">
         <input id="prompt" type="text" autocomplete="off" aria-required="true" aria-describedby="createkindhint">
       </div>
@@ -1257,7 +1302,7 @@ const FALLBACK_EN = {
   mic_error:"Voice input did not start. Check your microphone permission in your browser or Discord settings, or type your message instead.",
   memory_privacy_note:"Nara saves facts you share in your chats with her, such as your name and your preferences, and that memory stays private to your conversations with her. She only uses it to continue your conversations. There is no memory off switch in this Activity yet.",
   retry:"Try again", retry_profile:"Load profile again", retry_view:"Open this file again", close_viewer:"Close viewer",
-  error_note:"That step did not finish, and nothing you entered was lost. Tap Try again. If it fails again, close this Activity and open it again from Discord, or check your connection. If this was a coin action, check your coin balance before trying again, in case the first try already went through.",
+  error_note:"That step did not finish, and nothing you entered was lost. If this was a coin action, check your coin balance before trying again, in case the first try already went through. Then tap \"Try again\". If it fails again, close this Activity and open it again from Discord.",
   job_timeout:"Still waiting for Nara's reply. Your message is still in the chat above. Tap \"Keep waiting for this reply\" to keep waiting for this same reply: waiting more does not send your message again. Or tap \"Stop waiting\" to stop waiting here: Nara may still finish the reply, but it will not appear here.",
   job_timeout_create:"This is taking longer than usual. Nothing is lost. Tap \"Keep waiting for this creation\" to keep waiting for the same result: waiting more does not start a new creation. Or tap \"Stop waiting\": your description stays in the box, and this creation may still finish on its own and appear in your Library, so check there before making it again. Making it again uses another one of today's creations.",
   create_prompt_placeholder:"Describe what to make...",
@@ -1288,8 +1333,8 @@ const FALLBACK_EN = {
   retry_load_library:"Load library again", library_create_first:"Create your first work", library_new_badge:"New", library_new_count:"New creations: {n}",
   create_first_image:"Create an image", create_first_audio:"Create audio", create_first_model3d:"Create a 3D model",
   library_example_prompt_1:"A cozy cabin under a starry night sky", library_example_prompt_2:"A short, calm melody for relaxing", library_example_prompt_3:"A small lighthouse on a rocky island", create_example_hint:"Edit this example or use it as it is", create_empty_prompt:"Write what you want to make first, or keep the example and tap Create to use it as it is.", create_empty_prompt_short:"Write what you want to make first.", create_use_example:"Use this example", create_use_example_named:"Use this example: {example}", create_kind_label:"Type to create", create_prompt_label:"What to create", create_hint_image:"Describe the scene, the style, and the mood. Add lighting, colors, or a point of view for a closer match.", create_hint_audio:"Describe the sound or melody you want to hear. Add the instruments, tempo, or mood if they matter.", create_hint_model3d:"Describe the object and its shape. Add its size, parts, and material so the form is clear.",
-  chat_empty:"No messages yet. Say hi to Nara to start.", chat_empty_input:"Write a message first, or tap one of the suggestions above to send it right away.", retry_send:"Send again", session_error:"Your session has expired. A message you were sending did not go through. Copy anything you typed before you close, so you do not lose it. Your coins and creations are safe. Then close this Activity and open it again from Discord.", offline_error:"You seem to be offline. What you wrote is still here. Reconnect, then try again.",
-  chat_empty_title:"What can I help you with?", chat_starters_label:"Tap to send one now:", chat_starter_send_note:"Choosing a suggestion sends that message to Nara right away. It does not fill the box for editing.", chat_starter_1_desc:"Sends right away. Nara replies with a short fun fact about the Moon.", chat_starter_2_desc:"Sends right away. Nara makes an image of a starry night in the chat.", chat_starter_3_desc:"Sends right away. Nara starts a word chain game with you.", chat_starter_1:"Tell me a short fun fact about the Moon", chat_starter_2:"Make an image of a starry night", chat_starter_3:"Start a word chain game with me", chat_not_sent:"Not sent yet. Tap Send again to resend this message.", chat_session_tag:"Session ended", chat_reopen_tag:"Close and reopen", chat_session_safe:"This message was not sent. Copy it before you close, so you do not lose it.", chat_stopped_tag:"Stopped waiting", chat_stopped:"You stopped waiting. Nara may still finish this reply, but it will not appear here. Your message is still in the chat above. Send again only if you want to ask a second time.", chat_cancel:"Stop waiting", chat_failed_twice:"Nara still could not reply after another try. Your message is still in the chat above. Check your connection, or try again later.",
+  chat_empty:"No messages yet. Say hi to Nara to start.", chat_empty_input:"Write a message first, or tap one of the suggestions above to send it right away.", retry_send:"Send again", session_error:"Your session ended, so this message was not sent. Your coins and creations are safe. To recover: 1. Copy your message now, before you close anything. 2. Close this Activity. 3. Open it again from Discord, then paste your message and send it. If it still does not open, close Discord completely, reopen Discord, and try once more.", offline_error:"You seem to be offline. What you wrote is still here. Reconnect, then try again.",
+  chat_empty_title:"What can I help you with?", chat_starters_label:"Tap to send one now:", chat_starter_send_note:"Choosing a suggestion sends that message to Nara right away. It does not fill the box for editing.", chat_starter_1_desc:"Sends right away. Nara replies with a short fun fact about the Moon.", chat_starter_2_desc:"Sends right away. Nara makes an image of a starry night in the chat.", chat_starter_3_desc:"Sends right away. Nara starts a word chain game with you.", chat_starter_1:"Tell me a short fun fact about the Moon", chat_starter_2:"Make an image of a starry night", chat_starter_3:"Start a word chain game with me", chat_not_sent:"Not sent yet. Tap Send again to resend this message.", chat_session_tag:"Session ended", chat_reopen_tag:"Close and reopen", chat_session_safe:"This message was not sent. Copy it before you close, so you do not lose it.", chat_session_short:"Your session ended and this message was not sent. Copy it first, then close and reopen this Activity from Discord.", chat_stopped_tag:"Stopped waiting", chat_stopped:"You stopped waiting. Nara may still finish this reply, but it will not appear here. Your message is still in the chat above. Send again only if you want to ask a second time.", chat_cancel:"Stop waiting", chat_failed_twice:"Nara still could not reply after another try, and the reason is not known. Your message is still in the chat above, and it has not been answered. Wait a moment, then tap \"Send this message again\" once. If this note appears again, close this Activity and open it again from Discord.",
   mic_error_blocked:"Voice input is blocked. Allow microphone access in your browser or Discord settings, then tap the microphone again, or type your message instead.", mic_error_audio:"No microphone could be used. Check that a microphone is connected and not in use by another app, or type your message instead.", mic_error_network:"Voice input needs a connection to its speech service. Reconnect, then try again, or type your message instead.", mic_error_language:"Voice input does not work in this language yet, even though the rest of this screen does. Type your message instead, or switch language and try the microphone again.", mic_error_service:"Voice input is not allowed by this browser or device, even though your microphone permission is on. Type your message instead.", mic_error_aborted:"Voice input stopped before anything was written. Tap the microphone to try again, or type your message instead.", mic_no_speech:"Nothing was heard. Check that your microphone is not muted and is the one selected, move a little closer, and try again, or type your message instead.", mic_listening:"Listening. Speak now.", mic_unsupported:"Voice input is not available in this browser. Type your message instead.", mic_ready:"Stopped. Your words are in the box. Check them, fix anything that looks wrong, then tap Send message. Nothing was sent yet.", mic_pause_recording:"Pause recording", mic_paused:"Paused", mic_paused_note:"Paused. Your words so far are in the box and stay there. Tap Resume recording to keep speaking, or Stop recording to finish.", mic_resume_recording:"Resume recording", mic_stop_recording:"Stop recording", mic_finishing:"Finishing\u2026 Your last words are still being written into the box. Do not send or record again yet.", mic_prompt:"Your browser is asking about the microphone. Tap Allow, then speak.", mic_error:"Voice input did not start. Check your microphone permission in your browser or Discord settings, or type your message instead.", mic_error_grammar:"Voice input could not process that phrasing. Try a shorter sentence, or type your message instead.", mic_error_unknown:"Voice input did not start. Tap the microphone to try again, or type your message instead.",
   attach_error:"The image \"{name}\" could not be read, so it was not attached. Your message and any image already attached are still here. Pick a different image, or tap \"Attach image\" to try the same one again.", attach_unsupported:"\"{name}\" could not be attached as an image in this browser. Pick a PNG, JPEG, WebP, or GIF image instead. Your message and any image already attached are still here.", attach_hint:"Images: PNG, JPEG, WebP or GIF, up to {limit}.", attach_will_send:"Will send: {size}, JPEG, {dims}", attach_original:"Original: {size}, {type}", attach_replaced:"\"{name}\" is now attached instead. The image that was attached before has been replaced, and your message is still here.", attach_processing:"Processing your image \"{name}\"\u2026", attach_ready:"\"{name}\" is attached and ready to send. Your message is still here.", attach_removed:"\"{name}\" removed. Nothing was sent. Your message is still here.", attach_sent_as:"Will be sent as a JPEG. If it is large, it will be made smaller first. If the image is animated, only its first frame will be sent.", attach_sent_as_deterministic:"Will be sent as a JPEG with its longest side at most 1024 pixels. If the image is animated, only its first frame will be sent.", attach_hint_full:"Attach one image: PNG, JPEG, WebP or GIF. The {limit} limit applies to the original file, before it is processed. It will be sent as a JPEG with its longest side at most 1024 pixels, and an animated image will be sent as its first frame only.", attach_file_size:"Size: {size}", attach_file_format:"Format: {type}", attach_too_large:"\"{name}\" is too large to attach. Images up to {limit} can be attached. Pick a smaller image. Your message and any image already attached are still here.",
   working_resumed_checking:"Welcome back. Nara is still working on the reply to your message above, and she is checking on it again now. The time you were away does not count toward the wait, your message is still here, and you do not need to do anything.", working_resumed_create:"Welcome back. Nara is still working on your {kind} from your description, and she is checking on it again now. You do not need to do anything. The finished result will be saved in your Library.", working_resumed_view:"Welcome back. Nara is checking on your creation again now. The time you were away does not count toward the wait, and you do not need to do anything. Your creation is still saved in your Library.", job_timeout_view:"This opening did not finish in time, so this page is no longer waiting. Nothing is lost: your creation is still saved in your Library. Tap \"Keep waiting for this creation\" to keep waiting for the same creation to open: waiting more does not use any of today's creations. Or tap \"Stop waiting\": you can open this creation again later from your Library.", view_stopped:"You stopped waiting. This page is no longer waiting to open this creation. Your creation is still saved in your Library, and opening it again does not use any of today's creations.", job_expired_note:"This wait has ended and Nara cannot reconnect to it. Nothing here was sent, spun, joined, or claimed a second time. For coins, your balance is the final record: check it in the Casino or the Me panel before trying again.", chat_background_note:"You can open another tab or minimise Discord now. Your message stays in the chat above. Come back to this tab to see the reply here: if you stop waiting, a finished reply will not appear here.", create_background_note:"You can open another tab now. This creation keeps running, and the finished result will be saved in your Library.",
@@ -1416,6 +1461,7 @@ function applyStrings(){
   document.getElementById("sw-sound").setAttribute("aria-labelledby", "setsoundlabel");
   document.getElementById("sw-motion").setAttribute("aria-labelledby", "setmotionlabel");
   document.getElementById("chatinputlabel").textContent = tx("chat_input_label");
+  document.getElementById("chatsessiondesc").textContent = tx("chat_session_short");
   document.getElementById("chatinput").removeAttribute("aria-label");
   document.getElementById("langsel2").setAttribute("aria-labelledby", "setlanglabel");
   renderLibCount();
@@ -1741,7 +1787,11 @@ let sessionDead = false;
 /* One owner for the terminal composer state. Every path that
    learns the session is dead must end in the same place: the
    placeholder states the session reason, the persistent label
-   above the field keeps naming the field, the
+   above the field keeps naming the field, its accessible
+   description is the short session summary in chatsessiondesc
+   (the full numbered recovery text stays in the chaterror
+   alert, which is extensive and structured, so it is not a
+   description), the
    field carries the sessionlocked class so its paint can differ
    from the temporary busy fade, and the whole row locks. Before
    this helper the lock lived only inside chatFailNote, so a
@@ -1753,7 +1803,8 @@ function lockSessionComposer(){
   if(el){
     el.placeholder = chatPlaceholderText();
     el.removeAttribute("aria-label");
-    el.setAttribute("aria-describedby", "chaterror");
+    el.setAttribute("aria-describedby", "chatsessiondesc");
+    el.setAttribute("aria-details", "chaterror");
     el.classList.add("sessionlocked");
   }
   chatLock(true);
@@ -2769,7 +2820,7 @@ function showChatEmptyError(){
   const inp = document.getElementById("chatinput");
   chatEmptyErr = true;
   inp.setAttribute("aria-invalid", "true");
-  inp.setAttribute("aria-describedby", "chatinputerror chatexamplehint memorynote");
+  inp.setAttribute("aria-describedby", "chatinputerror chatexamplehint");
   const e = document.getElementById("chatinputerror");
   e.textContent = "";
   requestAnimationFrame(() => requestAnimationFrame(() => { if(chatEmptyErr) e.textContent = tx("chat_empty_input"); }));
@@ -2783,7 +2834,7 @@ function clearChatEmptyError(){
   /* Restore the original link instead of removing it: the field
      started out described by the memory note, and deleting the
      attribute left it described by nothing after one empty submit. */
-  inp.setAttribute("aria-describedby", "chatexamplehint memorynote");
+  inp.setAttribute("aria-describedby", "chatexamplehint");
   const e = document.getElementById("chatinputerror");
   e.textContent = "";
 }
