@@ -37,12 +37,20 @@
     --gold-soft:rgba(201,164,92,.16); --gold-line:rgba(201,164,92,.60); --gold-glow:rgba(201,164,92,.07); --gold-ring:rgba(201,164,92,.75);
     --ok:#7be3a8; --err:#e06c5b; --status-disc:18px; --status-glyph:12px;
     --font-disp:"Oswald","Oswald Fallback","Plus Jakarta Sans","Jakarta Fallback","Segoe UI",sans-serif;
+    --font-body:"Plus Jakarta Sans","Jakarta Fallback","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,"Noto Sans Arabic","Noto Sans Devanagari","Noto Sans Thai",sans-serif;
     --sai-top:var(--discord-safe-area-inset-top, env(safe-area-inset-top, 0px));
     --sai-right:var(--discord-safe-area-inset-right, env(safe-area-inset-right, 0px));
     --sai-bottom:var(--discord-safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
     --sai-left:var(--discord-safe-area-inset-left, env(safe-area-inset-left, 0px));
     --sec-strip:62px;
   }
+  /* Display font CJK fallback (CJK typography guide, sajjad.me, read this round): the display stack named no CJK family at all, so Japanese, Chinese and Korean headings fell through to the generic sans-serif and the browser picked whatever CJK face happened to be first on the system, in whatever regional glyph form. Han unification means one code point is drawn differently per language, so each language gets its own display stack here: the Latin display faces stay first for Latin glyphs and digits, then that language platform faces in the guide table (ja: Hiragino Sans, Yu Gothic, Meiryo, Noto Sans JP; zh: PingFang SC, Noto Sans SC, Microsoft YaHei, with SC deliberately before any JP face; ko: Apple SD Gothic Neo, Noto Sans KR, Malgun Gothic), then the generic family. The variable is restated on the root under each language, so every surface that reads var(--font-disp) inherits the right stack with no surface list to miss one. */
+  :root:lang(ja){--font-disp:"Oswald","Oswald Fallback","Plus Jakarta Sans","Jakarta Fallback","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,"Noto Sans JP","Noto Sans CJK JP",sans-serif; --font-body:"Plus Jakarta Sans","Jakarta Fallback","Segoe UI",system-ui,-apple-system,Roboto,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,"Noto Sans JP","Noto Sans CJK JP",sans-serif}
+  :root:lang(zh){--font-disp:"Oswald","Oswald Fallback","Plus Jakarta Sans","Jakarta Fallback","PingFang SC","Noto Sans SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif; --font-body:"Plus Jakarta Sans","Jakarta Fallback","Segoe UI",system-ui,-apple-system,Roboto,"PingFang SC","Noto Sans SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+  :root:lang(zh-Hant){--font-disp:"Oswald","Oswald Fallback","Plus Jakarta Sans","Jakarta Fallback","PingFang TC","Noto Sans TC","Microsoft JhengHei","Noto Sans CJK TC",sans-serif; --font-body:"Plus Jakarta Sans","Jakarta Fallback","Segoe UI",system-ui,-apple-system,Roboto,"PingFang TC","Noto Sans TC","Microsoft JhengHei","Noto Sans CJK TC",sans-serif}
+  :root:lang(ko){--font-disp:"Oswald","Oswald Fallback","Plus Jakarta Sans","Jakarta Fallback","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","Noto Sans CJK KR",sans-serif; --font-body:"Plus Jakarta Sans","Jakarta Fallback","Segoe UI",system-ui,-apple-system,Roboto,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","Noto Sans CJK KR",sans-serif}
+  :root:lang(ar){--font-disp:"Segoe UI",Tahoma,"Noto Sans Arabic",sans-serif; --font-body:"Segoe UI",Tahoma,"Noto Sans Arabic","Plus Jakarta Sans","Jakarta Fallback",Arial,sans-serif}
+  /* Fresh-eyes review in this same round widened the first pass on four points. First, body text is what a visitor actually reads (chat bubbles, tagline, notes, card sub text), and its one shared stack listed the JP face before KR before SC, so Chinese and Korean readers got Japanese glyph forms for shared Han code points: body text now reads var(--font-body), restated per language above exactly like the display stack, and the shared base stack names no CJK family at all, because any single shared order puts one of the three languages first and harms the other two. The Arabic, Devanagari and Thai faces stay in the base stack: those scripts share no Han code points. Second, Chinese is split: plain zh keeps the Simplified stack (the strings in this app are Simplified and the language logic today only ever produces zh), and a zh-Hant rule for Traditional faces (PingFang TC, Noto Sans TC, Microsoft JhengHei) is stated now so it fires the moment a Traditional locale reaches the root; until the language logic stops collapsing Traditional locales into zh, that rule is present but unreachable, recorded honestly here and in the round log, not claimed as delivered Traditional support. Third, the orphan stacks that bypassed both variables (the two starter labels and the Library tile kind label) now read var(--font-body). Fourth, the RTL block no longer restates font families keyed to dir: its body rule is deleted and its heading rule keeps only its weight, so headings and body keep the per language variables in RTL too, and Arabic gets its faces from the :lang(ar) restatement above instead. */
   *{box-sizing:border-box}
   html.pagehidden *, html.pagehidden *::before, html.pagehidden *::after{animation-play-state:paused !important}
   ::selection{background:var(--accent); color:var(--accent-ink); text-shadow:none}
@@ -58,7 +66,7 @@
   body{
     background:radial-gradient(900px 480px at 50% -10%, var(--gold-glow) 0%, rgba(11,14,19,0) 55%) fixed, var(--bg);
     color:var(--text);
-    font-family:"Plus Jakarta Sans","Jakarta Fallback","Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, "Noto Sans Arabic", "Noto Sans Devanagari", "Noto Sans Thai", "Noto Sans JP", "Noto Sans KR", "Noto Sans SC", sans-serif; line-height:1.5;
+    font-family:var(--font-body); line-height:1.5;
     min-height:100vh; min-height:100svh; min-height:100dvh; display:flex; justify-content:center; overscroll-behavior:none;
   }
   /* App shell fills its frame (Protocore AppShell: an application frame is full viewport height by default, bounded by a minimum height rather than a fixed height so taller content still grows the page and nothing is ever clipped). This page is the root of an app inside the Discord frame, but the shell only grew as tall as its content: on any frame taller than the showcase, the card surface ended mid-frame and the rest of the frame was flat page background, so the app read as a leaflet floating in an empty frame. main is now a column at least one frame tall and the card grows to meet the bottom padding, so the surface the visitor is reading fills the frame at every height, while content taller than the frame pushes the page taller exactly as before. In the connected app state the card is transparent, so the growth is invisible there and only the boot and preview surface gains the fill. */
@@ -229,8 +237,8 @@
   [dir="rtl"] .msg.thinking::after{transform:scaleX(-1)}
   #chatstarters{display:flex; flex-direction:column; gap:8px}
   #homestarters{display:flex; flex-direction:column; gap:8px; margin:0 0 14px}
-  #chatstarterslabel{font-family:"Plus Jakarta Sans","Jakarta Fallback","Segoe UI",system-ui,sans-serif; font-size:14.5px; font-weight:700; letter-spacing:0; text-transform:none; color:var(--muted); margin:0}
-  #homestarterslabel{font-family:"Plus Jakarta Sans","Jakarta Fallback","Segoe UI",system-ui,sans-serif; font-size:14.5px; font-weight:700; letter-spacing:0; text-transform:none; color:var(--muted); margin:0}
+  #chatstarterslabel{font-family:var(--font-body); font-size:14.5px; font-weight:700; letter-spacing:0; text-transform:none; color:var(--muted); margin:0}
+  #homestarterslabel{font-family:var(--font-body); font-size:14.5px; font-weight:700; letter-spacing:0; text-transform:none; color:var(--muted); margin:0}
   #chatstartersendnote{text-align:start; margin-top:2px; line-height:1.45}
   #homestartersendnote{text-align:start; margin-top:2px; line-height:1.45}
   /* Screen-reader-only text: clip technique on purpose. Never switch this to display:none, visibility:hidden, or the hidden attribute, or screen readers lose the text. */
@@ -273,6 +281,8 @@
   .row input[aria-invalid="true"]:-webkit-autofill, .row input[aria-invalid="true"]:autofill{box-shadow:0 0 0 1000px var(--panel2) inset, 0 0 0 1px var(--err)}
   .row input:disabled:-webkit-autofill, .row input:disabled:autofill{box-shadow:none; -webkit-text-fill-color:#8595ad}
   .row input::placeholder{color:#9fb0c6; opacity:1; font-style:normal}
+  /* Placeholder cropping (MDN, :placeholder-shown, read this round): MDN warns that when form fields are too small, placeholder text can get cropped in an undesirable way, and its pattern is to give the field an ellipsis while the placeholder is the thing showing. Both fields here carry localised placeholder sentences in 19 languages (the Chat greeting and the per kind Create examples), and both sit in rows that shrink hard in narrow frames: the Chat row shares its width with the attach, voice and send controls, and tile layouts shrink the whole panel, so a long placeholder in a wide script was cut mid word at the field edge with no signal that more text existed. While the placeholder is shown the field now ellipsises it, so the cut reads as a shortened hint instead of a broken sentence; the gate is the placeholder state itself, so typed text, which scrolls in the field as before, is untouched. */
+  .row input:placeholder-shown{text-overflow:ellipsis}
   /* One container in every state: the empty text fields used to switch their border to dashed while empty and solid once filled, but a dashed border reads as an unavailable, provisional control, so the Chat composer and Create prompt, the two fields a first time visitor is invited to type into, read as disabled exactly when they are empty and waiting. Material 3 text fields keep one container outline for the empty and populated states and let colour carry the state change instead, so the border stays solid here too; focus gold and the error outline below still mark focus and invalid, and the placeholder text itself already says the field is empty. */
   .row input{border-style:solid}
   /* Terminal lock is not the busy lock: while a send is in flight
@@ -590,7 +600,7 @@
   /* Library tile titles were 2-line clamped with no reveal anywhere, the same no-reveal truncation family as the mode card subtitles above: a long file name, or any title under a text-spacing override, lost its ending silently. The title now wraps in full and the tile (a min-height flex column) grows with it. */
   .libtile .lt{font-weight:700; font-size:15px; line-height:1.35; display:block; position:relative; z-index:1}
   /* Library tile kind is text over a busy thumbnail, not text on a solid surface: it was the smallest informational text in the file (12px, regular weight) sitting on a scrim that had already faded to .12 by 60 percent, so the busiest part of the artwork could still fight the label. Text-over-image guidance (CoreReflex legibility tips) is that the type must beat the busiest part of the picture in contrast, weight, and size, and that a gradient scrim must reach its strength where the words land. The kind therefore rises to the 13.5px secondary floor this file uses for hints, at weight 700 with slightly tighter tracking so longer localised kind words still fit the tile, and the scrim below is strengthened in the text zone only. */
-  .libtile .lk{font-family:"Plus Jakarta Sans","Jakarta Fallback",sans-serif; font-size:14px; line-height:19px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--accent2); position:relative; z-index:1}
+  .libtile .lk{font-family:var(--font-body); font-size:14px; line-height:19px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--accent2); position:relative; z-index:1}
   .libtile .newbadge{position:absolute; top:8px; inset-inline-start:8px; z-index:2; background:var(--accent2); color:#14100a; font-size:14px; line-height:1.3; font-weight:700; letter-spacing:.04em; padding:4px 10px; border-radius:999px; pointer-events:none}
   .libtile img.thumb{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 30%; opacity:.9; background:var(--surface-alt)}
   .libtile .scrim{position:absolute; inset:0; background:linear-gradient(0deg, rgba(6,6,10,.97) 0, rgba(6,6,10,.97) 45%, rgba(6,6,10,.72) 68%, rgba(6,6,10,.45) 100%)}
@@ -967,8 +977,7 @@
   [dir="rtl"] .starterbtn{clip-path:polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px))}
   [dir="rtl"] .libempty{clip-path:polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px))}
   [dir="rtl"] h2,[dir="rtl"] .tabbtn,[dir="rtl"] .sectitle,[dir="rtl"] .modecard .ttl,[dir="rtl"] .modecard .num,[dir="rtl"] .libtile .lk,[dir="rtl"] .claimcard .ct,[dir="rtl"] h3,[dir="rtl"] #lbtitle,[dir="rtl"] h1{letter-spacing:0; text-transform:none}
-  [dir="rtl"] body{font-family:"Segoe UI", Tahoma, "Plus Jakarta Sans", "Jakarta Fallback", Arial, sans-serif}
-  [dir="rtl"] .sectitle,[dir="rtl"] .modecard .ttl,[dir="rtl"] h3,[dir="rtl"] #lbtitle{font-family:"Segoe UI", Tahoma, Arial, sans-serif; font-weight:700}
+  [dir="rtl"] .sectitle,[dir="rtl"] .modecard .ttl,[dir="rtl"] h3,[dir="rtl"] #lbtitle{font-weight:700}
   [dir="rtl"] .switch i{left:auto; right:7px; transition:right .18s ease, top .18s ease, width .18s ease, height .18s ease, background .18s ease, transform .1s ease}
   [dir="rtl"] .switch.on i{left:auto; right:29px}
   [dir="rtl"] .switch:disabled i{right:9px}
@@ -1296,6 +1305,9 @@
   :lang(ko) .libtile .lt, :lang(ko) #lbtitle, :lang(ko) .sectitle, :lang(ko) .claimcard .ct, :lang(ko) .modecard .enter, :lang(ko) .modecard .soonpill{overflow-wrap:break-word}
   /* Japanese and Chinese (fresh-eyes review, this round): running text in these two scripts gets the opposite statement from Korean, an explicit word-break:normal with line-break:strict, so breaks follow their own rules and never land in prohibited positions (before closing punctuation, after an opening bracket), instead of inheriting whatever the global rules happen to hand them. keep-all is not applied here: breaking between characters is the normal setting for both scripts. Auto hyphenation is switched off on these surfaces for all four scripts in this family of rules: none of ja, zh, ko or th hyphenates with a dictionary in this file, so the hyphens:auto on bubbles, the memory note and the paytable only ever produced Latin style splits. */
   :lang(ja) .msg, :lang(ja) p.tag, :lang(ja) .note, :lang(ja) .hint, :lang(ja) #memorynote, :lang(ja) #paytable, :lang(ja) .modecard .sub, :lang(ja) .libtile .lt, :lang(zh) .msg, :lang(zh) p.tag, :lang(zh) .note, :lang(zh) .hint, :lang(zh) #memorynote, :lang(zh) #paytable, :lang(zh) .modecard .sub, :lang(zh) .libtile .lt{word-break:normal; line-break:strict; overflow-wrap:break-word; hyphens:manual; -webkit-hyphens:manual}
+  /* CJK punctuation spacing (MDN, text-spacing-trim, read this round): full-width CJK punctuation carries glyph-internal spacing sized for a full ideograph advance, so an opening bracket that lands at the start of a wrapped line opens with a full blank cell before its ink, and rows of adjacent punctuation spread wider than the text around them. The initial value normal already collapses spacing between adjacent punctuation, but it keeps opening punctuation full-width at every line start. trim-start takes the JLREQ and CLREQ setting one step further: an opening punctuation character at the start of a line is set half-width, so wrapped Japanese and Chinese lines begin flush like the first line does. 262 of the 437 Japanese strings and 239 of the 437 Chinese strings in this app carry full-width punctuation, so the ragged starts are the common case, not an edge case. Korean and Thai are deliberately not keyed here: their strings in this app carry no full-width CJK punctuation (0 of 437 Korean strings), and the property only governs CJK punctuation. A font without the halt or chws OpenType feature disables the property by itself, so unsupported fonts keep today's spacing exactly. Fresh-eyes review in this same round widened the first pass on the two points the reference itself names. The property is inherited, so instead of a surface list that silently missed the resume bar, the Library empty sentence, the chat empty caption, the showcase tiles, the starter button, the viewer body and the boot failure text, the value is stated once on the Japanese and Chinese roots and every surface under them inherits it, including any surface added later. And because the reference treatment follows the punctuation in the text, not the language of the chrome around it, the long prose containers also carry the value with no language key at all: a Japanese or Chinese chat message under an English interface still trims, while Latin, Korean, Thai and Arabic text in those same containers is untouched because the property governs only full-width CJK punctuation. */
+  :lang(ja), :lang(zh){text-spacing-trim:trim-start}
+  .msg, .resumebar, .libempty span, #chatemptycap, #lbbody, .bootfailmsg{text-spacing-trim:trim-start}
   /* Thai (fresh-eyes review, this round): Thai is written without spaces between words, so it gets its own statement, word-break:normal with the same emergency overflow and no auto hyphenation, and its breaks stay with the browser dictionary segmentation rather than any CJK rule. */
   :lang(th) .msg, :lang(th) p.tag, :lang(th) .note, :lang(th) .hint, :lang(th) #memorynote, :lang(th) #paytable, :lang(th) .modecard .sub, :lang(th) .libtile .lt{word-break:normal; overflow-wrap:break-word; hyphens:manual; -webkit-hyphens:manual}
   /* Arabic joining (fresh-eyes review, this round): overflow-wrap:anywhere on the section title, claim title, viewer title and tile title would let a break land inside an Arabic word at any character and split its joined letterforms, the same class of damage the letter-spacing ban above exists to prevent. Under Arabic those four step down to break-word with word-break:normal. anywhere stays in every language only on the true identifier surfaces (#who, a.dllink, .playerchip .pp), which carry names, links and codes, not prose. */
@@ -1628,8 +1640,15 @@
   /* Scripting-state note: a real element carrying the exact English wording of the existing preview_no_script string, hidden in every state where script can answer, and shown only by the scripting media block below (the noscript style block hides it again, because the noscript paragraph at the top of main already says the same thing in that path). It exists because the media block fires in the initial-only state, where no noscript element ever renders, so without a real element that state had no correct explanation anywhere near the cards it disables. */
   .scripting-note{display:none; margin:14px 4px 0; font-size:16px; line-height:1.55}
   .scripting-initial-note{display:none; margin:14px 4px 0; font-size:16px; line-height:1.55}
+  /* Degraded-state headings and features status (W3C WAI, page structure headings, this round): the two scripting notes above are plain status paragraphs, so a visitor navigating by heading, the standard screen reader way to survey a page, found no heading at all for the one state that explains why nothing on the page answers, and the mode cards below carried their needs-JavaScript status only as CSS pill paint on hidden buttons, which never reaches the accessibility tree (the language lane recorded exactly this gap when it authored the three strings wired here). Each degraded state now carries a real h2 in the house h2 style, one rank below the page h1 with no rank skipped, carrying the exact wording of its degraded heading string, plus one DOM status line directly above the card list carrying the all-features string. All three stay hidden in every state where script can answer; the scripting blocks below show each in its own state, and the initial-only heading and the features line are localised by applyStrings because initial-only is the one degraded state where script ran during load. The none heading stays authored English in that state for the same reason the none note does: no script ever runs there to localise it. */
+  .scripting-heading{display:none}
+  .scripting-initial-heading{display:none}
+  .scripting-features-note{display:none; margin:14px 4px 0; font-size:16px; line-height:1.55}
   .bootfailmsg{display:block; margin:14px 4px 0; font-size:16px; line-height:1.55}
   .bootfailmsg[hidden]{display:none}
+  #bootfailheading[hidden]{display:none}
+  /* Per-card degraded status as real text (fresh-eyes follow-through, this round): the painted pill alone never reaches the accessibility tree, so each live mode card carries a clipped text twin carrying the hub_open_needs_js wording. It is display none in every state where script can answer, and the scripting block below revives it with the same clip recipe as .sr-only. applyStrings rewrites the twins to the hub_open_needs_js_initial wording during the load window, the one degraded state where script ran. */
+  .degradedjs{display:none}
   #bootfailretry[hidden]{display:none}
   #bootfailretry{margin:10px 4px 0}
   /* Scripting unavailable (css.dev, scripting): every other capability layer in this sheet has a written answer, but scripting had none, so a visitor whose Discord frame blocks or disables JavaScript still received the full interactive costume: the tab bar, the gold Say hi button, and the Enter pills on every mode card, all of them dead, because every action in this Activity is wired in script. The reference pattern is plain: controls that only work with JavaScript are hidden when scripting is none, and the plain static alternative stays. The static alternative here already exists and needs no new text: the hero, the welcome copy, the feature grid, and the mode cards read as a plain catalogue once their Enter pills go and the cards stop pretending to be pressable. The empty status note goes too, because without script nothing will ever write to it. Initial-only gets the same treatment, because scripts that ran only during load cannot answer a tap afterwards. */
@@ -1654,6 +1673,9 @@
     button.modecard .shade{box-shadow:inset 0 0 0 1px rgba(201,164,92,.40); clip-path:polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px)}
     .scriptless-note{display:none}
     .scripting-note{display:block}
+    .scripting-heading{display:block}
+    .scripting-features-note{display:block}
+    .degradedjs{display:block; position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(1px,1px,1px,1px); clip-path:inset(50%); white-space:nowrap; border:0}
     #card-chat .shade{background-image:linear-gradient(0deg, rgba(6,6,10,.96) 0, rgba(6,6,10,.90) 55%, rgba(6,6,10,.45) 80%, rgba(6,6,10,.10) 100%), url('card-chat.jpg'); background-size:cover; background-position:center}
     #card-create .shade{background-image:linear-gradient(0deg, rgba(6,6,10,.96) 0, rgba(6,6,10,.90) 55%, rgba(6,6,10,.45) 80%, rgba(6,6,10,.10) 100%), url('card-create.jpg'); background-size:cover; background-position:center}
     #card-casino .shade{background-image:linear-gradient(0deg, rgba(6,6,10,.96) 0, rgba(6,6,10,.90) 55%, rgba(6,6,10,.45) 80%, rgba(6,6,10,.10) 100%), url('card-casino.jpg'); background-size:cover; background-position:center}
@@ -1665,7 +1687,9 @@
   /* Initial-only split (WHATWG HTML, scripting): the combined block above treats none and initial-only alike for demoting controls, which is right, but their explanations differ: in none, scripts never ran, while in initial-only scripts ran only during load, so telling that visitor to turn JavaScript on misdiagnoses a setting that is already on. This later block therefore swaps only the wording in initial-only: the none note hides, a dedicated initial-only note shows, and the card pill names the real requirement. The initial-only note is a real element whose text script can localise during the load window, the one degraded state where localisation is still possible. */
   @media (scripting: initial-only){
     .scripting-note{display:none}
+    .scripting-heading{display:none}
     .scripting-initial-note{display:block}
+    .scripting-initial-heading{display:block}
     button.modecard .enter::after{content:"Needs JavaScript the whole time"}
   }
   /* Monochrome: a visitor on a monochrome output device (an e-ink frame or a monochrome display, MDN monochrome media feature, any nonzero bits per pixel) received the colour theme unchanged, so every distinction this file paints by hue alone collapsed to whatever luminance those hues happen to carry. Measured on the default tokens, muted text (about .46 relative luminance) and the gold accent (about .40) land on nearly the same grey, and the gold tint of a sent own message and the red tint of a failed one are within .03 of each other, so a scan down the chat list cannot tell a sent bubble from a failed one by fill at all. This block rebuilds the token ladder by luminance alone: placeholder about .22, muted about .34, error about .52, accent about .64, ok about .80 and text about .90, each step separated from its neighbours and each text step still above 4.5 to 1 on the surface token. The error discs switch to the dark glyph the ok disc already uses, because a white mark on the lifted error grey falls to about 2 to 1. The failed bubble fill lifts to a white .28 tint so it stands about twice as bright as the sent bubble fill, on top of its existing 2px border, halo and wording. Borders rise to white .34 so card and panel edges that were drawn partly by hue contrast survive as pure luminance edges. */
@@ -1788,7 +1812,10 @@
       .scriptless-note{display:none !important}
       .scripting-note{display:none !important}
       .scripting-initial-note{display:none !important}
+      .scripting-heading{display:none !important}
+      .noscript-heading{display:block; margin:14px 4px 0}
     </style>
+    <h2 class="noscript-heading">Nara cannot start without JavaScript</h2>
     <p class="noscriptmsg" role="status">JavaScript is off, so Nara cannot load here. Turn JavaScript on in your browser or Discord settings, then reopen this Activity from Discord.</p>
   </noscript>
   <script>
@@ -1803,6 +1830,8 @@
           var bootText = msg.textContent;
           msg.textContent = "";
           msg.hidden = false;
+          var bootHead = document.getElementById("bootfailheading");
+          if (bootHead) { bootHead.hidden = false; }
           var bootBtn = document.getElementById("bootfailretry");
           if (bootBtn) { bootBtn.hidden = false; bootBtn.onclick = function(){ location.reload(); }; }
           setTimeout(function(){ msg.textContent = bootText; }, 30);
@@ -1823,11 +1852,18 @@
     <div class="heroword">NARA<span>.</span></div>
   </div>
   <section class="card" aria-busy="true">
+    <h2 id="bootfailheading" hidden>Nara could not start</h2>
     <p class="bootfailmsg" role="status" hidden>JavaScript did not finish loading, so Nara cannot load here. Check your connection, then reopen this Activity from Discord.</p><button class="retrybtn" id="bootfailretry" type="button" hidden>Start again</button>
     <div id="headblock">
     <h1><span id="greeting">Hi, I'm Nara</span><span class="who" id="who"></span></h1>
     <p class="tag" id="tagline">Your AI companion for Discord. Chat with me in 19 languages, ask me to create images, audio and 3D models, play games, and I will remember what matters to you, privately in your DMs.</p>
     </div>
+
+    <h2 class="scripting-heading" id="degradednojsheading">Nara cannot start without JavaScript</h2>
+    <p class="scripting-note" role="status">JavaScript is off, so Nara cannot load here. Turn JavaScript on in your browser or Discord settings, then reopen this Activity from Discord.</p>
+    <h2 class="scripting-initial-heading" id="scriptinginitialheading">Scripts stopped after this page loaded</h2>
+    <p class="scripting-initial-note" id="scriptinginitialnote" role="status">Scripts only ran while this page was loading, so Nara cannot keep working or answer here. Reopen this Activity from Discord so it loads again with scripts running the whole time.</p>
+    <h3 class="scripting-features-note" id="scriptingfeaturesnote">All features below need JavaScript to work.</h3>
 
     <nav class="tabs" id="tabs" role="tablist">
       <button class="tabbtn" id="tabbtn-home" type="button" data-tab="home" role="tab" aria-controls="panel-home" aria-selected="false" tabindex="-1" disabled>Home</button>
@@ -1859,35 +1895,33 @@
         <div class="note" id="homenote" role="status" aria-live="polite" aria-atomic="true"></div>
       </div>
       <div id="homestarters" role="group" aria-labelledby="homestarterslabel" aria-describedby="homestartersendnote"><h3 id="homestarterslabel">Tap to send one now:</h3><div id="homestartersendnote" class="hint">Choosing a suggestion sends that message to Nara right away. It does not fill the box for editing.</div><button type="button" class="chipbtn starterbtn" data-starter="chat_starter_1" data-homestarter="1" aria-label="Tell me a short fun fact about the Moon, from the opening screen" aria-describedby="homestarterdesc1">Tell me a short fun fact about the Moon</button><span class="sr-only" id="homestarterdesc1" data-desc="chat_starter_1_desc_home">Opens Chat, then sends right away. Nara replies with a short fun fact about the Moon.</span><button type="button" class="chipbtn starterbtn" data-starter="chat_starter_2" data-homestarter="1" aria-label="Make an image of a starry night, from the opening screen" aria-describedby="homestarterdesc2">Make an image of a starry night</button><span class="sr-only" id="homestarterdesc2" data-desc="chat_starter_2_desc_home">Opens Chat, then sends right away. Nara makes an image of a starry night in the chat.</span><button type="button" class="chipbtn starterbtn" data-starter="chat_starter_3" data-homestarter="1" aria-label="Start a word chain game with me, from the opening screen" aria-describedby="homestarterdesc3">Start a word chain game with me</button><span class="sr-only" id="homestarterdesc3" data-desc="chat_starter_3_desc_home">Opens Chat, then sends right away. Nara starts a word chain game with you.</span></div>
-      <p class="scripting-note" role="status">JavaScript is off, so Nara cannot load here. Turn JavaScript on in your browser or Discord settings, then reopen this Activity from Discord.</p>
-      <p class="scripting-initial-note" id="scriptinginitialnote" role="status">Scripts only ran while this page was loading, so Nara cannot keep working or answer here. Reopen this Activity from Discord so it loads again with scripts running the whole time.</p>
       <div class="modecards">
         <button class="modecard wide" id="card-chat" type="button" style="background-image:url('card-chat.jpg')">
           <span class="shade"></span><span class="mc">
             <span class="num">01</span>
             <span class="ttl" id="cardchat-t">Chat</span>
-            <span class="sub" id="cardchat-s">Talk with Nara, she remembers you</span>
+            <span class="sub" id="cardchat-s">Talk with Nara, she remembers you</span><span class="sr-only degradedjs">Needs JavaScript</span>
           </span><span class="enter" id="cardchat-e">Open Chat</span>
         </button>
         <button class="modecard wide" id="card-create" type="button" style="background-image:url('card-create.jpg')">
           <span class="shade"></span><span class="mc">
             <span class="num">02</span>
             <span class="ttl" id="cardcreate-t">Create</span>
-            <span class="sub" id="cardcreate-s">Images, 3D models and audio</span>
+            <span class="sub" id="cardcreate-s">Images, 3D models and audio</span><span class="sr-only degradedjs">Needs JavaScript</span>
           </span><span class="enter" id="cardcreate-e">Open Create</span>
         </button>
         <button class="modecard" id="card-casino" type="button" style="background-image:url('card-casino.jpg')">
           <span class="shade"></span><span class="mc">
             <span class="num">03</span>
             <span class="ttl" id="cardcasino-t">Casino</span>
-            <span class="sub" id="cardcasino-s">Slots and the shared dice arena</span>
+            <span class="sub" id="cardcasino-s">Slots and the shared dice arena</span><span class="sr-only degradedjs">Needs JavaScript</span>
           </span><span class="enter" id="cardcasino-e">Open Casino</span>
         </button>
         <button class="modecard" id="card-lib" type="button" style="background-image:url('card-library.jpg')">
           <span class="shade"></span><span class="mc">
             <span class="num">04</span>
             <span class="ttl" id="cardlib-t">Library</span>
-            <span class="sub" id="cardlib-s">Creations saved</span>
+            <span class="sub" id="cardlib-s">Creations saved</span><span class="sr-only degradedjs">Needs JavaScript</span>
           </span><span class="enter" id="cardlib-e">Open Library</span>
         </button>
         <div class="modecard soon wide" style="background-image:url('card-adventure.jpg')">
@@ -1901,7 +1935,7 @@
           <span class="shade"></span><span class="mc">
             <span class="num">06</span>
             <span class="ttl" id="cardset-t">Settings</span>
-            <span class="sub" id="cardset-s">Language, Sound effects, Animations</span>
+            <span class="sub" id="cardset-s">Language, Sound effects, Animations</span><span class="sr-only degradedjs">Needs JavaScript</span>
           </span><span class="enter" id="cardset-e">Open Settings</span>
         </button>
       </div>
@@ -2061,8 +2095,8 @@ const LANG_NAMES = {
 };
 // English fallback copy for the v2 keys, used only if strings.json does not carry them yet.
 const FALLBACK_EN = {
-  boot_loading:"Starting Nara…", boot_script_timeout:"JavaScript did not finish loading, so Nara cannot load here. Check your connection, then reopen this Activity from Discord.", scripting_initial_note:"Scripts only ran while this page was loading, so Nara cannot keep working or answer here. Reopen this Activity from Discord so it loads again with scripts running the whole time.", hub_open_needs_js_initial:"Needs JavaScript the whole time",
-  boot_error_title:"Nara could not start", boot_error_title_unreachable:"Nara could not connect", boot_error_title_auth:"Discord did not accept this start", boot_error_fallback:"If this happens again, close this Activity and open it again from Discord.", boot_error_fallback_second:"Still not starting? Close Discord completely, reopen it, and try once more.", boot_retry_start:"Start again", boot_error:"This was on our side, not yours. Nothing was lost, because nothing had started yet. Tap \"Start again\". If Nara still does not start, close this Activity and open it again from Discord. If it still does not start, close Discord completely, reopen Discord, and try once more.", boot_error_auth_rejected:"Discord did not accept this start. Close this Activity and open it again from Discord. If it is still refused, close Discord completely, reopen Discord, and try once more.", boot_slow:"Still starting. Nara is taking longer than usual to open. Keep waiting a little longer. Nothing is lost, and this is not a failure yet.", boot_progress:"Step {n} of {total}: {stage}", boot_error_stage:"Step {n} of {total} did not finish: {stage}.", boot_stage_strings:"Loading your language", boot_stage_sdk:"Loading Discord", boot_stage_ready:"Waiting for Discord to be ready", boot_stage_authorize:"Asking Discord for permission", boot_stage_authenticate:"Confirming your sign-in", boot_unreachable:"Nara could not connect inside Discord, so this page is not live. Nothing was lost, because nothing had started yet. Close this Activity and open it again from Discord. If it still does not connect, close Discord completely, reopen Discord, and try once more.",
+  boot_loading:"Starting Nara…", boot_script_timeout:"JavaScript did not finish loading, so Nara cannot load here. Check your connection, then reopen this Activity from Discord.", scripting_initial_note:"Scripts only ran while this page was loading, so Nara cannot keep working or answer here. Reopen this Activity from Discord so it loads again with scripts running the whole time.", hub_open_needs_js_initial:"Needs JavaScript the whole time", degraded_no_js_heading:"Nara cannot start without JavaScript", degraded_initial_heading:"Scripts stopped after this page loaded", scripting_all_features_need_js:"All features below need JavaScript to work.",
+  boot_error_title:"Nara could not start", boot_error_title_unreachable:"Nara could not connect", boot_error_title_auth:"Discord did not accept this start", boot_error_fallback:"If this happens again, close this Activity and open it again from Discord.", boot_error_fallback_second:"Still not starting? Close Discord completely, reopen it, and try once more.", boot_error_fallback_stop:"Stop trying for now. Wait a few minutes, then open Nara again from Discord.", boot_retry_start:"Start again", boot_error_short:"This was on our side, not yours. Nothing was lost, because nothing had started yet.", boot_unreachable_short:"Nara could not connect inside Discord, so this page is not live. Nothing was lost, because nothing had started yet.", boot_error:"This was on our side, not yours. Nothing was lost, because nothing had started yet. Tap \"Start again\". If Nara still does not start, close this Activity and open it again from Discord. If it still does not start, close Discord completely, reopen Discord, and try once more.", boot_error_auth_rejected:"Discord did not accept this start. Close this Activity and open it again from Discord. If it is still refused, close Discord completely, reopen Discord, and try once more.", boot_slow:"Still starting. Nara is taking longer than usual to open. Keep waiting a little longer. Nothing is lost, and this is not a failure yet.", boot_progress:"Step {n} of {total}: {stage}", boot_error_stage:"Step {n} of {total} did not finish: {stage}.", boot_stage_strings:"Loading your language", boot_stage_sdk:"Loading Discord", boot_stage_ready:"Waiting for Discord to be ready", boot_stage_authorize:"Asking Discord for permission", boot_stage_authenticate:"Confirming your sign-in", boot_unreachable:"Nara could not connect inside Discord, so this page is not live. Nothing was lost, because nothing had started yet. Close this Activity and open it again from Discord. If it still does not connect, close Discord completely, reopen Discord, and try once more.",
   error:"That step did not finish, and nothing you entered was lost. If this was a coin action, check your coin balance before trying again, in case the first try already went through. Then tap \"Try again\".",
   feat_chat:"Chat in 19 languages",
   feat_create:"Create images, audio and 3D",
@@ -2151,8 +2185,9 @@ const FALLBACK_EN = {
   view_error:"This creation did not open, but it is still saved in your library. Tap Open this creation again, or close and try a different creation.",
   library_empty:"No creations yet. Create your first image, audio or 3D model with Nara and it will show up here.",
   library_error_heading:"Your library could not be loaded",
-  library_error_detail:"Your creations are safe. Try loading your library again.",
-  profile_error:"Your profile could not be loaded. Try again in a moment.",
+  library_error_detail:"Your creations are safe. Tap Load library again.",
+  profile_error_title:"Your profile did not load",
+  profile_error:"Your coins and creations are safe. Tap Load profile again.",
   viewer_untitled:"Untitled creation",
   a11y_back:"Back", back_to:"Back to {screen}", back_from_to:"Back to {screen}, from {current}", go_to_place:"Go to {place}", chat_ask_again_new:"Send new message", slots_check_balance:"Check coin balance", arena_check_result:"Check arena result", a11y_remove_attachment:"Remove attached image", a11y_attach_image:"Attach image",
   a11y_voice_start:"Start voice input", a11y_voice_stop:"Stop voice input", tablist_label:"Main navigation",
@@ -2220,7 +2255,11 @@ function applyStrings(){
     document.getElementById(k).textContent = tx(k);
   document.getElementById("greeting").textContent = tx("greeting");
   const bfMsg = document.querySelector(".bootfailmsg"); if(bfMsg) bfMsg.textContent = tx("boot_script_timeout");
+  const bfHead = document.getElementById("bootfailheading"); if(bfHead) bfHead.textContent = tx("boot_error_title");
+  document.querySelectorAll(".degradedjs").forEach(el => { el.textContent = tx("hub_open_needs_js_initial"); });
   const siNote = document.getElementById("scriptinginitialnote"); if(siNote) siNote.textContent = tx("scripting_initial_note");
+  const siHead = document.getElementById("scriptinginitialheading"); if(siHead) siHead.textContent = tx("degraded_initial_heading");
+  const sfNote = document.getElementById("scriptingfeaturesnote"); if(sfNote) sfNote.textContent = tx("scripting_all_features_need_js");
   document.getElementById("hi").textContent = tx("say_hi");
   document.getElementById("hi2").textContent = tx("say_hi");
   document.getElementById("tabbtn-chat").textContent = tx("tab_chat");
@@ -5171,14 +5210,31 @@ function avatarUrl(u){
    pattern, guarded by the stored text, so a repeated identical
    failure is announced again. */
 const meAlertText = {profileerror: "", liberror: ""};
-function writeMeAlert(id, text, session){
+function writeMeAlert(id, text, session, heading){
   const el = document.getElementById(id);
   if(!el) return;
   meAlertText[id] = text;
   el.className = session ? "note session" : "note err";
   el.textContent = "";
   requestAnimationFrame(() => requestAnimationFrame(() => {
-    if(meAlertText[id] === text) el.textContent = text;
+    if(meAlertText[id] !== text) return;
+    /* A headed alert leads with its title as its own block, the
+       Atlassian section message shape: the title names the
+       situation, the body carries only the consequence and the
+       recovery, and the action sits in the actions row beside it.
+       The language lane trimmed profile_error in round 134 so the
+       body no longer repeats its title, which is what makes this
+       heading safe to render now. Alerts without a heading keep
+       the plain text path exactly as before. */
+    if(heading){
+      const head = document.createElement("span");
+      head.className = "errheading";
+      head.textContent = heading;
+      el.appendChild(head);
+      el.appendChild(document.createTextNode(text));
+    }else{
+      el.textContent = text;
+    }
   }));
 }
 function clearMeAlert(id){
@@ -5200,7 +5256,7 @@ function showProfileError(cause){
     writeMeAlert("profileerror", tx("session_error"), true);
     return;
   }
-  writeMeAlert("profileerror", tx("profile_error"), false);
+  writeMeAlert("profileerror", tx("profile_error"), false, tx("profile_error_title"));
   const btn = document.createElement("button");
   btn.type = "button"; btn.className = "retrybtn"; btn.textContent = tx("retry_profile");
   btn.addEventListener("click", () => { meLoaded = false; loadMe(); });
@@ -5408,7 +5464,7 @@ async function loadLibraryList(){
       return;
     }
     setNote("libnote", "", "");
-    writeMeAlert("liberror", tx("library_error_heading") + " " + tx("library_error_detail"), false);
+    writeMeAlert("liberror", tx("library_error_detail"), false, tx("library_error_heading"));
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "retrybtn";
@@ -5513,6 +5569,14 @@ function showHomeProfileError(cause){
   const n = document.getElementById("homenote");
   n.className = "note err withretry";
   n.textContent = "";
+  /* Same failure as on Me, same shape: the profile title leads,
+     the trimmed body follows, and the retry button closes the
+     unit, so a visitor who meets this failure on Home reads the
+     same headed alert as on the Me panel. */
+  const head = document.createElement("span");
+  head.className = "errheading";
+  head.textContent = tx("profile_error_title");
+  n.appendChild(head);
   const span = document.createElement("span");
   span.textContent = tx("profile_error");
   const btn = document.createElement("button");
@@ -7115,11 +7179,22 @@ function bootStage(n, key){
   setNote("note", "working", progressText);
 }
 function bootFailCount(){
+  /* The count is the circuit breaker for the boot error below, so
+     it must survive storage failing: a memory copy on window is
+     kept in step with the stored record and used when
+     localStorage throws or is unavailable, instead of silently
+     returning 1 forever and never reaching the stop tier. */
   try{
     const raw = localStorage.getItem("naraBootFail");
-    if(raw){ const rec = JSON.parse(raw); if(rec && rec.n && rec.t && (Date.now() - rec.t) < 30*60*1000){ rec.n += 1; localStorage.setItem("naraBootFail", JSON.stringify(rec)); return rec.n; } }
-    localStorage.setItem("naraBootFail", JSON.stringify({n: 1, t: Date.now()}));
+    if(raw){ const rec = JSON.parse(raw); if(rec && rec.n && rec.t && (Date.now() - rec.t) < 30*60*1000){ rec.n += 1; localStorage.setItem("naraBootFail", JSON.stringify(rec)); window.__naraBootFailMem = rec; return rec.n; } }
+    const fresh = {n: 1, t: Date.now()};
+    localStorage.setItem("naraBootFail", JSON.stringify(fresh));
+    window.__naraBootFailMem = fresh;
+    return 1;
   }catch(e){ }
+  const mem = window.__naraBootFailMem;
+  if(mem && mem.n && mem.t && (Date.now() - mem.t) < 30*60*1000){ mem.n += 1; return mem.n; }
+  window.__naraBootFailMem = {n: 1, t: Date.now()};
   return 1;
 }
 function showBootError(kind, err){
@@ -7136,16 +7211,25 @@ function showBootError(kind, err){
   const stageSr = document.createElement("span");
   stageSr.className = "booterrstage";
   if(stageInfo) stageSr.textContent = tx("boot_error_stage", {n: stageInfo.n, total: 5, stage: tx(stageInfo.key)});
+  const fails = bootFailCount();
   const span = document.createElement("span");
-  const mainText = tx(kind === "auth" ? "boot_error_auth_rejected" : kind === "unreachable" ? "boot_unreachable" : "boot_error");
+  /* From the second failure on, the long main texts contradict
+     the fallback line below them: they still tell the visitor to
+     tap a button that is no longer offered and to close and
+     reopen Discord, while the fallback escalates and, at the
+     third failure, says stop and wait. The short variants carry
+     only the facts (whose side, nothing lost), so the note ends
+     with one consistent instruction. Auth keeps its long text:
+     it never mentions the button, and no short auth variant
+     exists yet. */
+  const mainText = tx(kind === "auth" ? "boot_error_auth_rejected" : fails >= 2 ? (kind === "unreachable" ? "boot_unreachable_short" : "boot_error_short") : kind === "unreachable" ? "boot_unreachable" : "boot_error");
   span.textContent = mainText;
   n.appendChild(title);
   if(stageInfo) n.appendChild(stageSr);
   n.appendChild(span);
-  const fails = bootFailCount();
   const fb = document.createElement("span");
   fb.className = "booterrfallback";
-  fb.textContent = tx(fails >= 2 ? "boot_error_fallback_second" : "boot_error_fallback");
+  fb.textContent = tx(fails >= 3 ? "boot_error_fallback_stop" : fails >= 2 ? "boot_error_fallback_second" : "boot_error_fallback");
   n.appendChild(fb);
   /* The action is the last element on a first failure, so no body
      text sits after it (Carbon notification pattern, fresh-eyes
