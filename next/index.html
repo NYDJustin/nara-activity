@@ -374,6 +374,13 @@
   /* Soon lock joins the round 72 icon set: same 24 grid, stroke 2, round caps, drawn as a mask so its paint follows the pill state instead of the platform emoji font, whose lock renders in a different style and colour on every platform. */
   .modecard.soon .soonpill::before{content:""; display:inline-block; width:16px; height:16px; margin-inline-end:6px; vertical-align:-3px; background:var(--accent2); -webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Crect%20x%3D%275%27%20y%3D%2711%27%20width%3D%2714%27%20height%3D%279%27%20rx%3D%272%27%2F%3E%3Cpath%20d%3D%27M8%2011V7a4%204%200%200%201%208%200v4%27%2F%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2715.5%27%20r%3D%271.5%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"); mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Crect%20x%3D%275%27%20y%3D%2711%27%20width%3D%2714%27%20height%3D%279%27%20rx%3D%272%27%2F%3E%3Cpath%20d%3D%27M8%2011V7a4%204%200%200%201%208%200v4%27%2F%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2715.5%27%20r%3D%271.5%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"); -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat; -webkit-mask-position:center; mask-position:center; -webkit-mask-size:contain; mask-size:contain}
   .modecard.wide .sub{padding-inline-end:118px}
+  /* Soon card de-emphasis (Material Design, states): a state must be emphasised according to its priority, and a disabled or unavailable component should be deemphasised in the UI, through colour and reduced elevation, not presented at the same weight as the things that work. The Adventure card was the one exception in this grid: a full width card at the full 158px card height with a 25px title, indistinguishable in weight from the five doors that open, so a first time visitor reads six equal promises and one of them is a dead end. It now reads as a footnote strip instead of a door: 84px tall with an extra 8px of separation above it and a fainter inset frame, its title steps down to 18px, its subtitle steps down to 14px in the softer slate and clamps to one line across the full strip width (the 118px pill reserve is released, because the pill no longer sits over the text line), and its art desaturates further, with a solid dark wash under the shade gradient carrying the muting so it survives the modes that switch backdrop-filter off, the filter itself deepened to saturate .22 and brightness .75 as a booster only. Fresh eyes review in the same round caught the largest remaining offender: the Coming soon pill wore the exact arrow silhouette, position, and height of the gold Open pills, so a shape scanner read six equal buttons. The pill is de-buttoned: no arrow clip, a plain rounded shape, 6px by 10px padding at 14px, a faint white wash with muted text and a muted 14px lock, because gold and the arrow shape mean tappable everywhere else in this file without exception. The card itself stays in the grid and stays announced, because what is coming is real information; only its claim on the eye shrinks to match the fact that nothing can be done with it yet. */
+  .modecard.soon{min-height:84px; margin-top:8px; box-shadow:inset 0 0 0 1px rgba(255,255,255,.10)}
+  .modecard.soon .ttl{font-size:18px}
+  .modecard.soon .sub{display:-webkit-box; -webkit-line-clamp:1; -webkit-box-orient:vertical; overflow:hidden; padding-inline-end:0; font-size:14px; color:#c3cedd}
+  .modecard.soon .shade{background-color:rgba(11,14,19,.38); backdrop-filter:saturate(.22) brightness(.75); -webkit-backdrop-filter:saturate(.22) brightness(.75)}
+  .modecard.soon .soonpill{clip-path:none; border-radius:999px; padding:6px 10px; font-size:14px; background:rgba(255,255,255,.06); color:var(--muted); border-color:rgba(255,255,255,.18)}
+  .modecard.soon .soonpill::before{width:14px; height:14px; background:var(--muted)}
   .claimcard{background:linear-gradient(120deg, rgba(201,164,92,.16), rgba(201,164,92,.05) 60%); border:1px solid rgba(201,164,92,.5); padding:15px 16px; margin:0 0 14px; clip-path:polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px)}
   .claimcard .ct{font-family:var(--font-disp); font-weight:600; letter-spacing:.06em; text-transform:uppercase; font-size:16px}
   .langrow{display:flex; align-items:center; gap:10px; margin-top:16px}
@@ -741,6 +748,7 @@
   [dir="rtl"] .backbtn{transform:scaleX(-1)}
   [dir="rtl"] .modecard .enter{clip-path:polygon(10px 0, 100% 0, 100% 100%, 10px 100%, 0 50%); padding:11px 12px 11px 17px}
   [dir="rtl"] .modecard .soonpill{clip-path:polygon(10px 0, 100% 0, 100% 100%, 10px 100%, 0 50%)}
+  [dir="rtl"] .modecard.soon .soonpill{clip-path:none}
   [dir="rtl"] #attachx{right:auto; left:-9px}
   [dir="rtl"] .retrybtn{margin-left:0; margin-right:10px}
   [dir="rtl"] .note.err.withretry .retrybtn{margin-right:0}
@@ -1233,13 +1241,86 @@
     h2{break-after:avoid}
     p, li{orphans:3; widows:3}
   }
+  /* The scriptless status line lives in the showcase markup with the exact English wording of the existing preview_note string (script overwrites the live note with the visitor language when it runs); it stays hidden in every state where script can answer, and the scripting block below is the only place that shows it, so the none and initial-only states share one explanation instead of the initial-only state getting silence. */
+  .scriptless-note{display:none}
   /* Scripting unavailable (css.dev, scripting): every other capability layer in this sheet has a written answer, but scripting had none, so a visitor whose Discord frame blocks or disables JavaScript still received the full interactive costume: the tab bar, the gold Say hi button, and the Enter pills on every mode card, all of them dead, because every action in this Activity is wired in script. The reference pattern is plain: controls that only work with JavaScript are hidden when scripting is none, and the plain static alternative stays. The static alternative here already exists and needs no new text: the hero, the welcome copy, the feature grid, and the mode cards read as a plain catalogue once their Enter pills go and the cards stop pretending to be pressable. The empty status note goes too, because without script nothing will ever write to it. Initial-only gets the same treatment, because scripts that ran only during load cannot answer a tap afterwards. */
   @media (scripting: none), (scripting: initial-only){
     .tabs, button.hibtn, button.primary, .starterbtn, .chipbtn, .pickbtn, .kindbtn, .backbtn, .toolbtn, .retrybtn, #attachx, #chatsend, .modecard .enter, .row input, .row textarea, select, .switch, .resumebar, .langrow, #attachprev, #note, #lightbox{display:none}
     .modecard{pointer-events:none; cursor:default; animation:none; transform:none}
     .modecard .shade{backdrop-filter:none; -webkit-backdrop-filter:none}
+    /* Mode card demotion (MDN, visibility): the first pass in this block only killed the pointer, so the five mode cards stayed real buttons in the keyboard order and the accessibility tree, announced as pressable controls that can never answer. CSS cannot change an element type, but visibility can retire the button itself: a hidden element cannot receive focus, and its descendants stay painted only where they are explicitly set visible again, so the card box keeps its layout space while the button leaves the tab order. The photograph lives in the button own background, which the hidden box no longer paints, so each shade layer repaints its own card photograph under the same scrim gradient it already carried; the Adventure card is a plain div, was never a button, and needs none of this. */
+    button.modecard{visibility:hidden}
+    button.modecard .shade, button.modecard .mc{visibility:visible}
+    button.modecard .ttl{color:#eef2f8}
+    /* Fresh-eyes follow-through in this same block: the demoted cards sat inside the Home panel, which stays hidden in this state, so the catalogue never painted at all; the panel is shown here as the static catalogue container, and the starter group inside it is hidden whole because its heading and hint would otherwise dangle over a button this block already hides. The rescued shade also repaints the card frame the hidden button no longer paints (its inset gold ring and its cut corners, the same polygon as the base card), so a demoted card stays in the same object family as the Adventure div card beside it. */
+    #panel-home[hidden]{display:block !important}
+    #homestarters{display:none}
+    button.modecard .shade{box-shadow:inset 0 0 0 1px rgba(201,164,92,.40); clip-path:polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px)}
+    .scriptless-note{display:block}
+    #card-chat .shade{background-image:linear-gradient(0deg, rgba(6,6,10,.96) 0, rgba(6,6,10,.90) 55%, rgba(6,6,10,.45) 80%, rgba(6,6,10,.10) 100%), url('card-chat.jpg'); background-size:cover; background-position:center}
+    #card-create .shade{background-image:linear-gradient(0deg, rgba(6,6,10,.96) 0, rgba(6,6,10,.90) 55%, rgba(6,6,10,.45) 80%, rgba(6,6,10,.10) 100%), url('card-create.jpg'); background-size:cover; background-position:center}
+    #card-casino .shade{background-image:linear-gradient(0deg, rgba(6,6,10,.96) 0, rgba(6,6,10,.90) 55%, rgba(6,6,10,.45) 80%, rgba(6,6,10,.10) 100%), url('card-casino.jpg'); background-size:cover; background-position:center}
+    #card-lib .shade{background-image:linear-gradient(0deg, rgba(6,6,10,.96) 0, rgba(6,6,10,.90) 55%, rgba(6,6,10,.45) 80%, rgba(6,6,10,.10) 100%), url('card-library.jpg'); background-size:cover; background-position:center}
+    #card-settings .shade{background-image:linear-gradient(0deg, rgba(6,6,10,.96) 0, rgba(6,6,10,.90) 55%, rgba(6,6,10,.45) 80%, rgba(6,6,10,.10) 100%), url('hero-nara.jpg'); background-size:cover; background-position:center}
     .hero::before{animation:none}
     .hero .spark{display:none}
+  }
+  /* Monochrome: a visitor on a monochrome output device (an e-ink frame or a monochrome display, MDN monochrome media feature, any nonzero bits per pixel) received the colour theme unchanged, so every distinction this file paints by hue alone collapsed to whatever luminance those hues happen to carry. Measured on the default tokens, muted text (about .46 relative luminance) and the gold accent (about .40) land on nearly the same grey, and the gold tint of a sent own message and the red tint of a failed one are within .03 of each other, so a scan down the chat list cannot tell a sent bubble from a failed one by fill at all. This block rebuilds the token ladder by luminance alone: placeholder about .22, muted about .34, error about .52, accent about .64, ok about .80 and text about .90, each step separated from its neighbours and each text step still above 4.5 to 1 on the surface token. The error discs switch to the dark glyph the ok disc already uses, because a white mark on the lifted error grey falls to about 2 to 1. The failed bubble fill lifts to a white .28 tint so it stands about twice as bright as the sent bubble fill, on top of its existing 2px border, halo and wording. Borders rise to white .34 so card and panel edges that were drawn partly by hue contrast survive as pure luminance edges. */
+  @media screen and (monochrome){
+    :root{--border:rgba(255,255,255,.34); --text:#f4f4f4; --muted:#9c9c9c; --placeholder:#818181; --accent:#cccccc; --accent2:#f2f2f2; --ok:#e6e6e6; --err:#bababa; scrollbar-color:rgba(230,230,230,.85) rgba(255,255,255,.12)}
+    .note.err:not(:empty)::before{background-color:var(--err); background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20d%3D%27M12%205.5V13%27%20fill%3D%27none%27%20stroke%3D%27%23171106%27%20stroke-width%3D%273%27%20stroke-linecap%3D%27round%27%2F%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2717%27%20r%3D%271.7%27%20fill%3D%27%23171106%27%2F%3E%3C%2Fsvg%3E")}
+    .msg.me.failed{background:rgba(255,255,255,.28)}
+    .msg.me.failed .notsent::before{background-color:var(--err); background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20d%3D%27M12%205.5V13%27%20fill%3D%27none%27%20stroke%3D%27%23171106%27%20stroke-width%3D%273%27%20stroke-linecap%3D%27round%27%2F%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2717%27%20r%3D%271.7%27%20fill%3D%27%23171106%27%2F%3E%3C%2Fsvg%3E")}
+    /* Fresh-eyes follow-through in the same block: the ladder above only governs token paint, and the review measured at least ten hard-coded paints collapsing onto it at 1.01 to 1.24 to 1 (plain note text #c3cedd on the accent step, the hard-coded placeholder #9fb0c6 between muted and placeholder, the gold disabled recipe #3a362a and #b8ad8d reading as a mid text step, the not-sent label #f2a090 on the error step, the session slate family with no rank of its own, the baked red invalid-field disc at white glyph 3.25 to 1, the inner scrollers keeping gold scrollbar paint, the thinking dots and audio sliders keeping gold grey). Each is repainted here onto the ladder: session takes the brightest disc in the set (#ffffff, dark glyph already drawn) because it is the terminal state, the invalid disc is redrawn in the error grey with the dark glyph, and the reel result, which no CSS can give back its emoji hue, is carried by border weight instead (3px white plus a lifted fill for a win, wording in the result note remains the primary carrier, so this part is partial by design). */
+    .note{color:#d6d6d6}
+    .row input::placeholder{color:#818181; opacity:1}
+    #chatlist, .lbcard, .tabs{scrollbar-color:rgba(230,230,230,.85) rgba(255,255,255,.12)}
+    button.hibtn:disabled, button.primary:disabled, .modecard:disabled .enter{background:#262626; color:#a6a6a6}
+    #attachx:disabled{background:#262626}
+    #attachx:disabled::before{background:#a6a6a6}
+    .msg.me.failed .notsent{color:#e6e6e6}
+    .msg.me.failed .chatretry{color:#e6e6e6; border-color:#e6e6e6}
+    .msg.me.failed.session{border-color:#ffffff; box-shadow:0 0 0 3px rgba(255,255,255,.35), 0 0 0 5px rgba(255,255,255,.55)}
+    .msg.me.failed.session .notsent{color:#ffffff}
+    .msg.me.failed.session .notsent::before, .note.session:not(:empty)::before{background-color:#ffffff}
+    .note.session{border-color:#ffffff; color:#e6e6e6}
+    .row input[aria-invalid="true"]{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%23bababa'/%3E%3Cpath d='M12 6v6.5' stroke='%23171106' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='12' cy='16.8' r='1.8' fill='%23171106'/%3E%3C/svg%3E")}
+    audio::-webkit-media-controls-timeline{background-color:rgba(204,204,204,.85)}
+    audio::-webkit-media-controls-volume-slider{background-color:rgba(204,204,204,.85)}
+    .msg.thinking::after{background:radial-gradient(circle at 4px 50%, rgba(242,242,242,1) 3.5px, rgba(242,242,242,0) 4.5px), radial-gradient(circle at 16px 50%, rgba(242,242,242,.35) 3.5px, rgba(242,242,242,0) 4.5px), radial-gradient(circle at 28px 50%, rgba(242,242,242,.35) 3.5px, rgba(242,242,242,0) 4.5px)}
+    .hero .spark{display:none}
+    .heroword span{color:#ffffff; text-decoration:underline; text-decoration-thickness:3px; text-underline-offset:4px}
+    .reel{border:2px solid rgba(255,255,255,.34)}
+    .reel.win{border:3px solid #ffffff; background:#333333}
+  }
+  /* Monochrome with a light scheme: the dark ladder above on the light surfaces measured 1.05 to 1.94 to 1, a blank page, so the combination gets its own inverted ladder on white (text #111111 at 18.89 to 1, muted #4d4d4d at 8.59 to 1, placeholder #5c5c5c at 6.69 to 1, accent #333333 at 12.63 to 1, error #595959 at 7.00 to 1). The error discs return to the white glyph here, because on the dark error grey of this ladder the dark glyph of the dark block falls to about 1.9 to 1. Print is not touched by either block: the screen scoping above keeps the print tokens (#7a5c14 at 6.23 to 1 on white) as the only monochrome print answer. */
+  @media (monochrome) and (prefers-color-scheme: light){
+    :root{color-scheme:light; --bg:#ffffff; --surface:#ffffff; --surface-alt:#e6e6e6; --panel2:#f2f2f2; --border:rgba(0,0,0,.40); --text:#111111; --muted:#4d4d4d; --placeholder:#5c5c5c; --accent:#333333; --accent2:#1a1a1a; --accent-ink:#ffffff; --ok:#262626; --err:#595959; scrollbar-color:#333333 rgba(0,0,0,.12)}
+    html{background:#ffffff}
+    body{background:#ffffff}
+    .note{color:#333333}
+    #paytable{color:#333333}
+    .row input::placeholder{color:#5c5c5c}
+    ::selection{background:#333333; color:#ffffff}
+    .row input::selection{background:#1a1a1a; color:#ffffff}
+    .note.err:not(:empty)::before{background-color:var(--err); background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20d%3D%27M12%205.5V13%27%20fill%3D%27none%27%20stroke%3D%27%23fff%27%20stroke-width%3D%273%27%20stroke-linecap%3D%27round%27%2F%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2717%27%20r%3D%271.7%27%20fill%3D%27%23fff%27%2F%3E%3C%2Fsvg%3E")}
+    .msg.me.failed .notsent::before{background-color:var(--err); background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20d%3D%27M12%205.5V13%27%20fill%3D%27none%27%20stroke%3D%27%23fff%27%20stroke-width%3D%273%27%20stroke-linecap%3D%27round%27%2F%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2717%27%20r%3D%271.7%27%20fill%3D%27%23fff%27%2F%3E%3C%2Fsvg%3E")}
+  }
+  /* Low bit depth monochrome (1 to 2 bits per pixel, MDN range form): every gradient, glow and photo in the file must dither or threshold to black or white at this depth, so the surfaces that carry the first screen get flat answers instead: the hero drift stops, the sparkles are already hidden by the block above, the mode cards take a flat 2px light border with no shadow, and the working indicators take the static full-strength form this file already uses for its other still modes (all three thinking dots lit, the Create segment at its base 40 percent width anchored, not slid). */
+  @media screen and (max-monochrome: 2){
+    .hero::before{animation:none; filter:grayscale(1) contrast(1.15)}
+    .hero .spark{display:none}
+    .heroword span{color:#ffffff; text-decoration:underline; text-decoration-thickness:3px; text-underline-offset:4px}
+    .modecard{border:2px solid #f2f2f2; box-shadow:none}
+    .modecard .enter{background:#cccccc; color:#171106; border:1px solid #171106}
+    .msg.thinking::after{animation:none; background:radial-gradient(circle at 4px 50%, rgba(242,242,242,1) 3.5px, rgba(242,242,242,0) 4.5px), radial-gradient(circle at 16px 50%, rgba(242,242,242,1) 3.5px, rgba(242,242,242,0) 4.5px), radial-gradient(circle at 28px 50%, rgba(242,242,242,1) 3.5px, rgba(242,242,242,0) 4.5px)}
+    .note.working::after{animation:none}
+    #createbar i{animation:none; transform:none; width:40%}
+  }
+  /* Low bit depth with a light scheme: the flat light border and pill of the block above sit on a white page there, so the combination inverts them to the dark ladder of the light block. */
+  @media screen and (max-monochrome: 2) and (prefers-color-scheme: light){
+    .modecard{border-color:#333333}
+    .modecard .enter{background:#333333; color:#ffffff; border-color:#333333}
   }
 </style>
 </head>
@@ -1293,42 +1374,42 @@
         <button class="modecard wide" id="card-chat" type="button" style="background-image:url('card-chat.jpg')">
           <span class="shade"></span><span class="mc">
             <span class="num">01</span>
-            <span class="ttl" id="cardchat-t"></span>
-            <span class="sub" id="cardchat-s"></span>
+            <span class="ttl" id="cardchat-t">Chat</span>
+            <span class="sub" id="cardchat-s">Talk with Nara, she remembers you</span>
           </span><span class="enter" id="cardchat-e">Open Chat</span>
         </button>
         <button class="modecard wide" id="card-create" type="button" style="background-image:url('card-create.jpg')">
           <span class="shade"></span><span class="mc">
             <span class="num">02</span>
-            <span class="ttl" id="cardcreate-t"></span>
-            <span class="sub" id="cardcreate-s"></span>
+            <span class="ttl" id="cardcreate-t">Create</span>
+            <span class="sub" id="cardcreate-s">Images, 3D models and audio</span>
           </span><span class="enter" id="cardcreate-e">Open Create</span>
         </button>
         <button class="modecard" id="card-casino" type="button" style="background-image:url('card-casino.jpg')">
           <span class="shade"></span><span class="mc">
             <span class="num">03</span>
-            <span class="ttl" id="cardcasino-t"></span>
-            <span class="sub" id="cardcasino-s"></span>
+            <span class="ttl" id="cardcasino-t">Casino</span>
+            <span class="sub" id="cardcasino-s">Slots and the shared dice arena</span>
           </span><span class="enter" id="cardcasino-e">Open Casino</span>
         </button>
         <button class="modecard" id="card-lib" type="button" style="background-image:url('card-library.jpg')">
           <span class="shade"></span><span class="mc">
             <span class="num">04</span>
-            <span class="ttl" id="cardlib-t"></span>
+            <span class="ttl" id="cardlib-t">Library</span>
             <span class="sub" id="cardlib-s"></span>
           </span><span class="enter" id="cardlib-e">Open Library</span>
         </button>
         <div class="modecard soon wide" style="background-image:url('card-adventure.jpg')">
           <span class="shade"></span><span class="mc">
             <span class="num">05</span>
-            <span class="ttl" id="cardadv-t"></span>
-            <span class="sub" id="cardadv-s"></span>
-          </span><span class="soonpill" id="cardadv-p"></span>
+            <span class="ttl" id="cardadv-t">Dream Adventures</span>
+            <span class="sub" id="cardadv-s">Story journeys Nara tells just for you</span>
+          </span><span class="soonpill" id="cardadv-p">Coming soon</span>
         </div>
         <button class="modecard wide" id="card-settings" type="button" style="background-image:url('hero-nara.jpg')">
           <span class="shade"></span><span class="mc">
             <span class="num">06</span>
-            <span class="ttl" id="cardset-t"></span>
+            <span class="ttl" id="cardset-t">Settings</span>
             <span class="sub" id="cardset-s"></span>
           </span><span class="enter" id="cardset-e">Open Settings</span>
         </button>
@@ -1350,6 +1431,7 @@
       </ul>
       <span class="sr-only" id="sayhidesc">Sends a greeting to Nara in your DMs. Nara will reply there.</span><button class="hibtn" id="hi" type="button" aria-describedby="sayhidesc">Say hi to Nara</button>
       <div class="note" id="note" role="status" aria-live="polite"></div>
+      <p class="note scriptless-note">Preview mode: open this page inside Discord to say hi for real.</p>
     </div>
 
     <div id="panel-chat" class="panel" role="tabpanel" aria-labelledby="tabbtn-chat" tabindex="-1" hidden>
@@ -1490,6 +1572,8 @@ const FALLBACK_EN = {
   chat_thinking:"Nara is thinking...",
   chat_error:"Nara could not reply to that message. Your message is still in the chat above. Tap Send again to resend it.",
   chat_connection_error:"Nara could not be reached. Your message is still in the chat above. Check your connection, then try sending again.",
+  chat_back_online:"You are back online. Nothing was sent automatically. Your message is still in the chat above, so tap \"Send this message again\" when you are ready.",
+  chat_offline_hint:"You are offline, so this cannot be sent yet. What you write stays here. Reconnect, then send it.",
   chat_fallback_reply:"No reply from Nara arrived, so this note is standing in for one. Your message is still in the chat above. Tap Send again to resend it.",
   chat_low_confidence:"Nara does not have a clear answer to that question yet. Your message is still in the chat above. Add one detail, such as a name, a date, or what you want the answer for, then send it again. Or tap one of the suggestions above to see the kind of question Nara can answer.",
   mic_error:"Voice input did not start. Check your microphone permission in your browser or Discord settings, or type your message instead.",
@@ -1526,10 +1610,10 @@ const FALLBACK_EN = {
   retry_load_library:"Load library again", library_create_first:"Create your first work", library_new_badge:"New", library_new_count:"New creations: {n}",
   create_first_image:"Create an image", create_first_audio:"Create audio", create_first_model3d:"Create a 3D model",
   library_example_prompt_1:"A cozy cabin under a starry night sky", library_example_prompt_2:"A short, calm melody for relaxing", library_example_prompt_3:"A small lighthouse on a rocky island", create_example_hint:"Edit this example or use it as it is", create_empty_prompt:"Write what you want to make first, or keep the example and tap Create to use it as it is.", create_empty_prompt_short:"Write what you want to make first.", create_use_example:"Use this example", create_use_example_named:"Use this example: {example}", create_kind_label:"Type to create", create_prompt_label:"What to create", create_hint_image:"Describe the scene, the style, and the mood. Add lighting, colors, or a point of view for a closer match.", create_hint_audio:"Describe the sound or melody you want to hear. Add the instruments, tempo, or mood if they matter.", create_hint_model3d:"Describe the object and its shape. Add its size, parts, and material so the form is clear.",
-  chat_empty:"No messages yet. Say hi to Nara to start.", chat_empty_input:"Write a message first, or tap one of the suggestions above to send it right away.", retry_send:"Send again", session_error:"Your session ended, so this message was not sent. Your coins and creations are safe. To recover: 1. Copy your message now, before you close anything. 2. Close this Activity. 3. Open it again from Discord, then paste your message and send it. If it still does not open, close Discord completely, reopen Discord, and try once more.", offline_error:"You seem to be offline. What you wrote is still here. Reconnect, then try again.",
+  chat_empty:"No messages yet. Say hi to Nara to start.", chat_empty_input:"Write a message first, or tap one of the suggestions above to send it right away.", retry_send:"Send this message again", session_error:"Your session ended, so this message was not sent. Your coins and creations are safe. To recover: 1. Copy your message now, before you close anything. 2. Close this Activity. 3. Open it again from Discord, then paste your message and send it. If it still does not open, close Discord completely, reopen Discord, and try once more.", offline_error:"You seem to be offline. What you wrote is still here. Reconnect, then try again.",
   chat_empty_title:"What can I help you with?", chat_starters_label:"Tap to send one now:", chat_starter_send_note:"Choosing a suggestion sends that message to Nara right away. It does not fill the box for editing.", chat_starter_1_desc:"Sends right away. Nara replies with a short fun fact about the Moon.", chat_starter_2_desc:"Sends right away. Nara makes an image of a starry night in the chat.", chat_starter_3_desc:"Sends right away. Nara starts a word chain game with you.", chat_starter_1:"Tell me a short fun fact about the Moon", chat_starter_2:"Make an image of a starry night", chat_starter_3:"Start a word chain game with me", chat_not_sent:"Not sent yet. Tap Send again to resend this message.", chat_session_tag:"Session ended", chat_reopen_tag:"Close and reopen", chat_session_safe:"This message was not sent. Copy it before you close, so you do not lose it.", chat_session_short:"Your session ended and this message was not sent. Copy it first, then close and reopen this Activity from Discord.", chat_stopped_tag:"Stopped waiting", chat_stopped:"You stopped waiting. Nara may still finish this reply, but it will not appear here. Your message is still in the chat above. Send again only if you want to ask a second time.", chat_cancel:"Stop waiting", chat_failed_twice:"Nara still could not reply after another try, and the reason is not known. Your message is still in the chat above, and it has not been answered. Wait a moment, then tap \"Send this message again\" once. If this note appears again, close this Activity and open it again from Discord.",
   mic_error_blocked:"Voice input is blocked. Allow microphone access in your browser or Discord settings, then tap the microphone again, or type your message instead.", mic_error_audio:"No microphone could be used. Check that a microphone is connected and not in use by another app, or type your message instead.", mic_error_network:"Voice input needs a connection to its speech service. Reconnect, then try again, or type your message instead.", mic_error_language:"Voice input does not work in this language yet, even though the rest of this screen does. Type your message instead, or switch language and try the microphone again.", mic_error_service:"Voice input is not allowed by this browser or device, even though your microphone permission is on. Type your message instead.", mic_error_aborted:"Voice input stopped before anything was written. Tap the microphone to try again, or type your message instead.", mic_no_speech:"Nothing was heard. Check that your microphone is not muted and is the one selected, move a little closer, and try again, or type your message instead.", mic_listening:"Listening. Speak now.", mic_unsupported:"Voice input is not available in this browser. Type your message instead.", mic_ready:"Stopped. Your words are in the box. Check them, fix anything that looks wrong, then tap Send message. Nothing was sent yet.", mic_pause_recording:"Pause recording", mic_paused:"Paused", mic_paused_note:"Paused. Your words so far are in the box and stay there. Tap Resume recording to keep speaking, or Stop recording to finish.", mic_resume_recording:"Resume recording", mic_stop_recording:"Stop recording", mic_finishing:"Finishing\u2026 Your last words are still being written into the box. Do not send or record again yet.", mic_prompt:"Your browser is asking about the microphone. Tap Allow, then speak.", mic_error:"Voice input did not start. Check your microphone permission in your browser or Discord settings, or type your message instead.", mic_error_grammar:"Voice input could not process that phrasing. Try a shorter sentence, or type your message instead.", mic_error_unknown:"Voice input did not start. Tap the microphone to try again, or type your message instead.",
-  attach_error:"The image \"{name}\" could not be read, so it was not attached. Your message and any image already attached are still here. Pick a different image, or tap \"Attach image\" to try the same one again.", attach_unsupported:"\"{name}\" could not be attached as an image in this browser. Pick a PNG, JPEG, WebP, or GIF image instead. Your message and any image already attached are still here.", attach_hint:"Images: PNG, JPEG, WebP or GIF, up to {limit}.", attach_hint_short:"One image: PNG, JPEG, WebP or GIF, up to {limit}.", mic_desc_short:"Speak, and your words go into the message box.", lang_desc_short:"Changes the language of this screen.", say_hi_desc:"Sends a greeting to Nara in your DMs. Nara will reply there.", attach_will_send:"Will send: {size}, JPEG, {dims}", attach_original:"Original: {size}, {type}", attach_replaced:"\"{name}\" is now attached instead. The image that was attached before has been replaced, and your message is still here.", attach_processing:"Processing your image \"{name}\"\u2026", attach_processing_detail:"Preparing \"{name}\": shrinking it so its longest side is at most 1024 pixels and converting it to JPEG\u2026", attach_processing_still:"Still preparing \"{name}\"\u2026 Nothing has been sent, and your message is still here.", attach_processing_unknown:"Preparing \"{name}\" is taking longer than usual, and this page cannot confirm whether it finished. Nothing has been sent yet, and your message is still here. Stop preparing, then attach the image again to try once more.", attach_cancel:"Stop preparing this image", attach_cancelled:"\"{name}\" was not attached. Preparing stopped on this page, nothing was sent, and your message is still here. Attach the image again only if you still want to send it.", attach_ready:"\"{name}\" is attached and ready to send. Your message is still here.", attach_removed:"\"{name}\" removed. Nothing was sent. Your message is still here.", attach_sent_as:"Will be sent as a JPEG. If it is large, it will be made smaller first. If the image is animated, only its first frame will be sent.", attach_sent_as_deterministic:"Will be sent as a JPEG with its longest side at most 1024 pixels. If the image is animated, only its first frame will be sent.", attach_hint_full:"Attach one image: PNG, JPEG, WebP or GIF. The {limit} limit applies to the original file, before it is processed. It will be sent as a JPEG with its longest side at most 1024 pixels, and an animated image will be sent as its first frame only.", attach_file_size:"Size: {size}", attach_file_format:"Format: {type}", attach_too_large:"\"{name}\" is too large to attach. Images up to {limit} can be attached. Pick a smaller image. Your message and any image already attached are still here.",
+  attach_error:"The image \"{name}\" could not be read, so it was not attached. Your message and any image already attached are still here. Pick a different image, or tap \"Attach image\" to try the same one again.", attach_unsupported:"\"{name}\" could not be attached as an image in this browser. Pick a PNG, JPEG, WebP, or GIF image instead. Your message and any image already attached are still here.", attach_hint:"Images: PNG, JPEG, WebP or GIF, up to {limit}.", attach_hint_short:"One image: PNG, JPEG, WebP or GIF, up to {limit}.", mic_desc_short:"Speak, and your words go into the message box.", lang_desc_short:"Changes the language of this screen.", say_hi_desc:"Sends a greeting to Nara in your DMs. Nara will reply there.", attach_will_send:"Will send: {size}, JPEG, {dims}", attach_original:"Original: {size}, {type}", attach_replaced:"\"{name}\" is now attached instead. The image that was attached before has been replaced, and your message is still here.", attach_processing:"Processing your image \"{name}\"\u2026", attach_processing_detail:"Preparing \"{name}\": shrinking it so its longest side is at most 1024 pixels and converting it to JPEG\u2026", attach_processing_detail_safe:"Preparing \"{name}\": shrinking it so its longest side is at most 1024 pixels and converting it to JPEG. Nothing has been sent yet, and your message is still here.", attach_processing_still:"Still preparing \"{name}\"\u2026 Nothing has been sent, and your message is still here.", attach_processing_still_bound:"Still preparing \"{name}\"\u2026 This usually finishes within about 15 seconds. Nothing has been sent, and your message is still here.", attach_processing_left_10:"Still preparing \"{name}\"\u2026 About 10 seconds left. Nothing has been sent, and your message is still here.", attach_processing_left_5:"Still preparing \"{name}\"\u2026 About 5 seconds left. Nothing has been sent, and your message is still here.", attach_processing_unknown:"Preparing \"{name}\" is taking longer than usual, and this page cannot confirm whether it finished. Nothing has been sent yet, and your message is still here. Stop preparing, then attach the image again to try once more.", attach_timeout:"Preparing \"{name}\" took too long, so it stopped and the image was not attached. Your image may be fine, it just took too long to prepare. Nothing has been sent, and your message is still here. Attach the image again, or pick a smaller image.", attach_cancel:"Stop preparing this image", attach_cancelled:"\"{name}\" was not attached. Preparing stopped on this page, nothing was sent, and your message is still here. Attach the image again only if you still want to send it.", attach_ready:"\"{name}\" is attached and ready to send. Your message is still here.", attach_removed:"\"{name}\" removed. Nothing was sent. Your message is still here.", attach_sent_as:"Will be sent as a JPEG. If it is large, it will be made smaller first. If the image is animated, only its first frame will be sent.", attach_sent_as_deterministic:"Will be sent as a JPEG with its longest side at most 1024 pixels. If the image is animated, only its first frame will be sent.", attach_hint_full:"Attach one image: PNG, JPEG, WebP or GIF. The {limit} limit applies to the original file, before it is processed. It will be sent as a JPEG with its longest side at most 1024 pixels, and an animated image will be sent as its first frame only.", attach_file_size:"Size: {size}", attach_file_format:"Format: {type}", attach_too_large:"\"{name}\" is too large to attach. Images up to {limit} can be attached. Pick a smaller image. Your message and any image already attached are still here.",
   working_resumed_checking:"Welcome back. Nara is still working on the reply to your message above, and she is checking on it again now. The time you were away does not count toward the wait, your message is still here, and you do not need to do anything.", working_resumed_create:"Welcome back. Nara is still working on your {kind} from your description, and she is checking on it again now. You do not need to do anything. The finished result will be saved in your Library.", working_resumed_view:"Welcome back. Nara is checking on your creation again now. The time you were away does not count toward the wait, and you do not need to do anything. Your creation is still saved in your Library.", job_timeout_view:"This opening did not finish in time, so this page is no longer waiting. Nothing is lost: your creation is still saved in your Library. Tap \"Keep waiting for this creation\" to keep waiting for the same creation to open: waiting more does not use any of today's creations. Or tap \"Stop waiting\": you can open this creation again later from your Library.", view_stopped:"You stopped waiting. This page is no longer waiting to open this creation. Your creation is still saved in your Library, and opening it again does not use any of today's creations.", job_expired_note:"This wait has ended and Nara cannot reconnect to it. Nothing here was sent, spun, joined, or claimed a second time. For coins, your balance is the final record: check it in the Casino or the Me panel before trying again.", chat_background_note:"You can open another tab or minimise Discord now. Your message stays in the chat above. Come back to this tab to see the reply here: if you stop waiting, a finished reply will not appear here.", create_background_note:"You can open another tab now. This creation keeps running, and the finished result will be saved in your Library.",
   tab_home:"Home", hub_enter:"Enter", hub_open:"Open {screen}",
   hub_chat_sub:"Talk with Nara, she remembers you",
@@ -2327,12 +2411,59 @@ window.addEventListener("pageshow", (e) => {
    write whose response was lost may already have been processed.
    It only brings the failed bubble's own Send again button back
    into view, without stealing focus from whatever the visitor is
-   doing now. The announcement that the connection is back needs
-   its own strings key, recorded as a need for the language lane. */
+   doing now. Since the language lane's round 96 the recovery also
+   gets words of its own: chat_back_online is announced in the ok
+   style inside chatstatus, next to the Send again button that
+   already lives there, and the stale offline alert is cleared, so
+   the two states never speak at once. web.dev's offline UX
+   guidelines ask for exactly this pairing: tell the user the state
+   changed and what they can still do, in plain language. The same
+   pairing runs in reverse: while the visitor is simply offline
+   (no failed send yet), typing in the composer or the offline
+   event itself shows chat_offline_hint in chatstatus, but only
+   when that note is empty and no mic note owns it, and nothing is
+   disabled: the writing stays in the box and can still be edited.
+   The hint is withdrawn by the online event that ends the state
+   it described, never left behind as a stale claim. */
+let chatOfflineHint = false;
+function showChatOfflineHint(){
+  if(chatOfflineHint || chatErrorKey) return;
+  const n = document.getElementById("chatstatus");
+  if(!n || n.textContent.trim() || n.querySelector("button")) return;
+  if(typeof micNoteState !== "undefined" && micNoteState) return;
+  chatOfflineHint = true;
+  setNote("chatstatus", "", tx("chat_offline_hint"));
+}
+function clearChatOfflineHint(){
+  if(!chatOfflineHint) return;
+  chatOfflineHint = false;
+  setNote("chatstatus", "", "");
+}
+window.addEventListener("offline", showChatOfflineHint);
+const chatInputForHint = document.getElementById("chatinput");
+if(chatInputForHint) chatInputForHint.addEventListener("input", () => {
+  if(typeof navigator !== "undefined" && navigator.onLine === false) showChatOfflineHint();
+});
+window.addEventListener("load", () => {
+  if(typeof navigator !== "undefined" && navigator.onLine === false) showChatOfflineHint();
+});
 window.addEventListener("online", () => {
-  if(chatErrorKey !== "offline_error") return;
+  clearChatOfflineHint();
+  if(chatErrorKey !== "offline_error" && chatErrorKey !== "chat_connection_error") return;
   const failed = document.querySelectorAll(".msg.failed .chatretry");
   const btn = failed && failed.length ? failed[failed.length - 1] : null;
+  const n = document.getElementById("chatstatus");
+  clearChatError();
+  if(n){
+    /* The Send again button for this failure lives in chatstatus
+       itself (the plain failure path puts it there); announce the
+       recovery as an ok span in front of it, keeping the button. */
+    const span = document.createElement("span");
+    span.textContent = tx("chat_back_online");
+    n.className = "note ok withretry";
+    n.insertBefore(span, n.firstChild);
+    n.insertBefore(document.createTextNode(" "), span.nextSibling);
+  }
   if(btn && btn.scrollIntoView) btn.scrollIntoView({block: "nearest"});
 });
 
@@ -2807,8 +2938,12 @@ function downscaleImage(file){
         if(!ctx) throw new Error("no 2d context");
         ctx.drawImage(img, 0, 0, w, h);
         const out = cv.toDataURL("image/jpeg", 0.82);
-        pendingSendMeta = {bytes: dataUrlBytes(out), w: w, h: h};
-        done(res, out);
+        /* The send meta travels with the result instead of being
+           written to the global here: a decode that finishes after
+           the visitor pressed Stop must not overwrite the meta of
+           the attachment that is actually current. The handler
+           assigns it only after its generation check passes. */
+        done(res, {out: out, meta: {bytes: dataUrlBytes(out), w: w, h: h}});
       }catch(err){ done(rej, err); }
     };
     img.onerror = () => done(rej, new Error("image decode failed"));
@@ -3100,6 +3235,17 @@ async function sendChat(){
     n.className = "note";
     n.textContent = "";
     lockSessionComposer();
+    return;
+  }
+  if(typeof navigator !== "undefined" && navigator.onLine === false){
+    /* Offline is already known before any send starts, so do not
+       clear the composer, create a bubble, or start a job that can
+       only fail after a long wait. The writing stays in the box,
+       exactly as chat_offline_hint promises, and the hint is the
+       explanation (fresh-eyes critic, this round: the hint and the
+       send path previously contradicted each other). */
+    showChatOfflineHint();
+    inp.focus();
     return;
   }
   if(chatBusy) return;
@@ -5198,25 +5344,28 @@ async function init(){
        detail note and Stop button appear at once; small files keep
        the 1 second anti-flash delay. */
     const procDelay = (f.size || 0) > 2097152 ? 0 : 1000;
-    attachProcTimer = setTimeout(() => { attachProcTimer = null; attachProcShownAt = Date.now(); setNote("chatstatus", "working", tx("attach_processing_detail", {name: f.name || ""})); showCancelBtn(); }, procDelay);
-    /* Still running at 5 seconds: say so, and reassure that nothing
-       was sent and the draft is intact (Apple HIG progress guidance:
-       a process that looks stalled needs feedback, and the note text
-       must name what is actually happening, not a vague loading).
-       The still note re-arms attachProcShownAt, so settleProc holds
-       the outcome at least 600ms after it too and it cannot flash. */
-    attachStillTimer = setTimeout(() => { attachStillTimer = null; attachProcShownAt = Date.now(); setNote("chatstatus", "working", tx("attach_processing_still", {name: f.name || ""})); showCancelBtn(); }, 5000);
-    /* At 10 seconds the honest ceiling tier: this page cannot
-       confirm the preparation finished, and the Stop path is the
-       way out, ahead of the 15 second decode timeout error. */
-    attachUnknownTimer = setTimeout(() => { attachUnknownTimer = null; attachProcShownAt = Date.now(); setNote("chatstatus", "working", tx("attach_processing_unknown", {name: f.name || ""})); showCancelBtn(); }, 10000);
+    attachProcTimer = setTimeout(() => { attachProcTimer = null; attachProcShownAt = Date.now(); setNote("chatstatus", "working", tx("attach_processing_detail_safe", {name: f.name || ""})); showCancelBtn(); }, procDelay);
+    /* Still running at 5 seconds: the wait is now determinate,
+       because the decode ceiling is a known 15 seconds, so the note
+       names the time left (about 10 seconds) and reassures that
+       nothing was sent and the draft is intact. The note re-arms
+       attachProcShownAt, so settleProc holds the outcome at least
+       600ms after it too and it cannot flash. */
+    attachStillTimer = setTimeout(() => { attachStillTimer = null; attachProcShownAt = Date.now(); setNote("chatstatus", "working", tx("attach_processing_left_10", {name: f.name || ""})); showCancelBtn(); }, 5000);
+    /* At 10 seconds the countdown reaches its last tier: the 15
+       second decode ceiling is a known bound, so the note can say
+       how much time is left (about 5 seconds) instead of switching
+       to an indeterminate unknown. If the ceiling is actually hit,
+       the catch below reports the dedicated timeout state. */
+    attachUnknownTimer = setTimeout(() => { attachUnknownTimer = null; attachProcShownAt = Date.now(); setNote("chatstatus", "working", tx("attach_processing_left_5", {name: f.name || ""})); showCancelBtn(); }, 10000);
     const settleProc = async () => { if(attachProcTimer){ clearTimeout(attachProcTimer); attachProcTimer = null; } if(attachStillTimer){ clearTimeout(attachStillTimer); attachStillTimer = null; } if(attachUnknownTimer){ clearTimeout(attachUnknownTimer); attachUnknownTimer = null; } clearAttachActions(); if(attachProcShownAt){ const wait = 600 - (Date.now() - attachProcShownAt); if(wait > 0) await new Promise(r => setTimeout(r, wait)); } };
     const hadPrev = !!pendingImg;
     try{
       const img = await downscaleImage(f);
       await settleProc();
       if(mySeq !== attachSeq) return;
-      pendingImg = img;
+      pendingImg = img.out;
+      pendingSendMeta = img.meta;
       setNote("chatstatus", "ok", hadPrev ? tx("attach_replaced", {name: f.name || ""}) : tx("attach_ready", {name: f.name || ""}));
       clearAttachError();
       clearChatEmptyError();
@@ -5228,7 +5377,7 @@ async function init(){
       if(nm) nm.textContent = f.name || "";
       document.getElementById("attachprev").hidden = false;
       updateSendLabel();
-    }catch(err){ await settleProc(); if(mySeq !== attachSeq) return; showAttachError("attach_error", f.name); }
+    }catch(err){ await settleProc(); if(mySeq !== attachSeq) return; setNote("chatstatus", "", ""); showAttachError(err && err.message === "image decode timed out" ? "attach_timeout" : "attach_error", f.name); }
     finally{
       if(attachProcTimer){ clearTimeout(attachProcTimer); attachProcTimer = null; }
       if(attachStillTimer){ clearTimeout(attachStillTimer); attachStillTimer = null; }
