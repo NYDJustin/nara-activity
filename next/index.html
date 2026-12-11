@@ -249,6 +249,11 @@
   .row input, .row textarea{unicode-bidi:plaintext}
   /* Tab width, the compose side (fresh-eyes review, this round): the bubble above reads tabbed text at 4, but the entry field family kept the initial 8, so a pasted list or snippet indented with tabs would sit at one set of stops while being written and jump to another the moment it is sent and rendered as a bubble, halving every indent and unaligning every column in the visitor own message. The multiline field takes the same 4 as the bubble, so compose and read agree. The single line inputs take nothing: a tab cannot be typed or pasted into them as visible text, so the property could never act there. This stylesheet already carries the textarea in its field family (autofill, optical sizing, ligatures above), so the declaration belongs with that family even though the current markup builds single line inputs. The narrow frame variant the review proposed (2 under 480px) is deliberately NOT taken: it would make the same message indent differently on a phone and on a desktop, which is the same compose versus read disagreement one device wider. */
   .row textarea{tab-size:4}
+  /* Field sizing (MDN, field-sizing, read this round): the initial value fixed sizes a field from its rows and cols or its type default, never from what is being written, so a multiline compose field in this family would sit at one fixed height while a pasted prompt runs past it behind a scrollbar from the first line. field-sizing:content lets the field fit its contents instead: it grows in height as rows are added and only scrolls once a size limit is reached. Scope is the multiline field only, on the same family reasoning as the tab width above: the single line inputs are flex sized by their row and must never shrinkwrap (MDN warns a content sized text control with no minimum is only as wide as its cursor), and the language select must never fit itself to the displayed option, because its width would jump every time a visitor picked a longer or shorter language name. Browsers without the property keep the fixed default exactly. */
+  .row textarea{field-sizing:content}
+  /* Bounds for that growth (fresh-eyes review, this round): the first pass carried none of the limits MDN pairs with the pattern, so a field in this family would have grown without a stated stopping point, pushing the controls below it down the small Discord frame with no defined point where scrolling takes over. The bounds now travel with the property: a 48px floor, the same height as every other control in the row family, so an empty field never collapses toward its cursor; a cap of 160px, about five lines, stated again as the smaller of that and 35dvh so a short frame gives up less of itself, after which the field scrolls its own overflow; min-width 0 so the flex row, not the content, owns the width; and resize none, because both axes are already owned (row width, content growth to the cap) and a drag handle would fight both owners. The single line inputs state the opposite choice on purpose in the rule after this one: fixed, pinned by name, so a later edit widening the content rule cannot reach them by accident. The review proposal to fit the language select to its displayed option is deliberately NOT taken: its width staying stable across the 19 localised names is the layout contract of its row, a content fitted select would change width at the exact moment of selection, and the 260px basis the review cited belongs to the settings row, while the showcase select is flex 1 across its own row. Its other proposal, a maxlength on the fields, belongs with the element conversion it was paired with and is recorded as a handover, not a style. */
+  .row textarea{min-width:0; min-height:48px; max-height:160px; max-height:min(160px, 35dvh); overflow-y:auto; resize:none}
+  .row input{field-sizing:fixed}
   /* Failed own message: Discord's own failed-send treatment keeps the message visible to its sender at full strength and marks the bubble itself red, with the failure wording attached, because the sender still has to read what did not go through and decide whether to send it again. Fading the whole bubble to .55 borrowed this file's disabled opacity, so a failed message read as an inert, disabled thing, and the fade also halved its attached not-sent label (var(--err) at 13px bold), the one line that explains the state, exactly when it had to be read. The bubble now stays at full opacity, its fill shifts from the own-message gold tint to a stronger error tint (.22, so the failed fill is visibly distant from the successful gold fill in a scan down the list), its border doubles to 2px in full var(--err) with the padding stepped down 1px on each side so the bubble does not grow, and a soft error halo pulls the eye to this exact bubble. Failure is carried by the bubble's own red treatment plus its text label, never by dimming alone. Alignment on the sender side and the tightened sender corner keep it reading as an own message. */
   .msg.me.failed{border:2px solid var(--err); background:rgba(224,108,91,.22); padding:9px 12px; box-shadow:0 0 0 3px rgba(224,108,91,.25)}
   /* The not-sent label inside a failed bubble gets the same second signal the error notes already use (the .note.err warning disc: a white mark on an 18px error disc), because at the stronger failed fill the plain var(--err) label colour falls below the 4.5 to 1 floor for its 13px bold text. Inside the failed bubble only, the label lifts to #f2a090 (about 6.4 to 1 on the composited failed fill), becomes a flex row, and carries the disc, so the state reads by shape and wording, not by red alone. */
@@ -2338,6 +2343,15 @@ const FALLBACK_EN = {
   hub_adventure_sub:"Story journeys Nara tells just for you",
   hub_soon:"Coming soon", lang_auto:"Auto", lang_working:"Changing language...", lang_error:"Language did not change. Try again in a moment.", lang_changed:"Language changed. Everything on this screen is now in the new language.", lang_auto_changed:"Auto is on. This screen uses the language you write in. Current language: {name}", lang_retry:"Try changing language again", tab_casino:"Casino", hub_casino:"Casino", hub_casino_sub:"Slots and the shared dice arena", casino_slots:"Slots", casino_spin:"Spin", casino_bet:"Bet", casino_bet_label:"Slot bet in coins", arena_stake_label:"Arena stake in coins", casino_bet_option:"Slot bet, {n} coins", arena_stake_option:"Arena stake, {n} coins", arena_pick_label:"Your dice guess", arena_guess:"Guess {n}", casino_payout:"Payout", casino_win:"You won {n} coins!", casino_loss:"No win this time.", casino_push:"Your stake is back.", casino_jackpot:"JACKPOT! Three gems!", casino_paytable:"Three of a kind: 🍒 4x · 🍋 6x · 🔔 12x · ⭐ 30x · 💎 150x. Two cherries or two lemons return your stake.", casino_funds:"Not enough coins for that bet.", casino_stats:"Wins {w} · Losses {l} · Biggest win {b}", arena_title:"Dice Arena", arena_sub:"Everyone guesses the same die. Guess right and split the pot.", arena_pot:"Pot", arena_round:"Round {n} ends in {s}s", arena_join:"Join round", arena_joined:"You are in: {pick} with {stake} coins.", arena_last:"Last round: rolled {d}", arena_refunded:"Last round: not enough players or no winner, all stakes returned.", arena_winners:"Winners: {list}", arena_players:"Players", arena_pot_players:"Pot: {pot} · Players: {players}", arena_last_with_winners:"Last round: rolled {d} · Winners: {list}", arena_winner_entry:"{name} +{share} coins", arena_player_entry:"🎲 {pick} · {stake} coins", casino_jackpot_win:"JACKPOT! Three gems! You won {n} coins!"
 };
+/* Attach fallback sync (fungsi round 157): the per-kind titles, the
+   still-saving body, the smaller-retry label and the consequence
+   labels below were rewritten or added by the language lane
+   (round 159) in all 19 languages, but the embedded English
+   fallback still carried the pre-rewrite texts, so a visitor
+   whose strings failed to load would read a title and labels
+   that disagree with the loaded UI. These entries are verified
+   character for character against strings.json en below. */
+Object.assign(FALLBACK_EN, {"attach_error_title_too_large": "\"{name}\" is too large", "attach_error_title_unsupported": "The type of \"{name}\" is not supported", "attach_error_title_timeout": "Preparing \"{name}\" took too long", "attach_error_title_not_image": "\"{name}\" is not an image", "attach_error_title_unknown": "\"{name}\" could not be prepared", "attach_error_title_still_saving": "\"{name}\" was not ready yet", "attach_error_still_saving": "\"{name}\" could not be read yet, so it was not attached. The file may still have been saving when you picked it. Wait until saving has finished, then pick this same file again. Your message and any image already attached are still here.", "attach_retry_prepare_smaller": "Prepare again at {n} pixels or smaller", "attach_error": "The image \"{name}\" could not be read, so it was not attached. This page could not decode the file's contents. Pick a different copy of this image, or pick a different image. Trying this same file again will not help. Your message and any image already attached are still here.", "attach_cancel": "Stop preparing this image · your message stays, nothing is sent", "attach_pick_different": "Pick a different image · your message stays here", "attach_retry_prepare": "Prepare this image again · nothing has been sent yet", "attach_timeout": "\"{name}\" was not attached. Preparing it took too long, so it stopped. Nothing has been sent, and your message and any image already attached are still here. Pick a smaller image, or make a smaller copy of this image and attach that copy.", "attach_unsupported": "\"{name}\" could not be attached as an image in this browser, and this page cannot tell which part of the file caused it. Try this same file once more. If it fails again, open it in your photo or image app, save a copy as PNG or JPEG, then attach that copy. Your message and any image already attached are still here.", "attach_timeout_duration": "\"{name}\" was not attached. Preparing it stopped after {seconds} seconds. Your image may be fine, it just took too long to prepare. Nothing has been sent, and your message and any image already attached are still here. Pick a smaller image, or make a smaller copy of this image and attach that copy. Trying this same file again may stop again."});
 let S = null, lang = "en", accessToken = null, inDiscord = false, meUser = null;
 
 function pickLang(raw){
@@ -4018,6 +4032,7 @@ let attachErr = false;
 let lastAttachError = null;
 let lastAttachFile = null;
 let lastAttachRetryFn = null;
+let lastAttachRetrySmaller = null;
 const ATTACH_TYPES = ["image/png", "image/jpeg", "image/webp", "image/gif"];
 const ATTACH_EXTS = [".png", ".jpg", ".jpeg", ".jfif", ".pjpeg", ".pjp", ".webp", ".gif"];
 const ATTACH_MAX_BYTES = 20 * 1024 * 1024;
@@ -4111,7 +4126,17 @@ function renderAttachError(n, shown){
   n.textContent = "";
   const head = document.createElement("span");
   head.className = "errheading";
-  head.textContent = tx("attach_error_title");
+  /* Per-kind titles (fungsi round 157): the language lane round 159
+     added a title per attach kind in all 19 languages, each quoting
+     {name}, but this renderer still showed the one generic title for
+     every kind, so a visitor scanning only the heading could not tell
+     a too-large file from an unsupported type or a timeout. Per the
+     GOV.UK error message guidance, different errors need different
+     messages and the message must make sense out of context: the
+     heading now names the kind and the file. Kinds without a per-kind
+     title (the decode-damaged attach_error) keep the generic title. */
+  const ATTACH_TITLE_KEYS = {attach_too_large: "attach_error_title_too_large", attach_unsupported: "attach_error_title_unsupported", attach_unsupported_heic: "attach_error_title_unsupported", attach_unsupported_svg: "attach_error_title_unsupported", attach_unsupported_not_image: "attach_error_title_not_image", attach_decode_not_image: "attach_error_title_not_image", attach_timeout: "attach_error_title_timeout", attach_failed_unknown: "attach_error_title_unknown", attach_error_still_saving: "attach_error_title_still_saving"};
+  head.textContent = tx(ATTACH_TITLE_KEYS[shown.kind] || "attach_error_title", {name: shown.name});
   n.appendChild(head);
   /* When an earlier image is still attached, the state of the
      visitor's existing work is read first, right after the
@@ -4140,8 +4165,11 @@ function renderAttachError(n, shown){
      future strings pass can name them inline), and the alert
      appends the offending value at once through the two factual
      keys that already exist in all 19 languages: attach_file_size
-     for the size that broke the limit, attach_file_format for the
-     format that was detected. Other kinds carry no measured
+     for the size behind a timeout, attach_file_format for the
+     format that was detected. The too large kind appends nothing:
+     its body already names the measured size and the limit inline,
+     so a trailing fragment would state the same size twice
+     (fresh-eyes critic, round 157). Other kinds carry no measured
      offender, so they append nothing. */
   const sizeTxt = (shown.size > 0) ? fmtFileSize(shown.size) : "";
   /* The decode ceiling is a known 15 seconds, so a timeout now
@@ -4153,9 +4181,7 @@ function renderAttachError(n, shown){
      re-render and every caller keep one kind name. */
   const bodyKey = shown.kind === "attach_timeout" ? "attach_timeout_duration" : shown.kind;
   n.appendChild(document.createTextNode(tx(bodyKey, {name: shown.name, limit: attachLimitText(), size: sizeTxt, type: shown.type || "", seconds: fmtNum(15)})));
-  if(shown.kind === "attach_too_large" && sizeTxt){
-    n.appendChild(document.createTextNode(" " + tx("attach_file_size", {size: sizeTxt})));
-  }else if((shown.kind === "attach_unsupported" || shown.kind === "attach_unsupported_not_image" || shown.kind === "attach_unsupported_heic" || shown.kind === "attach_unsupported_svg") && shown.type){
+  if((shown.kind === "attach_unsupported" || shown.kind === "attach_unsupported_not_image" || shown.kind === "attach_unsupported_heic" || shown.kind === "attach_unsupported_svg") && shown.type){
     n.appendChild(document.createTextNode(" " + tx("attach_file_format", {type: shown.type})));
   }else if((shown.kind === "attach_error" || shown.kind === "attach_decode_not_image") && shown.type){
     /* The decode catch knows the picked file type too: naming it
@@ -4192,11 +4218,16 @@ function renderAttachError(n, shown){
      kinds (unsupported, too large, not an image, damaged) never
      get this button, because their strings say trying the same
      file again will not help. */
-  if((shown.kind === "attach_timeout" || shown.kind === "attach_failed_unknown") && lastAttachRetryFn){
+  if((shown.kind === "attach_timeout" || shown.kind === "attach_failed_unknown" || shown.kind === "attach_unsupported") && lastAttachRetryFn){
     const retryBtn = document.createElement("button");
     retryBtn.type = "button";
     retryBtn.className = "retrybtn";
-    retryBtn.textContent = tx("attach_retry_prepare");
+    /* When the armed retry will re-prepare at a smaller target, its
+       label names that effect and the exact pixel bound
+       (attach_retry_prepare_smaller, language lane round 159), so the
+       button does not promise the identical preparation that just
+       timed out; a same-size retry keeps the plain label. */
+    retryBtn.textContent = lastAttachRetrySmaller ? tx("attach_retry_prepare_smaller", {n: fmtNum(lastAttachRetrySmaller)}) : tx("attach_retry_prepare");
     retryBtn.addEventListener("click", () => { const fn = lastAttachRetryFn; clearAttachError(); if(fn) fn(); });
     n.appendChild(document.createTextNode(" "));
     n.appendChild(retryBtn);
@@ -4215,11 +4246,12 @@ function showAttachError(kind, name, detail){
   const n = document.getElementById("attacherror");
   if(n){ n.className = "note err withretry"; const shown = lastAttachError; n.textContent = ""; renderAttachError(n, shown); } /* Rendered synchronously, before the focus move below: the attach button's aria-describedby points at this alert, so the alert must already carry its text when focus lands (fresh-eyes critic, this round); the old double animation frame render left the described alert empty at focus time. */
   const btn = document.getElementById("attachbtn");
-  if(btn){ btn.setAttribute("aria-invalid", "true"); btn.setAttribute("aria-describedby", "attachdesc attacherror"); btn.focus(); }
+  if(btn){ /* Page-side failures (a preparation timeout, an unknown page failure) are not the visitor's pick being invalid, so they keep aria-describedby without aria-invalid; file-caused kinds keep both (fresh-eyes critic, this round, per the GOV.UK rule not to present a service-side problem as a user validation error). */ if(lastAttachError && (lastAttachError.kind === "attach_timeout" || lastAttachError.kind === "attach_failed_unknown")){ btn.removeAttribute("aria-invalid"); }else{ btn.setAttribute("aria-invalid", "true"); } btn.setAttribute("aria-describedby", "attachdesc attacherror"); btn.focus(); }
 }
 function clearAttachError(){
   lastAttachError = null;
   lastAttachRetryFn = null;
+  lastAttachRetrySmaller = null;
   lastAttachFile = null;
   if(!attachErr) return;
   attachErr = false;
@@ -8146,7 +8178,7 @@ async function init(){
      for a file the visitor has moved on from. */
   async function processAttachPick(f, opts){
     lastAttachFile = f;
-    lastAttachRetryFn = () => processAttachPick(f, opts);
+    lastAttachRetryFn = () => processAttachPick(f, opts); lastAttachRetrySmaller = null;
     const kind = attachKindFor(f);
     if(kind){ showAttachError(kind, f.name, {size: f.size || 0, type: attachTypeLabel(f)}); return; }
     const abtn = document.getElementById("attachbtn");
@@ -8220,9 +8252,9 @@ async function init(){
       document.getElementById("attachprev").hidden = false;
       updateSendLabel();
     }catch(err){ await settleProc(); if(mySeq !== attachSeq) return; let kind = err && err.message === "image decode timed out" ? "attach_timeout" : "attach_failed_unknown"; if(err && err.message === "image decode failed"){ const raster = await attachHasRasterSignature(f); if(mySeq !== attachSeq) return; kind = raster ? "attach_error" : "attach_decode_not_image"; } /* Only a decode failure on a file with a real raster signature may claim the file is damaged (attach_error). Every other failure here (no 2d context, an image with no size, a canvas exception) is a page-side failure whose cause this page cannot name, so it lands in attach_failed_unknown, whose body says the file itself may be fine and offers one retry: per the NN/g error guidelines, describe the problem precisely and never blame a cause the system did not establish. */ if(kind === "attach_timeout"){ /* A retry that repeats the failed parameters is a loop, not a remedy: the retained retry for a timeout re-prepares at a smaller target and lower quality, shrinking further on each timeout down to a 512 floor, so the offered action changes the one variable the timeout body itself names, size. At the floor the retry is disarmed entirely (fresh-eyes critic, this round): offering the identical smallest preparation forever is a loop with no end, so only Pick a different image remains. */
-        const curMax = (opts && opts.max) ? opts.max : 1024; if(curMax <= 512){ lastAttachRetryFn = null; }else{ const nextMax = Math.max(512, curMax - 224); lastAttachRetryFn = () => processAttachPick(f, {max: nextMax, quality: 0.7}); } }
+        const curMax = (opts && opts.max) ? opts.max : 1024; if(curMax <= 512){ lastAttachRetryFn = null; lastAttachRetrySmaller = null; }else{ const nextMax = Math.max(512, curMax - 224); lastAttachRetrySmaller = nextMax; lastAttachRetryFn = () => processAttachPick(f, {max: nextMax, quality: 0.7}); } }
       if(kind === "attach_failed_unknown"){ /* The unknown body says try this image once more, so the first retry repeats the same preparation (a transient page failure can clear); a second unknown failure switches to the timeout strategy, shrinking the target at lower quality, and at the 512 floor the retry is disarmed so the visitor is pointed at a smaller or converted copy instead of an endless identical button (fresh-eyes critic, this round). */
-        const curMax = (opts && opts.max) ? opts.max : 1024; if(opts && opts.unknownRetried && curMax <= 512){ lastAttachRetryFn = null; }else if(opts && opts.unknownRetried){ const nextMax = Math.max(512, curMax - 224); lastAttachRetryFn = () => processAttachPick(f, {max: nextMax, quality: 0.7, unknownRetried: true}); }else{ lastAttachRetryFn = () => processAttachPick(f, Object.assign({}, opts || {}, {unknownRetried: true})); } } setNote("chatstatus", "", ""); showAttachError(kind, f.name, {size: f.size || 0, type: attachTypeLabel(f)}); }
+        const curMax = (opts && opts.max) ? opts.max : 1024; if(opts && opts.unknownRetried && curMax <= 512){ lastAttachRetryFn = null; lastAttachRetrySmaller = null; }else if(opts && opts.unknownRetried){ const nextMax = Math.max(512, curMax - 224); lastAttachRetrySmaller = nextMax; lastAttachRetryFn = () => processAttachPick(f, {max: nextMax, quality: 0.7, unknownRetried: true}); }else{ lastAttachRetrySmaller = null; lastAttachRetryFn = () => processAttachPick(f, Object.assign({}, opts || {}, {unknownRetried: true})); } } setNote("chatstatus", "", ""); showAttachError(kind, f.name, {size: f.size || 0, type: attachTypeLabel(f)}); }
     finally{
       if(attachProcTimer){ clearTimeout(attachProcTimer); attachProcTimer = null; }
       if(attachStillTimer){ clearTimeout(attachStillTimer); attachStillTimer = null; }
