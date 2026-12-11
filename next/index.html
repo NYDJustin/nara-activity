@@ -28,7 +28,7 @@
   @font-face{font-family:"Oswald Fallback"; src:local("Roboto"); size-adjust:88.57%; ascent-override:134.70%; descent-override:32.63%; line-gap-override:0%}
   @font-face{font-family:"Jakarta Fallback"; src:local("Arial"), local("Liberation Sans"); size-adjust:101.45%; ascent-override:102.31%; descent-override:21.88%; line-gap-override:0%}
   @font-face{font-family:"Jakarta Fallback"; src:local("Roboto"); size-adjust:101.45%; ascent-override:102.31%; descent-override:21.88%; line-gap-override:0%}
-  [hidden]{display:none !important}
+  [hidden]:not(#lightbox){display:none !important}
   :root{
     color-scheme:dark; scrollbar-width:auto; scrollbar-color:rgba(227,201,138,.85) rgba(255,255,255,.10); font-optical-sizing:auto;
     --bg:#0b0e13; --surface:#14181f; --surface-alt:#1c212b; --panel2:#10131a;
@@ -444,10 +444,13 @@
   #lightbox{position:fixed; isolation:isolate; inset:0; overflow:hidden; touch-action:none; overscroll-behavior:none; height:100vh; height:100dvh; background:rgba(5,6,9,.85); backdrop-filter:blur(7px) saturate(.6); -webkit-backdrop-filter:blur(7px) saturate(.6); display:flex; align-items:center; justify-content:center; padding:max(18px, var(--sai-top)) max(18px, var(--sai-right)) max(18px, var(--sai-bottom)) max(18px, var(--sai-left)); z-index:50}
   #lightbox[hidden]{display:none}
   /* Dialog entry: the viewer toggles from display:none, so without a starting style it snaps in at full opacity while every panel eases in with panelIn. The backdrop fades and the card rises a few px from the starting values below; @starting-style supplies the from state for an element with no previous rendered state (MDN). Browsers without it keep the previous instant appearance, and the global reduced-motion rule collapses both transitions. */
-  #lightbox{opacity:1; transition:opacity .22s ease-out}
-  @starting-style{#lightbox{opacity:0}}
+  @starting-style{#lightbox{opacity:0; visibility:hidden}}
   .lbcard{transform:none; transition:transform .22s ease-out}
   @starting-style{.lbcard{transform:translateY(10px)}}
+  /* Dialog exit (MDN transition-behavior, this round): entry had a fade, exit had none, because closing sets the hidden attribute and display:none landed instantly, so the dialog vanished mid gesture while it had arrived gently. The hidden state now carries the exit values (opacity 0 and visibility hidden on the scrim, the card settled back down 10px, the mirror of its entry rise), display and visibility join the transition list, and allow-discrete keeps the element displayed for the whole exit: animating to display:none flips at 100 percent, and back at 0 percent on entry, so both directions stay visible throughout. Two guards make the pattern real instead of decorative. The global [hidden] rule at the top of this stylesheet carries !important, which a transition cannot override, so it now excludes #lightbox by name and the plain #lightbox[hidden] display:none above is the animatable target. And the hidden state takes pointer-events:none, so the fading scrim, fixed inset 0 with touch-action none, cannot swallow the first tap or swipe aimed at the page behind it during the 220ms it is leaving, and visibility hidden keeps its controls out of the tab order while it leaves. Browsers without allow-discrete keep the previous instant close, and the global reduced-motion rule collapses both transitions, since no rule here carries !important against it. */
+  #lightbox{opacity:1; visibility:visible; transition:opacity .22s ease-out, visibility .22s ease-out allow-discrete, display .22s ease-out allow-discrete; transition-behavior:allow-discrete}
+  #lightbox[hidden]{opacity:0; visibility:hidden; pointer-events:none}
+  #lightbox[hidden] .lbcard{transform:translateY(10px)}
   .lbcard{background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:18px; width:100%; max-width:520px; max-height:88vh; max-height:88dvh; overflow-y:auto}
   #lbtitle{font-weight:700; font-size:17px; margin-bottom:10px}
   /* Running text only hyphenates by the page language (lang is set per user); headings, buttons, labels and short status notes stay whole, explicitly, so inheritance never decides */
@@ -2264,7 +2267,7 @@ const FALLBACK_EN = {
   attach_image_caption:"Attach image", voice_input_caption:"Voice input", chat_placeholder_example:"Example: \"Tell me a short fun fact about the Moon\"",
   chat_thinking:"Nara is thinking...",
   chat_new_below:"Jump to latest", chat_new_below_count:"Jump to latest, {n} new messages", chat_new_below_count_one:"Jump to latest, 1 new message", chat_new_below_count_two:"Jump to latest, {n} new messages", chat_new_below_count_few:"Jump to latest, {n} new messages", chat_new_below_count_many:"Jump to latest, {n} new messages",
-  chat_error_title:"Nara could not reply", chat_connection_error_title:"Nara could not be reached", chat_failed_twice_title:"Nara still could not reply", offline_error_title:"You seem to be offline", chat_session_title:"Your session ended", chat_error:"Nara could not reply to that message. Your message is still in the chat above. Tap \"Send this message again\" once.",
+  chat_error_title:"Nara could not reply", chat_connection_error_title:"Nara could not be reached", chat_failed_twice_title:"Nara still could not reply", offline_error_title:"You are offline", chat_session_title:"Your session ended", chat_error:"Nara could not reply to that message. Your message is still in the chat above. Tap \"Send this message again\" once.",
   chat_connection_error:"Nara could not be reached. Your message is still in the chat above. Check your connection, then try sending again.",
   chat_back_online:"You are back online. Nothing was sent automatically. Your message is still in the chat above, so tap \"Send this message again\" when you are ready.",
   chat_offline_hint:"You are offline, so this cannot be sent yet. What you write stays here. Reconnect, then send it.",
@@ -2309,7 +2312,7 @@ const FALLBACK_EN = {
   retry_load_library:"Load library again", library_create_first:"Create your first work", library_new_badge:"New", library_new_count:"New creations: {n}",
   create_first_image:"Create an image", create_first_audio:"Create audio", create_first_model3d:"Create a 3D model",
   library_example_prompt_1:"A cozy cabin under a starry night sky", library_example_prompt_2:"A short, calm melody for relaxing", library_example_prompt_3:"A small lighthouse on a rocky island", create_example_hint:"Edit this example or use it as it is", create_empty_prompt:"Write what you want to make first, or keep the example and tap Create to use it as it is.", create_empty_prompt_short:"Write what you want to make first.", create_use_example:"Use this example", create_use_example_named:"Use this example: {example}", create_kind_label:"Type to create", create_prompt_label:"What to create", create_hint_image:"Describe the scene, the style, and the mood. Add lighting, colors, or a point of view for a closer match.", create_hint_audio:"Describe the sound or melody you want to hear. Add the instruments, tempo, or mood if they matter.", create_hint_model3d:"Describe the object and its shape. Add its size, parts, and material so the form is clear.",
-  chat_empty:"No messages yet. Say hi to Nara to start.", chat_empty_input:"Write a message first, or tap one of the suggestions above to send it right away.", retry_send:"Send this message again", retry_send_in_bubble:"Send this message again, in the failed message", retry_send_in_note:"Send this message again, in the error note", library_open_named:"Open {title}, {kind}", session_error:"Your session ended, so this message was not sent. Your coins and creations are safe. To recover: 1. Copy your message now, before you close anything. 2. Close this Activity. 3. Open it again from Discord, then paste your message and send it. If it still does not open, close Discord completely, reopen Discord, and try once more.", offline_error:"You seem to be offline. What you wrote is still here. Reconnect, then try again.",
+  chat_empty:"No messages yet. Say hi to Nara to start.", chat_empty_input:"Write a message first, or tap one of the suggestions above to send it right away.", retry_send:"Send this message again", retry_send_in_bubble:"Send this message again, in the failed message", retry_send_in_note:"Send this message again, in the error note", library_open_named:"Open {title}, {kind}", session_error:"Your session ended, so this message was not sent. Your coins and creations are safe. To recover: 1. Copy your message now, before you close anything. 2. Close this Activity. 3. Open it again from Discord, then paste your message and send it. If it still does not open, close Discord completely, reopen Discord, and try once more.", offline_error:"You are offline. What you wrote is still here, and nothing new was sent from this screen while you were offline. Reconnect, then send it. If an action was already in progress when the connection dropped, check its result first, in your coin balance or your Library, before trying again.", offline_create:"You are offline, so nothing was created and none of today's creations was used. Your description is still in the box. Reconnect, then tap \"Create from my description\" to send it.", offline_claim:"You are offline, so your daily coins were not claimed. Nothing was sent. Reconnect, then tap \"Claim daily coins\" to claim them.", offline_spin:"You are offline, so no spin was placed and no coins were bet. Reconnect, then tap \"Spin\" to play this spin.", offline_arena:"You are offline, so you did not join the dice round and no coins were staked. Reconnect, then tap \"Join this dice round\" to join.", offline_library:"You are offline, so your Library could not load. Nothing was lost. Reconnect, then tap \"Load library again\".", offline_casino:"You are offline, so the Casino could not load. No bet was placed and your coins did not change. Reconnect, then tap \"Try again\".",
   chat_empty_title:"What can I help you with?", chat_starters_label:"Tap to send one now:", chat_starter_send_note:"Choosing a suggestion sends that message to Nara right away. It does not fill the box for editing.", chat_starter_1_desc:"Sends right away. Nara replies with a short fun fact about the Moon.", chat_starter_1_desc_home:"Opens Chat, then sends right away. Nara replies with a short fun fact about the Moon.", chat_starter_1_name_home:"Tell me a short fun fact about the Moon, from the opening screen", chat_starter_2_name_home:"Make an image of a starry night, from the opening screen", chat_starter_3_name_home:"Start a word chain game with me, from the opening screen", chat_starter_2_desc_home:"Opens Chat, then sends right away. Nara makes an image of a starry night in the chat.", chat_starter_3_desc_home:"Opens Chat, then sends right away. Nara starts a word chain game with you.", chat_starter_2_desc:"Sends right away. Nara makes an image of a starry night in the chat.", chat_starter_3_desc:"Sends right away. Nara starts a word chain game with you.", chat_starter_1:"Tell me a short fun fact about the Moon", chat_starter_2:"Make an image of a starry night", chat_starter_3:"Start a word chain game with me", chat_not_sent:"Not sent. Tap \"Send this message again\" to resend it.", chat_session_tag:"Session ended", chat_reopen_tag:"Close and reopen", chat_session_safe:"This message was not sent. Copy it before you close, so you do not lose it.", chat_session_short:"Your session ended and this message was not sent. Copy it first, then close and reopen this Activity from Discord.", chat_stopped_tag:"Stopped waiting", chat_stopped:"You stopped waiting. Nara may still finish this reply, but it will not appear here. Your message is still in the chat above. Send again only if you want to ask a second time.", chat_cancel:"Stop waiting", chat_failed_twice:"Nara still could not reply after another try, and the reason is not known. Your message is still in the chat above, and it has not been answered. Wait a moment, then tap \"Send this message again\" once. If this note appears again, close this Activity and open it again from Discord.",
   mic_error_blocked:"Voice input is blocked. Allow microphone access in your browser or Discord settings, then tap the microphone again, or type your message instead.", mic_error_audio:"No microphone could be used. Check that a microphone is connected and not in use by another app, or type your message instead.", mic_error_network:"Voice input needs a connection to its speech service. Reconnect, then try again, or type your message instead.", mic_error_language:"Voice input does not work in this language yet, even though the rest of this screen does, including typing in this language. Type your message instead, or switch language and try the microphone again.", mic_error_service:"Voice input is not allowed by this browser or device, even though your microphone permission is on. Typing works as usual in this language, and every other part of this screen still works. To use voice, open this Activity in a different browser or device, or type your message instead.", mic_error_aborted:"Voice input stopped before anything was written. Tap the microphone to try again, or type your message instead.", mic_no_speech_title:"Nothing was heard", mic_unsupported_title:"Voice input is not available in this browser", mic_no_speech:"Nothing was heard. Check that your microphone is not muted and is the one selected, move a little closer, and try again, or type your message instead.", mic_listening:"Listening. Speak now.", mic_unsupported:"Voice input is not available in this browser. Type your message instead.", mic_ready:"Stopped. Your words are in the box. Check them, fix anything that looks wrong, then tap Send message. Nothing was sent yet.", mic_pause_recording:"Pause recording", mic_paused:"Paused", mic_paused_note:"Paused. Your words so far are in the box and stay there. Tap Resume recording to keep speaking, or Stop recording to finish.", mic_resume_recording:"Resume recording", mic_stop_recording:"Stop recording", mic_finishing:"Finishing\u2026 Your last words are still being written into the box. Do not send or record again yet.", mic_prompt:"Your browser is asking about the microphone. Tap Allow, then speak.", mic_error:"Voice input did not start. Check your microphone permission in your browser or Discord settings, or type your message instead.", mic_error_grammar:"Voice input could not process that phrasing. Try a shorter sentence, or type your message instead.", mic_error_unknown:"Voice input did not start, and the reason is not known. Tap the microphone once more. If it still does not start, check that your microphone is not muted, then type your message instead.",
   attach_error_title:"That image was not attached", attach_error:"The image \"{name}\" could not be read, so it was not attached. The file looks damaged or empty. Pick a different copy of this image, or pick a different image. Trying this same file again will not help, unless the file was still being saved when you picked it. Your message and any image already attached are still here.", attach_unsupported:"\"{name}\" could not be attached as an image in this browser. Pick a PNG, JPEG, WebP, or GIF image instead. Your message and any image already attached are still here.", attach_unsupported_heic:"\"{name}\" uses a photo format this browser cannot attach. Open the photo in your photo app, save or share a copy as JPEG, then attach that copy. Your message is still here, and any image already attached is still attached.", attach_unsupported_svg:"\"{name}\" is an SVG vector file, so it was not attached as a photo. Open it in an image editor, export a copy as PNG, then attach that copy. Trying the same SVG again will not help. Your message is still here, and any image already attached is still attached.", attach_decode_not_image:"The contents of \"{name}\" are not an image, even though its name or type says it is, so it was not attached. Trying the same file again will not help. Pick a real image, or open this file in the app that made it and export a copy as PNG or JPEG, then attach that copy. Your message is still here, and any image already attached is still attached.", attach_hint:"Images: PNG, JPEG, WebP or GIF, up to {limit}.", attach_hint_short:"One image: PNG, JPEG, WebP or GIF, up to {limit}.", mic_desc_short:"Speak, and your words go into the message box.", lang_desc_short:"Changes the language of this screen.", lang_desc_home:"On the Home screen. Changes the language of this screen.", lang_desc_settings:"In Settings. Changes the language of this screen.", lang_label_home:"Language, Home screen", lang_label_settings:"Language, Settings", say_hi_name_library:"Say hi to Nara in your DMs, from your Library", say_hi_name_home:"Say hi to Nara in your DMs, from the opening screen", claim_name_home:"Claim daily coins, from the opening screen", claim_name_library:"Claim daily coins, from your Library", say_hi_desc:"Sends a greeting to Nara in your DMs. Nara will reply there.", say_hi_desc_home:"On the opening screen. Sends a greeting to Nara in your DMs. Nara will reply there.", say_hi_desc_library:"In your Library. Sends a greeting to Nara in your DMs. Nara will reply there.", attach_will_send:"Will send: {size}, JPEG, {dims}", attach_original:"Original: {size}, {type}", attach_replaced:"\"{name}\" is now attached instead. The image that was attached before has been replaced, and your message is still here.", attach_processing:"Processing your image \"{name}\"\u2026", attach_processing_detail:"Preparing \"{name}\": shrinking it so its longest side is at most {pixels} pixels and converting it to JPEG\u2026", attach_processing_detail_safe:"Preparing \"{name}\": shrinking it so its longest side is at most {pixels} pixels and converting it to JPEG. Nothing has been sent yet, and your message is still here.", attach_processing_still:"Still preparing \"{name}\"\u2026 Nothing has been sent, and your message is still here.", attach_processing_still_bound:"Still preparing \"{name}\"\u2026 This usually finishes within about 15 seconds. Nothing has been sent, and your message is still here.", attach_processing_left_10:"Still preparing \"{name}\"\u2026 About 10 seconds left. Nothing has been sent, and your message is still here.", attach_processing_left_5:"Still preparing \"{name}\"\u2026 About 5 seconds left. Nothing has been sent, and your message is still here.", attach_processing_unknown:"Preparing \"{name}\" is taking longer than usual, and this page cannot confirm whether it finished. Nothing has been sent yet, and your message is still here. Stop preparing, then attach the image again to try once more.", attach_timeout:"Preparing \"{name}\" took too long, so it stopped and the image was not attached. Your image may be fine, it just took too long to prepare. Nothing has been sent, and your message is still here. Attach the image again, or pick a smaller image.", attach_timeout_duration:"\"{name}\" was not attached. Preparing it stopped after {seconds} seconds. Your image may be fine, it just took too long to prepare. Nothing has been sent, and your message is still here. Attach the image again, or pick a smaller image.", attach_unsupported_not_image:"\"{name}\" is not an image file, so it was not attached. Pick a PNG, JPEG, WebP or GIF image instead. Your message and any image already attached are still here.", attach_cancel:"Stop preparing this image", attach_cancelled:"\"{name}\" was not attached. Preparing stopped on this page, nothing was sent, and your message is still here. Attach the image again only if you still want to send it.", attach_ready:"\"{name}\" is attached and ready to send. Your message is still here.", attach_removed:"\"{name}\" removed. Nothing was sent. Your message is still here.", attach_sent_as:"Will be sent as a JPEG. If it is large, it will be made smaller first. If the image is animated, only its first frame will be sent.", attach_sent_as_deterministic:"Will be sent as a JPEG with its longest side at most {pixels} pixels. If the image is animated, only its first frame will be sent.", attach_hint_full:"Attach one image: PNG, JPEG, WebP or GIF. The {limit} limit applies to the original file, before it is processed. It will be sent as a JPEG with its longest side at most {pixels} pixels, and an animated image will be sent as its first frame only.", attach_file_size:"Size: {size}", attach_file_format:"Format: {type}", attach_too_large:"\"{name}\" is {size}. That is over the {limit} limit, which applies to the original file before it is resized. Pick an image of {limit} or smaller, or resize or compress this image to {limit} or smaller and attach it again. Your message and any image already attached are still here.",
@@ -3377,6 +3380,20 @@ function clearChatOfflineHint(){
   setNote("chatstatus", "", "");
 }
 window.addEventListener("offline", showChatOfflineHint);
+/* Coming back online revalidates only read-only loads that are
+   currently failed or stale on the panel the visitor is actually
+   looking at. Writes (chat, create, spin, join, claim) are never
+   auto-retried here: a lost write may already have landed, and
+   onLine true does not prove the Internet is back. */
+window.addEventListener("online", () => {
+  if(currentTab === "casino"){
+    if(!casinoLoaded) loadCasino();
+    else if(arenaStale && !arenaPaused) refreshArena();
+  } else if(currentTab === "me"){
+    if(!meLoaded) loadMe();
+    else if(!libLoaded) loadLibraryList();
+  }
+});
 const chatInputForHint = document.getElementById("chatinput");
 if(chatInputForHint) chatInputForHint.addEventListener("input", () => {
   if(typeof navigator !== "undefined" && navigator.onLine === false) showChatOfflineHint();
@@ -5612,7 +5629,7 @@ async function onGenerate(){
        before anything is cleared, locked, or registered unknown:
        the description and any previous result stay exactly as they
        are, and the offline copy says no new action was sent. */
-    setNote("createstatus", "err", tx("offline_error"));
+    setNote("createstatus", "err", tx("offline_create"));
     try{ promptEl.focus({preventScroll: true}); }catch(e){ try{ promptEl.focus(); }catch(e2){} }
     return;
   }
@@ -5770,6 +5787,23 @@ async function loadMe(){
   if(meLoading) return;
   if(!accessToken){ showProfileError(); return; }
   if(meLoaded){ if(!libLoaded) await loadLibraryList(); return; }
+  if(isKnownOffline()){
+    /* Known offline: profile is a read with a five attempt ladder
+       behind it, so refuse at once like Library and Casino do,
+       with the offline copy, its title, and the same Retry button
+       the profile failure path builds. Library below still gets
+       its own surface copy (or its fresh cache) from
+       loadLibraryList, which handles offline itself. */
+    clearMeAlert("profileerror"); clearMeActions("profileactions");
+    setNote("profilenote", "", "");
+    writeMeAlert("profileerror", tx("offline_error"), false, tx("offline_error_title"));
+    const obtn = document.createElement("button");
+    obtn.type = "button"; obtn.className = "retrybtn"; obtn.textContent = tx("retry_profile");
+    obtn.addEventListener("click", () => { meLoaded = false; loadMe(); });
+    document.getElementById("profileactions").appendChild(obtn);
+    await loadLibraryList();
+    return;
+  }
   meLoading = true;
   clearMeAlert("profileerror"); clearMeActions("profileactions");
   document.getElementById("mestrip").setAttribute("aria-busy", "true");
@@ -5827,7 +5861,7 @@ async function loadLibraryList(){
        tiles already shown stay untouched. */
     clearMeAlert("liberror"); clearMeActions("libactions");
     setNote("libnote", "", "");
-    writeMeAlert("liberror", tx("offline_error"), false);
+    writeMeAlert("liberror", tx("offline_library"), false);
     const rbtn = document.createElement("button");
     rbtn.type = "button";
     rbtn.className = "retrybtn";
@@ -6282,8 +6316,8 @@ async function doClaim(){
     /* A claim is a once a day write: known offline, nothing is
        sent, so say so on both claim notes before either button is
        disabled or any working note appears. */
-    setNote("claimnote", "err", tx("offline_error"));
-    setNote("homenote", "err", tx("offline_error"));
+    setNote("claimnote", "err", tx("offline_claim"));
+    setNote("homenote", "err", tx("offline_claim"));
     return;
   }
   let claimSession = false;
@@ -6700,7 +6734,7 @@ function showCasinoLoadError(cause, offline){
   statsEl.className = "note err withretry";
   statsEl.textContent = "";
   const span = document.createElement("span");
-  span.textContent = offline ? tx("offline_error") : tx("error");
+  span.textContent = offline ? tx("offline_casino") : tx("error");
   const btn = document.createElement("button");
   btn.type = "button"; btn.className = "retrybtn"; btn.textContent = tx("retry");
   btn.addEventListener("click", () => { loadCasino(); });
@@ -7070,6 +7104,7 @@ function setArenaPaused(on){
 async function refreshArena(){
   if(arenaPaused) return;
   if(currentTab !== "casino" || !accessToken || document.hidden) return;
+  if(isKnownOffline()){ markArenaStale(); return; }
   try{ renderArena(await runJob("arena", {})); }
   catch(e){
     if(isSessionErr(e)){
@@ -7190,7 +7225,7 @@ async function doSpin(){
   if(isKnownOffline()){
     /* Known offline, no bet is placed: refuse before the reels
        animate or the button locks, with the offline copy. */
-    setNote("slotsnote", "err", tx("offline_error")); return;
+    setNote("slotsnote", "err", tx("offline_spin")); return;
   }
   /* Warn before the error is made, not after a server round trip:
      when the balance this page already knows cannot cover the
@@ -7328,7 +7363,7 @@ async function doJoin(){
   if(isKnownOffline()){
     /* Known offline, no entry is staked: refuse before the join
        locks or any working note appears. */
-    setNote("arenanote", "err", tx("offline_error")); return;
+    setNote("arenanote", "err", tx("offline_arena")); return;
   }
   /* Same pre-commit funds guard as Spin: a stake above the known
      balance is refused here, before any job is submitted. */
